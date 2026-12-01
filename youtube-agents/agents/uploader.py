@@ -1,7 +1,7 @@
 """Upload agent: uploads the next ready video in data/queue to YouTube."""
 from __future__ import annotations
 
-from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, load_config, log, now_iso, read_json,
+from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, log, now_iso, read_json,
                      write_json, youtube)
 
 
@@ -37,7 +37,8 @@ def upload(video_id: str | None = None) -> dict:
             "description": meta["description"][:4900],
             "tags": meta["tags"][:30],
             "categoryId": str(up["category_id"]),
-            "defaultLanguage": cfg["channel"]["language"],
+            "defaultLanguage": lang_code(cfg),
+            "defaultAudioLanguage": lang_code(cfg),
         },
         "status": {
             "privacyStatus": up["privacy"],

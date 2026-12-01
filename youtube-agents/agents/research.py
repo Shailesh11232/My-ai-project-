@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pydantic import BaseModel
 
 from .common import (IDEAS_FILE, INSIGHTS_FILE, PUBLISHED_FILE, ask_structured, ask_text, channel_brief,
-                     load_config, log, now_iso, read_json, write_json, youtube, youtube_ready)
+                     lang_code, load_config, log, now_iso, read_json, write_json, youtube, youtube_ready)
 
 
 class Idea(BaseModel):
@@ -32,7 +32,7 @@ def top_videos(cfg: dict) -> list[dict]:
     results = []
     for kw in cfg["research"]["keywords"][:5]:  # each search costs 100 quota units
         params = dict(q=kw, part="id", type="video", order="viewCount", publishedAfter=since,
-                      maxResults=10, relevanceLanguage=cfg["channel"]["language"])
+                      maxResults=10, relevanceLanguage=lang_code(cfg))
         if cfg["format"] == "shorts":
             params["videoDuration"] = "short"
         ids = [i["id"]["videoId"] for i in yt.search().list(**params).execute().get("items", [])]

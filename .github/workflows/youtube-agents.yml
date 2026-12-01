@@ -68,11 +68,12 @@ jobs:
 
       - name: Install tools
         run: |
+          pip install -q -r requirements.txt
           if [ "${{ steps.task.outputs.task }}" = "create" ] || [ "${{ steps.task.outputs.task }}" = "auto" ]; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
+            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core espeak-ng
+            python -m playwright install --with-deps chromium   # browser that draws the motion-graphics frames
           fi
-          pip install -q -r requirements.txt
 
       - name: Run agent
         run: |

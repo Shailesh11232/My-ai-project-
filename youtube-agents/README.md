@@ -5,11 +5,27 @@ Four AI agents that run your YouTube channel from GitHub, on a schedule, without
 | Agent | What it does | When it runs |
 |---|---|---|
 | 🔎 **Research** | Searches YouTube and the web for what's trending in your niche, then adds 10 video ideas | Every Monday |
-| 🎬 **Video maker** | Picks the next idea, writes the script, records an AI voiceover, adds stock footage and captions, and builds the MP4 (plus a thumbnail for long videos) | Every day (1 video) |
+| 🎬 **Video maker** | Picks the next idea, writes the script, records an AI voiceover, animates the scenes with word-by-word captions, and builds the MP4 (plus a thumbnail for long videos) | Every day (1 video) |
 | 📤 **Uploader** | Uploads the next ready video to your channel with its title, description, tags and thumbnail | **When you give the command** |
 | 📊 **Analyst** | Checks views, likes, watch time and subscribers, writes a report, and passes lessons to the research agent | Every Sunday |
 
 The agents learn from each other: the analyst's lessons go into `data/insights.md`, and the research agent reads that file before it suggests new ideas.
+
+---
+
+## Video styles
+
+Set `video.style` in `config/channel.yaml`:
+
+- **`motion`** (default): fast explainer style. A dark background with a red glow, a headline and red label at the top, an animated card in the middle, and word-by-word captions at the bottom with key words in red. Claude picks a card for each scene:
+  `app_flow` (two apps connected + checklist), `big_number` (counting number), `card_grid` (chips popping in), `line_chart`, `checklist`, `questions` (bouncing "?" tiles), `countdown` (ring timer), `bars` (growing bar chart), `profile_cta` (follow + "comment KEYWORD" ending) and `text_punch` (big statement).
+- **`stock`**: AI voice over stock footage from Pexels, with captions.
+
+**Language:** `channel.language: hinglish` uses a Hindi voice (it reads Devanagari, so the pronunciation is right) and shows the captions in Roman Hinglish. Use `en` with an English voice for English videos, or `hi` for pure Hindi.
+
+**Music:** put a royalty-free track at `assets/music.mp3` (for example, from the YouTube Audio Library) and it's mixed in quietly under the voice.
+
+**Colour:** change `video.accent` (for example `"#3b82f6"` for blue).
 
 ---
 
@@ -69,6 +85,7 @@ Merge this code into your default branch (`main`), because scheduled GitHub Acti
 ```bash
 cd youtube-agents
 pip install -r requirements.txt   # also install ffmpeg
+python -m playwright install chromium   # browser used to draw the motion-style frames
 export ANTHROPIC_API_KEY=...  PEXELS_API_KEY=...  YT_CLIENT_ID=...  YT_CLIENT_SECRET=...  YT_REFRESH_TOKEN=...
 python run.py research
 python run.py create
@@ -98,7 +115,9 @@ python run.py analyze
 config/channel.yaml     your channel settings
 run.py                  command line (research | create | upload | analyze | auto | status)
 agents/research.py      research agent
-agents/video_maker.py   script + voice + video
+agents/video_maker.py   script + voice + video (stock style) and thumbnails
+agents/motion.py        motion-graphics style: script, word-timed voice, frame renderer
+agents/motion_template.html  the animated scene designs (edit to change the look)
 agents/uploader.py      YouTube upload
 agents/analyst.py       stats + report
 data/ideas.json         idea backlog

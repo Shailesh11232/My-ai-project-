@@ -50,6 +50,12 @@ def write_json(path: Path, data) -> None:
     tmp.replace(path)
 
 
+def lang_code(cfg: dict) -> str:
+    """ISO language code for the YouTube API ("hinglish" is not a code YouTube knows)."""
+    lang = cfg["channel"]["language"].lower()
+    return "hi" if lang in ("hinglish", "hi-latn") else lang
+
+
 def channel_brief(cfg: dict) -> str:
     """A short description of the channel that every agent gets as context."""
     ch = cfg["channel"]
@@ -66,7 +72,9 @@ def channel_brief(cfg: dict) -> str:
         f"Tone: {ch['tone']}\n"
         f"Language: {ch['language']}\n"
         f"Format: {length}\n"
-        f"Faceless channel: narration by an AI voice over stock footage with on-screen text."
+        + ("Faceless channel: fast motion-graphics explainers (animated UI cards, bold captions) with an AI voice."
+           if cfg["video"].get("style") == "motion"
+           else "Faceless channel: narration by an AI voice over stock footage with on-screen text.")
     )
 
 

@@ -8,13 +8,17 @@ channel:
   niche: "surprising science facts"        # CHANGE ME: what the channel is about
   audience: "curious teens and adults who like quick, mind-blowing facts"
   tone: "energetic, clear, friendly"
-  language: "en"
+  language: "hinglish"                     # hinglish | hi | en | ... (hinglish = Hindi voice, Roman-script captions)
 
 # "shorts" = vertical videos under a minute, "long" = normal horizontal videos
 format: shorts
 
 video:
-  voice: "en-US-AndrewNeural"   # other voices: en-US-AriaNeural, en-GB-RyanNeural, en-IN-PrabhatNeural, hi-IN-MadhurNeural
+  # "motion" = animated cards + word-by-word captions (dark/red explainer style)
+  # "stock"  = AI voice over stock footage with captions
+  style: motion
+  accent: "#ef233c"             # highlight colour for the motion style
+  voice: "hi-IN-MadhurNeural"   # Hindi male. Others: hi-IN-SwaraNeural (Hindi female), en-IN-PrabhatNeural, en-US-AndrewNeural, en-US-AriaNeural
   shorts_seconds: 50
   long_minutes: 6
 

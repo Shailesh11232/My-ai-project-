@@ -162,21 +162,31 @@ def render_scene(cfg: dict, scene: Scene, idx: int, work: Path) -> Path:
     return out
 
 
-def make_thumbnail(cfg: dict, script: VideoScript, first_scene: Path, out: Path) -> Path:
-    from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+def make_thumbnail(cfg: dict, script, first_scene: Path, out: Path) -> Path:
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-    frame = out.with_name("frame.jpg")
-    run_ffmpeg(["-ss", "1", "-i", str(first_scene), "-frames:v", "1", str(frame)])
-    img = Image.open(frame).convert("RGB")
-    # 16:9 thumbnail, cropped from the centre (works for vertical frames too)
     tw, th = 1280, 720
-    scale = max(tw / img.width, th / img.height)
-    img = img.resize((int(img.width * scale), int(img.height * scale)))
-    left, top = (img.width - tw) // 2, (img.height - th) // 2
-    img = ImageEnhance.Brightness(img.crop((left, top, left + tw, top + th))).enhance(0.55)
+    motion = cfg["video"].get("style") == "motion"
+    if motion:
+        # clean dark background with a soft glow in the accent colour
+        accent = cfg["video"].get("accent", "#ef233c")
+        img = Image.new("RGB", (tw, th), (10, 10, 12))
+        glow = Image.new("RGB", (tw, th), (10, 10, 12))
+        ImageDraw.Draw(glow).ellipse((-200, -350, 900, 500), fill=accent)
+        img = Image.blend(img, glow.filter(ImageFilter.GaussianBlur(220)), 0.45)
+    else:
+        frame = out.with_name("frame.jpg")
+        run_ffmpeg(["-ss", "1", "-i", str(first_scene), "-frames:v", "1", str(frame)])
+        img = Image.open(frame).convert("RGB")
+        # 16:9 thumbnail, cropped from the centre (works for vertical frames too)
+        scale = max(tw / img.width, th / img.height)
+        img = img.resize((int(img.width * scale), int(img.height * scale)))
+        left, top = (img.width - tw) // 2, (img.height - th) // 2
+        img = ImageEnhance.Brightness(img.crop((left, top, left + tw, top + th))).enhance(0.55)
+        frame.unlink(missing_ok=True)
     draw = ImageDraw.Draw(img)
     text = clean(script.thumbnail_text).upper()
-    size = 120
+    size = 130
     while size > 50:
         fnt = ImageFont.truetype(font(), size)
         lines = textwrap.wrap(text, max(8, int(tw / (size * 0.62))))
@@ -185,12 +195,15 @@ def make_thumbnail(cfg: dict, script: VideoScript, first_scene: Path, out: Path)
             break
         size -= 8
     y = (th - sum(heights) - 20 * (len(lines) - 1)) // 2
-    for ln, lh in zip(lines, heights):
+    for n, (ln, lh) in enumerate(zip(lines, heights)):
         lw = draw.textlength(ln, font=fnt)
-        draw.text(((tw - lw) / 2, y), ln, font=fnt, fill="#FFE600", stroke_width=8, stroke_fill="black")
+        if motion:
+            color = cfg["video"].get("accent", "#ef233c") if n == len(lines) - 1 and len(lines) > 1 else "white"
+            draw.text(((tw - lw) / 2, y), ln, font=fnt, fill=color)
+        else:
+            draw.text(((tw - lw) / 2, y), ln, font=fnt, fill="#FFE600", stroke_width=8, stroke_fill="black")
         y += lh + 20
     img.save(out, quality=90)
-    frame.unlink(missing_ok=True)
     return out
 
 
@@ -213,7 +226,7 @@ Footage ideas: {', '.join(idea.get('footage_keywords', []))}
 Requirements:
 - Length: {length}.
 - Scene 1 narration starts with the hook. End with a short call to action (subscribe / comment).
-- narration: what the voice says, natural spoken {cfg['channel']['language']}, no stage directions, no emojis.
+- narration: what the voice says, natural spoken {cfg['channel']['language']} (for Hinglish: Roman script), no stage directions, no emojis.
 - on_screen_text: 2-7 punchy words shown on screen for that scene.
 - footage_query: 2-4 word stock-footage search term that fits the scene (concrete, visual).
 - Only state facts you are confident are true. No medical, legal or financial guarantees.
@@ -239,22 +252,31 @@ def create(idea_id: str | None = None) -> dict:
     work = folder / "work"
     work.mkdir(parents=True, exist_ok=True)
 
-    script = write_script(cfg, idea)
-    log(f"Script ready: '{script.title}' ({len(script.scenes)} scenes)")
+    style = cfg["video"].get("style", "stock")
+    if style == "motion":
+        from . import motion
+        script = motion.write_script(cfg, idea)
+    else:
+        script = write_script(cfg, idea)
+    log(f"Script ready: '{script.title}' ({len(script.scenes)} scenes, {style} style)")
     write_json(folder / "script.json", script.model_dump())
 
-    scenes = []
-    for n, scene in enumerate(script.scenes):
-        log(f"  Rendering scene {n + 1}/{len(script.scenes)}")
-        scenes.append(render_scene(cfg, scene, n, work))
-
-    concat = work / "list.txt"
-    concat.write_text("".join(f"file '{s.resolve()}'\n" for s in scenes), encoding="utf-8")
     video = folder / "video.mp4"
-    run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", "-movflags", "+faststart", str(video)])
+    if style == "motion":
+        motion.render(cfg, script, work, video, make_voice, duration)
+        first = video
+    else:
+        scenes = []
+        for n, scene in enumerate(script.scenes):
+            log(f"  Rendering scene {n + 1}/{len(script.scenes)}")
+            scenes.append(render_scene(cfg, scene, n, work))
+        concat = work / "list.txt"
+        concat.write_text("".join(f"file '{s.resolve()}'\n" for s in scenes), encoding="utf-8")
+        run_ffmpeg(["-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", "-movflags", "+faststart", str(video)])
+        first = scenes[0]
     files = [video]
     if cfg["format"] != "shorts":
-        files.append(make_thumbnail(cfg, script, scenes[0], folder / "thumbnail.jpg"))
+        files.append(make_thumbnail(cfg, script, first, folder / "thumbnail.jpg"))
     shutil.rmtree(work, ignore_errors=True)
 
     secs = duration(video)
