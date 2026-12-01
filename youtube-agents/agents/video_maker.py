@@ -15,7 +15,7 @@ import requests
 from pydantic import BaseModel
 
 from .common import (IDEAS_FILE, QUEUE, ask_structured, channel_brief, load_config, log, now_iso, read_json,
-                     store_video, write_json)
+                     store_video, tts_network_options, write_json)
 
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -81,7 +81,10 @@ def make_voice(text: str, out: Path, voice: str) -> Path:
     try:
         import edge_tts
 
-        asyncio.run(edge_tts.Communicate(text, voice).save(str(out)))
+        async def speak():
+            await edge_tts.Communicate(text, voice, **tts_network_options()).save(str(out))
+
+        asyncio.run(speak())
         if out.exists() and out.stat().st_size > 0:
             return out
     except Exception as e:

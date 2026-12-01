@@ -294,6 +294,23 @@ def youtube_analytics():
     return build("youtubeAnalytics", "v2", credentials=_credentials(), cache_discovery=False)
 
 
+# ---------------------------------------------------------------- Voice (edge-tts) network settings
+
+def tts_network_options() -> dict:
+    """edge-tts ignores proxy settings, so pass them on when a proxy is configured
+    (e.g. a company network). Call this inside a running event loop. No effect on GitHub Actions."""
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+    if not proxy:
+        return {}
+    import ssl
+
+    import aiohttp
+
+    ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
+    ctx = ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
+    return {"proxy": proxy, "connector": aiohttp.TCPConnector(ssl=ctx)}
+
+
 # ---------------------------------------------------------------- Public channel feed (no login)
 
 FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={}"

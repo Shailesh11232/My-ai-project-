@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from .common import ask_structured, channel_brief, log
+from .common import ask_structured, channel_brief, log, tts_network_options
 
 TEMPLATE = Path(__file__).with_name("motion_template.html")
 FPS = 30
@@ -122,7 +122,7 @@ def tts_words(text: str, voice: str, out: Path) -> list[tuple[float, float]]:
 
     async def go():
         bounds = []
-        comm = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+        comm = edge_tts.Communicate(text, voice, boundary="WordBoundary", **tts_network_options())
         with open(out, "wb") as f:
             async for chunk in comm.stream():
                 if chunk["type"] == "audio":
