@@ -1,0 +1,38 @@
+# ------------------------------------------------------------------
+# Your channel settings. Change these to match YOUR channel.
+# Every agent reads this file.
+# ------------------------------------------------------------------
+
+channel:
+  name: "My Channel"                       # CHANGE ME
+  niche: "surprising science facts"        # CHANGE ME: what the channel is about
+  audience: "curious teens and adults who like quick, mind-blowing facts"
+  tone: "energetic, clear, friendly"
+  language: "en"
+
+# "shorts" = vertical videos under a minute, "long" = normal horizontal videos
+format: shorts
+
+video:
+  voice: "en-US-AndrewNeural"   # other voices: en-US-AriaNeural, en-GB-RyanNeural, en-IN-PrabhatNeural, hi-IN-MadhurNeural
+  shorts_seconds: 50
+  long_minutes: 6
+
+upload:
+  # Start with "private" and check the first few videos in YouTube Studio.
+  # Change to "public" once you're happy with them.
+  privacy: private              # private | unlisted | public
+  category_id: 27               # 27 = Education, 24 = Entertainment, 28 = Science & Tech, 22 = People & Blogs
+  made_for_kids: false
+  contains_synthetic_media: true  # YouTube asks you to label AI-generated voices/visuals
+
+research:
+  keywords:                     # what people search for in your niche (max 5 are used)
+    - "science facts"
+    - "space facts"
+    - "human body facts"
+  ideas_per_run: 10
+
+ai:
+  model: claude-opus-5-5        # cheaper options: claude-sonnet-5-5, claude-haiku-5-5
+  effort: medium                # low | medium | high (higher = better but costs more)

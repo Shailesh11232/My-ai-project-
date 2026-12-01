@@ -34,3 +34,9 @@ Posting to platforms automatically needs each platform's official API (OAuth sig
 ## Data and privacy
 
 Everything is stored in your browser's local storage. Nothing is sent anywhere, except the AI requests, which go straight from your browser to Anthropic using your own key.
+
+---
+
+## YouTube Agents
+
+The `youtube-agents/` folder holds an automated system that researches, makes, uploads and analyses YouTube videos using GitHub Actions. See [youtube-agents/README.md](youtube-agents/README.md).

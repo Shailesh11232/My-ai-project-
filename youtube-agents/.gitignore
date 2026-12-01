@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+client_secret*.json
+data/queue/*/video.mp4
+data/queue/*/thumbnail.jpg
+data/queue/*/work/

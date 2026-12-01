@@ -1,0 +1,109 @@
+# YouTube Agents
+
+Four AI agents that run your YouTube channel from GitHub, on a schedule, without your computer being on.
+
+| Agent | What it does | When it runs |
+|---|---|---|
+| 🔎 **Research** | Searches YouTube and the web for what's trending in your niche, then adds 10 video ideas | Every Monday |
+| 🎬 **Video maker** | Picks the next idea, writes the script, records an AI voiceover, adds stock footage and captions, and builds the MP4 (plus a thumbnail for long videos) | Every day (1 video) |
+| 📤 **Uploader** | Uploads the next ready video to your channel with its title, description, tags and thumbnail | **When you give the command** |
+| 📊 **Analyst** | Checks views, likes, watch time and subscribers, writes a report, and passes lessons to the research agent | Every Sunday |
+
+The agents learn from each other: the analyst's lessons go into `data/insights.md`, and the research agent reads that file before it suggests new ideas.
+
+---
+
+## Give the upload command
+
+**From your phone or browser:** open the repo on GitHub → **Actions** → **YouTube agents** → **Run workflow** → choose `upload` → **Run workflow**.
+
+**From a terminal:**
+```bash
+gh workflow run youtube-agents.yml -f task=upload
+```
+
+Other commands are in the same menu: `create`, `auto` (make one and upload it), `research`, `analyze`, `status`.
+
+To check the queue before uploading, run `status`. Queued videos are also listed under **Releases** in the repo, so you can download and watch them first.
+
+---
+
+## One-time setup (about 30 minutes)
+
+### 1. Claude API key (writes the ideas, scripts and reports)
+1. Create a key at https://console.anthropic.com → API keys.
+2. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**
+   - Name: `ANTHROPIC_API_KEY`, value: your key.
+
+### 2. Pexels API key (free stock footage, optional but recommended)
+1. Sign up at https://www.pexels.com/api/ and copy the key.
+2. Add the secret `PEXELS_API_KEY`.
+
+Without it, videos use animated colour backgrounds.
+
+### 3. Connect your YouTube channel
+1. Go to https://console.cloud.google.com and create a project.
+2. **APIs & Services → Library**: enable **YouTube Data API v3** and **YouTube Analytics API**.
+3. **OAuth consent screen**: choose *External*, fill in the app name and your email, and add your own Google account under **Test users**.
+4. **Credentials → Create credentials → OAuth client ID → Desktop app**, then download the JSON file.
+5. On your own computer, run:
+   ```bash
+   pip install google-auth-oauthlib
+   python get_youtube_token.py path/to/client_secret.json
+   ```
+   A browser window opens. Sign in with the Google account that owns the channel and allow access.
+6. Add the three printed values as GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
+
+> **Important:** while the Google app is in "Testing" mode, the refresh token expires after 7 days. To stop that, go to **OAuth consent screen → Publish app**. Google may also keep videos uploaded through a new, unverified app private until you request an API audit. Upload a few test videos as `private` first.
+
+### 4. Describe your channel
+Edit `config/channel.yaml` with your niche, audience, tone, keywords and format (`shorts` or `long`).
+
+### 5. Turn it on
+Merge this code into your default branch (`main`), because scheduled GitHub Actions only run from there. Then run `research`, followed by `create`, from the Actions tab to test it.
+
+---
+
+## Run on your own computer (optional)
+
+```bash
+cd youtube-agents
+pip install -r requirements.txt   # also install ffmpeg
+export ANTHROPIC_API_KEY=...  PEXELS_API_KEY=...  YT_CLIENT_ID=...  YT_CLIENT_SECRET=...  YT_REFRESH_TOKEN=...
+python run.py research
+python run.py create
+python run.py status
+python run.py upload
+python run.py analyze
+```
+
+---
+
+## Costs (rough)
+
+- **GitHub Actions:** free on public repos. Private repos get 2,000 free minutes a month, and one video takes about 3–6 minutes.
+- **Claude:** a few cents per video script. A research run with web search costs roughly $0.10–$0.50. To cut costs, set `ai.model` to `claude-sonnet-5-5` or `claude-haiku-5-5` in `config/channel.yaml`.
+- **Pexels, the AI voice (Microsoft Edge TTS) and the YouTube API:** free. YouTube allows 10,000 API "units" a day, which covers a few uploads a day.
+
+## Rules to stay safe on YouTube
+
+- `contains_synthetic_media: true` labels videos as AI-made, as YouTube requires. Leave it on.
+- YouTube won't pay channels whose videos are repetitive or mass-produced. Quality matters more than quantity, so 1 good video a day beats 10 weak ones.
+- Watch your first videos before switching `privacy` to `public`.
+- Stock clips from Pexels are free to use. Don't add copyrighted music or clips.
+
+## Files
+
+```
+config/channel.yaml     your channel settings
+run.py                  command line (research | create | upload | analyze | auto | status)
+agents/research.py      research agent
+agents/video_maker.py   script + voice + video
+agents/uploader.py      YouTube upload
+agents/analyst.py       stats + report
+data/ideas.json         idea backlog
+data/queue/<id>/        scripts and metadata for each video
+data/published.json     everything uploaded, with stats
+data/reports/           weekly analyst reports
+data/insights.md        lessons the research agent reads
+```

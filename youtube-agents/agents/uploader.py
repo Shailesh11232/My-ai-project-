@@ -1,0 +1,80 @@
+"""Upload agent: uploads the next ready video in data/queue to YouTube."""
+from __future__ import annotations
+
+from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, load_config, log, now_iso, read_json,
+                     write_json, youtube)
+
+
+def ready_videos() -> list[dict]:
+    items = []
+    for meta_file in QUEUE.glob("*/meta.json"):
+        meta = read_json(meta_file, {})
+        if meta.get("status") == "ready":
+            items.append(meta)
+    return sorted(items, key=lambda m: m["created_at"])
+
+
+def upload(video_id: str | None = None) -> dict:
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+
+    cfg = load_config()
+    queue = ready_videos()
+    meta = next((m for m in queue if m["id"] == video_id), None) if video_id else (queue[0] if queue else None)
+    if not meta:
+        raise RuntimeError("No ready videos in the queue. Run: python run.py create")
+
+    folder = QUEUE / meta["id"]
+    fetch_video(meta["id"], folder)
+    video = folder / "video.mp4"
+    if not video.exists():
+        raise RuntimeError(f"Video file missing: {video}")
+
+    up = cfg["upload"]
+    body = {
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta["description"][:4900],
+            "tags": meta["tags"][:30],
+            "categoryId": str(up["category_id"]),
+            "defaultLanguage": cfg["channel"]["language"],
+        },
+        "status": {
+            "privacyStatus": up["privacy"],
+            "selfDeclaredMadeForKids": bool(up["made_for_kids"]),
+            "containsSyntheticMedia": bool(up["contains_synthetic_media"]),
+        },
+    }
+    log(f"Uploading '{meta['title']}' as {up['privacy']}…")
+    yt = youtube()
+    request = yt.videos().insert(part="snippet,status", body=body,
+                                 media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True))
+    response = None
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            log(f"  {int(status.progress() * 100)}%")
+    yt_id = response["id"]
+    url = f"https://youtu.be/{yt_id}"
+    log(f"Uploaded: {url}")
+
+    thumb = folder / "thumbnail.jpg"
+    if thumb.exists():
+        try:
+            yt.thumbnails().set(videoId=yt_id, media_body=MediaFileUpload(str(thumb))).execute()
+            log("Custom thumbnail set.")
+        except HttpError as e:
+            log(f"Could not set thumbnail (the channel may need phone verification): {e.reason}")
+
+    published = read_json(PUBLISHED_FILE, [])
+    record = {"id": meta["id"], "youtube_id": yt_id, "url": url, "title": meta["title"],
+              "uploaded_at": now_iso(), "privacy": up["privacy"], "duration_seconds": meta.get("duration_seconds")}
+    published.append(record)
+    write_json(PUBLISHED_FILE, published)
+
+    meta.update(status="uploaded", youtube_id=yt_id, url=url, uploaded_at=record["uploaded_at"])
+    write_json(folder / "meta.json", meta)
+    for f in ("video.mp4", "thumbnail.jpg"):
+        (folder / f).unlink(missing_ok=True)
+    drop_video(meta["id"])
+    return record
