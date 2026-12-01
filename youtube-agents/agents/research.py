@@ -59,9 +59,8 @@ def web_research(cfg: dict) -> str:
         "Write concise notes (bullet points) a video planner can use. Include specific facts and numbers "
         "with their sources, since scripts will be based on them."
     )
-    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 8}]
     try:
-        notes = ask_text(cfg, prompt, tools=tools)
+        notes = ask_text(cfg, prompt, web_search=True)
         log("Web research done.")
         return notes
     except Exception as e:  # research still works from YouTube data alone

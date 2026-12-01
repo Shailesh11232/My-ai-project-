@@ -46,8 +46,15 @@ def upload(video_id: str | None = None) -> dict:
             "containsSyntheticMedia": bool(up["contains_synthetic_media"]),
         },
     }
-    log(f"Uploading '{meta['title']}' as {up['privacy']}…")
     yt = youtube()
+    expected = cfg["channel"].get("youtube_channel_id")
+    if expected:
+        mine = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])
+        if not any(c["id"] == expected for c in mine):
+            names = ", ".join(f"{c['snippet']['title']} ({c['id']})" for c in mine) or "none"
+            raise RuntimeError(f"Safety stop: the connected Google account manages {names}, "
+                               f"not channel {expected}. Reconnect with the right account/channel.")
+    log(f"Uploading '{meta['title']}' as {up['privacy']}…")
     request = yt.videos().insert(part="snippet,status", body=body,
                                  media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True))
     response = None

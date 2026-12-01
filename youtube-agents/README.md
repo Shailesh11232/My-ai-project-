@@ -46,10 +46,14 @@ To check the queue before uploading, run `status`. Queued videos are also listed
 
 ## One-time setup (about 30 minutes)
 
-### 1. Claude API key (writes the ideas, scripts and reports)
-1. Create a key at https://console.anthropic.com → API keys.
-2. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**
-   - Name: `ANTHROPIC_API_KEY`, value: your key.
+### 1. AI key (writes the ideas, scripts and reports)
+Use **Gemini** (has a free tier) or **Claude**. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**
+- Gemini: name `GEMINI_API_KEY`, value: your key from https://aistudio.google.com/apikey
+- Claude: name `ANTHROPIC_API_KEY`, value: your key from https://console.anthropic.com
+
+`ai.provider` in `config/channel.yaml` picks which one is used (`gemini`, `claude` or `auto`).
+
+> Never commit keys or a `.env` file to the repo, even a private one. Git keeps them in its history forever. Secrets are encrypted, and the agents read them automatically.
 
 ### 2. Pexels API key (free stock footage, optional but recommended)
 1. Sign up at https://www.pexels.com/api/ and copy the key.
@@ -58,7 +62,7 @@ To check the queue before uploading, run `status`. Queued videos are also listed
 Without it, videos use animated colour backgrounds.
 
 ### 3. Connect your YouTube channel
-1. Go to https://console.cloud.google.com and create a project.
+1. Go to https://console.cloud.google.com and create a project. You can also reuse the project your Gemini key belongs to.
 2. **APIs & Services → Library**: enable **YouTube Data API v3** and **YouTube Analytics API**.
 3. **OAuth consent screen**: choose *External*, fill in the app name and your email, and add your own Google account under **Test users**.
 4. **Credentials → Create credentials → OAuth client ID → Desktop app**, then download the JSON file.
@@ -69,6 +73,15 @@ Without it, videos use animated colour backgrounds.
    ```
    A browser window opens. Sign in with the Google account that owns the channel and allow access.
 6. Add the three printed values as GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
+
+**No computer? Use the browser method instead of steps 4–6:**
+1. In step 4 choose **Web application**, and under **Authorized redirect URIs** add `https://developers.google.com/oauthplayground`. Copy the Client ID and Client secret.
+2. Open https://developers.google.com/oauthplayground, tap the ⚙️ gear (top right), tick **Use your own OAuth credentials**, and paste the Client ID and secret.
+3. In **Step 1**, paste these scopes into the box and tap **Authorize APIs**:
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly`
+4. Sign in with the Google account that owns the channel, pick the channel and allow access. If Google warns that the app isn't verified, tap **Advanced → Go to app**, since it's your own app.
+5. In **Step 2**, tap **Exchange authorization code for tokens** and copy the **Refresh token**.
+6. Add the secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
 
 > **Important:** while the Google app is in "Testing" mode, the refresh token expires after 7 days. To stop that, go to **OAuth consent screen → Publish app**. Google may also keep videos uploaded through a new, unverified app private until you request an API audit. Upload a few test videos as `private` first.
 
@@ -86,7 +99,9 @@ Merge this code into your default branch (`main`), because scheduled GitHub Acti
 cd youtube-agents
 pip install -r requirements.txt   # also install ffmpeg
 python -m playwright install chromium   # browser used to draw the motion-style frames
-export ANTHROPIC_API_KEY=...  PEXELS_API_KEY=...  YT_CLIENT_ID=...  YT_CLIENT_SECRET=...  YT_REFRESH_TOKEN=...
+# put your keys in youtube-agents/.env (git ignores it), e.g.
+#   GEMINI_API_KEY=...
+#   YT_CLIENT_ID=...   YT_CLIENT_SECRET=...   YT_REFRESH_TOKEN=...
 python run.py research
 python run.py create
 python run.py status
@@ -99,7 +114,8 @@ python run.py analyze
 ## Costs (rough)
 
 - **GitHub Actions:** free on public repos. Private repos get 2,000 free minutes a month, and one video takes about 3–6 minutes.
-- **Claude:** a few cents per video script. A research run with web search costs roughly $0.10–$0.50. To cut costs, set `ai.model` to `claude-sonnet-5-5` or `claude-haiku-5-5` in `config/channel.yaml`.
+- **Gemini:** the free tier covers about one video a day. If you see "limit reached" errors often, turn on billing in Google AI Studio. The agents also switch to a backup Gemini model automatically.
+- **Claude** (if you use it instead): a few cents per video script. A research run with web search costs roughly $0.10–$0.50. To cut costs, set `ai.claude_model` to `claude-sonnet-5-5` or `claude-haiku-5-5` in `config/channel.yaml`.
 - **Pexels, the AI voice (Microsoft Edge TTS) and the YouTube API:** free. YouTube allows 10,000 API "units" a day, which covers a few uploads a day.
 
 ## Rules to stay safe on YouTube

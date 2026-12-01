@@ -1,10 +1,12 @@
-"""Shared helpers: paths, config, JSON storage, the Claude client and the YouTube client."""
+"""Shared helpers: paths, config, JSON storage, the AI clients (Gemini or Claude) and the YouTube client."""
 from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -20,6 +22,23 @@ INSIGHTS_FILE = DATA / "insights.md"
 CONFIG_FILE = ROOT / "config" / "channel.yaml"
 
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+
+def _load_dotenv() -> None:
+    """Read KEY=value lines from youtube-agents/.env (for running on your own computer).
+    Variables that are already set (e.g. GitHub secrets) are never overwritten."""
+    for env_file in (ROOT / ".env", ROOT.parent / ".env"):
+        if not env_file.exists():
+            continue
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$", line)
+            if m and not line.lstrip().startswith("#"):
+                value = m.group(2).strip().strip('"').strip("'")
+                if value and not os.environ.get(m.group(1)):
+                    os.environ[m.group(1)] = value
+
+
+_load_dotenv()
 
 
 def log(msg: str) -> None:
@@ -78,35 +97,125 @@ def channel_brief(cfg: dict) -> str:
     )
 
 
-# ---------------------------------------------------------------- Claude
+# ---------------------------------------------------------------- AI (Gemini or Claude)
 
-_client = None
+def provider(cfg: dict) -> str:
+    """Which AI writes the ideas, scripts and reports: "gemini" or "claude".
+    LLM_PROVIDER (env) wins, then ai.provider in the config. "auto" uses Claude if
+    ANTHROPIC_API_KEY is set, otherwise Gemini."""
+    p = (os.environ.get("LLM_PROVIDER") or cfg["ai"].get("provider") or "auto").strip().lower()
+    if p == "auto":
+        if os.environ.get("ANTHROPIC_API_KEY"):
+            return "claude"
+        if os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"):
+            return "gemini"
+        raise RuntimeError("No AI key found. Add GEMINI_API_KEY or ANTHROPIC_API_KEY (see README).")
+    if p not in ("gemini", "claude"):
+        raise RuntimeError(f"Unknown AI provider '{p}'. Use gemini, claude or auto.")
+    return p
+
+
+# ---- Gemini
+
+_gemini_client = None
+RETRY_CODES = (429, 500, 502, 503, 504)
+
+
+def gemini():
+    global _gemini_client
+    if _gemini_client is None:
+        from google import genai
+
+        key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY is not set.")
+        _gemini_client = genai.Client(api_key=key)
+    return _gemini_client
+
+
+def _ask_gemini(cfg: dict, prompt: str, system: str | None = None, schema=None, web_search: bool = False):
+    from google.genai import errors, types
+
+    ai = cfg["ai"]
+    models = [os.environ.get("GEMINI_MODEL") or ai.get("gemini_model", "gemini-3.5-flash")]
+    models += [m for m in ai.get("gemini_fallback_models", []) if m not in models]
+    conf: dict = {}
+    if system:
+        conf["system_instruction"] = system
+    if schema is not None:
+        conf.update(response_mime_type="application/json", response_schema=schema)
+    if web_search:
+        conf["tools"] = [types.Tool(google_search=types.GoogleSearch())]
+
+    last_error = None
+    for model in models:
+        for attempt in range(4):
+            try:
+                resp = gemini().models.generate_content(
+                    model=model, contents=prompt, config=types.GenerateContentConfig(**conf))
+                if not resp.text:
+                    raise RuntimeError("Gemini returned an empty answer (it may have been blocked).")
+                if schema is not None:
+                    return resp.parsed if resp.parsed is not None else schema.model_validate_json(resp.text)
+                return resp.text.strip()
+            except errors.APIError as e:
+                last_error = e
+                if e.code == 429:  # rate or quota limit: one short wait, then the backup model
+                    log(f"  Gemini {model} limit reached: {str(e.message or '')[:140]}")
+                    if attempt == 0:
+                        time.sleep(20)
+                        continue
+                    break
+                if e.code in RETRY_CODES and attempt < 3:  # temporary overload
+                    wait = 10 * 2 ** attempt
+                    log(f"  Gemini {model} is busy ({e.code}); trying again in {wait}s")
+                    time.sleep(wait)
+                    continue
+                if e.code in RETRY_CODES or e.code == 404:
+                    break  # still overloaded, or model not available: try the backup model
+                raise RuntimeError(f"Gemini error {e.code}: {e.message}") from e
+        if model != models[-1]:
+            log(f"  Switching from {model} to the backup model")
+    raise RuntimeError(f"Gemini is unavailable right now ({last_error}). Try again later.")
+
+
+# ---- Claude
+
+_claude_client = None
 
 
 def claude():
-    global _client
-    if _client is None:
+    global _claude_client
+    if _claude_client is None:
         import anthropic
 
-        _client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
-    return _client
+        _claude_client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+    return _claude_client
 
 
-def ask_structured(cfg: dict, prompt: str, schema, system: str | None = None, max_tokens: int = 16000):
-    """Ask Claude for output that matches a Pydantic model and return the parsed object."""
+def _claude_kwargs(cfg: dict, max_tokens: int, system: str | None) -> dict:
     ai = cfg["ai"]
     kwargs = dict(
-        model=ai["model"],
+        model=os.environ.get("CLAUDE_MODEL") or ai.get("claude_model") or ai.get("model", "claude-opus-5-5"),
         max_tokens=max_tokens,
         betas=[FALLBACK_BETA],
         fallbacks="default",  # if the model declines, the API retries on a fallback model
         output_config={"effort": ai.get("effort", "medium")},
-        messages=[{"role": "user", "content": prompt}],
-        output_format=schema,
     )
     if system:
         kwargs["system"] = system
-    resp = claude().beta.messages.parse(**kwargs)
+    return kwargs
+
+
+# ---- the two functions every agent uses
+
+def ask_structured(cfg: dict, prompt: str, schema, system: str | None = None, max_tokens: int = 16000):
+    """Ask the AI for output that matches a Pydantic model and return the parsed object."""
+    if provider(cfg) == "gemini":
+        return _ask_gemini(cfg, prompt, system=system, schema=schema)
+    resp = claude().beta.messages.parse(
+        messages=[{"role": "user", "content": prompt}], output_format=schema,
+        **_claude_kwargs(cfg, max_tokens, system))
     if resp.stop_reason == "refusal":
         raise RuntimeError("Claude declined this request. Try a different topic or wording.")
     if resp.stop_reason == "max_tokens":
@@ -114,21 +223,14 @@ def ask_structured(cfg: dict, prompt: str, schema, system: str | None = None, ma
     return resp.parsed_output
 
 
-def ask_text(cfg: dict, prompt: str, system: str | None = None, tools: list | None = None, max_tokens: int = 16000) -> str:
-    """Ask Claude for plain text. Supports server tools such as web search."""
-    ai = cfg["ai"]
+def ask_text(cfg: dict, prompt: str, system: str | None = None, web_search: bool = False, max_tokens: int = 16000) -> str:
+    """Ask the AI for plain text, optionally letting it search the web first."""
+    if provider(cfg) == "gemini":
+        return _ask_gemini(cfg, prompt, system=system, web_search=web_search)
+    kwargs = _claude_kwargs(cfg, max_tokens, system)
+    if web_search:
+        kwargs["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 8}]
     messages = [{"role": "user", "content": prompt}]
-    kwargs = dict(
-        model=ai["model"],
-        max_tokens=max_tokens,
-        betas=[FALLBACK_BETA],
-        fallbacks="default",
-        output_config={"effort": ai.get("effort", "medium")},
-    )
-    if system:
-        kwargs["system"] = system
-    if tools:
-        kwargs["tools"] = tools
     resp = None
     for _ in range(5):  # server tools can pause a long turn; resume it
         resp = claude().beta.messages.create(messages=messages, **kwargs)

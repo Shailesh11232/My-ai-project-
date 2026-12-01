@@ -76,6 +76,7 @@ const pop = (el, k) => { el.style.opacity = clamp(k * 1.5); el.style.transform =
 const slide = (el, k, dy = 40) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
 
 let DATA = null, current = -1, update = null;
+const unnum = s => String(s ?? '').replace(/^\s*(?:step\s*)?\d+\s*[.):-]\s*/i, '');
 
 // ---------- visual components: build(v, dur) -> update(localTime)
 const BUILD = {
@@ -160,7 +161,7 @@ const BUILD = {
 
   checklist(v, dur) {
     $('#stage').innerHTML = `<div style="width:840px;display:flex;flex-direction:column;gap:20px">
-      ${v.items.slice(0, 6).map((it, i) => `<div class="row"><div class="num">${i + 1}</div><span>${esc(it)}</span><div class="check">✓</div></div>`).join('')}
+      ${v.items.slice(0, 6).map((it, i) => `<div class="row"><div class="num">${i + 1}</div><span>${esc(unnum(it))}</span><div class="check">✓</div></div>`).join('')}
     </div>`;
     const rows = [...document.querySelectorAll('.row')], checks = [...document.querySelectorAll('.check')];
     const step = Math.max(0.4, (dur - 0.8) / Math.max(1, rows.length));
@@ -197,7 +198,7 @@ const BUILD = {
           <div style="font-size:22px;letter-spacing:6px;color:var(--muted)">${esc(v.label || 'SECONDS')}</div></div></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:16px;margin-top:40px;text-align:left">
-        ${v.items.slice(0, 4).map((it, i) => `<div class="row"><div class="num">${i + 1}</div><span>${esc(it)}</span></div>`).join('')}
+        ${v.items.slice(0, 4).map((it, i) => `<div class="row"><div class="num">${i + 1}</div><span>${esc(unnum(it))}</span></div>`).join('')}
       </div></div>`;
     const ring = $('.ring'), cd = $('.cd'), rows = [...document.querySelectorAll('.row')];
     return t => {
@@ -237,14 +238,14 @@ const BUILD = {
       <div class="row kw"><span style="color:var(--muted)">comment</span><span style="color:var(--accent);font-weight:800">${esc(kw)}</span>
         <div class="check" style="background:var(--accent)">↑</div></div>
       <div class="card dm" style="padding:24px;border-color:var(--accent);box-shadow:0 0 40px rgba(239,35,60,.25)">
-        <div style="color:var(--muted);font-size:22px;margin-bottom:10px">Direct message</div>
-        <div style="font-size:30px;font-weight:600">${esc(v.items[0] || 'Here is your guide 👇')}</div></div>
+        <div style="color:var(--muted);font-size:22px;margin-bottom:10px">Link in description</div>
+        <div style="font-size:30px;font-weight:600">${esc(v.items[0] || 'More in the description 👇')}</div></div>
     </div>`;
     const pc = $('.pc'), fb = $('.fb'), kwr = $('.kw'), dm = $('.dm');
     return t => {
       slide(pc, p(t, 0));
       const followed = t > 0.9;
-      fb.textContent = followed ? 'Following' : 'Follow';
+      fb.textContent = followed ? 'Subscribed ✓' : 'Subscribe';
       fb.style.background = followed ? 'transparent' : 'var(--accent)';
       fb.style.border = `2px solid var(--accent)`;
       slide(kwr, p(t, 1.1)); slide(dm, p(t, 1.6));

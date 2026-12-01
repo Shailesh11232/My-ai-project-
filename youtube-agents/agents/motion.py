@@ -56,7 +56,7 @@ VISUAL_GUIDE = """Visual types (pick the one that best shows what the narration 
 - questions: 2-4 "?" tiles bouncing. items = one entry per tile (any text); label = optional line under them.
 - countdown: ring counting down. number = seconds (e.g. "10"); label = "SECONDS"; items = up to 4 steps.
 - bars: bar chart growing, last bar red. label = chart caption; highlight = big result text (e.g. "+300%").
-- profile_cta: profile card that gets followed, then "comment KEYWORD", then a DM. label = channel handle; highlight = keyword; items = [DM text]. Use for the final call to action.
+- profile_cta: channel card whose Subscribe button gets pressed, then "comment KEYWORD", then a "link in description" box. label = channel handle; highlight = comment keyword; items = [box text, e.g. "Free checklist · link in description"]. Use for the final call to action.
 - text_punch: one big bold statement. label = 2-5 words; highlight = the word to colour red.
 Unused fields: use "" or []."""
 
@@ -104,7 +104,9 @@ For every scene:
 {VISUAL_GUIDE}
 
 Rules:
-- Scene 1 starts with the hook. The last scene is a call to action (follow / comment), using profile_cta.
+- Scene 1 starts with the hook. The last scene is a call to action using profile_cta, with label = "{cfg['channel'].get('handle', '@channel')}".
+  This is YouTube: ask viewers to subscribe and comment (YouTube has no DMs, so never promise to DM anyone);
+  any link or guide goes "in the description" or "in the pinned comment".
 - Give real, specific value. Only state facts you are confident are true.
 - Keep on-screen text short: chips 1-3 words, checklist items under 5 words.
 - title: under 70 characters, honest. description: 2-3 short paragraphs plus 3-5 hashtags{' incl. #shorts' if cfg['format'] == 'shorts' else ''}.
