@@ -15,7 +15,7 @@ import argparse
 import sys
 
 from agents import analyst, research, uploader, video_maker
-from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json
+from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, youtube_ready
 
 
 def status() -> None:
@@ -47,7 +47,8 @@ def main() -> int:
     sub.add_parser("status", help="show what is queued")
     args = p.parse_args()
 
-    auto_upload = load_config()["upload"].get("mode", "manual") == "auto"
+    # auto mode uploads only once YouTube is connected; until then it works like manual mode
+    auto_upload = load_config()["upload"].get("mode", "manual") == "auto" and youtube_ready()
     try:
         if args.cmd in ("create", "auto", "status", "sync"):
             analyst.sync_posted(load_config())  # quick, no AI: notices videos you posted yourself
@@ -61,7 +62,7 @@ def main() -> int:
                 video_maker.create(args.idea if n == 0 else None)
         elif args.cmd == "upload":
             if not auto_upload:
-                log(uploader.MANUAL_MSG)
+                log(uploader.NOT_CONNECTED_MSG if load_config()["upload"].get("mode") == "auto" else uploader.MANUAL_MSG)
                 return 0
             uploader.upload(args.id)
         elif args.cmd == "analyze":
