@@ -1,7 +1,7 @@
 """Upload agent: uploads the next ready video in data/queue to YouTube."""
 from __future__ import annotations
 
-from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, youtube_ready, log, now_iso, read_json,
+from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, youtube_can, youtube_ready, log, now_iso, read_json,
                      write_json, youtube)
 
 
@@ -60,8 +60,13 @@ def upload(video_id: str | None = None) -> dict:
         },
     }
     yt = youtube()
+    if not youtube_can("upload"):
+        raise RuntimeError("Your YouTube login doesn't include permission to upload. Redo setup step 3, "
+                           "tick every box, and save the new refresh token as YT_REFRESH_TOKEN.")
     expected = cfg["channel"].get("youtube_channel_id")
-    if expected:
+    if expected and not youtube_can("read"):
+        log("Can't check which channel this login belongs to (no 'read' permission); will confirm after upload.")
+    elif expected:
         mine = yt.channels().list(part="id,snippet", mine=True).execute().get("items", [])
         if not any(c["id"] == expected for c in mine):
             names = ", ".join(f"{c['snippet']['title']} ({c['id']})" for c in mine) or "none"
@@ -78,6 +83,10 @@ def upload(video_id: str | None = None) -> dict:
     yt_id = response["id"]
     url = f"https://youtu.be/{yt_id}"
     log(f"Uploaded: {url}")
+    landed = response.get("snippet", {}).get("channelId")
+    if expected and landed and landed != expected:
+        log(f"WARNING: the video went to channel {landed}, not {expected}. It is {up['privacy']}; "
+            "delete it in YouTube Studio and reconnect with the right channel.")
 
     thumb = folder / "thumbnail.jpg"
     if thumb.exists():

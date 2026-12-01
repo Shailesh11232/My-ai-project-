@@ -91,8 +91,13 @@ def run() -> str:
     ours = {p["youtube_id"] for p in published}
 
     rows = []
+    stats = None
     if youtube_ready() and published:
-        stats = video_stats(published)
+        try:
+            stats = video_stats(published)
+        except Exception as e:
+            log(f"Could not get full YouTube stats ({e}); using public numbers.")
+    if stats is not None:
         watch = watch_stats()
         for p in published:
             s = stats.get(p["youtube_id"], {})
