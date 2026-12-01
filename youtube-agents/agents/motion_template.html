@@ -1,0 +1,308 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+  :root { --accent: #ef233c; --bg: #0a0a0c; --card: #141418; --line: #26262d; --muted: #8b8b96; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: Poppins, Inter, "DejaVu Sans", Arial, sans-serif; color: #fff; position: relative; }
+
+  #bg { position: absolute; inset: 0; }
+  #glow { position: absolute; width: 1400px; height: 1400px; left: -160px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(239,35,60,.22) 0%, rgba(239,35,60,0) 62%); }
+  #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.75) 100%); }
+
+  #head { position: absolute; top: 330px; left: 0; right: 0; text-align: center; }
+  #title { font-size: 68px; font-weight: 700; letter-spacing: -.5px; padding: 0 60px; line-height: 1.15; }
+  #pill { display: inline-block; margin-top: 22px; background: var(--accent); color: #fff; font-weight: 600;
+          font-size: 34px; padding: 8px 30px; border-radius: 999px; box-shadow: 0 0 40px rgba(239,35,60,.45); }
+
+  #stage { position: absolute; top: 620px; left: 90px; width: 900px; height: 700px;
+           display: flex; align-items: center; justify-content: center; }
+
+  #caption { position: absolute; top: 1440px; left: 60px; right: 60px; text-align: center;
+             font-size: 70px; font-weight: 700; line-height: 1.2; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
+  #caption .hl { color: var(--accent); }
+
+  /* building blocks */
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 26px; }
+  .tile { width: 170px; height: 170px; border-radius: 34px; display: grid; place-items: center;
+          background: #1b1b21; border: 2px solid var(--line); font-size: 80px; font-weight: 800; }
+  .tile.red { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 60px rgba(239,35,60,.5); }
+  .tile.outline { border-color: var(--accent); box-shadow: 0 0 40px rgba(239,35,60,.35); color: var(--accent); }
+  .play { width: 0; height: 0; border-left: 54px solid #fff; border-top: 34px solid transparent; border-bottom: 34px solid transparent; margin-left: 10px; }
+  .tile-label { margin-top: 16px; font-size: 30px; font-weight: 600; text-align: center; }
+  .row { display: flex; align-items: center; gap: 22px; padding: 22px 28px; border-radius: 18px;
+         background: #18181d; border: 2px solid var(--line); font-size: 32px; font-weight: 600; }
+  .row.on { border-color: var(--accent); box-shadow: 0 0 30px rgba(239,35,60,.25); }
+  .num { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #26262d; font-size: 26px; flex-shrink: 0; }
+  .row.on .num { background: var(--accent); }
+  .check { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; background: var(--accent);
+           display: grid; place-items: center; font-size: 28px; font-weight: 800; flex-shrink: 0; }
+  .dots { display: flex; gap: 10px; padding: 18px 24px; border-bottom: 2px solid var(--line); align-items: center; color: var(--muted); font-size: 24px; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; background: #3a3a44; display: block; }
+  .dots span { margin-left: auto; margin-right: auto; }
+  .chip { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 14px; background: #18181d;
+          border: 2px solid var(--line); font-size: 26px; font-weight: 600; }
+  .chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .chip.on { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 30px rgba(239,35,60,.35); }
+  .q { width: 210px; height: 230px; border-radius: 30px; background: #1b1b21; border: 2px solid var(--line);
+       display: grid; place-items: center; font-size: 120px; font-weight: 800; }
+  /* landscape (long-form) layout */
+  body.landscape, html.landscape { width: 1920px; height: 1080px; }
+  body.landscape #head { top: 50px; }
+  body.landscape #stage { top: 260px; left: 510px; width: 900px; height: 620px; transform: scale(.7); }
+  body.landscape #caption { top: 915px; left: 260px; right: 260px; font-size: 64px; }
+  .small-label { color: var(--accent); letter-spacing: 12px; font-size: 30px; font-weight: 700; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="bg"><div id="glow"></div><div id="vignette"></div></div>
+<div id="head"><div id="title"></div><div id="pill"></div></div>
+<div id="stage"></div>
+<div id="caption"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const p = (t, delay, dur = 0.4) => ease((t - delay) / dur);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pop = (el, k) => { el.style.opacity = clamp(k * 1.5); el.style.transform = `scale(${0.6 + 0.4 * back(k)})`; };
+const slide = (el, k, dy = 40) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+
+let DATA = null, current = -1, update = null;
+const unnum = s => String(s ?? '').replace(/^\s*(?:step\s*)?\d+\s*[.):-]\s*/i, '');
+
+// ---------- visual components: build(v, dur) -> update(localTime)
+const BUILD = {
+  app_flow(v, dur) {
+    const [a = 'AI', b = 'YouTube', ...rest] = v.items;
+    const icon = name => /youtube/i.test(name) ? '<div class="tile red"><div class="play"></div></div>'
+      : `<div class="tile outline">${esc(name.charAt(0).toUpperCase())}</div>`;
+    $('#stage').innerHTML = `<div style="width:820px">
+      <div style="display:flex;justify-content:space-between;align-items:center;position:relative;padding:0 60px">
+        <div class="ic"><div>${icon(a)}</div><div class="tile-label">${esc(a)}</div></div>
+        <div style="position:absolute;left:250px;right:250px;top:83px;height:6px;background:#26262d;border-radius:3px">
+          <div class="bar" style="height:100%;width:0;background:var(--accent);border-radius:3px;box-shadow:0 0 20px var(--accent)"></div>
+          <div class="dot" style="position:absolute;top:-9px;width:24px;height:24px;border-radius:50%;background:var(--accent);box-shadow:0 0 24px var(--accent)"></div>
+        </div>
+        <div class="ic"><div>${icon(b)}</div><div class="tile-label">${esc(b)}</div></div>
+      </div>
+      ${rest.length ? `<div class="card win" style="margin-top:50px;overflow:hidden">
+        <div class="dots"><i></i><i></i><i></i><span>${esc(v.label || 'this week')}</span></div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:14px">
+          ${rest.map(r => `<div class="row"><span>${esc(r)}</span><div class="check">✓</div></div>`).join('')}
+        </div></div>` : ''}
+    </div>`;
+    const ics = [...document.querySelectorAll('.ic')], bar = $('.bar'), dot = $('.dot'),
+      win = $('.win'), rows = [...document.querySelectorAll('.row')], checks = [...document.querySelectorAll('.check')];
+    return t => {
+      pop(ics[0], p(t, 0.05)); pop(ics[1], p(t, 0.25));
+      const k = p(t, 0.4, 0.9); bar.style.width = `${k * 100}%`; dot.style.left = `calc(${k * 100}% - 12px)`;
+      if (win) slide(win, p(t, 0.7));
+      const step = Math.max(0.35, (dur - 1.4) / Math.max(1, rows.length));
+      rows.forEach((r, i) => { slide(r, p(t, 0.9 + i * 0.12), 20); const c = p(t, 1.1 + i * step, 0.25);
+        pop(checks[i], c); r.classList.toggle('on', c > 0.5); });
+    };
+  },
+
+  big_number(v, dur) {
+    const target = parseFloat(String(v.number).replace(/[^0-9.]/g, ''));
+    const suffix = String(v.number).replace(/[0-9.,]/g, '');
+    $('#stage').innerHTML = `<div style="text-align:center">
+      <div class="n" style="font-size:300px;font-weight:800;line-height:1;text-shadow:0 0 80px rgba(239,35,60,.35)"></div>
+      <div class="small-label lab" style="margin-top:10px">${esc(v.label)}</div>
+      <div class="icons" style="display:flex;gap:24px;justify-content:center;margin-top:60px">
+        ${v.items.slice(0, 4).map((it, i) => `<div class="chip ${i === v.items.length - 1 ? 'on' : ''}">${esc(it)}</div>`).join('')}
+      </div></div>`;
+    const n = $('.n'), lab = $('.lab'), chips = [...document.querySelectorAll('.icons .chip')];
+    return t => {
+      const k = p(t, 0.05, 0.9);
+      n.textContent = isNaN(target) ? v.number : (Math.round(target * k) + suffix);
+      pop(n, p(t, 0, 0.45)); slide(lab, p(t, 0.4));
+      chips.forEach((c, i) => slide(c, p(t, 0.7 + i * 0.15), 30));
+    };
+  },
+
+  card_grid(v, dur) {
+    $('#stage').innerHTML = `<div style="width:880px">
+      ${v.label ? `<div class="small-label" style="text-align:center;margin-bottom:30px;letter-spacing:4px">${esc(v.label)}</div>` : ''}
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+        ${v.items.slice(0, 12).map(it => `<div class="chip ${it === v.highlight ? 'on' : ''}"><i></i>${esc(it)}</div>`).join('')}
+      </div></div>`;
+    const chips = [...document.querySelectorAll('.chip')];
+    const gap = Math.min(0.18, (dur * 0.6) / Math.max(1, chips.length));
+    return t => chips.forEach((c, i) => pop(c, p(t, 0.1 + i * gap, 0.35)));
+  },
+
+  line_chart(v, dur) {
+    $('#stage').innerHTML = `<div class="card ch" style="width:860px;padding:30px">
+      <div style="display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:26px">
+        <span>${esc(v.label || 'audience retention')}</span>
+        ${v.highlight ? `<span class="tag" style="border:2px solid var(--accent);color:#fff;border-radius:999px;padding:4px 18px;font-size:22px">${esc(v.highlight)}</span>` : ''}
+      </div>
+      <svg viewBox="0 0 800 380" style="width:100%;margin-top:20px">
+        <path class="l1" d="M10 30 C 120 200, 260 300, 790 350" stroke="#55555f" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path class="l2" d="M10 30 C 150 70, 400 90, 790 110" stroke="#ef233c" stroke-width="8" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #ef233c)"/>
+      </svg></div>`;
+    const ch = $('.ch'), paths = [...document.querySelectorAll('path')], tag = $('.tag');
+    paths.forEach(pa => { const L = pa.getTotalLength(); pa.style.strokeDasharray = L; pa.dataset.l = L; });
+    return t => {
+      slide(ch, p(t, 0));
+      paths.forEach((pa, i) => pa.style.strokeDashoffset = pa.dataset.l * (1 - p(t, 0.3 + i * 0.5, 1.2)));
+      if (tag) pop(tag, p(t, 1.3));
+    };
+  },
+
+  checklist(v, dur) {
+    $('#stage').innerHTML = `<div style="width:840px;display:flex;flex-direction:column;gap:20px">
+      ${v.items.slice(0, 6).map((it, i) => `<div class="row"><div class="num">${i + 1}</div><span>${esc(unnum(it))}</span><div class="check">✓</div></div>`).join('')}
+    </div>`;
+    const rows = [...document.querySelectorAll('.row')], checks = [...document.querySelectorAll('.check')];
+    const step = Math.max(0.4, (dur - 0.8) / Math.max(1, rows.length));
+    return t => rows.forEach((r, i) => {
+      slide(r, p(t, i * 0.12), 30); const c = p(t, 0.5 + i * step, 0.25);
+      pop(checks[i], c); r.classList.toggle('on', c > 0.5);
+    });
+  },
+
+  questions(v, dur) {
+    const n = Math.min(4, Math.max(2, v.items.length || 3));
+    $('#stage').innerHTML = `<div style="text-align:center">
+      <div style="display:flex;gap:36px;justify-content:center">${Array.from({ length: n }, () => '<div class="q">?</div>').join('')}</div>
+      ${v.label ? `<div class="lab" style="margin-top:50px;font-size:40px;font-weight:600;color:var(--muted)">${esc(v.label)}</div>` : ''}
+    </div>`;
+    const qs = [...document.querySelectorAll('.q')], lab = $('.lab');
+    return t => {
+      qs.forEach((q, i) => { pop(q, p(t, i * 0.2, 0.45)); q.style.marginTop = `${Math.sin((t + i) * 3) * 10}px`; });
+      if (lab) slide(lab, p(t, 0.8));
+    };
+  },
+
+  countdown(v, dur) {
+    const from = parseInt(v.number) || 10;
+    $('#stage').innerHTML = `<div style="width:820px;text-align:center">
+      <div style="position:relative;width:300px;height:300px;margin:0 auto">
+        <svg viewBox="0 0 300 300" style="position:absolute;inset:0;transform:rotate(-90deg)">
+          <circle cx="150" cy="150" r="130" stroke="#26262d" stroke-width="16" fill="none"/>
+          <circle class="ring" cx="150" cy="150" r="130" stroke="#ef233c" stroke-width="16" fill="none" stroke-linecap="round"
+            stroke-dasharray="817" style="filter:drop-shadow(0 0 12px #ef233c)"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:grid;place-items:center">
+          <div><div class="cd" style="font-size:130px;font-weight:800;line-height:1"></div>
+          <div style="font-size:22px;letter-spacing:6px;color:var(--muted)">${esc(v.label || 'SECONDS')}</div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:40px;text-align:left">
+        ${v.items.slice(0, 4).map((it, i) => `<div class="row"><div class="num">${i + 1}</div><span>${esc(unnum(it))}</span></div>`).join('')}
+      </div></div>`;
+    const ring = $('.ring'), cd = $('.cd'), rows = [...document.querySelectorAll('.row')];
+    return t => {
+      const k = clamp(t / Math.max(1, dur - 0.3));
+      cd.textContent = Math.max(0, Math.ceil(from * (1 - k)));
+      ring.style.strokeDashoffset = 817 * k;
+      rows.forEach((r, i) => { slide(r, p(t, 0.3 + i * 0.15), 30); r.classList.toggle('on', k > (i + 0.5) / rows.length); });
+    };
+  },
+
+  bars(v, dur) {
+    const vals = [22, 35, 30, 55, 100];
+    $('#stage').innerHTML = `<div class="card ch" style="width:760px;padding:34px">
+      <div style="color:var(--muted);font-size:26px;margin-bottom:24px">${esc(v.label || 'views')}</div>
+      <div style="display:flex;align-items:flex-end;gap:26px;height:360px">
+        ${vals.map((h, i) => `<div class="b" data-h="${h}" style="flex:1;border-radius:14px 14px 4px 4px;height:0;background:${i === vals.length - 1 ? 'var(--accent)' : '#3a3a44'};${i === vals.length - 1 ? 'box-shadow:0 0 40px rgba(239,35,60,.5)' : ''}"></div>`).join('')}
+      </div>
+      ${v.highlight ? `<div class="tag" style="margin-top:24px;text-align:right;color:var(--accent);font-size:40px;font-weight:800">${esc(v.highlight)}</div>` : ''}
+    </div>`;
+    const ch = $('.ch'), bs = [...document.querySelectorAll('.b')], tag = $('.tag');
+    return t => {
+      slide(ch, p(t, 0));
+      bs.forEach((b, i) => b.style.height = `${b.dataset.h * 3.4 * back(clamp((t - 0.3 - i * 0.15) / 0.5))}px`);
+      if (tag) pop(tag, p(t, 1.3));
+    };
+  },
+
+  profile_cta(v, dur) {
+    const handle = v.label || '@yourchannel';
+    const kw = v.highlight || 'GUIDE';
+    $('#stage').innerHTML = `<div style="width:820px;display:flex;flex-direction:column;gap:22px">
+      <div class="card pc" style="padding:30px;display:flex;align-items:center;gap:26px">
+        <div style="width:120px;height:120px;border-radius:50%;border:4px solid var(--accent);display:grid;place-items:center;font-size:56px;font-weight:800;background:#1b1b21">${esc(handle.replace('@', '').charAt(0).toUpperCase())}</div>
+        <div style="flex:1"><div style="font-size:38px;font-weight:700">${esc(handle)}</div>
+          <div class="fb" style="margin-top:14px;text-align:center;border-radius:14px;padding:10px;font-size:28px;font-weight:700"></div></div>
+      </div>
+      <div class="row kw"><span style="color:var(--muted)">comment</span><span style="color:var(--accent);font-weight:800">${esc(kw)}</span>
+        <div class="check" style="background:var(--accent)">↑</div></div>
+      <div class="card dm" style="padding:24px;border-color:var(--accent);box-shadow:0 0 40px rgba(239,35,60,.25)">
+        <div style="color:var(--muted);font-size:22px;margin-bottom:10px">Link in description</div>
+        <div style="font-size:30px;font-weight:600">${esc(v.items[0] || 'More in the description 👇')}</div></div>
+    </div>`;
+    const pc = $('.pc'), fb = $('.fb'), kwr = $('.kw'), dm = $('.dm');
+    return t => {
+      slide(pc, p(t, 0));
+      const followed = t > 0.9;
+      fb.textContent = followed ? 'Subscribed ✓' : 'Subscribe';
+      fb.style.background = followed ? 'transparent' : 'var(--accent)';
+      fb.style.border = `2px solid var(--accent)`;
+      slide(kwr, p(t, 1.1)); slide(dm, p(t, 1.6));
+    };
+  },
+
+  text_punch(v, dur) {
+    const words = String(v.label || v.items.join(' ')).split(/\s+/);
+    $('#stage').innerHTML = `<div style="text-align:center;font-size:110px;font-weight:800;line-height:1.1">
+      ${words.map(w => `<span class="w" style="display:inline-block;margin:0 14px;${v.highlight && w.toLowerCase().includes(v.highlight.toLowerCase()) ? 'color:var(--accent)' : ''}">${esc(w)}</span>`).join(' ')}</div>`;
+    const ws = [...document.querySelectorAll('.w')];
+    return t => ws.forEach((w, i) => pop(w, p(t, i * 0.12, 0.35)));
+  },
+};
+
+// ---------- main
+function init(data) {
+  DATA = data;
+  if (data.landscape) { document.body.classList.add('landscape'); document.documentElement.classList.add('landscape'); }
+  if (data.accent) document.documentElement.style.setProperty('--accent', data.accent);
+}
+
+function setScene(i) {
+  const s = DATA.scenes[i];
+  $('#title').textContent = s.title;
+  $('#pill').textContent = s.pill;
+  $('#pill').style.display = s.pill ? 'inline-block' : 'none';
+  const build = BUILD[s.visual.type] || BUILD.text_punch;
+  try { update = build(s.visual, s.end - s.start); }
+  catch (e) { update = BUILD.text_punch({ label: s.title, items: [], highlight: '' }, s.end - s.start); }
+  current = i;
+}
+
+function renderAt(t) {
+  let i = DATA.scenes.findIndex(s => t < s.end);
+  if (i < 0) i = DATA.scenes.length - 1;
+  if (i !== current) setScene(i);
+  const s = DATA.scenes[i], lt = t - s.start;
+
+  // background drift
+  $('#glow').style.top = `${-500 + Math.sin(t * 0.4) * 80}px`;
+  $('#glow').style.left = `${-160 + Math.cos(t * 0.3) * 120}px`;
+
+  // header + stage entrance
+  const k = p(lt, 0, 0.35);
+  $('#title').style.opacity = k; $('#title').style.transform = `translateY(${(1 - k) * -20}px)`;
+  pop($('#pill'), p(lt, 0.1, 0.35));
+  update(lt);
+
+  // karaoke captions: groups of up to 3 words
+  const words = s.words;
+  let idx = words.findIndex(w => lt < w.e);
+  if (idx < 0) idx = words.length - 1;
+  const g = Math.floor(idx / 3) * 3;
+  $('#caption').innerHTML = words.slice(g, g + 3)
+    .map(w => `<span class="${w.hl ? 'hl' : ''}" style="opacity:${lt >= w.s - 0.05 ? 1 : 0.35}">${esc(w.w)}</span>`).join(' ');
+}
+</script>
+</body>
+</html>

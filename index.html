@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Social Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">◎ Social Hub</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="compose">Compose</button>
+        <button class="nav-item" data-view="queue">Queue</button>
+        <button class="nav-item" data-view="calendar">Calendar</button>
+        <button class="nav-item" data-view="accounts">Accounts</button>
+        <button class="nav-item" data-view="ideas">Ideas</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button id="exportBtn" class="link">Export data</button>
+        <label class="link">Import data<input type="file" id="importInput" accept=".json" hidden /></label>
+      </div>
+    </aside>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <h1>Dashboard</h1>
+        <div class="stats" id="stats"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>Up next</h2>
+            <ul class="list" id="upNext"></ul>
+          </div>
+          <div class="card">
+            <h2>Posts per platform</h2>
+            <div id="platformBars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPOSE -->
+      <section class="view" id="view-compose">
+        <h1 id="composeTitle">Compose</h1>
+        <div class="grid-2">
+          <div class="card">
+            <label class="field-label">Post to</label>
+            <div class="account-picker" id="accountPicker"></div>
+
+            <label class="field-label" for="postText">Content</label>
+            <textarea id="postText" rows="8" placeholder="What do you want to share?"></textarea>
+            <div class="limits" id="limits"></div>
+
+            <div class="row">
+              <div>
+                <label class="field-label" for="postMedia">Image URL (optional)</label>
+                <input id="postMedia" type="url" placeholder="https://…" />
+              </div>
+              <div>
+                <label class="field-label" for="postTags">Hashtags</label>
+                <input id="postTags" type="text" placeholder="#startup #growth" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label class="field-label" for="postDate">Schedule for</label>
+                <input id="postDate" type="datetime-local" />
+              </div>
+              <div class="actions">
+                <button class="btn ghost" id="saveDraftBtn">Save draft</button>
+                <button class="btn" id="scheduleBtn">Schedule</button>
+              </div>
+            </div>
+
+            <details class="ai-box">
+              <summary>✨ AI assistant</summary>
+              <p class="muted">Paste an Anthropic API key to have Claude write or rewrite posts. The key is kept only in this browser.</p>
+              <input id="aiKey" type="password" placeholder="sk-ant-…" />
+              <input id="aiPrompt" type="text" placeholder="e.g. Announce our new feature, friendly tone" />
+              <div class="actions">
+                <button class="btn ghost" id="aiWriteBtn">Write post</button>
+                <button class="btn ghost" id="aiRewriteBtn">Improve current text</button>
+                <button class="btn ghost" id="aiTagsBtn">Suggest hashtags</button>
+              </div>
+              <p class="muted" id="aiStatus"></p>
+            </details>
+          </div>
+
+          <div class="card">
+            <h2>Preview</h2>
+            <div id="previews"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUEUE -->
+      <section class="view" id="view-queue">
+        <h1>Queue</h1>
+        <div class="tabs" id="queueTabs">
+          <button class="tab active" data-status="scheduled">Scheduled</button>
+          <button class="tab" data-status="draft">Drafts</button>
+          <button class="tab" data-status="published">Published</button>
+        </div>
+        <div class="filter-row">
+          <select id="queueFilter"><option value="">All accounts</option></select>
+        </div>
+        <ul class="list" id="queueList"></ul>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="view" id="view-calendar">
+        <div class="cal-head">
+          <button class="btn ghost" id="calPrev">‹</button>
+          <h1 id="calTitle"></h1>
+          <button class="btn ghost" id="calNext">›</button>
+        </div>
+        <div class="calendar" id="calendar"></div>
+      </section>
+
+      <!-- ACCOUNTS -->
+      <section class="view" id="view-accounts">
+        <h1>Accounts</h1>
+        <div class="card">
+          <h2>Add an account</h2>
+          <div class="row">
+            <div>
+              <label class="field-label" for="accPlatform">Platform</label>
+              <select id="accPlatform"></select>
+            </div>
+            <div>
+              <label class="field-label" for="accHandle">Handle / page name</label>
+              <input id="accHandle" type="text" placeholder="@yourbrand" />
+            </div>
+            <div class="actions"><button class="btn" id="addAccountBtn">Add</button></div>
+          </div>
+        </div>
+        <div class="accounts" id="accountList"></div>
+      </section>
+
+      <!-- IDEAS -->
+      <section class="view" id="view-ideas">
+        <h1>Ideas</h1>
+        <div class="card">
+          <div class="row">
+            <input id="ideaText" type="text" placeholder="Jot down a content idea…" />
+            <div class="actions"><button class="btn" id="addIdeaBtn">Add</button></div>
+          </div>
+        </div>
+        <ul class="list" id="ideaList"></ul>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

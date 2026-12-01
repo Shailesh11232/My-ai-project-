@@ -1,0 +1,149 @@
+# YouTube Agents
+
+Four AI agents that run your YouTube channel from GitHub, on a schedule, without your computer being on.
+
+| Agent | What it does | When it runs |
+|---|---|---|
+| 🔎 **Research** | Looks at your channel's best videos and what's trending in your niche, then adds 10 video ideas | Every Monday |
+| 🎬 **Video maker** | Picks the next idea, writes the script, records an AI voiceover, animates the scenes with word-by-word captions, and builds the MP4 (plus a thumbnail for long videos) | Every day (1 video) |
+| 📤 **Uploader** | **Manual mode (default):** you post each video from your phone, with the title, description and tags ready to copy. **Auto mode:** uploads it for you | When you choose |
+| 📊 **Analyst** | Checks views and likes (plus watch time and subscribers in auto mode), notices videos you posted, writes a report, and passes lessons to the research agent | Every Sunday |
+
+The agents learn from each other: the analyst's lessons go into `data/insights.md`, and the research agent reads that file before it suggests new ideas.
+
+---
+
+## Video styles
+
+Set `video.style` in `config/channel.yaml`:
+
+- **`motion`** (default): fast explainer style. A dark background with a red glow, a headline and red label at the top, an animated card in the middle, and word-by-word captions at the bottom with key words in red. Claude picks a card for each scene:
+  `app_flow` (two apps connected + checklist), `big_number` (counting number), `card_grid` (chips popping in), `line_chart`, `checklist`, `questions` (bouncing "?" tiles), `countdown` (ring timer), `bars` (growing bar chart), `profile_cta` (subscribe + "comment KEYWORD" ending) and `text_punch` (big statement).
+- **`stock`**: AI voice over stock footage from Pexels, with captions.
+
+**Language:** `channel.language: hinglish` uses a Hindi voice (it reads Devanagari, so the pronunciation is right) and shows the captions in Roman Hinglish. Use `en` with an English voice for English videos, or `hi` for pure Hindi.
+
+**Music:** put a royalty-free track at `assets/music.mp3` (for example, from the YouTube Audio Library) and it's mixed in quietly under the voice.
+
+**Colour:** change `video.accent` (for example `"#3b82f6"` for blue).
+
+---
+
+## Posting your videos
+
+### Manual mode (default, no Google setup)
+1. Every day the video agent makes a video and puts it under **Releases** in your repo.
+   To get a phone notification: GitHub app → open the repo → **Watch → Custom → Releases**.
+2. Open the release: download **video.mp4**, then copy the **title, description and tags**. They're in boxes with a copy button.
+3. Post it from the YouTube app.
+
+That's it. Within a day, the agents find your post on the channel by its title, start tracking its views, and remove the download from Releases. So **Releases always shows the videos still waiting for you.**
+
+Make a video now: **Actions → YouTube agents → Run workflow → `create`**.
+
+### Auto mode (optional)
+Set `upload.mode: auto` in `config/channel.yaml` and do the one-time YouTube login (setup step 3). Then the `upload` command, or `auto` (make + upload), posts for you.
+Note that Google keeps videos uploaded by a new self-made app **private** until it approves the app (its "API audit").
+
+From a terminal: `gh workflow run youtube-agents.yml -f task=create` (or `upload`, `research`, `analyze`, `sync`, `status`).
+
+---
+
+## One-time setup (5 minutes for manual mode)
+
+### 1. AI key (writes the ideas, scripts and reports)
+Use **Gemini** (has a free tier) or **Claude**. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**
+- Gemini: name `GEMINI_API_KEY`, value: your key from https://aistudio.google.com/apikey
+- Claude: name `ANTHROPIC_API_KEY`, value: your key from https://console.anthropic.com
+
+`ai.provider` in `config/channel.yaml` picks which one is used (`gemini`, `claude` or `auto`).
+
+> Never commit keys or a `.env` file to the repo, even a private one. Git keeps them in its history forever. Secrets are encrypted, and the agents read them automatically.
+
+### 2. Pexels API key (free stock footage, optional but recommended)
+1. Sign up at https://www.pexels.com/api/ and copy the key.
+2. Add the secret `PEXELS_API_KEY`.
+
+Without it, videos use animated colour backgrounds.
+
+### 3. Connect your YouTube channel (only for auto mode, so skip it for now)
+1. Go to https://console.cloud.google.com and create a project. You can also reuse the project your Gemini key belongs to.
+2. **APIs & Services → Library**: enable **YouTube Data API v3** and **YouTube Analytics API**.
+3. **OAuth consent screen**: choose *External*, fill in the app name and your email, and add your own Google account under **Test users**.
+4. **Credentials → Create credentials → OAuth client ID → Desktop app**, then download the JSON file.
+5. On your own computer, run:
+   ```bash
+   pip install google-auth-oauthlib
+   python get_youtube_token.py path/to/client_secret.json
+   ```
+   A browser window opens. Sign in with the Google account that owns the channel and allow access.
+6. Add the three printed values as GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
+
+**No computer? Use the browser method instead of steps 4–6:**
+1. In step 4 choose **Web application**, and under **Authorized redirect URIs** add `https://developers.google.com/oauthplayground`. Copy the Client ID and Client secret.
+2. Open https://developers.google.com/oauthplayground, tap the ⚙️ gear (top right), tick **Use your own OAuth credentials**, and paste the Client ID and secret.
+3. In **Step 1**, paste these scopes into the box and tap **Authorize APIs**:
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly`
+4. Sign in with the Google account that owns the channel, pick the channel and allow access. If Google warns that the app isn't verified, tap **Advanced → Go to app**, since it's your own app.
+5. In **Step 2**, tap **Exchange authorization code for tokens** and copy the **Refresh token**.
+6. Add the secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
+
+> **Important:** while the Google app is in "Testing" mode, the refresh token expires after 7 days. To stop that, go to **OAuth consent screen → Publish app**. Google may also keep videos uploaded through a new, unverified app private until you request an API audit. Upload a few test videos as `private` first.
+
+### 4. Describe your channel
+Edit `config/channel.yaml` with your niche, audience, tone, keywords and format (`shorts` or `long`). Also set `youtube_channel_id` (the `UC…` part of your YouTube Studio link) so the agents can read your channel's public numbers.
+
+### 5. Turn it on
+Merge this code into your default branch (`main`), because scheduled GitHub Actions only run from there. Then run `research`, followed by `create`, from the Actions tab to test it.
+
+---
+
+## Run on your own computer (optional)
+
+```bash
+cd youtube-agents
+pip install -r requirements.txt   # also install ffmpeg
+python -m playwright install chromium   # browser used to draw the motion-style frames
+# put your keys in youtube-agents/.env (git ignores it), e.g.
+#   GEMINI_API_KEY=...
+#   YT_CLIENT_ID=...   YT_CLIENT_SECRET=...   YT_REFRESH_TOKEN=...
+python run.py research
+python run.py create
+python run.py status
+python run.py upload
+python run.py analyze
+```
+
+---
+
+## Costs (rough)
+
+- **GitHub Actions:** free on public repos. Private repos get 2,000 free minutes a month, and one video takes about 3–6 minutes.
+- **Gemini:** the free tier covers about one video a day. If you see "limit reached" errors often, turn on billing in Google AI Studio. The agents also switch to a backup Gemini model automatically.
+- **Claude** (if you use it instead): a few cents per video script. A research run with web search costs roughly $0.10–$0.50. To cut costs, set `ai.claude_model` to `claude-sonnet-5-5` or `claude-haiku-5-5` in `config/channel.yaml`.
+- **Pexels, the AI voice (Microsoft Edge TTS) and the YouTube API:** free. YouTube allows 10,000 API "units" a day, which covers a few uploads a day.
+
+## Rules to stay safe on YouTube
+
+- `contains_synthetic_media: true` labels videos as AI-made, as YouTube requires. Leave it on.
+- YouTube won't pay channels whose videos are repetitive or mass-produced. Quality matters more than quantity, so 1 good video a day beats 10 weak ones.
+- Watch your first videos before switching `privacy` to `public`.
+- Stock clips from Pexels are free to use. Don't add copyrighted music or clips.
+
+## Files
+
+```
+config/channel.yaml     your channel settings
+run.py                  command line (research | create | upload | analyze | auto | status)
+agents/research.py      research agent
+agents/video_maker.py   script + voice + video (stock style) and thumbnails
+agents/motion.py        motion-graphics style: script, word-timed voice, frame renderer
+agents/motion_template.html  the animated scene designs (edit to change the look)
+agents/uploader.py      YouTube upload
+agents/analyst.py       stats + report
+data/ideas.json         idea backlog
+data/queue/<id>/        scripts and metadata for each video
+data/published.json     everything uploaded, with stats
+data/reports/           weekly analyst reports
+data/insights.md        lessons the research agent reads
+```
