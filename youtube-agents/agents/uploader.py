@@ -1,7 +1,7 @@
 """Upload agent: uploads the next ready video in data/queue to YouTube."""
 from __future__ import annotations
 
-from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, log, now_iso, read_json,
+from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, youtube_ready, log, now_iso, read_json,
                      write_json, youtube)
 
 
@@ -19,6 +19,10 @@ MANUAL_MSG = ("Manual posting is on (upload.mode: manual in config/channel.yaml)
               "and connect YouTube (see README).")
 
 
+NOT_CONNECTED_MSG = ("YouTube isn't connected yet: add the secrets YT_CLIENT_ID, YT_CLIENT_SECRET and "
+                     "YT_REFRESH_TOKEN (see README, setup step 3). Until then, post videos yourself from GitHub → Releases.")
+
+
 def upload(video_id: str | None = None) -> dict:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
@@ -26,6 +30,8 @@ def upload(video_id: str | None = None) -> dict:
     cfg = load_config()
     if cfg["upload"].get("mode", "manual") != "auto":
         raise RuntimeError(MANUAL_MSG)
+    if not youtube_ready():
+        raise RuntimeError(NOT_CONNECTED_MSG)
     queue = ready_videos()
     meta = next((m for m in queue if m["id"] == video_id), None) if video_id else (queue[0] if queue else None)
     if not meta:

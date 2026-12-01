@@ -31,7 +31,7 @@ Set `video.style` in `config/channel.yaml`:
 
 ## Posting your videos
 
-### Manual mode (default, no Google setup)
+### Post it yourself (works right away, no Google setup)
 1. Every day the video agent makes a video and puts it under **Releases** in your repo.
    To get a phone notification: GitHub app → open the repo → **Watch → Custom → Releases**.
 2. Open the release: download **video.mp4**, then copy the **title, description and tags**. They're in boxes with a copy button.
@@ -41,8 +41,9 @@ That's it. Within a day, the agents find your post on the channel by its title, 
 
 Make a video now: **Actions → YouTube agents → Run workflow → `create`**.
 
-### Auto mode (optional)
-Set `upload.mode: auto` in `config/channel.yaml` and do the one-time YouTube login (setup step 3). Then the `upload` command, or `auto` (make + upload), posts for you.
+### Automatic upload (after the one-time YouTube login)
+Do setup step 3. After that, **Run workflow → `upload`** posts the next ready video for you, and `auto` makes one and uploads it.
+Until YouTube is connected, `upload` just reminds you to post from Releases. To always post yourself, set `upload.mode: manual`.
 Note that Google keeps videos uploaded by a new self-made app **private** until it approves the app (its "API audit").
 
 From a terminal: `gh workflow run youtube-agents.yml -f task=create` (or `upload`, `research`, `analyze`, `sync`, `status`).
@@ -66,7 +67,7 @@ Use **Gemini** (has a free tier) or **Claude**. In GitHub: **Settings → Secret
 
 Without it, videos use animated colour backgrounds.
 
-### 3. Connect your YouTube channel (only for auto mode, so skip it for now)
+### 3. Connect your YouTube channel (only needed for automatic upload)
 1. Go to https://console.cloud.google.com and create a project. You can also reuse the project your Gemini key belongs to.
 2. **APIs & Services → Library**: enable **YouTube Data API v3** and **YouTube Analytics API**.
 3. **OAuth consent screen**: choose *External*, fill in the app name and your email, and add your own Google account under **Test users**.
