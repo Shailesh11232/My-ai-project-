@@ -4,9 +4,9 @@
 # ------------------------------------------------------------------
 
 channel:
-  name: "My Channel"                       # CHANGE ME
+  name: "Video Vault"
   youtube_channel_id: "UC7ejn4dWMS-I3Gt3MA7kfVQ"   # uploads stop if the connected account is a different channel
-  handle: "@yourhandle"                    # CHANGE ME: shown on the follow card at the end of videos
+  handle: "@TheVideoVaultAi"               # shown on the subscribe card at the end of videos
   niche: "surprising science facts"        # CHANGE ME: what the channel is about
   audience: "curious teens and adults who like quick, mind-blowing facts"
   tone: "energetic, clear, friendly"
