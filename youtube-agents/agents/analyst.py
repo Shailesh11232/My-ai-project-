@@ -1,10 +1,58 @@
-"""Analyst agent: pulls stats for uploaded videos and writes a report plus lessons for the research agent."""
+"""Analyst agent: tracks how the channel's videos are doing and writes a report plus lessons for the research agent.
+
+Works without any YouTube login (public feed: latest 15 uploads with views and likes). With the
+YouTube login connected it also gets comments, watch time and subscribers gained.
+"""
 from __future__ import annotations
 
 from datetime import date, timedelta
 
-from .common import (INSIGHTS_FILE, PUBLISHED_FILE, REPORTS, ask_text, channel_brief, load_config, log, read_json,
-                     write_json, youtube, youtube_analytics)
+from .common import (INSIGHTS_FILE, PUBLISHED_FILE, QUEUE, REPORTS, ask_text, channel_brief, channel_feed,
+                     drop_video, load_config, log, read_json, similar_title, write_json, youtube, youtube_analytics,
+                     youtube_ready)
+
+
+def sync_posted(cfg: dict) -> list[dict]:
+    """Find videos you posted yourself: match the channel's public feed to videos waiting in the queue,
+    record them as published, refresh public view counts, and remove their downloads from Releases."""
+    cid = cfg["channel"].get("youtube_channel_id")
+    if not cid:
+        return []
+    try:
+        feed = channel_feed(cid)
+    except Exception as e:
+        log(f"Could not read the channel's public feed ({e}).")
+        return []
+
+    published = read_json(PUBLISHED_FILE, [])
+    known = {p["youtube_id"] for p in published}
+    changed = False
+    for meta_file in sorted(QUEUE.glob("*/meta.json")):
+        meta = read_json(meta_file, {})
+        if meta.get("status") != "ready":
+            continue
+        hit = next((f for f in feed if f["youtube_id"] not in known and similar_title(f["title"], meta["title"])), None)
+        if not hit:
+            continue
+        log(f"Found your post of '{meta['title']}': {hit['url']}")
+        meta.update(status="uploaded", youtube_id=hit["youtube_id"], url=hit["url"], uploaded_at=hit["published"])
+        write_json(meta_file, meta)
+        published.append({"id": meta["id"], "youtube_id": hit["youtube_id"], "url": hit["url"], "title": hit["title"],
+                          "uploaded_at": hit["published"], "posted": "manually",
+                          "duration_seconds": meta.get("duration_seconds")})
+        known.add(hit["youtube_id"])
+        drop_video(meta["id"])
+        changed = True
+
+    by_id = {f["youtube_id"]: f for f in feed}
+    for p in published:
+        f = by_id.get(p["youtube_id"])
+        if f:
+            p.setdefault("stats", {}).update(viewCount=f["views"], likeCount=f["likes"])
+            changed = True
+    if changed:
+        write_json(PUBLISHED_FILE, published)
+    return feed
 
 
 def video_stats(published: list[dict]) -> dict[str, dict]:
@@ -38,28 +86,38 @@ def watch_stats() -> dict[str, dict]:
 
 def run() -> str:
     cfg = load_config()
+    feed = sync_posted(cfg)
     published = read_json(PUBLISHED_FILE, [])
-    if not published:
-        log("Nothing uploaded yet, so there is nothing to analyse.")
-        return ""
+    ours = {p["youtube_id"] for p in published}
 
-    stats = video_stats(published)
-    watch = watch_stats()
     rows = []
-    for p in published:
-        s = stats.get(p["youtube_id"], {})
-        w = watch.get(p["youtube_id"], {})
-        p["stats"] = {**s, **w}
-        rows.append(
-            f"- {p['title']} | uploaded {p['uploaded_at'][:10]} | {s.get('viewCount', 0)} views, "
-            f"{s.get('likeCount', 0)} likes, {s.get('commentCount', 0)} comments"
-            + (f", avg viewed {w.get('averageViewPercentage', 0):.0f}%, +{w.get('subscribersGained', 0)} subs" if w else "")
-        )
-    write_json(PUBLISHED_FILE, published)
+    if youtube_ready() and published:
+        stats = video_stats(published)
+        watch = watch_stats()
+        for p in published:
+            s = stats.get(p["youtube_id"], {})
+            w = watch.get(p["youtube_id"], {})
+            p["stats"] = {**p.get("stats", {}), **s, **w}
+            rows.append(
+                f"- {p['title']} | posted {p['uploaded_at'][:10]} | {s.get('viewCount', 0)} views, "
+                f"{s.get('likeCount', 0)} likes, {s.get('commentCount', 0)} comments"
+                + (f", avg viewed {w.get('averageViewPercentage', 0):.0f}%, +{w.get('subscribersGained', 0)} subs" if w else "")
+            )
+        write_json(PUBLISHED_FILE, published)
+        source = "every video the agents made, with full YouTube stats"
+    else:
+        for f in feed:
+            rows.append(f"- {f['title']} | posted {f['published'][:10]} | {f['views']} views, {f['likes']} likes"
+                        + (" | made by the agents" if f["youtube_id"] in ours else ""))
+        source = "the channel's 15 most recent uploads (public numbers: views and likes)"
+
+    if not rows:
+        log("Nothing to analyse yet.")
+        return ""
 
     prompt = f"""{channel_brief(cfg)}
 
-You are the analyst agent. Here is every video we have uploaded and how it is doing:
+You are the analyst agent. Here is {source}:
 {chr(10).join(rows)}
 
 Write a short report in Markdown with these sections:

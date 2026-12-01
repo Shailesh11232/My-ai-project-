@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pydantic import BaseModel
 
 from .common import (IDEAS_FILE, INSIGHTS_FILE, PUBLISHED_FILE, ask_structured, ask_text, channel_brief,
-                     lang_code, load_config, log, now_iso, read_json, write_json, youtube, youtube_ready)
+                     channel_feed, lang_code, load_config, log, now_iso, read_json, write_json, youtube, youtube_ready)
 
 
 class Idea(BaseModel):
@@ -77,6 +77,14 @@ def run(count: int | None = None) -> list[dict]:
 
     trending = top_videos(cfg)
     notes = web_research(cfg)
+    own = []
+    if cfg["channel"].get("youtube_channel_id"):
+        try:
+            own = channel_feed(cfg["channel"]["youtube_channel_id"])
+        except Exception as e:
+            log(f"Could not read our channel's feed ({e}).")
+    own_txt = "\n".join(f"- {v['title']} ({v['views']} views, {v['likes']} likes)"
+                         for v in sorted(own, key=lambda v: v["views"], reverse=True)) or "Not available."
 
     used_titles = [i["title"] for i in ideas] + [p["title"] for p in published]
     trending_txt = "\n".join(f"- {t['title']} ({t['views']:,} views, {t['channel']})" for t in trending) or "Not available."
@@ -89,6 +97,9 @@ Top recent videos in the niche:
 
 Web research notes:
 {notes or 'Not available.'}
+
+Our own channel's latest uploads, best first:
+{own_txt}
 
 What our own analytics say has worked so far:
 {insights}

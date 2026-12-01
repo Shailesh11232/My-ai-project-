@@ -4,10 +4,10 @@ Four AI agents that run your YouTube channel from GitHub, on a schedule, without
 
 | Agent | What it does | When it runs |
 |---|---|---|
-| 🔎 **Research** | Searches YouTube and the web for what's trending in your niche, then adds 10 video ideas | Every Monday |
+| 🔎 **Research** | Looks at your channel's best videos and what's trending in your niche, then adds 10 video ideas | Every Monday |
 | 🎬 **Video maker** | Picks the next idea, writes the script, records an AI voiceover, animates the scenes with word-by-word captions, and builds the MP4 (plus a thumbnail for long videos) | Every day (1 video) |
-| 📤 **Uploader** | Uploads the next ready video to your channel with its title, description, tags and thumbnail | **When you give the command** |
-| 📊 **Analyst** | Checks views, likes, watch time and subscribers, writes a report, and passes lessons to the research agent | Every Sunday |
+| 📤 **Uploader** | **Manual mode (default):** you post each video from your phone, with the title, description and tags ready to copy. **Auto mode:** uploads it for you | When you choose |
+| 📊 **Analyst** | Checks views and likes (plus watch time and subscribers in auto mode), notices videos you posted, writes a report, and passes lessons to the research agent | Every Sunday |
 
 The agents learn from each other: the analyst's lessons go into `data/insights.md`, and the research agent reads that file before it suggests new ideas.
 
@@ -18,7 +18,7 @@ The agents learn from each other: the analyst's lessons go into `data/insights.m
 Set `video.style` in `config/channel.yaml`:
 
 - **`motion`** (default): fast explainer style. A dark background with a red glow, a headline and red label at the top, an animated card in the middle, and word-by-word captions at the bottom with key words in red. Claude picks a card for each scene:
-  `app_flow` (two apps connected + checklist), `big_number` (counting number), `card_grid` (chips popping in), `line_chart`, `checklist`, `questions` (bouncing "?" tiles), `countdown` (ring timer), `bars` (growing bar chart), `profile_cta` (follow + "comment KEYWORD" ending) and `text_punch` (big statement).
+  `app_flow` (two apps connected + checklist), `big_number` (counting number), `card_grid` (chips popping in), `line_chart`, `checklist`, `questions` (bouncing "?" tiles), `countdown` (ring timer), `bars` (growing bar chart), `profile_cta` (subscribe + "comment KEYWORD" ending) and `text_punch` (big statement).
 - **`stock`**: AI voice over stock footage from Pexels, with captions.
 
 **Language:** `channel.language: hinglish` uses a Hindi voice (it reads Devanagari, so the pronunciation is right) and shows the captions in Roman Hinglish. Use `en` with an English voice for English videos, or `hi` for pure Hindi.
@@ -29,22 +29,27 @@ Set `video.style` in `config/channel.yaml`:
 
 ---
 
-## Give the upload command
+## Posting your videos
 
-**From your phone or browser:** open the repo on GitHub → **Actions** → **YouTube agents** → **Run workflow** → choose `upload` → **Run workflow**.
+### Manual mode (default, no Google setup)
+1. Every day the video agent makes a video and puts it under **Releases** in your repo.
+   To get a phone notification: GitHub app → open the repo → **Watch → Custom → Releases**.
+2. Open the release: download **video.mp4**, then copy the **title, description and tags**. They're in boxes with a copy button.
+3. Post it from the YouTube app.
 
-**From a terminal:**
-```bash
-gh workflow run youtube-agents.yml -f task=upload
-```
+That's it. Within a day, the agents find your post on the channel by its title, start tracking its views, and remove the download from Releases. So **Releases always shows the videos still waiting for you.**
 
-Other commands are in the same menu: `create`, `auto` (make one and upload it), `research`, `analyze`, `status`.
+Make a video now: **Actions → YouTube agents → Run workflow → `create`**.
 
-To check the queue before uploading, run `status`. Queued videos are also listed under **Releases** in the repo, so you can download and watch them first.
+### Auto mode (optional)
+Set `upload.mode: auto` in `config/channel.yaml` and do the one-time YouTube login (setup step 3). Then the `upload` command, or `auto` (make + upload), posts for you.
+Note that Google keeps videos uploaded by a new self-made app **private** until it approves the app (its "API audit").
+
+From a terminal: `gh workflow run youtube-agents.yml -f task=create` (or `upload`, `research`, `analyze`, `sync`, `status`).
 
 ---
 
-## One-time setup (about 30 minutes)
+## One-time setup (5 minutes for manual mode)
 
 ### 1. AI key (writes the ideas, scripts and reports)
 Use **Gemini** (has a free tier) or **Claude**. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**
@@ -61,7 +66,7 @@ Use **Gemini** (has a free tier) or **Claude**. In GitHub: **Settings → Secret
 
 Without it, videos use animated colour backgrounds.
 
-### 3. Connect your YouTube channel
+### 3. Connect your YouTube channel (only for auto mode, so skip it for now)
 1. Go to https://console.cloud.google.com and create a project. You can also reuse the project your Gemini key belongs to.
 2. **APIs & Services → Library**: enable **YouTube Data API v3** and **YouTube Analytics API**.
 3. **OAuth consent screen**: choose *External*, fill in the app name and your email, and add your own Google account under **Test users**.
@@ -86,7 +91,7 @@ Without it, videos use animated colour backgrounds.
 > **Important:** while the Google app is in "Testing" mode, the refresh token expires after 7 days. To stop that, go to **OAuth consent screen → Publish app**. Google may also keep videos uploaded through a new, unverified app private until you request an API audit. Upload a few test videos as `private` first.
 
 ### 4. Describe your channel
-Edit `config/channel.yaml` with your niche, audience, tone, keywords and format (`shorts` or `long`).
+Edit `config/channel.yaml` with your niche, audience, tone, keywords and format (`shorts` or `long`). Also set `youtube_channel_id` (the `UC…` part of your YouTube Studio link) so the agents can read your channel's public numbers.
 
 ### 5. Turn it on
 Merge this code into your default branch (`main`), because scheduled GitHub Actions only run from there. Then run `research`, followed by `create`, from the Actions tab to test it.

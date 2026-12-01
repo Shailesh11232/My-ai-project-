@@ -25,6 +25,11 @@ video:
   long_minutes: 6
 
 upload:
+  # manual = the agents make each video and write its title, description and tags; you post it
+  #          from your phone (GitHub -> Releases). No Google setup needed.
+  # auto   = the uploader posts it for you (needs the one-time YouTube login, see README).
+  mode: manual
+  # The settings below are used in auto mode.
   # Start with "private" and check the first few videos in YouTube Studio.
   # Change to "public" once you're happy with them.
   privacy: private              # private | unlisted | public

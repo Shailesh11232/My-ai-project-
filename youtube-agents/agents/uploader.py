@@ -14,11 +14,18 @@ def ready_videos() -> list[dict]:
     return sorted(items, key=lambda m: m["created_at"])
 
 
+MANUAL_MSG = ("Manual posting is on (upload.mode: manual in config/channel.yaml): open GitHub → Releases, "
+              "download the video and post it from the YouTube app. To post automatically, set upload.mode: auto "
+              "and connect YouTube (see README).")
+
+
 def upload(video_id: str | None = None) -> dict:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
     cfg = load_config()
+    if cfg["upload"].get("mode", "manual") != "auto":
+        raise RuntimeError(MANUAL_MSG)
     queue = ready_videos()
     meta = next((m for m in queue if m["id"] == video_id), None) if video_id else (queue[0] if queue else None)
     if not meta:

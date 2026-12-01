@@ -125,11 +125,13 @@ def gemini():
     global _gemini_client
     if _gemini_client is None:
         from google import genai
+        from google.genai import types
 
         key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         if not key:
             raise RuntimeError("GEMINI_API_KEY is not set.")
-        _gemini_client = genai.Client(api_key=key)
+        # 3-minute limit per request, so a stuck call can't hang a run
+        _gemini_client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180_000))
     return _gemini_client
 
 
@@ -160,6 +162,8 @@ def _ask_gemini(cfg: dict, prompt: str, system: str | None = None, schema=None, 
                 return resp.text.strip()
             except errors.APIError as e:
                 last_error = e
+                if e.code == 429 and web_search:  # optional step; free plans often exclude web search
+                    raise RuntimeError("web search is not available on this Gemini plan right now") from e
                 if e.code == 429:  # rate or quota limit: one short wait, then the backup model
                     log(f"  Gemini {model} limit reached: {str(e.message or '')[:140]}")
                     if attempt == 0:
@@ -174,6 +178,11 @@ def _ask_gemini(cfg: dict, prompt: str, system: str | None = None, schema=None, 
                 if e.code in RETRY_CODES or e.code == 404:
                     break  # still overloaded, or model not available: try the backup model
                 raise RuntimeError(f"Gemini error {e.code}: {e.message}") from e
+            except Exception as e:  # network timeouts: retry like a busy server
+                if "timeout" not in type(e).__name__.lower():
+                    raise
+                last_error = e
+                log(f"  Gemini {model} took too long to answer; trying again")
         if model != models[-1]:
             log(f"  Switching from {model} to the backup model")
     raise RuntimeError(f"Gemini is unavailable right now ({last_error}). Try again later.")
@@ -285,6 +294,54 @@ def youtube_analytics():
     return build("youtubeAnalytics", "v2", credentials=_credentials(), cache_discovery=False)
 
 
+# ---------------------------------------------------------------- Public channel feed (no login)
+
+FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={}"
+
+
+def channel_feed(channel_id: str) -> list[dict]:
+    """The channel's latest uploads (up to 15) with view and like counts, from YouTube's public RSS feed."""
+    import xml.etree.ElementTree as ET
+
+    import requests
+
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "m": "http://search.yahoo.com/mrss/"}
+    r = requests.get(FEED_URL.format(channel_id), timeout=20)
+    r.raise_for_status()
+    items = []
+    for e in ET.fromstring(r.content).findall("a:entry", ns):
+        vid = e.findtext("yt:videoId", default="", namespaces=ns)
+        stats = e.find("m:group/m:community/m:statistics", ns)
+        rating = e.find("m:group/m:community/m:starRating", ns)
+        link = e.find("a:link", ns)
+        items.append({
+            "youtube_id": vid,
+            "title": e.findtext("a:title", default="", namespaces=ns),
+            "published": e.findtext("a:published", default="", namespaces=ns),
+            "views": int(stats.get("views", 0)) if stats is not None else 0,
+            "likes": int(rating.get("count", 0)) if rating is not None else 0,
+            "url": link.get("href") if link is not None else f"https://youtu.be/{vid}",
+        })
+    return items
+
+
+def _norm_title(t: str) -> str:
+    t = re.sub(r"#\S+", " ", t.lower())
+    t = re.sub(r"[^\w\s]", " ", t)
+    return " ".join(t.split())
+
+
+def similar_title(a: str, b: str) -> bool:
+    """True if two titles are the same video (ignores emojis, hashtags, punctuation and small edits)."""
+    import difflib
+
+    a, b = _norm_title(a), _norm_title(b)
+    if not a or not b:
+        return False
+    return a == b or a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.8
+
+
 # ---------------------------------------------------------------- Video storage
 # Videos are too big for git. On GitHub Actions they are kept as release assets
 # (one release per video, tag "video-<id>") between the "create" and "upload" runs.
@@ -293,16 +350,14 @@ def _gh_available() -> bool:
     return bool(os.environ.get("GITHUB_ACTIONS")) and shutil.which("gh") is not None
 
 
-def store_video(video_id: str, files: list[Path], title: str) -> None:
+def store_video(video_id: str, files: list[Path], title: str, notes_file: Path | None = None) -> None:
     if not _gh_available():
         return
     tag = f"video-{video_id}"
-    subprocess.run(
-        ["gh", "release", "create", tag, *map(str, files), "--title", f"[queued] {title[:80]}",
-         "--notes", "Queued video, uploaded to YouTube by the upload agent.", "--prerelease"],
-        check=True,
-    )
-    log(f"Stored video files in GitHub release {tag}")
+    notes = ["--notes-file", str(notes_file)] if notes_file else ["--notes", "Video made by the YouTube agents."]
+    subprocess.run(["gh", "release", "create", tag, *map(str, files), "--title", title[:100], *notes, "--prerelease"],
+                   check=True)
+    log(f"Video is ready to download from GitHub Releases ({tag})")
 
 
 def fetch_video(video_id: str, folder: Path) -> None:

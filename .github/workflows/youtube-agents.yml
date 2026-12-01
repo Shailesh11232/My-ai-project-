@@ -3,21 +3,22 @@ name: YouTube agents
 on:
   schedule:
     - cron: "17 6 * * 1"    # Research agent: Mondays 06:17 UTC
-    - cron: "41 9 * * *"    # Video agent: every day 09:41 UTC (makes 1 video, does NOT upload)
+    - cron: "41 9 * * *"    # Video agent: every day 09:41 UTC (makes 1 video; you post it, or auto mode uploads it)
     - cron: "23 7 * * 0"    # Analyst agent: Sundays 07:23 UTC
   workflow_dispatch:
     inputs:
       task:
         description: "What should the agents do?"
         type: choice
-        default: upload
+        default: create
         options:
-          - upload      # upload the next ready video to YouTube
-          - create      # make a new video (no upload)
-          - auto        # make a new video AND upload it
+          - create      # make a new video now (it appears under Releases, ready to post)
           - research    # find trends, add ideas
           - analyze     # write a performance report
+          - sync        # notice videos you posted yourself, update view counts
           - status      # show what is queued
+          - upload      # auto mode only: upload the next ready video to YouTube
+          - auto        # make a new video, and upload it in auto mode
       count:
         description: "How many (for create / research)"
         required: false

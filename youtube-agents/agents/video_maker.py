@@ -239,6 +239,39 @@ Requirements:
 
 # ---------------------------------------------------------------- main
 
+FENCE = "`" * 3
+
+
+def post_notes(cfg: dict, meta: dict) -> str:
+    """Instructions + ready-to-copy title, description and tags for posting the video yourself."""
+    kind = "Short" if cfg["format"] == "shorts" else "video"
+    thumb = " and **thumbnail.jpg**" if meta.get("has_thumbnail") else ""
+    return f"""## 📱 Ready to post
+
+1. Download **video.mp4**{thumb} from the files below.
+2. YouTube app → **＋** → upload the {kind} → choose the file.
+3. Copy the title (and the description and tags if your screen has them; you can also add them later in YouTube Studio).
+4. Audience: **No, it's not made for kids**. Altered content: **Yes** (the voice is AI).
+
+### Title
+{FENCE}
+{meta['title']}
+{FENCE}
+
+### Description
+{FENCE}
+{meta['description']}
+{FENCE}
+
+### Tags
+{FENCE}
+{', '.join(meta['tags'])}
+{FENCE}
+
+_After you post it, the agents find it on your channel by its title (within a day), start tracking its views, and remove this download._
+"""
+
+
 def create(idea_id: str | None = None) -> dict:
     cfg = load_config()
     ideas = read_json(IDEAS_FILE, [])
@@ -293,6 +326,10 @@ def create(idea_id: str | None = None) -> dict:
     write_json(folder / "meta.json", meta)
     idea["status"] = "made"
     write_json(IDEAS_FILE, ideas)
-    store_video(idea["id"], files, script.title)
+    notes = folder / "post.md"
+    notes.write_text(post_notes(cfg, meta), encoding="utf-8")
+    store_video(idea["id"], files, script.title, notes)
+    if cfg["upload"].get("mode", "manual") != "auto":
+        log("Manual posting: download it from GitHub → Releases and post it (title, description and tags are there).")
     log(f"Video ready: {video} ({secs:.0f}s)")
     return meta

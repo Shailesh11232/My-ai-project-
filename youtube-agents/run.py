@@ -5,7 +5,8 @@
   python run.py create            # make the next video from an idea
   python run.py upload            # upload the next ready video to YouTube
   python run.py analyze           # report on how uploaded videos are doing
-  python run.py auto              # create + upload in one go
+  python run.py auto              # create, then upload (auto mode) or leave it ready to post (manual mode)
+  python run.py sync              # find videos you posted yourself and update view counts
   python run.py status            # show ideas, queue and uploads
 """
 from __future__ import annotations
@@ -14,7 +15,7 @@ import argparse
 import sys
 
 from agents import analyst, research, uploader, video_maker
-from agents.common import IDEAS_FILE, PUBLISHED_FILE, log, read_json
+from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json
 
 
 def status() -> None:
@@ -41,17 +42,24 @@ def main() -> int:
     u = sub.add_parser("upload", help="upload the next ready video")
     u.add_argument("--id", help="queue id to upload")
     sub.add_parser("analyze", help="analyse uploaded videos")
-    sub.add_parser("auto", help="create one video and upload it")
+    sub.add_parser("auto", help="create one video and upload it (auto mode)")
+    sub.add_parser("sync", help="find videos you posted yourself")
     sub.add_parser("status", help="show what is queued")
     args = p.parse_args()
 
+    auto_upload = load_config()["upload"].get("mode", "manual") == "auto"
     try:
+        if args.cmd in ("create", "auto", "status", "sync"):
+            analyst.sync_posted(load_config())  # quick, no AI: notices videos you posted yourself
         if args.cmd == "research":
             research.run(args.count)
         elif args.cmd == "create":
             for n in range(args.count):
                 video_maker.create(args.idea if n == 0 else None)
         elif args.cmd == "upload":
+            if not auto_upload:
+                log(uploader.MANUAL_MSG)
+                return 0
             uploader.upload(args.id)
         elif args.cmd == "analyze":
             analyst.run()
@@ -59,9 +67,12 @@ def main() -> int:
             if not any(i["status"] == "new" for i in read_json(IDEAS_FILE, [])):
                 research.run()
             meta = video_maker.create()
-            uploader.upload(meta["id"])
+            if auto_upload:
+                uploader.upload(meta["id"])
         elif args.cmd == "status":
             status()
+        elif args.cmd == "sync":
+            log("Sync done.")
     except RuntimeError as e:
         log(f"ERROR: {e}")
         return 1
