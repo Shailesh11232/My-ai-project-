@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=block" rel="stylesheet">
 <style>
-  :root { --accent: #ef233c; --bg: #0a0a0c; --card: #141418; --line: #26262d; --muted: #8b8b96; }
+  :root { --on-accent: #fff; --accent: #ef233c; --bg: #0a0a0c; --card: #141418; --line: #26262d; --muted: #8b8b96; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
   body { font-family: Poppins, Inter, "DejaVu Sans", Arial, sans-serif; color: #fff; position: relative; }
@@ -17,7 +17,7 @@
 
   #head { position: absolute; top: 330px; left: 0; right: 0; text-align: center; }
   #title { font-size: 68px; font-weight: 700; letter-spacing: -.5px; padding: 0 60px; line-height: 1.15; }
-  #pill { display: inline-block; margin-top: 22px; background: var(--accent); color: #fff; font-weight: 600;
+  #pill { display: inline-block; margin-top: 22px; background: var(--accent); color: var(--on-accent); font-weight: 600;
           font-size: 34px; padding: 8px 30px; border-radius: 999px; box-shadow: 0 0 40px rgba(239,35,60,.45); }
 
   #stage { position: absolute; top: 620px; left: 90px; width: 900px; height: 700px;
@@ -39,9 +39,9 @@
          background: #18181d; border: 2px solid var(--line); font-size: 32px; font-weight: 600; }
   .row.on { border-color: var(--accent); box-shadow: 0 0 30px rgba(239,35,60,.25); }
   .num { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #26262d; font-size: 26px; flex-shrink: 0; }
-  .row.on .num { background: var(--accent); }
+  .row.on .num { background: var(--accent); color: var(--on-accent); }
   .check { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; background: var(--accent);
-           display: grid; place-items: center; font-size: 28px; font-weight: 800; flex-shrink: 0; }
+           display: grid; place-items: center; font-size: 28px; font-weight: 800; flex-shrink: 0; color: var(--on-accent); }
   .dots { display: flex; gap: 10px; padding: 18px 24px; border-bottom: 2px solid var(--line); align-items: center; color: var(--muted); font-size: 24px; }
   .dots i { width: 14px; height: 14px; border-radius: 50%; background: #3a3a44; display: block; }
   .dots span { margin-left: auto; margin-right: auto; }
@@ -266,6 +266,17 @@ function init(data) {
   DATA = data;
   if (data.landscape) { document.body.classList.add('landscape'); document.documentElement.classList.add('landscape'); }
   if (data.accent) document.documentElement.style.setProperty('--accent', data.accent);
+  if (data.bg) {
+    document.documentElement.style.setProperty('--bg', data.bg);
+    document.documentElement.style.setProperty('--card', 'rgba(255,255,255,.08)');
+    document.documentElement.style.setProperty('--line', 'rgba(255,255,255,.16)');
+  }
+  if (data.accent) {  // glow in the accent colour too
+    const a = data.accent, hex = a.replace('#', '');
+    const [r, g, b] = [0, 2, 4].map(i => parseInt(hex.substr(i, 2), 16));
+    if (0.299 * r + 0.587 * g + 0.114 * b > 160) document.documentElement.style.setProperty('--on-accent', '#111');
+    $('#glow').style.background = `radial-gradient(circle, rgba(${r},${g},${b},.25) 0%, rgba(${r},${g},${b},0) 62%)`;
+  }
 }
 
 function setScene(i) {
@@ -276,6 +287,9 @@ function setScene(i) {
   const build = BUILD[s.visual.type] || BUILD.text_punch;
   try { update = build(s.visual, s.end - s.start); }
   catch (e) { update = BUILD.text_punch({ label: s.title, items: [], highlight: '' }, s.end - s.start); }
+  // SVG charts/rings use the accent colour too
+  const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  document.querySelectorAll('[stroke="#ef233c"]').forEach(e => { e.setAttribute('stroke', acc); e.style.filter = `drop-shadow(0 0 10px ${acc})`; });
   current = i;
 }
 

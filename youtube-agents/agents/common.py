@@ -94,6 +94,10 @@ def channel_brief(cfg: dict) -> str:
         + ("Faceless channel: fast motion-graphics explainers (animated UI cards, bold captions) with an AI voice."
            if cfg["video"].get("style") == "motion"
            else "Faceless channel: narration by an AI voice over stock footage with on-screen text.")
+        + ("\nMADE FOR KIDS: write for children aged 6-12. Simple words, short sentences, fun and exciting, "
+           "kind and positive, educational. Nothing scary, violent, rude or unsafe to copy; no brands, no requests "
+           "to buy things, no links, no asking kids for personal info. Use playful comparisons kids know "
+           "(school, cricket, toys, animals, food)." if cfg["upload"].get("made_for_kids") else "")
     )
 
 

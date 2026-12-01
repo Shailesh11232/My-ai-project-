@@ -220,7 +220,7 @@ def render(cfg: dict, script: MotionScript, work: Path, out: Path, make_voice, d
         except Exception:
             pass  # no internet for the web font: falls back to a system font
         page.evaluate("document.fonts.ready.then(() => true)")
-        page.evaluate("d => init(d)", {"scenes": scenes, "accent": cfg["video"].get("accent", "#ef233c"), "landscape": w > h})
+        page.evaluate("d => init(d)", {"scenes": scenes, "accent": cfg["video"].get("accent", "#ef233c"), "bg": cfg["video"].get("background"), "landscape": w > h})
         for f in range(frames):
             page.evaluate(f"renderAt({f / FPS:.4f})")
             ff.stdin.write(page.screenshot(type="jpeg", quality=90))
