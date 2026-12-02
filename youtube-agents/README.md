@@ -148,3 +148,25 @@ data/published.json     everything uploaded, with stats
 data/reports/           weekly analyst reports
 data/insights.md        lessons the research agent reads
 ```
+
+---
+
+## Claude skills (11)
+
+The repo also has 11 YouTube skills for Claude Code in `.claude/skills/`. Open this repo in a Claude Code session and type the command (for example `/yt-audit`), or just ask ("audit my channel"):
+
+| Skill | What it does |
+|---|---|
+| `/yt-script` | Script with a strong hook, pacing and payoff |
+| `/yt-package` | 5 title options, thumbnail text, description, hashtags |
+| `/yt-edit` | Re-plan or re-render a video's edit and look |
+| `/yt-comment` | Reply drafts, and viewer questions turned into ideas |
+| `/yt-plan` | Weekly or monthly content calendar, added to the ideas list |
+| `/yt-viral` | Find and score ideas with viral potential |
+| `/yt-retention` | Find where viewers drop off and fix it |
+| `/yt-shorts` | Shorts best practices; make one now |
+| `/yt-seo` | Keywords, title, description and tags for search |
+| `/yt-chapters` | Timestamps for long videos |
+| `/yt-audit` | Full channel review with a top-5 fix list |
+
+The four agents above do the daily work automatically. The skills are for when you want to do one job in depth with Claude.
