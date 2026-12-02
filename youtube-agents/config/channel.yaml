@@ -45,9 +45,9 @@ upload:
 
 research:
   keywords:                     # what people search for in your niche (max 5 are used)
-    - "science facts for kids"
-    - "space facts for kids"
-    - "animal facts for kids"
+    - "hindi moral story"
+    - "kids story hindi"
+    - "3d animation story"
   ideas_per_run: 10
 
 ai:
