@@ -170,3 +170,28 @@ The repo also has 11 YouTube skills for Claude Code in `.claude/skills/`. Open t
 | `/yt-audit` | Full channel review with a top-5 fix list |
 
 The four agents above do the daily work automatically. The skills are for when you want to do one job in depth with Claude.
+
+---
+
+## Blocky 3D story videos
+
+`blocky/` holds the 3D engine from the blocky-shorts project. It makes "In this town…" kids' stories with blocky toy-style characters, a Hindi voice, sound effects and word-by-word captions.
+
+With `video.style: mix` and `mix: [blocky, blocky, motion]`, the 3 daily videos are **2 blocky stories + 1 science explainer**.
+
+There are two ways a blocky story is made:
+
+| | How | Quality |
+|---|---|---|
+| **B. Automatic (free)** | Gemini writes the story and picks a place, camera, effect and actions for each shot. `blocky/library.shots.js` (the move library) turns that into animation | Simpler animation, fully automatic |
+| **C. Hand-made** | In Claude Code, run `/make-short hindi` (story researcher → writer → shot director, who checks every frame). The story goes into `blocky/handmade_queue.txt` | Best, like the original channel videos |
+
+Hand-made stories in `handmade_queue.txt` are always rendered first. When the list is empty, Gemini writes a new story.
+
+Rendering runs on GitHub's CPU, so a 50–60 second story takes a while, and runs can last up to 150 minutes.
+
+Moves in the library:
+- Places: street, home, school, stage, road, park (day or night).
+- Cameras: wide, medium, close, low, high, orbit, follow.
+- Effects: sparkle, poof, flash, glow, gray.
+- Actions: idle, walk, run, talk, cheer, wave, point, sad, cry, shock, laugh, fall, jump, hug, think, dance.
