@@ -1,0 +1,245 @@
+"""Blocky 3D story Shorts ("In this town..." kids' stories), rendered with the engine in youtube-agents/blocky/.
+
+Two ways a story gets made:
+  B. automatic: Gemini writes the story + simple shot descriptions; blocky/library.shots.js turns them into animation.
+  C. hand-made: a story made with /make-short (its own shots.js) is listed in blocky/handmade_queue.txt;
+     it is rendered first, before any automatic story.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+from datetime import date
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel
+
+from .common import (PUBLISHED_FILE, QUEUE, ROOT, ask_structured, channel_brief, channel_feed, log, now_iso,
+                     read_json, store_video, write_json)
+
+ENGINE = ROOT / "blocky"
+STORIES = ENGINE / "stories"
+RUNS = ENGINE / "runs"
+HANDMADE_QUEUE = ENGINE / "handmade_queue.txt"
+DONE_FILE = ROOT / "data" / "blocky_done.json"
+
+Who = Literal["kid", "mom", "leo", "mayor", "grandpa", "tf1", "tf2", "tf3", "b1", "b2", "b3"]
+Action = Literal["idle", "walk", "run", "talk", "cheer", "wave", "point", "sad", "cry", "shock", "laugh", "fall",
+                 "jump", "hug", "think", "dance"]
+Mood = Literal["happy", "sad", "shock", "laugh", "cry", "determined", "neutral"]
+
+
+class CastMember(BaseModel):
+    who: Who
+    action: Action
+    mood: Mood
+
+
+class StoryLine(BaseModel):
+    text: str
+    place: Literal["street", "home", "school", "stage", "road", "park"]
+    time: Literal["day", "night"]
+    camera: Literal["wide", "medium", "close", "low", "high", "orbit", "follow"]
+    effect: Literal["none", "sparkle", "poof", "flash", "glow", "gray"]
+    cast: list[CastMember]
+
+
+class BlockyStory(BaseModel):
+    slug: str
+    title: str
+    description: str
+    tags: list[str]
+    end_card: str
+    lines: list[StoryLine]
+
+
+CHARACTERS = """Characters (blocky 3D toy people, use only these ids):
+- kid: boy, blue shirt (the usual hero)      - leo: boy with a cap, orange shirt
+- mom: woman, purple shirt, long hair        - grandpa: grey hair, brown shirt
+- mayor: man in a dark suit and top hat      - tf1: girl, red shirt, long hair
+- tf2, tf3: other town kids/friends          - b1, b2, b3: three kids who can be the bullies or rivals"""
+
+MOVES = """Each line is one shot. For every shot choose:
+- place: street | home (in front of a house) | school | stage (town square stage) | road (good for races) | park
+- time: day | night
+- camera: wide | medium | close (close-up on the first cast member) | low (hero shot) | high | orbit | follow (for walking/running)
+- effect: none | sparkle | poof | flash (camera flashes) | glow (first cast member starts glowing) | gray (first cast member turns gray)
+- cast: 1-4 characters, each with an action (idle, walk, run, talk, cheer, wave, point, sad, cry, shock, laugh, fall,
+  jump, hug, think, dance) and a mood (happy, sad, shock, laugh, cry, determined, neutral).
+Vary places and cameras between shots: use at least 3 different places, at most 3 "close" shots, and start
+with a "wide" or "medium" shot that shows the town. Keep the same main character through the story.
+Show the story's magic with effects (glow, sparkle, gray, poof) on the shot where it happens."""
+
+
+def _done() -> dict:
+    return read_json(DONE_FILE, {})
+
+
+def _slug(s: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+    return (s or "story")[:40]
+
+
+def _past_titles() -> list[str]:
+    titles = [v.get("title", "") for v in _done().values()]
+    titles += [p["title"] for p in read_json(PUBLISHED_FILE, [])]
+    return [t for t in titles if t][-60:]
+
+
+def write_story(cfg: dict) -> str:
+    """Gemini writes a new story; saves stories/<name>.mjs, stories/<name>.shots.js and runs/<name>/upload.json."""
+    lang = cfg["channel"]["language"].lower()
+    hindi = lang in ("hinglish", "hi", "hi-latn")
+    own = []
+    try:
+        own = channel_feed(cfg["channel"]["youtube_channel_id"]) if cfg["channel"].get("youtube_channel_id") else []
+    except Exception as e:
+        log(f"Could not read our channel's feed ({e}).")
+    best = "\n".join(f"- {v['title']} ({v['views']} views)" for v in sorted(own, key=lambda v: -v["views"])[:10]) or "none yet"
+    example = "\n".join(f'  {{ shot: "{m.group(1)}", text: "{m.group(2)}" }}'
+                        for m in re.finditer(r'shot: "(\w+)",\s*text: "([^"]+)"', (STORIES / "kachhua_race.mjs").read_text(encoding="utf-8")))
+    prompt = f"""{channel_brief(cfg)}
+
+Write ONE original short animated story for kids (a YouTube Short, 40-60 seconds), told by a narrator.
+Style of our best videos: "In this town..." magic-rule stories (e.g. "In this town, every broken promise turns you gray")
+and heart-touching school/family stories (e.g. the slowest kid who stops to help the fallen champion).
+Hook in the first line (a surprising rule, a mystery or strong emotion), a problem, a twist, a warm ending with a
+small moral, never preachy. Kid-safe, kind, nothing scary or violent, no brands or real game characters.
+
+Our channel's videos and views (learn what works):
+{best}
+
+Do NOT repeat these stories:
+{chr(10).join('- ' + t for t in _past_titles()) or '- none'}
+
+{CHARACTERS}
+
+{MOVES}
+
+Rules for the lines:
+- 9-13 lines. Each line is one narrator sentence or two, max 16 words, simple words kids understand.
+- Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
+- slug: 2-4 English words for a file name (e.g. "honest_kite").
+- title: under 70 characters, emotional/curious, 1 emoji, end with #shorts.
+- description: 3-4 short lines in the same language + a question for viewers + 6-10 hashtags.
+- tags: 8-12 (mix Hindi and English for Indian kids).
+- end_card: a 3-5 word question shown at the end (same language).
+
+Example of the line style (a different story, for tone only):
+{example}"""
+    story: BlockyStory = ask_structured(cfg, prompt, BlockyStory)
+    if len(story.lines) < 5:
+        raise RuntimeError("Gemini wrote a story that is too short.")
+
+    name = f"{_slug(story.slug)}_{date.today().strftime('%m%d')}"
+    while (STORIES / f"{name}.mjs").exists():
+        name += "x"
+    voice = cfg["video"].get("story_voice") or ("hi-IN-MadhurNeural" if hindi else cfg["video"]["voice"])
+    lines = [{"shot": f"s{i + 1:02d}", "text": ln.text.strip()} for i, ln in enumerate(story.lines)]
+    sparkles = [ln["shot"] for ln, sl in zip(lines, story.lines) if sl.effect in ("sparkle", "glow")]
+    poofs = [ln["shot"] for ln, sl in zip(lines, story.lines) if sl.effect == "poof" or any(c.action == "fall" for c in sl.cast)]
+    hopeful = lines[max(0, int(len(lines) * 0.7) - 1)]["shot"]
+    mjs = f"""// Story written automatically by Gemini (agents/blocky.py). Shots: {name}.shots.js (move library).
+export const STORY = {{
+  name: {json.dumps(name)},
+  out: {json.dumps(name + ".mp4")},
+  endCard: {json.dumps(story.end_card.strip(), ensure_ascii=False)},
+  voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: "+10%", pitch: "+15Hz" }},
+  sound: (shots) => {{
+    const at = (id) => (shots.find((s) => s.id === id) || shots[0]).lineStart + 0.6;
+    return {{ sparkles: {json.dumps(sparkles)}.map(at), poofs: {json.dumps(poofs)}.map(at), hopefulAt: at({json.dumps(hopeful)}) - 0.9 }};
+  }},
+  lines: {json.dumps(lines, ensure_ascii=False, indent=2)},
+}};
+"""
+    (STORIES / f"{name}.mjs").write_text(mjs, encoding="utf-8")
+    spec = {"shots": {ln["shot"]: {**sl.model_dump(exclude={"text"}), "seed": i * 7 + len(name)}
+                      for i, (ln, sl) in enumerate(zip(lines, story.lines))}}
+    (STORIES / f"{name}.shots.js").write_text(
+        "window.SPEC = " + json.dumps(spec, ensure_ascii=False) + ";\n" + (ENGINE / "library.shots.js").read_text(encoding="utf-8"),
+        encoding="utf-8")
+    write_json(RUNS / name / "upload.json", {"title": story.title, "description": story.description, "tags": story.tags,
+                                             "madeForKids": bool(cfg["upload"].get("made_for_kids")), "made_by": "gemini"})
+    log(f"Story written: {name} - {story.title} ({len(lines)} shots)")
+    return name
+
+
+def _chrome() -> str:
+    try:
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as p:
+            return p.chromium.executable_path
+    except Exception:
+        return ""
+
+
+def render(name: str) -> Path:
+    """Render stories/<name> to blocky/<out>.mp4 with the 3D engine (several minutes)."""
+    env = {**os.environ, "STORY": name, "GPU": os.environ.get("GPU", "0"), "WORKERS": os.environ.get("WORKERS", "4")}
+    chrome = _chrome()
+    if chrome:
+        env["CHROME"] = chrome
+    log(f"Rendering blocky story '{name}' (this takes a while)…")
+    res = subprocess.run(["node", "build.mjs"], cwd=ENGINE, env=env, capture_output=True, text=True)
+    tail = "\n".join((res.stdout + res.stderr).strip().splitlines()[-6:])
+    if res.returncode != 0:
+        raise RuntimeError(f"Blocky render failed:\n{tail}")
+    log(tail)
+    out = re.search(r'out:\s*"([^"]+)"', (STORIES / f"{name}.mjs").read_text(encoding="utf-8"))
+    video = ENGINE / (out.group(1) if out else f"{name}.mp4")
+    if not video.exists():
+        raise RuntimeError(f"Render finished but {video.name} is missing.")
+    return video
+
+
+def next_handmade() -> str | None:
+    if not HANDMADE_QUEUE.exists():
+        return None
+    done = _done()
+    for line in HANDMADE_QUEUE.read_text(encoding="utf-8").splitlines():
+        name = line.split("#")[0].strip()
+        if name and name not in done and (STORIES / f"{name}.mjs").exists():
+            return name
+    return None
+
+
+def create(cfg: dict, post_notes) -> dict:
+    """Make one blocky story video and put it in the queue (like video_maker.create)."""
+    name = next_handmade()
+    if name:
+        log(f"Using hand-made story '{name}' from handmade_queue.txt")
+    else:
+        name = write_story(cfg)
+    meta_in = read_json(RUNS / name / "upload.json", {})
+    video_src = render(name)
+
+    qid = f"b{date.today().strftime('%m%d')}{abs(hash(name)) % 10000:04d}"
+    folder = QUEUE / qid
+    folder.mkdir(parents=True, exist_ok=True)
+    video = folder / "video.mp4"
+    shutil.move(str(video_src), video)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    title = meta_in.get("title") or name.replace("_", " ").title()
+    tags = meta_in.get("tags") or [h.lstrip("#") for h in meta_in.get("hashtags", []) if h.lower() != "#shorts"]
+    if meta_in.get("hashtags") and "#" not in meta_in.get("description", ""):  # hand-made stories keep hashtags separate
+        meta_in["description"] = (meta_in.get("description", "") + "\n\n" + " ".join(meta_in["hashtags"])).strip()
+    meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": title[:100],
+            "description": meta_in.get("description", ""), "tags": tags,
+            "duration_seconds": round(dur, 1), "has_thumbnail": False, "style": "blocky", "story": name,
+            "made_by": meta_in.get("made_by", "hand-made")}
+    write_json(folder / "meta.json", meta)
+    notes = folder / "post.md"
+    notes.write_text(post_notes(cfg, meta), encoding="utf-8")
+    store_video(qid, [video], title, notes)
+    done = _done()
+    done[name] = {"queue_id": qid, "title": title, "at": now_iso()}
+    write_json(DONE_FILE, done)
+    shutil.rmtree(ENGINE / "work" / name, ignore_errors=True)
+    log(f"Blocky video ready: {title} ({dur:.0f}s)")
+    return meta

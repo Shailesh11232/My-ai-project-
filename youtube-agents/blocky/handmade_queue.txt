@@ -1,0 +1,3 @@
+# Hand-made stories waiting to be rendered and posted (made with /make-short, best quality).
+# One story name per line, e.g.  honest_kite
+# The next blocky slot renders the first name here that hasn't been done yet, before writing a new story with Gemini.

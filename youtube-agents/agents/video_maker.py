@@ -283,8 +283,21 @@ _After you post it, the agents find it on your channel by its title (within a da
 """
 
 
+def pick_style(cfg: dict) -> str:
+    """video.style can be one style, or "mix" to rotate through video.mix (e.g. blocky, blocky, motion)."""
+    style = cfg["video"].get("style", "stock")
+    if style == "mix":
+        mix = cfg["video"].get("mix") or ["blocky", "motion"]
+        style = mix[len(list(QUEUE.glob("*/meta.json"))) % len(mix)]
+    return style
+
+
 def create(idea_id: str | None = None) -> dict:
     cfg = load_config()
+    cfg["video"]["style"] = pick_style(cfg) if not idea_id else (cfg["video"].get("style") if cfg["video"].get("style") != "mix" else "motion")
+    if cfg["video"]["style"] == "blocky":
+        from . import blocky
+        return blocky.create(cfg, post_notes)
     ideas = read_json(IDEAS_FILE, [])
     pending = [i for i in ideas if i["status"] == "new"]
     idea = next((i for i in ideas if i["id"] == idea_id), None) if idea_id else (pending[0] if pending else None)

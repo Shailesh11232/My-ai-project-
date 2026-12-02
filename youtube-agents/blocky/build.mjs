@@ -1,0 +1,147 @@
+// Builds an "In this town" short: voice lines -> timeline/captions -> soundtrack -> 3D render -> MP4.
+// Usage: node build.mjs                    full render
+//        node build.mjs --stills 3 10 22   stills at those seconds (work/still_*.jpg)
+//        node build.mjs --shots            one still in the middle of every shot
+import { spawn, execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync, readFileSync, existsSync, mkdirSync, rmSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { makeSoundtrack } from "./audio.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const storyName = process.env.STORY || "gray_promises";
+const { STORY } = await import(pathToFileURL(join(here, "stories", storyName + ".mjs")).href);
+const work = join(here, "work", STORY.name);
+mkdirSync(work, { recursive: true });
+// shots.js + cues.js live in work/<name>/ so builds of different stories can run at the same time
+writeFileSync(join(work, "shots.js"), readFileSync(join(here, "stories", storyName + ".shots.js"), "utf8"));
+const FPS = 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = 0.5, GAP = 0.45, TAIL = 3.2;
+const run = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString();
+const dur = (f) => Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]));
+
+// ---- 1. voice per line (cached by text) ----
+// STORY.voice = { engine: "edge", name: "hi-IN-SwaraNeural", rate: "+0%", pitch: "+0Hz" } uses neural TTS
+// (any language edge-tts supports); otherwise the built-in Windows voice (English).
+// A line may override it: { shot, text, voice: { name: "hi-IN-MadhurNeural", pitch: "+20Hz" } } (merged over STORY.voice),
+// e.g. a different voice per character in dialogue.
+const lines = STORY.lines.map((ln, i) => {
+  const VOICE = ln.voice ? { ...(STORY.voice || { engine: "edge" }), ...ln.voice } : STORY.voice || null, EDGE = VOICE?.engine === "edge";
+  const rawWav = join(work, EDGE ? `l${i}_raw.mp3` : `l${i}_raw.wav`), wav = join(work, `l${i}.wav`), txtF = join(work, `l${i}.txt`);
+  const key = EDGE ? `${JSON.stringify(VOICE)}\n${ln.text}` : ln.text;
+  if (!existsSync(wav) || !existsSync(txtF) || readFileSync(txtF, "utf8") !== key) {
+    if (EDGE) {
+      run(process.platform === "win32" ? "py" : "python3", [join(here, "voice_edge.py"), ln.text, rawWav, VOICE.name, VOICE.rate || "+0%", VOICE.pitch || "+0Hz"]);
+      run("ffmpeg", ["-v", "error", "-y", "-i", rawWav, "-af", "aresample=48000,highpass=f=90,acompressor=threshold=0.12:ratio=3,loudnorm=I=-16", "-ar", "48000", wav]);
+    } else {
+      run("powershell", ["-NoProfile", "-File", join(here, "voice.ps1"), "-Text", ln.text, "-Out", rawWav, "-Rate", "0"]);
+      run("ffmpeg", ["-v", "error", "-y", "-i", rawWav, "-af", `asetrate=44100*${PITCH},aresample=48000,highpass=f=110,acompressor=threshold=0.12:ratio=3,loudnorm=I=-16`, "-ar", "48000", wav]);
+    }
+    writeFileSync(txtF, key);
+  }
+  const raw = JSON.parse(readFileSync(rawWav.replace(/\.(wav|mp3)$/, ".json"), "utf8").replace(/^\uFEFF/, ""));
+  const ws = (Array.isArray(raw) ? raw : [raw]).sort((a, b) => a.t - b.t);
+  const tokens = ln.text.split(/\s+/);
+  const scale = EDGE ? 1 : SAPI_SCALE / PITCH;
+  const words = ws.map((w, k) => ({ w: tokens.length === ws.length ? tokens[k] : w.w, t: w.t * scale }));
+  if (tokens.length !== ws.length) console.warn(`line ${i}: ${tokens.length} tokens vs ${ws.length} word timings (captions lose punctuation)`);
+  return { ...ln, i, wav, d: dur(wav), words };
+});
+
+// ---- 2. timeline ----
+let t = LEAD;
+for (const ln of lines) { ln.start = t; t += ln.d + GAP; }
+const TOTAL = +(t - GAP + TAIL).toFixed(2);
+const shots = lines.map((ln, k) => ({
+  id: ln.shot, line: k, start: k === 0 ? 0 : ln.start - 0.25, end: k === lines.length - 1 ? TOTAL : lines[k + 1].start - 0.25,
+  lineStart: ln.start, lineEnd: ln.start + ln.d,
+  words: ln.words.map((w) => ({ w: w.w, t: +(ln.start + w.t).toFixed(3) })),
+}));
+// captions: chunks of <=3 words, break after punctuation
+const chunks = [];
+for (const s of shots) {
+  let cur = [];
+  const flush = (end) => { if (cur.length) chunks.push({ words: cur, start: cur[0].t, end }); cur = []; };
+  s.words.forEach((w, k) => {
+    cur.push(w);
+    const next = s.words[k + 1];
+    if (cur.length === 3 || /[,.!?।]$/.test(w.w) || !next) flush(next ? next.t : s.lineEnd + 0.35);
+  });
+}
+const { poofs = [], sparkles = [], hopefulAt = TOTAL } = STORY.sound(shots);
+const sparkleAt = sparkles[0] ?? null;
+writeFileSync(join(work, "cues.js"), `window.CUES=${JSON.stringify({ total: TOTAL, shots, chunks, poofs, sparkleAt, endCard: STORY.endCard })};`);
+console.log(`timeline: ${TOTAL}s, ${shots.length} shots, ${chunks.length} caption chunks`);
+
+// ---- 3. browser(s) ----
+// GPU=0 forces CPU (SwiftShader); WORKERS=n runs n headless browsers in parallel.
+const GPU = process.env.GPU !== "0", WORKERS = Number(process.env.WORKERS || (GPU ? 3 : 6));
+const BROWSERS = [process.env.CHROME || "", "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe"];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function launch() {
+  const port = 9300 + Math.floor(Math.random() * 600);
+  const gl = GPU ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--enable-webgl"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+  const proc = spawn(BROWSERS.find(existsSync), ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "town-"))}`,
+    "--no-first-run", ...(process.platform === "win32" ? [] : ["--no-sandbox"]), ...gl, "--allow-file-access-from-files", "--window-size=1080,1920", pathToFileURL(join(here, "scene.html")).href + "?run=" + encodeURIComponent(`work/${STORY.name}`)], { stdio: "ignore" });
+  let target;
+  for (let i = 0; i < 60 && !target; i++) { await sleep(300); try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === "page"); } catch {} }
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((r) => ws.addEventListener("open", r));
+  let id = 0; const pending = new Map();
+  ws.addEventListener("message", (e) => { const m = JSON.parse(e.data); if (pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });
+  const evalJS = (expression) => new Promise((res, rej) => { const i = ++id; pending.set(i, (m) => m.error || m.result.exceptionDetails ? rej(new Error(JSON.stringify(m.error || m.result.exceptionDetails))) : res(m.result.result.value)); ws.send(JSON.stringify({ id: i, method: "Runtime.evaluate", params: { expression, returnByValue: true, awaitPromise: true } })); });
+  let ok = false;
+  for (let i = 0; i < 150 && !(ok = await evalJS("window.ready === true").catch(() => false)); i++) await sleep(200);
+  if (!ok) { console.error("scene failed to load:", await evalJS("window.loadError||''").catch((e) => e.message)); proc.kill(); process.exit(1); }
+  return { evalJS, frame: async (tt) => Buffer.from((await evalJS(`renderFrame(${tt})`)).split(",")[1], "base64"), done: () => { ws.close(); proc.kill(); } };
+}
+
+const args = process.argv.slice(2);
+if (args[0] === "--stills" || args[0] === "--shots" || args[0] === "--bench" || args[0] === "--eval") {
+  const B = await launch();
+  if (args[0] === "--eval") { await B.frame(Number(args[1])); console.log(await B.evalJS(args[2])); B.done(); process.exit(0); }
+  if (args[0] === "--bench") {
+    console.log("GPU:", await B.evalJS("(()=>{const g=document.createElement('canvas').getContext('webgl2');const e=g.getExtension('WEBGL_debug_renderer_info');return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'?'})()"));
+    await B.frame(1); const t1 = Date.now(); for (let i = 0; i < 20; i++) await B.frame(5 + i / FPS);
+    console.log("per frame:", ((Date.now() - t1) / 20).toFixed(0), "ms"); B.done(); process.exit(0);
+  }
+  // --shots: work/<name>/shot_NN_<id>.jpg (old shot_* files removed first); --stills: work/<name>/still_<t>.jpg
+  const SH = args[0] === "--shots";
+  if (SH) for (const f of readdirSync(work)) if (/^shot_\d+_.*\.jpg$/.test(f)) rmSync(join(work, f));
+  const times = SH ? shots.map((s) => +(((s.start + s.end) / 2).toFixed(2))) : args.slice(1).map(Number);
+  for (const [k, tt] of times.entries()) {
+    const f = SH ? `shot_${String(k).padStart(2, "0")}_${shots[k].id}.jpg` : `still_${tt}.jpg`;
+    writeFileSync(join(work, f), await B.frame(tt)); console.log("still", tt, "->", join(work, f));
+  }
+  B.done(); process.exit(0);
+}
+
+// ---- 4. audio mix ----
+const music = join(work, "music.wav");
+makeSoundtrack(music, TOTAL, { hopefulAt, poofs, sparkles });
+const vin = lines.flatMap((ln) => ["-i", ln.wav]);
+const vf = lines.map((ln, k) => `[${k + 1}]adelay=${Math.round(ln.start * 1000)}|${Math.round(ln.start * 1000)}[v${k}]`).join(";");
+const mix = join(work, "mix.wav");
+run("ffmpeg", ["-v", "error", "-y", "-i", music, ...vin, "-filter_complex",
+  `${vf};${lines.map((_, k) => `[v${k}]`).join("")}amix=inputs=${lines.length}:normalize=0,apad[vo];[0]volume=0.32[m];[m][vo]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11`,
+  "-ar", "48000", mix]);
+
+// ---- 5. render: WORKERS browsers write numbered JPEGs, then ffmpeg encodes ----
+const outFile = join(here, STORY.out), framesDir = join(work, "frames");
+rmSync(framesDir, { recursive: true, force: true }); mkdirSync(framesDir, { recursive: true });
+const N = Math.round(FPS * TOTAL), t0 = Date.now();
+let next = 0, doneCount = 0;
+await Promise.all(Array.from({ length: WORKERS }, async () => {
+  const B = await launch();
+  while (next < N) {
+    const i = next++;
+    writeFileSync(join(framesDir, `${String(i).padStart(5, "0")}.jpg`), await B.frame(i / FPS));
+    if (++doneCount % 150 === 0) console.log(`frame ${doneCount}/${N} (${((Date.now() - t0) / 60000).toFixed(1)} min)`);
+  }
+  B.done();
+}));
+console.log(`frames done in ${((Date.now() - t0) / 60000).toFixed(1)} min, encoding...`);
+run("ffmpeg", ["-v", "error", "-y", "-framerate", `${FPS}`, "-i", join(framesDir, "%05d.jpg"), "-i", mix,
+  "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", outFile]);
+rmSync(framesDir, { recursive: true, force: true });
+console.log("Done:", outFile, TOTAL + "s", `total ${((Date.now() - t0) / 60000).toFixed(1)} min`);

@@ -16,9 +16,13 @@ channel:
 format: shorts
 
 video:
-  # "motion" = animated cards + word-by-word captions (dark/red explainer style)
+  # "blocky" = 3D blocky kids' story ("In this town...") made with the engine in blocky/
+  # "motion" = animated cards + word-by-word captions (explainer style)
   # "stock"  = AI voice over stock footage with captions
-  style: motion
+  # "mix"    = rotate through the list in "mix" below (one style per video)
+  style: mix
+  mix: [blocky, blocky, motion]  # 3 videos a day = 2 blocky stories + 1 science explainer
+  story_voice: hi-IN-MadhurNeural  # narrator for blocky stories
   accent: "#ffd60a"             # highlight colour (bright yellow for kids)
   background: "#160f4a"         # background colour (deep blue/purple)
   voice: "hi-IN-MadhurNeural"   # Hindi male. Others: hi-IN-SwaraNeural (Hindi female), en-IN-PrabhatNeural, en-US-AndrewNeural, en-US-AriaNeural

@@ -56,7 +56,7 @@ def main() -> int:
             research.run(args.count)
         elif args.cmd == "create":
             for n in range(args.count):
-                if not args.idea and not any(i["status"] == "new" for i in read_json(IDEAS_FILE, [])):
+                if not args.idea and video_maker.pick_style(load_config()) != "blocky" and not any(i["status"] == "new" for i in read_json(IDEAS_FILE, [])):
                     log("No ideas left, so the research agent is finding new ones first.")
                     research.run()
                 video_maker.create(args.idea if n == 0 else None)
