@@ -7,7 +7,7 @@ channel:
   name: "Video Vault"
   youtube_channel_id: "UC7ejn4dWMS-I3Gt3MA7kfVQ"   # uploads stop if the connected account is a different channel
   handle: "@TheVideoVaultAi"               # shown on the subscribe card at the end of videos
-  niche: "fun science facts for kids"     # what the channel is about
+  niche: "Hindi 3D blocky moral stories for kids (In this town... stories)"  # what the channel is about
   audience: "kids aged 6-12 (and their parents) in India"
   tone: "fun, excited, simple words, like a friendly big brother or sister"
   language: "hinglish"                     # hinglish | hi | en | ... (hinglish = Hindi voice, Roman-script captions)
@@ -21,7 +21,7 @@ video:
   # "stock"  = AI voice over stock footage with captions
   # "mix"    = rotate through the list in "mix" below (one style per video)
   style: mix
-  mix: [blocky, blocky, motion]  # 3 videos a day = 2 blocky stories + 1 science explainer
+  mix: [blocky]  # every video is a blocky kids story (focus on one topic, see data/reports/audit-2026-12-02.md)
   story_voice: hi-IN-MadhurNeural  # narrator for blocky stories
   accent: "#ffd60a"             # highlight colour (bright yellow for kids)
   background: "#160f4a"         # background colour (deep blue/purple)
