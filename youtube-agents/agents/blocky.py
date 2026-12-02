@@ -70,7 +70,9 @@ MOVES = """Each line is one shot. For every shot choose:
 - effect: none | sparkle | poof | flash (camera flashes) | glow (first cast member starts glowing) | gray (first cast member turns gray)
 - cast: 1-4 characters, each with an action (idle, walk, run, talk, cheer, wave, point, sad, cry, shock, laugh, fall,
   jump, hug, think, dance) and a mood (happy, sad, shock, laugh, cry, determined, neutral).
-Vary places and cameras between shots; keep the same main character through the story."""
+Vary places and cameras between shots: use at least 3 different places, at most 3 "close" shots, and start
+with a "wide" or "medium" shot that shows the town. Keep the same main character through the story.
+Show the story's magic with effects (glow, sparkle, gray, poof) on the shot where it happens."""
 
 
 def _done() -> dict:
