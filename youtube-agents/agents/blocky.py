@@ -18,6 +18,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from . import seo
 from .common import (PUBLISHED_FILE, QUEUE, ROOT, ask_structured, channel_brief, channel_feed, log, now_iso,
                      read_json, store_video, write_json)
 
@@ -124,9 +125,9 @@ Rules for the lines:
 - 9-13 lines. Each line is one narrator sentence or two, max 16 words, simple words kids understand.
 - Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
-- title: under 70 characters, emotional/curious, 1 emoji, end with #shorts.
-- description: 3-4 short lines in the same language + a question for viewers + 6-10 hashtags.
-- tags: 8-12 (mix Hindi and English for Indian kids).
+- title: a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱"). No hashtags; the keyword is added automatically.
+- description: 2-3 short lines in the same language (what happens + the moral) + a question for viewers. No hashtags.
+- tags: 5 specific tags about THIS story's topic (Hindi and Hinglish spellings), e.g. "सच बोलना", "sach bolna", "honesty story".
 - end_card: a 3-5 word question shown at the end (same language).
 
 Example of the line style (a different story, for tone only):
@@ -233,10 +234,11 @@ def create(cfg: dict, post_notes) -> dict:
             "description": meta_in.get("description", ""), "tags": tags,
             "duration_seconds": round(dur, 1), "has_thumbnail": False, "style": "blocky", "story": name,
             "made_by": meta_in.get("made_by", "hand-made")}
+    meta = seo.polish(meta, cfg)
     write_json(folder / "meta.json", meta)
     notes = folder / "post.md"
     notes.write_text(post_notes(cfg, meta), encoding="utf-8")
-    store_video(qid, [video], title, notes)
+    store_video(qid, [video], meta["title"], notes)
     done = _done()
     done[name] = {"queue_id": qid, "title": title, "at": now_iso()}
     write_json(DONE_FILE, done)
