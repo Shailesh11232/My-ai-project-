@@ -5,6 +5,7 @@ Each scene is drawn by an HTML template in a headless browser, frame by frame, a
 from __future__ import annotations
 
 import asyncio
+import time
 import re
 import subprocess
 from pathlib import Path
@@ -132,7 +133,15 @@ def tts_words(text: str, voice: str, out: Path) -> list[tuple[float, float]]:
                     bounds.append((s, s + chunk["duration"] / 1e7))
         return bounds
 
-    return asyncio.run(go())
+    last = None
+    for attempt in range(4):  # the free voice service sometimes drops the connection; try again
+        try:
+            return asyncio.run(go())
+        except Exception as e:
+            last = e
+            log(f"  voice service hiccup ({type(e).__name__}); retry {attempt + 1}/3")
+            time.sleep(3 * (attempt + 1))
+    raise last
 
 
 def time_words(caption: str, highlights: list[str], bounds: list[tuple[float, float]], dur: float) -> list[dict]:
@@ -211,7 +220,7 @@ def render(cfg: dict, script: MotionScript, work: Path, out: Path, make_voice, d
         except Exception:
             pass  # no internet for the web font: falls back to a system font
         page.evaluate("document.fonts.ready.then(() => true)")
-        page.evaluate("d => init(d)", {"scenes": scenes, "accent": cfg["video"].get("accent", "#ef233c"), "landscape": w > h})
+        page.evaluate("d => init(d)", {"scenes": scenes, "accent": cfg["video"].get("accent", "#ef233c"), "bg": cfg["video"].get("background"), "landscape": w > h})
         for f in range(frames):
             page.evaluate(f"renderAt({f / FPS:.4f})")
             ff.stdin.write(page.screenshot(type="jpeg", quality=90))

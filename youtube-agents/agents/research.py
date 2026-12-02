@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pydantic import BaseModel
 
 from .common import (IDEAS_FILE, INSIGHTS_FILE, PUBLISHED_FILE, ask_structured, ask_text, channel_brief,
-                     channel_feed, lang_code, load_config, log, now_iso, read_json, write_json, youtube, youtube_ready)
+                     channel_feed, lang_code, load_config, log, now_iso, read_json, write_json, youtube, youtube_can, youtube_ready)
 
 
 class Idea(BaseModel):
@@ -26,6 +26,17 @@ def top_videos(cfg: dict) -> list[dict]:
     """Most-viewed recent videos for each research keyword (needs YouTube connected)."""
     if not youtube_ready():
         log("YouTube not connected; skipping YouTube trend data.")
+        return []
+    try:
+        return _top_videos(cfg)
+    except Exception as e:  # optional step: research still works without it
+        log(f"Skipping YouTube trend data ({e}).")
+        return []
+
+
+def _top_videos(cfg: dict) -> list[dict]:
+    if not youtube_can("read"):
+        log("The YouTube login has no 'read' permission; skipping trend data.")
         return []
     yt = youtube()
     since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")

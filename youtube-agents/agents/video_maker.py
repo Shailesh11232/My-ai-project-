@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import textwrap
+import time
 from pathlib import Path
 
 import requests
@@ -84,7 +85,14 @@ def make_voice(text: str, out: Path, voice: str) -> Path:
         async def speak():
             await edge_tts.Communicate(text, voice, **tts_network_options()).save(str(out))
 
-        asyncio.run(speak())
+        for attempt in range(4):  # retry dropped connections before falling back
+            try:
+                asyncio.run(speak())
+                break
+            except Exception:
+                if attempt == 3:
+                    raise
+                time.sleep(3 * (attempt + 1))
         if out.exists() and out.stat().st_size > 0:
             return out
     except Exception as e:

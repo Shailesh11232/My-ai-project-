@@ -7,9 +7,9 @@ channel:
   name: "Video Vault"
   youtube_channel_id: "UC7ejn4dWMS-I3Gt3MA7kfVQ"   # uploads stop if the connected account is a different channel
   handle: "@TheVideoVaultAi"               # shown on the subscribe card at the end of videos
-  niche: "surprising science facts"        # CHANGE ME: what the channel is about
-  audience: "curious teens and adults who like quick, mind-blowing facts"
-  tone: "energetic, clear, friendly"
+  niche: "fun science facts for kids"     # what the channel is about
+  audience: "kids aged 6-12 (and their parents) in India"
+  tone: "fun, excited, simple words, like a friendly big brother or sister"
   language: "hinglish"                     # hinglish | hi | en | ... (hinglish = Hindi voice, Roman-script captions)
 
 # "shorts" = vertical videos under a minute, "long" = normal horizontal videos
@@ -19,7 +19,8 @@ video:
   # "motion" = animated cards + word-by-word captions (dark/red explainer style)
   # "stock"  = AI voice over stock footage with captions
   style: motion
-  accent: "#ef233c"             # highlight colour for the motion style
+  accent: "#ffd60a"             # highlight colour (bright yellow for kids)
+  background: "#160f4a"         # background colour (deep blue/purple)
   voice: "hi-IN-MadhurNeural"   # Hindi male. Others: hi-IN-SwaraNeural (Hindi female), en-IN-PrabhatNeural, en-US-AndrewNeural, en-US-AriaNeural
   shorts_seconds: 50
   long_minutes: 6
@@ -35,14 +36,14 @@ upload:
   # Change to "public" once you're happy with them.
   privacy: private              # private | unlisted | public
   category_id: 27               # 27 = Education, 24 = Entertainment, 28 = Science & Tech, 22 = People & Blogs
-  made_for_kids: false
+  made_for_kids: true          # required by YouTube (COPPA) when videos are aimed at children
   contains_synthetic_media: true  # YouTube asks you to label AI-generated voices/visuals
 
 research:
   keywords:                     # what people search for in your niche (max 5 are used)
-    - "science facts"
-    - "space facts"
-    - "human body facts"
+    - "science facts for kids"
+    - "space facts for kids"
+    - "animal facts for kids"
   ideas_per_run: 10
 
 ai:

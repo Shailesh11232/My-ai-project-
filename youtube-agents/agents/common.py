@@ -94,6 +94,10 @@ def channel_brief(cfg: dict) -> str:
         + ("Faceless channel: fast motion-graphics explainers (animated UI cards, bold captions) with an AI voice."
            if cfg["video"].get("style") == "motion"
            else "Faceless channel: narration by an AI voice over stock footage with on-screen text.")
+        + ("\nMADE FOR KIDS: write for children aged 6-12. Simple words, short sentences, fun and exciting, "
+           "kind and positive, educational. Nothing scary, violent, rude or unsafe to copy; no brands, no requests "
+           "to buy things, no links, no asking kids for personal info. Use playful comparisons kids know "
+           "(school, cricket, toys, animals, food)." if cfg["upload"].get("made_for_kids") else "")
     )
 
 
@@ -253,6 +257,7 @@ def ask_text(cfg: dict, prompt: str, system: str | None = None, web_search: bool
 
 # ---------------------------------------------------------------- YouTube
 
+# Permissions to approve in the OAuth Playground (setup step 3). They're not sent at login time.
 YT_SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
@@ -264,7 +269,25 @@ def youtube_ready() -> bool:
     return all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
 
 
+_yt_creds = None
+_yt_scopes: set[str] = set()
+
+# Which granted permissions allow what (short scope names, any one of them is enough)
+YT_ABILITIES = {
+    "upload": {"youtube.upload", "youtube", "youtube.force-ssl"},
+    "read": {"youtube.readonly", "youtube", "youtube.force-ssl"},
+    "analytics": {"yt-analytics.readonly", "youtube.readonly", "youtube"},
+}
+
+
 def _credentials():
+    """Log in to YouTube with the refresh token. No scopes are requested here on purpose:
+    Google then gives exactly the permissions you approved (asking for more fails with invalid_scope)."""
+    global _yt_creds, _yt_scopes
+    if _yt_creds is not None:
+        return _yt_creds
+    import requests
+    from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
 
     if not youtube_ready():
@@ -272,14 +295,42 @@ def _credentials():
             "YouTube is not connected. Set YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN "
             "(see README: 'Connect your YouTube channel')."
         )
-    return Credentials(
+    creds = Credentials(
         token=None,
         refresh_token=os.environ["YT_REFRESH_TOKEN"],
         client_id=os.environ["YT_CLIENT_ID"],
         client_secret=os.environ["YT_CLIENT_SECRET"],
         token_uri="https://oauth2.googleapis.com/token",
-        scopes=YT_SCOPES,
     )
+    try:
+        creds.refresh(Request())
+    except Exception as e:
+        raise RuntimeError(
+            f"YouTube login failed ({e}). Check the three YT_ secrets, or redo setup step 3 "
+            "(OAuth Playground) and save the new refresh token as YT_REFRESH_TOKEN."
+        ) from e
+    try:  # ask Google which permissions this login has
+        info = requests.get("https://oauth2.googleapis.com/tokeninfo",
+                            params={"access_token": creds.token}, timeout=15).json()
+        _yt_scopes = {sc.rsplit("/", 1)[-1] for sc in info.get("scope", "").split()}
+    except Exception:
+        _yt_scopes = set()
+    _yt_creds = creds
+    if _yt_scopes:
+        marks = ", ".join(f"{name} {'yes' if _yt_scopes & need else 'NO'}" for name, need in YT_ABILITIES.items())
+        log(f"YouTube connected. Permissions: {marks}")
+        if not all(_yt_scopes & need for need in YT_ABILITIES.values()):
+            log("  To get every permission: redo setup step 3, paste all three scopes, tick every box, "
+                "and save the new refresh token as YT_REFRESH_TOKEN.")
+    else:
+        log("YouTube connected.")
+    return creds
+
+
+def youtube_can(ability: str) -> bool:
+    """True if the YouTube login has the permission for "upload", "read" or "analytics"."""
+    _credentials()
+    return not _yt_scopes or bool(_yt_scopes & YT_ABILITIES[ability])
 
 
 def youtube():

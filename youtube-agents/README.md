@@ -5,7 +5,7 @@ Four AI agents that run your YouTube channel from GitHub, on a schedule, without
 | Agent | What it does | When it runs |
 |---|---|---|
 | 🔎 **Research** | Looks at your channel's best videos and what's trending in your niche, then adds 10 video ideas | Every Monday |
-| 🎬 **Video maker** | Picks the next idea, writes the script, records an AI voiceover, animates the scenes with word-by-word captions, and builds the MP4 (plus a thumbnail for long videos) | Every day (1 video) |
+| 🎬 **Video maker** | Picks the next idea, writes the script, records an AI voiceover, animates the scenes with word-by-word captions, and builds the MP4 (plus a thumbnail for long videos) | 3 times a day (1 video each) |
 | 📤 **Uploader** | **Manual mode (default):** you post each video from your phone, with the title, description and tags ready to copy. **Auto mode:** uploads it for you | When you choose |
 | 📊 **Analyst** | Checks views and likes (plus watch time and subscribers in auto mode), notices videos you posted, writes a report, and passes lessons to the research agent | Every Sunday |
 
@@ -32,7 +32,7 @@ Set `video.style` in `config/channel.yaml`:
 ## Posting your videos
 
 ### Post it yourself (works right away, no Google setup)
-1. Every day the video agent makes a video and puts it under **Releases** in your repo.
+1. Three times a day the video agent makes a video and puts it under **Releases** in your repo.
    To get a phone notification: GitHub app → open the repo → **Watch → Custom → Releases**.
 2. Open the release: download **video.mp4**, then copy the **title, description and tags**. They're in boxes with a copy button.
 3. Post it from the YouTube app.
