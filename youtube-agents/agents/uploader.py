@@ -1,6 +1,7 @@
 """Upload agent: uploads the next ready video in data/queue to YouTube."""
 from __future__ import annotations
 
+from . import seo
 from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, youtube_can, youtube_ready, log, now_iso, read_json,
                      write_json, youtube)
 
@@ -43,6 +44,7 @@ def upload(video_id: str | None = None) -> dict:
     if not video.exists():
         raise RuntimeError(f"Video file missing: {video}")
 
+    meta = seo.polish(meta, cfg)  # latest SEO rules, also for videos made before they existed
     up = cfg["upload"]
     body = {
         "snippet": {

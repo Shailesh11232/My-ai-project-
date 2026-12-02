@@ -61,3 +61,22 @@ ai:
     - gemini-3.5-flash-lite
   claude_model: claude-opus-5-5 # cheaper options: claude-sonnet-5-5, claude-haiku-5-5
   effort: medium                # Claude only: low | medium | high
+
+seo:
+  # Search keyword added to every title (what people type on YouTube), plus other ways of saying it
+  keyword: "Hindi Moral Story"
+  keyword_variants: ["moral story", "kahani", "कहानी", "animated story"]
+  description_intro: "इस शहर में एक नई जादुई कहानी ✨ बच्चों के लिए Hindi Moral Story, 3D animation में।"
+  hashtags: ["#shorts", "#HindiMoralStory", "#बच्चोंकीकहानी", "#HindiKahani", "#KidsStory"]
+  tags:                         # broad tags added after each video's own topic tags (Hindi + Hinglish spellings)
+    - "इस शहर में"
+    - "is shahar mein"
+    - "hindi moral story"
+    - "moral story in hindi"
+    - "hindi kahani"
+    - "बच्चों की कहानी"
+    - "kids story hindi"
+    - "hindi animated story"
+    - "नैतिक कहानी"
+    - "3d animation story"
+
