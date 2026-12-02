@@ -16,7 +16,7 @@ const work = join(here, "work", STORY.name);
 mkdirSync(work, { recursive: true });
 // shots.js + cues.js live in work/<name>/ so builds of different stories can run at the same time
 writeFileSync(join(work, "shots.js"), readFileSync(join(here, "stories", storyName + ".shots.js"), "utf8"));
-const FPS = 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = 0.5, GAP = 0.45, TAIL = 3.2;
+const FPS = Number(process.env.FPS || 30), PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = 0.5, GAP = 0.45, TAIL = 3.2;
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString();
 const dur = (f) => Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]));
 
@@ -82,7 +82,7 @@ async function launch() {
   const port = 9300 + Math.floor(Math.random() * 600);
   const gl = GPU ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--enable-webgl"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
   const proc = spawn(BROWSERS.find(existsSync), ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "town-"))}`,
-    "--no-first-run", ...(process.platform === "win32" ? [] : ["--no-sandbox"]), ...gl, "--allow-file-access-from-files", "--window-size=1080,1920", pathToFileURL(join(here, "scene.html")).href + "?run=" + encodeURIComponent(`work/${STORY.name}`)], { stdio: "ignore" });
+    "--no-first-run", ...(process.platform === "win32" ? [] : ["--no-sandbox"]), ...gl, "--allow-file-access-from-files", "--window-size=1080,1920", pathToFileURL(join(here, "scene.html")).href + "?run=" + encodeURIComponent(`work/${STORY.name}`) + "&scale=" + (process.env.RENDER_SCALE || 1)], { stdio: "ignore" });
   let target;
   for (let i = 0; i < 60 && !target; i++) { await sleep(300); try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === "page"); } catch {} }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
