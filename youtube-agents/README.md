@@ -14,6 +14,22 @@ The agents learn from each other: the analyst's lessons go into `data/insights.m
 
 ---
 
+## Daily schedule (3 videos a day on YouTube + Instagram)
+
+| India time | What happens |
+|---|---|
+| 8:47 AM | **Trend research**: what's viral on YouTube Shorts and Instagram Reels today, across all topics, plus how our own videos did. Adds ideas and writes `data/reports/trends-<date>.md` |
+| 10:11 AM | Slot 0: a **story time** video: a 3D blocky story for everyone (twists, karma, family, funny life), posted to YouTube and Instagram |
+| 2:41 PM | Slot 1: a **trend video** (motion style) made from today's best idea, posted to YouTube and Instagram |
+| 7:11 PM | Slot 2: another **story time** video, posted to YouTube and Instagram |
+
+Styles for `daily.slots` in `config/channel.yaml`:
+- `story`: 3D story time for all ages (not made for kids)
+- `motion`: trend video
+- `blocky`: kids-only story (made for kids)
+
+The times are in `.github/workflows/youtube-agents.yml`. To run a slot now: **Run workflow → `daily`**, then pick the slot.
+
 ## Video styles
 
 Set `video.style` in `config/channel.yaml`:
