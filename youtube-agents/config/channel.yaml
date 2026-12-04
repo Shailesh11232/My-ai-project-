@@ -63,11 +63,27 @@ instagram:
     brand: "TheVideoVault: magical stories and mind-blowing facts in Hindi"
 
 # 3 videos a day, each posted to YouTube AND Instagram (times are in .github/workflows/youtube-agents.yml).
+#   illustrated = AI-drawn picture story for EVERYONE: emotional life lessons; the art style changes every video
 #   story  = Hindi 3D blocky "story time" for EVERYONE: twists, karma, family, funny life (not "made for kids")
 #   motion = trending-topic video from today's research (facts, money, motivation...), general audience
 #   blocky = Hindi 3D kids-only story, made for kids
 daily:
-  slots: [story, motion, story]     # 10:11 AM, 2:41 PM and 7:11 PM India time
+  slots: [story, motion, illustrated]   # 10:11 AM, 2:41 PM and 7:11 PM India time
+
+# Illustrated stories: Gemini draws every scene (uses GEMINI_API_KEY; image models may need billing,
+# roughly a few cents per picture, 12-15 pictures per video). If drawing fails, a 3D story is made instead.
+illustrated:
+  image_model: gemini-2.5-flash-image
+  image_fallback_models: [gemini-3-pro-image-preview]
+  brand: "TheVideoVault"        # small label at the top-left of the video
+  # styles: rotate one per video. Add or remove lines to change the looks.
+  styles:
+    - "2D flat vector cartoon illustration, simple rounded characters, soft gradients, cinematic warm lamp light at night, glowing windows, muted colours, Indian town"
+    - "3D animated family film still, soft global illumination, expressive characters, warm colours, shallow depth of field"
+    - "hand-painted anime film still, detailed painted backgrounds, soft light, gentle colours"
+    - "Indian storybook watercolour illustration, soft paper texture, warm pastel colours"
+    - "layered paper cut-out diorama, handmade craft look, soft shadows, warm light"
+    - "3D clay stop-motion style, handmade clay characters, miniature set, soft studio light"
 
 story_time:
   seo:

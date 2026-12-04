@@ -1,0 +1,286 @@
+"""Illustrated story videos: an AI-drawn picture for every scene (2D cartoon, 3D animated film, anime,
+watercolour storybook...), animated with slow camera moves, weather/light particles and word-by-word Hindi
+captions with highlighted words. Stories are emotional life lessons for everyone, not only kids.
+
+Steps: AI writes the story + one image prompt per scene -> Gemini draws a character sheet, then every scene
+(using the sheet so the characters look the same) -> voice -> frames rendered in illustrated_template.html.
+
+Image generation uses GEMINI_API_KEY. Google may require billing for image models (roughly a few cents per image).
+"""
+from __future__ import annotations
+
+import base64
+import random
+import re
+import shutil
+import subprocess
+import time
+from datetime import date
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel
+
+from . import seo
+from .common import QUEUE, ask_structured, channel_brief, log, now_iso, read_json, store_video, write_json
+from .motion import FPS, time_words, tts_words
+
+TEMPLATE = Path(__file__).with_name("illustrated_template.html")
+DONE_FILE = Path(__file__).resolve().parent.parent / "data" / "illustrated_done.json"
+GAP = 0.25
+
+DEFAULT_STYLES = [
+    "2D flat vector cartoon illustration, simple rounded characters, soft gradients, cinematic warm lamp light at "
+    "night, glowing windows, muted colours, Indian town",
+    "3D animated family film still, soft global illumination, expressive characters, warm colours, shallow depth of field",
+    "hand-painted anime film still, detailed painted backgrounds, soft light, gentle colours",
+    "Indian storybook watercolour illustration, soft paper texture, warm pastel colours",
+    "layered paper cut-out diorama, handmade craft look, soft shadows, warm light",
+    "3D clay stop-motion style, handmade clay characters, miniature set, soft studio light",
+]
+
+Camera = Literal["zoom_in", "zoom_out", "pan_left", "pan_right", "still"]
+Particles = Literal["none", "snow", "rain", "dust", "fireflies", "sparkle", "leaves"]
+
+
+class Character(BaseModel):
+    name: str
+    look: str          # fixed visual description: age, face, hair, clothes, colours
+
+
+class IllustratedScene(BaseModel):
+    spoken: str            # narration for this scene (Hindi, Devanagari), 1-2 sentences
+    highlight_words: list[str]  # 1-3 words from `spoken` to show in yellow
+    image_prompt: str      # what the picture shows: who, doing what, where, light, framing (no text in image)
+    characters: list[str]  # names from the character list that appear in this picture
+    camera: Camera
+    particles: Particles
+
+
+class IllustratedStory(BaseModel):
+    slug: str
+    title: str             # Hindi hook under 55 characters with 1 emoji, no hashtags
+    description: str       # 2-3 short lines + a question for viewers, no hashtags
+    tags: list[str]
+    characters: list[Character]
+    scenes: list[IllustratedScene]
+
+
+def _settings(cfg: dict) -> dict:
+    return {"image_model": "gemini-2.5-flash-image", "image_fallback_models": ["gemini-3-pro-image-preview"],
+            "styles": DEFAULT_STYLES, "scenes": "10-14", "brand": "TheVideoVault",
+            **(cfg.get("illustrated") or {})}
+
+
+def _done() -> dict:
+    return read_json(DONE_FILE, {})
+
+
+def pick_style(cfg: dict) -> str:
+    styles = _settings(cfg)["styles"]
+    return styles[len(_done()) % len(styles)]  # rotate so every day looks different
+
+
+BRIEF = """Write ONE original emotional "story time" Short (60-80 seconds) told by a narrator, for EVERYONE: adults,
+parents, teens and kids. It is shown as a sequence of illustrated pictures with slow camera moves.
+Pick a story type (vary it): a forgotten promise and its lesson, a parent's or grandparent's silent sacrifice,
+kindness to a stranger that comes back, karma with a twist, a poor child's honesty, a lesson about time, money,
+greed or ego, friendship tested. Indian everyday settings (gali, chai stall, village, railway station, school, home).
+Structure: a hook in the first line that creates emotion or curiosity, a clear problem, rising tension, a twist or
+painful realisation, and a final line with a life lesson people want to share or comment on. Never preachy.
+Clean and family-friendly: no gore, no romance beyond family love, no politics or religion, no real people or brands.
+Completely original: do not retell famous viral stories or other creators' videos."""
+
+
+def write_story(cfg: dict, style: str) -> IllustratedStory:
+    s = _settings(cfg)
+    past = "\n".join(f"- {v['title']}" for v in list(_done().values())[-40:]) or "- none"
+    prompt = f"""{channel_brief(cfg)}
+
+{BRIEF}
+
+Art style of every picture (do not mention it in the narration): {style}
+
+Do NOT repeat these stories:
+{past}
+
+Rules:
+- {s['scenes']} scenes. Each scene = one picture + 1-2 narrator sentences (max 22 words) in simple spoken Hindi,
+  Devanagari script. Dialogue goes in quotes inside the narration.
+- characters: 1-4 named characters. `look` is a fixed, very specific description (age, build, face, hair, exact
+  clothes and colours) so every picture draws them the same way.
+- image_prompt: describe ONE moment clearly: who (by name), pose and expression, place, time of day, lighting,
+  framing (wide / medium / close-up). Vertical 9:16 composition with the main subject in the middle, empty space at
+  the bottom third for captions. Never ask for text, letters or logos in the picture.
+- Vary framing: start wide to set the place, use close-ups for emotion, at least 3 different locations if the story
+  allows. Use night, rain or snow when it adds emotion.
+- camera: zoom_in for tension or emotion, zoom_out to reveal, pan_left / pan_right for walking or wide places.
+- particles: snow / rain for cold or sadness, dust for daytime streets, fireflies for night magic, sparkle for joy,
+  leaves for autumn or time passing, none otherwise.
+- highlight_words: 1-3 key words copied exactly from that scene's narration.
+- slug: 2-4 English words for a file name. tags: 5 specific tags (Hindi and Hinglish)."""
+    story = ask_structured(cfg, prompt, IllustratedStory, max_tokens=12000)
+    if len(story.scenes) < 6:
+        raise RuntimeError("The AI wrote a story that is too short.")
+    return story
+
+
+# ---------------------------------------------------------------- images
+
+def _image(cfg: dict, prompt: str, refs: list[bytes], out: Path) -> Path:
+    from google.genai import errors, types
+
+    from .common import gemini
+
+    s = _settings(cfg)
+    contents: list = [types.Part.from_bytes(data=r, mime_type="image/png") for r in refs] + [prompt]
+    try:
+        conf = types.GenerateContentConfig(response_modalities=["IMAGE"],
+                                           image_config=types.ImageConfig(aspect_ratio="9:16"))
+    except Exception:
+        conf = types.GenerateContentConfig(response_modalities=["IMAGE"])
+    last = None
+    for model in [s["image_model"], *[m for m in s["image_fallback_models"] if m != s["image_model"]]]:
+        for attempt in range(3):
+            try:
+                resp = gemini().models.generate_content(model=model, contents=contents, config=conf)
+                for part in (resp.candidates[0].content.parts if resp.candidates else []):
+                    if getattr(part, "inline_data", None) and part.inline_data.data:
+                        out.write_bytes(part.inline_data.data)
+                        return out
+                raise RuntimeError("no image in the answer (it may have been blocked)")
+            except errors.APIError as e:
+                last = e
+                if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                    time.sleep(15 * (attempt + 1))
+                    continue
+                break  # quota / billing / model not available: try the next model
+            except RuntimeError as e:
+                last = e
+                contents[-1] = prompt + "\nKeep it gentle and family-friendly."
+    raise RuntimeError(f"Image generation failed ({last}). Image models may need billing turned on in Google AI Studio.")
+
+
+def draw(cfg: dict, story: IllustratedStory, style: str, work: Path) -> list[Path]:
+    looks = {c.name: c.look for c in story.characters}
+    sheet = work / "characters.png"
+    log("  Drawing the character sheet…")
+    _image(cfg, f"Character reference sheet, {style}. Plain light background, full body, front view, each character "
+                f"standing side by side with clear space between them, no text or labels.\n"
+                + "\n".join(f"- {n}: {l}" for n, l in looks.items()), [], sheet)
+    ref = sheet.read_bytes()
+    images = []
+    for i, sc in enumerate(story.scenes):
+        log(f"  Drawing scene {i + 1}/{len(story.scenes)}")
+        who = "\n".join(f"- {n}: {looks[n]}" for n in sc.characters if n in looks)
+        prompt = (f"{style}. Vertical 9:16 frame.\n{sc.image_prompt}\n"
+                  + (f"Characters (draw them exactly like in the reference sheet):\n{who}\n" if who else "")
+                  + "Keep the bottom third of the picture calm and darker (captions go there). "
+                    "No text, letters, watermarks or logos anywhere in the image.")
+        images.append(_image(cfg, prompt, [ref] if who else [], work / f"scene{i:02d}.png"))
+    return images
+
+
+# ---------------------------------------------------------------- render
+
+def _data_uri(p: Path) -> str:
+    mime = "image/jpeg" if p.read_bytes()[:3] == b"\xff\xd8\xff" else "image/png"
+    return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+def render(cfg: dict, story: IllustratedStory, images: list[Path], work: Path, out: Path, duration) -> Path:
+    voice = cfg["video"].get("story_voice") or cfg["video"]["voice"]
+    scenes, parts, t = [], [], 0.0
+    for i, (sc, img) in enumerate(zip(story.scenes, images)):
+        mp3 = work / f"voice{i}.mp3"
+        bounds = tts_words(sc.spoken, voice, mp3)
+        d = duration(mp3)
+        words = time_words(sc.spoken, sc.highlight_words, bounds, d)
+        scenes.append({"start": round(t, 3), "end": round(t + d + GAP, 3), "img": _data_uri(img),
+                       "camera": sc.camera, "particles": sc.particles, "words": words})
+        parts.append(mp3)
+        t += d + GAP
+    total = t + 0.6
+    scenes[-1]["end"] = total
+
+    filt = "".join(f"[{i}:a]aresample=44100,apad=pad_dur={GAP}[a{i}];" for i in range(len(parts)))
+    filt += "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[out]"
+    audio = work / "voice_all.m4a"
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for a in parts:
+        cmd += ["-i", str(a)]
+    music = Path(__file__).resolve().parent.parent / "assets" / "story_music.mp3"
+    if not music.exists():
+        music = music.with_name("music.mp3")
+    if music.exists():
+        cmd += ["-stream_loop", "-1", "-i", str(music)]
+        filt = filt.replace("[out]", "[vo]") + f";[{len(parts)}:a]volume=0.10[m];[vo][m]amix=inputs=2:duration=first[out]"
+    cmd += ["-filter_complex", filt, "-map", "[out]", "-c:a", "aac", "-b:a", "160k", str(audio)]
+    subprocess.run(cmd, check=True)
+
+    w, h = 1080, 1920
+    frames = int(total * FPS)
+    log(f"  Animating {frames} frames ({total:.1f}s)…")
+    from playwright.sync_api import sync_playwright
+
+    ff = subprocess.Popen(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS),
+         "-i", "-", "-i", str(audio), "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "20", "-c:a", "copy", "-shortest", "-movflags", "+faststart", str(out)],
+        stdin=subprocess.PIPE)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": w, "height": h})
+        page.goto(TEMPLATE.as_uri())
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:
+            pass
+        page.evaluate("document.fonts.ready.then(() => true)")
+        page.evaluate("d => init(d)", {"scenes": scenes, "brand": _settings(cfg)["brand"],
+                                       "accent": cfg["video"].get("accent", "#ffd60a")})
+        page.evaluate("() => window.ready")
+        for f in range(frames):
+            page.evaluate(f"renderAt({f / FPS:.4f})")
+            ff.stdin.write(page.screenshot(type="jpeg", quality=90))
+            if f and f % (FPS * 10) == 0:
+                log(f"    {f / FPS:.0f}s / {total:.0f}s")
+        browser.close()
+    ff.stdin.close()
+    if ff.wait() != 0:
+        raise RuntimeError("ffmpeg failed while encoding the illustrated story")
+    return out
+
+
+# ---------------------------------------------------------------- create
+
+def create(cfg: dict, post_notes, duration) -> dict:
+    style = pick_style(cfg)
+    log(f"Illustrated story, art style: {style[:60]}…")
+    story = write_story(cfg, style)
+    log(f"Story: {story.title} ({len(story.scenes)} scenes)")
+    qid = f"il{date.today().strftime('%m%d')}{random.randint(0, 9999):04d}"
+    folder = QUEUE / qid
+    work = folder / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    write_json(folder / "story.json", {"style": style, **story.model_dump()})
+    images = draw(cfg, story, style, work)
+    video = render(cfg, story, images, work, folder / "video.mp4", duration)
+    thumb = folder / "thumbnail.jpg"  # first scene picture, for the release page
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(images[0]), str(thumb)], check=False)
+    shutil.rmtree(work, ignore_errors=True)
+
+    meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": story.title[:100],
+            "description": story.description, "tags": story.tags, "duration_seconds": round(duration(video), 1),
+            "has_thumbnail": False, "style": "illustrated", "art_style": style, "audience": "general",
+            "made_for_kids": False, "category": "illustrated story"}
+    meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **(cfg.get("story_time") or {}).get("seo", {})}})
+    write_json(folder / "meta.json", meta)
+    notes = folder / "post.md"
+    notes.write_text(post_notes(cfg, meta), encoding="utf-8")
+    store_video(qid, [video], meta["title"], notes)
+    done = _done()
+    done[qid] = {"title": story.title, "style": style[:40], "at": now_iso()}
+    write_json(DONE_FILE, done)
+    log(f"Illustrated story ready: {story.title} ({meta['duration_seconds']:.0f}s)")
+    return meta

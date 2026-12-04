@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;800&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #ffd60a; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 45%; will-change: transform; }
+  #fx { position: absolute; inset: 0; }
+  #shade { position: absolute; inset: 0; pointer-events: none;
+           background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%),
+                       linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 58%, rgba(5,8,20,.88) 80%, rgba(5,8,20,.95) 100%); }
+  #brand { position: absolute; top: 90px; left: 56px; font: 700 30px Poppins, sans-serif; color: #fff;
+           border-left: 6px solid var(--accent); padding-left: 14px; letter-spacing: .5px; opacity: .92; }
+  #cap { position: absolute; left: 70px; right: 70px; bottom: 300px; text-align: center; color: #fff;
+         font: 800 54px/1.45 "Noto Sans Devanagari", "Lohit Devanagari", sans-serif;
+         text-shadow: 0 3px 14px rgba(0,0,0,.85); }
+  #cap span { transition: none; }
+  #cap .hl { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="layer" id="A"><img></div>
+<div class="layer" id="B"><img></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="shade"></div>
+<div id="brand"></div>
+<div id="cap"></div>
+<script>
+let DATA, IMGS = [];
+const FADE = 0.55;
+const A = document.querySelector('#A'), B = document.querySelector('#B');
+const cap = document.querySelector('#cap'), fx = document.querySelector('#fx').getContext('2d');
+let capScene = -1;
+
+function init(data) {
+  DATA = data;
+  document.documentElement.style.setProperty('--accent', data.accent || '#ffd60a');
+  document.querySelector('#brand').textContent = data.brand || '';
+  window.ready = Promise.all(data.scenes.map((s, i) => new Promise(res => {
+    const im = new Image(); im.onload = im.onerror = () => res(); im.src = s.img; IMGS[i] = im;
+  })));
+}
+
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+function camera(sc, p) {            // p: 0..1 through the scene
+  const e = ease(Math.min(1, Math.max(0, p)));
+  switch (sc.camera) {
+    case 'zoom_in':   return `scale(${1.04 + 0.16 * e})`;
+    case 'zoom_out':  return `scale(${1.20 - 0.16 * e})`;
+    case 'pan_left':  return `scale(1.18) translateX(${4 - 8 * e}%)`;
+    case 'pan_right': return `scale(1.18) translateX(${-4 + 8 * e}%)`;
+    default:          return `scale(${1.06 + 0.03 * e})`;
+  }
+}
+
+function show(layer, i, t, opacity) {
+  const sc = DATA.scenes[i], img = layer.firstChild;
+  if (img.dataset.i != i) { img.src = sc.img; img.dataset.i = i; }
+  const len = sc.end - sc.start + FADE;
+  img.style.transform = camera(sc, (t - sc.start) / len);
+  layer.style.opacity = opacity;
+}
+
+// deterministic particles (same frame time -> same picture)
+function rnd(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function particles(kind, t, alpha) {
+  if (!kind || kind === 'none' || alpha <= 0) return;
+  const W = 1080, H = 1920;
+  const conf = { snow: [140, 60, 1], rain: [170, 1400, 0], dust: [60, 18, 2], fireflies: [45, 25, 3],
+                 sparkle: [55, 40, 4], leaves: [28, 120, 5] }[kind];
+  if (!conf) return;
+  const [count, speed, type] = conf;
+  fx.save(); fx.globalAlpha = alpha;
+  for (let i = 0; i < count; i++) {
+    const r1 = rnd(i), r2 = rnd(i + 99), r3 = rnd(i + 199), sp = speed * (0.6 + r3 * 0.8);
+    let x = r1 * W, y = r2 * H;
+    if (type === 0) {               // rain
+      y = (y + t * sp) % H; x = (x - t * sp * 0.18) % W; if (x < 0) x += W;
+      fx.strokeStyle = 'rgba(190,210,255,.45)'; fx.lineWidth = 2;
+      fx.beginPath(); fx.moveTo(x, y); fx.lineTo(x - 9, y + 42); fx.stroke();
+    } else if (type === 1) {        // snow
+      y = (y + t * sp) % H; x += Math.sin(t * 0.9 + i) * 22;
+      fx.fillStyle = 'rgba(255,255,255,.85)'; fx.beginPath(); fx.arc(x, y, 2 + r3 * 4, 0, 7); fx.fill();
+    } else if (type === 2) {        // dust in light
+      y = (y - t * sp) % H; if (y < 0) y += H; x += Math.sin(t * 0.5 + i) * 30;
+      fx.fillStyle = 'rgba(255,230,180,.35)'; fx.beginPath(); fx.arc(x, y, 1.5 + r3 * 3, 0, 7); fx.fill();
+    } else if (type === 3) {        // fireflies
+      x += Math.sin(t * 0.7 + i * 3) * 60; y += Math.cos(t * 0.6 + i * 2) * 50;
+      const a = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i));
+      const g = fx.createRadialGradient(x, y, 0, x, y, 18); g.addColorStop(0, `rgba(255,240,140,${a})`); g.addColorStop(1, 'rgba(255,240,140,0)');
+      fx.fillStyle = g; fx.beginPath(); fx.arc(x, y, 18, 0, 7); fx.fill();
+    } else if (type === 4) {        // sparkle
+      y = (y - t * sp) % H; if (y < 0) y += H;
+      const a = Math.max(0, Math.sin(t * 3 + i * 1.7)), s = 6 + r3 * 10;
+      fx.strokeStyle = `rgba(255,236,150,${a})`; fx.lineWidth = 2.5;
+      fx.beginPath(); fx.moveTo(x - s, y); fx.lineTo(x + s, y); fx.moveTo(x, y - s); fx.lineTo(x, y + s); fx.stroke();
+    } else {                        // leaves
+      y = (y + t * sp) % H; x += Math.sin(t + i) * 70;
+      fx.fillStyle = ['#d9822b', '#b5541c', '#e0a43a'][i % 3];
+      fx.save(); fx.translate(x, y); fx.rotate(t * (1 + r3) + i);
+      fx.beginPath(); fx.ellipse(0, 0, 12, 6, 0, 0, 7); fx.fill(); fx.restore();
+    }
+  }
+  fx.restore();
+}
+
+function caption(i, t) {
+  const sc = DATA.scenes[i];
+  if (capScene !== i) {
+    cap.innerHTML = sc.words.map(w => `<span class="${w.hl ? 'hl' : ''}">${w.w.replace(/[<>&]/g, '')}</span>`).join(' ');
+    capScene = i;
+  }
+  const local = t - sc.start;
+  [...cap.children].forEach((el, k) => { el.style.opacity = local >= sc.words[k].s - 0.05 ? 1 : 0.38; });
+  const fadeIn = Math.min(1, local / 0.25), fadeOut = Math.min(1, (sc.end - t) / 0.2);
+  cap.style.opacity = Math.max(0, Math.min(fadeIn, fadeOut));
+}
+
+function renderAt(t) {
+  const S = DATA.scenes;
+  let i = S.findIndex(s => t < s.end); if (i < 0) i = S.length - 1;
+  const sc = S[i], into = t - sc.start;
+  fx.clearRect(0, 0, 1080, 1920);
+  if (i > 0 && into < FADE) {       // crossfade from the previous picture
+    const k = into / FADE;
+    show(A, i - 1, t, 1); show(B, i, t, k);
+    particles(S[i - 1].particles, t, 1 - k); particles(sc.particles, t, k);
+  } else {
+    show(A, i, t, 1); B.style.opacity = 0;
+    particles(sc.particles, t, 1);
+  }
+  const first = Math.min(1, t / 0.4), last = Math.min(1, (S[S.length - 1].end - t) / 0.5);
+  document.body.style.opacity = Math.max(0, Math.min(first, last));
+  caption(i, t);
+}
+</script>
+</body>
+</html>

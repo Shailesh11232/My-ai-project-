@@ -21,9 +21,10 @@ The agents learn from each other: the analyst's lessons go into `data/insights.m
 | 8:47 AM | **Trend research**: what's viral on YouTube Shorts and Instagram Reels today, across all topics, plus how our own videos did. Adds ideas and writes `data/reports/trends-<date>.md` |
 | 10:11 AM | Slot 0: a **story time** video: a 3D blocky story for everyone (twists, karma, family, funny life), posted to YouTube and Instagram |
 | 2:41 PM | Slot 1: a **trend video** (motion style) made from today's best idea, posted to YouTube and Instagram |
-| 7:11 PM | Slot 2: another **story time** video, posted to YouTube and Instagram |
+| 7:11 PM | Slot 2: an **illustrated story** (AI-drawn pictures, a new art style each day), posted to YouTube and Instagram |
 
 Styles for `daily.slots` in `config/channel.yaml`:
+- `illustrated`: an AI-drawn picture story for all ages, with emotional life lessons. The art style changes every video (2D cartoon, 3D film, anime, watercolour, paper cut-out, clay). It has slow camera moves, snow, rain or fireflies, and Hindi captions with highlighted words. It uses Gemini image models, which may need billing turned on (roughly a few cents a picture). If drawing fails, that slot makes a 3D story instead. Optional quiet background music goes at `assets/story_music.mp3`.
 - `story`: 3D story time for all ages (not made for kids)
 - `motion`: trend video
 - `blocky`: kids-only story (made for kids)

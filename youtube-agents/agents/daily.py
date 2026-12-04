@@ -1,6 +1,7 @@
 """Daily posting: makes one video for a time slot and posts it to YouTube and Instagram.
 
 config/channel.yaml -> daily.slots lists the style of each daily slot, e.g. [motion, blocky, motion]:
+  illustrated = AI-drawn picture story (2D cartoon, 3D film, anime, watercolour...), for EVERYONE
   story  = Hindi 3D blocky "story time" for EVERYONE (twists, karma, family, funny life), general audience
   blocky = Hindi 3D kids' story ("In this town..."), made for kids
   motion = trending-topic video from the daily trend research (facts, money, motivation...), for a general audience
@@ -48,6 +49,15 @@ def make(style: str) -> dict:
         meta = video_maker.create(None, cfg=c)
     elif style == "story":
         meta = video_maker.create(None, cfg=story_config(cfg))
+    elif style == "illustrated":
+        from . import illustrated
+        c = story_config(cfg)
+        c["video"]["style"] = "illustrated"
+        try:
+            meta = illustrated.create(c, video_maker.post_notes, video_maker.duration)
+        except Exception as e:  # e.g. image model needs billing: don't lose the day's slot
+            log(f"Illustrated story failed ({e}); making a 3D story time video instead.")
+            meta = video_maker.create(None, cfg=story_config(cfg))
     elif style == "motion":
         idea = _trend_idea(cfg)
         log(f"Making trend video: [{idea.get('category')}] {idea['title']}")
@@ -68,7 +78,7 @@ def make(style: str) -> dict:
                     ig_hashtags=idea.get("hashtags", []))
         write_json(QUEUE / meta["id"] / "meta.json", meta)
     else:
-        raise RuntimeError(f"Unknown daily style '{style}'. Use story, blocky or motion.")
+        raise RuntimeError(f"Unknown daily style '{style}'. Use illustrated, story, blocky or motion.")
     return meta
 
 

@@ -59,7 +59,7 @@ def main() -> int:
     sub.add_parser("status", help="show what is queued")
     d = sub.add_parser("daily", help="make one video for a daily slot and post it everywhere")
     d.add_argument("--slot", type=int, default=0)
-    d.add_argument("--style", choices=["story", "blocky", "motion"], help="override the slot's style")
+    d.add_argument("--style", choices=["illustrated", "story", "blocky", "motion"], help="override the slot's style")
     ig = sub.add_parser("instagram", help="post finished videos to Instagram as Reels")
     ig.add_argument("--id", help="queue id to post")
     ig.add_argument("--check", action="store_true", help="only test the Instagram login")
