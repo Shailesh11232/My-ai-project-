@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Command line for the YouTube agents.
 
-  python run.py research          # find trends, add video ideas
+  python run.py research          # daily trend research (YouTube + Instagram), adds ideas and a report
+  python run.py daily --slot 0    # make the slot's video (see daily.slots) and post it to YouTube + Instagram
   python run.py create            # make the next video from an idea
   python run.py upload            # upload the next ready video to YouTube
   python run.py analyze           # report on how uploaded videos are doing
@@ -17,7 +18,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from agents import analyst, instagram, research, uploader, video_maker
+from agents import analyst, daily, instagram, research, uploader, video_maker
 from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, youtube_ready
 
 
@@ -56,6 +57,9 @@ def main() -> int:
     sub.add_parser("auto", help="create one video and upload it (auto mode)")
     sub.add_parser("sync", help="find videos you posted yourself")
     sub.add_parser("status", help="show what is queued")
+    d = sub.add_parser("daily", help="make one video for a daily slot and post it everywhere")
+    d.add_argument("--slot", type=int, default=0)
+    d.add_argument("--style", choices=["blocky", "motion"], help="override the slot's style")
     ig = sub.add_parser("instagram", help="post finished videos to Instagram as Reels")
     ig.add_argument("--id", help="queue id to post")
     ig.add_argument("--check", action="store_true", help="only test the Instagram login")
@@ -68,12 +72,12 @@ def main() -> int:
     # auto mode uploads only once YouTube is connected; until then it works like manual mode
     auto_upload = load_config()["upload"].get("mode", "manual") == "auto" and youtube_ready()
     try:
-        if args.cmd in ("create", "auto", "status", "sync"):
+        if args.cmd in ("create", "auto", "status", "sync", "daily"):
             analyst.sync_posted(load_config())  # quick, no AI: notices videos you posted yourself
         if args.cmd == "research":
-            research.run(args.count)
-            if instagram.active() and instagram.extra_settings()["enabled"]:
-                research.run_instagram()
+            research.run_trends(args.count)
+        elif args.cmd == "daily":
+            daily.run(args.slot, args.style)
         elif args.cmd == "instagram-research":
             research.run_instagram(args.count)
         elif args.cmd == "instagram-extra":

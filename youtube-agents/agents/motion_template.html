@@ -264,7 +264,7 @@ const BUILD = {
 // ---------- main
 function init(data) {
   DATA = data;
-  window.IG = data.platform === 'instagram';
+  window.IG = data.platform === 'instagram' || data.platform === 'both';
   if (data.landscape) { document.body.classList.add('landscape'); document.documentElement.classList.add('landscape'); }
   if (data.accent) document.documentElement.style.setProperty('--accent', data.accent);
   if (data.bg) {

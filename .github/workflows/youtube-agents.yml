@@ -2,8 +2,10 @@ name: YouTube agents
 
 on:
   schedule:
-    - cron: "17 6 * * 1"    # Research agent: Mondays 06:17 UTC
-    - cron: "41 11 * * *"   # Video agent: 1 video a day at 17:11 India time (fits GitHub's free minutes)
+    - cron: "17 3 * * *"    # Research agent: every day 08:47 India time (YouTube + Instagram trends)
+    - cron: "41 4 * * *"    # Daily slot 0: 10:11 India time (style from daily.slots in channel.yaml)
+    - cron: "11 9 * * *"    # Daily slot 1: 14:41 India time
+    - cron: "41 13 * * *"   # Daily slot 2: 19:11 India time
     - cron: "23 7 * * 0"    # Analyst agent: Sundays 07:23 UTC
   workflow_dispatch:
     inputs:
@@ -12,6 +14,7 @@ on:
         type: choice
         default: create
         options:
+          - daily       # make the chosen slot's video and post it to YouTube + Instagram
           - create      # make a new video now (it appears under Releases, ready to post)
           - research    # find trends, add ideas
           - analyze     # write a performance report
@@ -27,6 +30,10 @@ on:
         description: "How many (for create / research)"
         required: false
         default: "1"
+      slot:
+        description: "Daily slot for the daily task (0, 1 or 2; see daily.slots)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write   # commit ideas/reports and keep queued videos as releases
@@ -62,13 +69,16 @@ jobs:
         id: task
         run: |
           case "${{ github.event.schedule }}" in
-            "17 6 * * 1") TASK=research; COUNT="" ;;
-            "41 11 * * *") TASK=create; COUNT=1 ;;
+            "17 3 * * *") TASK=research; COUNT="" ;;
+            "41 4 * * *") TASK=daily; SLOT=0 ;;
+            "11 9 * * *") TASK=daily; SLOT=1 ;;
+            "41 13 * * *") TASK=daily; SLOT=2 ;;
             "23 7 * * 0") TASK=analyze;  COUNT="" ;;
             *)            TASK="${{ inputs.task }}"; COUNT="${{ inputs.count }}" ;;
           esac
           echo "task=$TASK" >> "$GITHUB_OUTPUT"
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "slot=${SLOT:-${{ inputs.slot }}}" >> "$GITHUB_OUTPUT"
           echo "Running task: $TASK"
 
       - uses: actions/setup-python@v6
@@ -84,7 +94,7 @@ jobs:
       - name: Install tools
         run: |
           pip install -q -r requirements.txt
-          if [ "${{ steps.task.outputs.task }}" = "create" ] || [ "${{ steps.task.outputs.task }}" = "auto" ] || [ "${{ steps.task.outputs.task }}" = "instagram-extra" ]; then
+          if [ "${{ steps.task.outputs.task }}" = "create" ] || [ "${{ steps.task.outputs.task }}" = "auto" ] || [ "${{ steps.task.outputs.task }}" = "instagram-extra" ] || [ "${{ steps.task.outputs.task }}" = "daily" ]; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core espeak-ng
             python -m playwright install --with-deps chromium   # browser that draws the motion-graphics frames
@@ -94,7 +104,9 @@ jobs:
         run: |
           TASK="${{ steps.task.outputs.task }}"
           COUNT="${{ steps.task.outputs.count }}"
-          if [ "$TASK" = "instagram-check" ]; then
+          if [ "$TASK" = "daily" ]; then
+            python run.py daily --slot "${{ steps.task.outputs.slot }}"
+          elif [ "$TASK" = "instagram-check" ]; then
             python run.py instagram --check
           elif [ -n "$COUNT" ] && { [ "$TASK" = "create" ] || [ "$TASK" = "research" ]; }; then
             python run.py "$TASK" --count "$COUNT"

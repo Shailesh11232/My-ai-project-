@@ -44,7 +44,8 @@ def upload(video_id: str | None = None) -> dict:
     if not video.exists():
         raise RuntimeError(f"Video file missing: {video}")
 
-    meta = seo.polish(meta, cfg)  # latest SEO rules, also for videos made before they existed
+    if meta.get("audience") != "general":  # the kids'-story SEO rules don't fit trend videos
+        meta = seo.polish(meta, cfg)  # latest SEO rules, also for videos made before they existed
     up = cfg["upload"]
     body = {
         "snippet": {
@@ -57,7 +58,7 @@ def upload(video_id: str | None = None) -> dict:
         },
         "status": {
             "privacyStatus": up["privacy"],
-            "selfDeclaredMadeForKids": bool(up["made_for_kids"]),
+            "selfDeclaredMadeForKids": bool(meta.get("made_for_kids", up["made_for_kids"])),
             "containsSyntheticMedia": bool(up["contains_synthetic_media"]),
         },
     }

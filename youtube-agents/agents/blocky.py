@@ -91,6 +91,11 @@ def _past_titles() -> list[str]:
     return [t for t in titles if t][-60:]
 
 
+def research_trends() -> str:
+    from .research import latest_trends
+    return latest_trends() or "none today"
+
+
 def write_story(cfg: dict) -> str:
     """Gemini writes a new story; saves stories/<name>.mjs, stories/<name>.shots.js and runs/<name>/upload.json."""
     lang = cfg["channel"]["language"].lower()
@@ -113,6 +118,9 @@ small moral, never preachy. Kid-safe, kind, nothing scary or violent, no brands 
 
 Our channel's videos and views (learn what works):
 {best}
+
+Today's trend research (if one of the "kids' story themes" fits, build the story around it):
+{research_trends()}
 
 Do NOT repeat these stories:
 {chr(10).join('- ' + t for t in _past_titles()) or '- none'}

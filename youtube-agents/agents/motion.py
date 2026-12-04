@@ -106,7 +106,7 @@ For every scene:
 
 Rules:
 - Scene 1 starts with the hook. The last scene is a call to action using profile_cta, with label = "{cfg['channel'].get('handle', '@channel')}".
-  {"This is Instagram: ask viewers to follow, save and share the Reel, and comment the keyword. Put any extra info 'in the caption'. Never mention subscribing or a description." if cfg.get("platform") == "instagram" else """This is YouTube: ask viewers to subscribe and comment (YouTube has no DMs, so never promise to DM anyone);
+  {"This is posted to both YouTube Shorts and Instagram Reels: ask viewers to follow for more, like and share, and comment the keyword. Never mention a description, link or DMs." if cfg.get("platform") == "both" else "This is Instagram: ask viewers to follow, save and share the Reel, and comment the keyword. Put any extra info 'in the caption'. Never mention subscribing or a description." if cfg.get("platform") == "instagram" else """This is YouTube: ask viewers to subscribe and comment (YouTube has no DMs, so never promise to DM anyone);
   any link or guide goes "in the description" or "in the pinned comment"."""}
 - Give real, specific value. Only state facts you are confident are true.
 - Keep on-screen text short: chips 1-3 words, checklist items under 5 words.
