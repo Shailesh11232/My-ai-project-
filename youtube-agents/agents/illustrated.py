@@ -5,7 +5,9 @@ captions with highlighted words. Stories are emotional life lessons for everyone
 Steps: AI writes the story + one image prompt per scene -> Gemini draws a character sheet, then every scene
 (using the sheet so the characters look the same) -> voice -> frames rendered in illustrated_template.html.
 
-Image generation uses GEMINI_API_KEY. Google may require billing for image models (roughly a few cents per image).
+Pictures come from the first image service that works (illustrated.image_providers): Gemini (GEMINI_API_KEY;
+image models usually need billing), Cloudflare Workers AI (free daily allowance; secrets CLOUDFLARE_ACCOUNT_ID and
+CLOUDFLARE_API_TOKEN) or Pollinations.ai (free, no account).
 """
 from __future__ import annotations
 
@@ -68,6 +70,8 @@ class IllustratedStory(BaseModel):
 
 def _settings(cfg: dict) -> dict:
     return {"image_model": "gemini-2.5-flash-image", "image_fallback_models": ["gemini-3-pro-image-preview"],
+            "image_providers": ["gemini", "cloudflare", "pollinations"],
+            "cloudflare_model": "@cf/black-forest-labs/flux-1-schnell", "pollinations_model": "flux",
             "styles": DEFAULT_STYLES, "scenes": "10-14", "brand": "TheVideoVault",
             **(cfg.get("illustrated") or {})}
 
@@ -127,7 +131,94 @@ Rules:
 
 # ---------------------------------------------------------------- images
 
-def _image(cfg: dict, prompt: str, refs: list[bytes], out: Path) -> Path:
+_disabled: set[str] = set()  # providers that refused this run (e.g. no free image quota): skip them
+
+
+def _image(cfg: dict, prompt: str, refs: list[bytes], out: Path, seed: int = 0) -> Path:
+    """Draw one picture, trying the providers in illustrated.image_providers in order."""
+    errors_seen = []
+    for name in _settings(cfg)["image_providers"]:
+        if name in _disabled:
+            continue
+        fn = {"gemini": _gemini_image, "cloudflare": _cloudflare_image, "pollinations": _pollinations_image}.get(name)
+        if not fn:
+            continue
+        try:
+            fn(cfg, prompt, refs, out, seed)
+            _fix_size(out)
+            return out
+        except Exception as e:
+            errors_seen.append(f"{name}: {str(e)[:160]}")
+            log(f"    {name} couldn't draw it ({str(e)[:120]}); trying the next image service")
+            _disabled.add(name)
+    raise RuntimeError("No image service could draw the picture: " + " | ".join(errors_seen))
+
+
+def _fix_size(path: Path) -> None:
+    """Crop/scale to 1080x1920 (9:16) and save as JPEG, whatever size the service returned."""
+    from PIL import Image
+
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    if abs(w / h - 9 / 16) > 0.02:
+        nw = min(w, int(h * 9 / 16))
+        nh = min(h, int(w * 16 / 9))
+        left, top = (w - nw) // 2, (h - nh) // 2
+        im = im.crop((left, top, left + nw, top + nh))
+    im.resize((1080, 1920), Image.LANCZOS).save(path, "JPEG", quality=92)
+
+
+def _cloudflare_image(cfg: dict, prompt: str, refs: list[bytes], out: Path, seed: int) -> None:
+    """Cloudflare Workers AI (free daily allowance). Needs secrets CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN."""
+    import os
+
+    import requests
+
+    acc, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not (acc and tok):
+        raise RuntimeError("not set up (secrets CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN)")
+    model = _settings(cfg)["cloudflare_model"]
+    r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}",
+                      headers={"Authorization": f"Bearer {tok}"}, json={"prompt": prompt[:2000], "steps": 6, "seed": seed},
+                      timeout=120)
+    data = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+    img = (data.get("result") or {}).get("image")
+    if not r.ok or not img:
+        raise RuntimeError(f"HTTP {r.status_code}: {str(data.get('errors') or r.text)[:200]}")
+    out.write_bytes(base64.b64decode(img))
+
+
+_last_pollinations = 0.0
+
+
+def _pollinations_image(cfg: dict, prompt: str, refs: list[bytes], out: Path, seed: int) -> None:
+    """Pollinations.ai: free, no account. Slower, with a limit of about one picture every few seconds."""
+    import urllib.parse
+
+    import requests
+
+    global _last_pollinations
+    wait = 16 - (time.time() - _last_pollinations)
+    if wait > 0:
+        time.sleep(wait)
+    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500])
+           + f"?width=1080&height=1920&seed={seed}&nologo=true&model={_settings(cfg)['pollinations_model']}")
+    last = None
+    for attempt in range(3):
+        try:
+            r = requests.get(url, timeout=180)
+            _last_pollinations = time.time()
+            if r.ok and r.headers.get("content-type", "").startswith("image/"):
+                out.write_bytes(r.content)
+                return
+            last = f"HTTP {r.status_code}"
+        except requests.RequestException as e:
+            last = type(e).__name__
+        time.sleep(20 * (attempt + 1))
+    raise RuntimeError(f"failed after 3 tries ({last})")
+
+
+def _gemini_image(cfg: dict, prompt: str, refs: list[bytes], out: Path, seed: int = 0) -> None:
     from google.genai import errors, types
 
     from .common import gemini
@@ -163,12 +254,19 @@ def _image(cfg: dict, prompt: str, refs: list[bytes], out: Path) -> Path:
 
 def draw(cfg: dict, story: IllustratedStory, style: str, work: Path) -> list[Path]:
     looks = {c.name: c.look for c in story.characters}
-    sheet = work / "characters.png"
-    log("  Drawing the character sheet…")
-    _image(cfg, f"Character reference sheet, {style}. Plain light background, full body, front view, each character "
-                f"standing side by side with clear space between them, no text or labels.\n"
-                + "\n".join(f"- {n}: {l}" for n, l in looks.items()), [], sheet)
-    ref = sheet.read_bytes()
+    seed = random.randint(1, 10**6)  # same seed for every scene helps the free services keep one look
+    ref = None
+    if "gemini" in _settings(cfg)["image_providers"] and "gemini" not in _disabled:
+        sheet = work / "characters.png"
+        log("  Drawing the character sheet…")
+        try:
+            _gemini_image(cfg, f"Character reference sheet, {style}. Plain light background, full body, front view, "
+                               f"each character standing side by side with clear space between them, no text or labels.\n"
+                          + "\n".join(f"- {n}: {l}" for n, l in looks.items()), [], sheet)
+            ref = sheet.read_bytes()
+        except Exception as e:
+            log(f"    Gemini can't draw on this key ({str(e)[:120]}); using the free image services")
+            _disabled.add("gemini")
     images = []
     for i, sc in enumerate(story.scenes):
         log(f"  Drawing scene {i + 1}/{len(story.scenes)}")
@@ -177,7 +275,7 @@ def draw(cfg: dict, story: IllustratedStory, style: str, work: Path) -> list[Pat
                   + (f"Characters (draw them exactly like in the reference sheet):\n{who}\n" if who else "")
                   + "Keep the bottom third of the picture calm and darker (captions go there). "
                     "No text, letters, watermarks or logos anywhere in the image.")
-        images.append(_image(cfg, prompt, [ref] if who else [], work / f"scene{i:02d}.png"))
+        images.append(_image(cfg, prompt, [ref] if (who and ref) else [], work / f"scene{i:02d}.png", seed))
     return images
 
 

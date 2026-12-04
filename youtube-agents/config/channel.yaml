@@ -70,9 +70,13 @@ instagram:
 daily:
   slots: [story, motion, illustrated]   # 10:11 AM, 2:41 PM and 7:11 PM India time
 
-# Illustrated stories: Gemini draws every scene (uses GEMINI_API_KEY; image models may need billing,
-# roughly a few cents per picture, 12-15 pictures per video). If drawing fails, a 3D story is made instead.
+# Illustrated stories: an AI draws every scene. Image services are tried in order:
+#   gemini       = best (keeps characters identical) but usually needs billing on the Gemini key
+#   cloudflare   = FREE daily allowance; needs secrets CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN (see README)
+#   pollinations = FREE, no account needed (slower)
+# If none can draw, a 3D story is made instead.
 illustrated:
+  image_providers: [gemini, cloudflare, pollinations]
   image_model: gemini-2.5-flash-image
   image_fallback_models: [gemini-3-pro-image-preview]
   brand: "TheVideoVault"        # small label at the top-left of the video
