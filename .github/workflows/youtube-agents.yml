@@ -7,6 +7,9 @@ on:
     - cron: "11 9 * * *"    # Daily slot 1: 14:41 India time
     - cron: "41 13 * * *"   # Daily slot 2: 19:11 India time
     - cron: "23 7 * * 0"    # Analyst agent: Sundays 07:23 UTC
+  push:   # run requests: change youtube-agents/run-request.txt on main to start the tasks listed in it
+    branches: [main]
+    paths: ["youtube-agents/run-request.txt"]
   workflow_dispatch:
     inputs:
       task:
@@ -70,6 +73,11 @@ jobs:
       - name: Pick the task
         id: task
         run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "task=batch" >> "$GITHUB_OUTPUT"
+            echo "Running the tasks in run-request.txt:"; grep -v '^\s*#' run-request.txt | sed '/^\s*$/d'
+            exit 0
+          fi
           case "${{ github.event.schedule }}" in
             "17 3 * * *") TASK=research; COUNT="" ;;
             "41 4 * * *") TASK=daily; SLOT=0 ;;
@@ -96,7 +104,8 @@ jobs:
       - name: Install tools
         run: |
           pip install -q -r requirements.txt
-          if [ "${{ steps.task.outputs.task }}" = "create" ] || [ "${{ steps.task.outputs.task }}" = "auto" ] || [ "${{ steps.task.outputs.task }}" = "instagram-extra" ] || [ "${{ steps.task.outputs.task }}" = "daily" ]; then
+          T="${{ steps.task.outputs.task }}"
+          if [ "$T" = "create" ] || [ "$T" = "auto" ] || [ "$T" = "instagram-extra" ] || [ "$T" = "daily" ] || [ "$T" = "batch" ]; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core espeak-ng
             python -m playwright install --with-deps chromium   # browser that draws the motion-graphics frames
@@ -106,7 +115,21 @@ jobs:
         run: |
           TASK="${{ steps.task.outputs.task }}"
           COUNT="${{ steps.task.outputs.count }}"
-          if [ "$TASK" = "daily" ]; then
+          if [ "$TASK" = "batch" ]; then   # one task per line, e.g. "upload", "daily 2", "instagram-check"
+            FAILED=0
+            while read -r T ARG; do
+              case "$T" in ""|\#*) continue ;; esac
+              echo "::group::Task: $T $ARG"
+              case "$T" in
+                daily) python run.py daily --slot "${ARG:-0}" || FAILED=1 ;;
+                instagram-check) python run.py instagram --check || FAILED=1 ;;
+                create|research) python run.py "$T" ${ARG:+--count "$ARG"} || FAILED=1 ;;
+                *) python run.py "$T" || FAILED=1 ;;
+              esac
+              echo "::endgroup::"
+            done < run-request.txt
+            exit $FAILED
+          elif [ "$TASK" = "daily" ]; then
             python run.py daily --slot "${{ steps.task.outputs.slot }}"
           elif [ "$TASK" = "instagram-check" ]; then
             python run.py instagram --check
