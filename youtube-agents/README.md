@@ -1,12 +1,13 @@
 # YouTube Agents
 
-Four AI agents that run your YouTube channel from GitHub, on a schedule, without your computer being on.
+AI agents that run your YouTube channel from GitHub, on a schedule, without your computer being on.
 
 | Agent | What it does | When it runs |
 |---|---|---|
 | 🔎 **Research** | Looks at your channel's best videos and what's trending in your niche, then adds 10 video ideas | Every Monday |
 | 🎬 **Video maker** | Picks the next idea, writes the script, records an AI voiceover, animates the scenes with word-by-word captions, and builds the MP4 (plus a thumbnail for long videos) | Once a day (5:11 PM India time) |
 | 📤 **Uploader** | **Manual mode (default):** you post each video from your phone, with the title, description and tags ready to copy. **Auto mode:** uploads it for you | When you choose |
+| 📸 **Instagram** | Posts every new video to Instagram as a Reel, right after it's made | Automatically, after each new video |
 | 📊 **Analyst** | Checks views and likes (plus watch time and subscribers in auto mode), notices videos you posted, writes a report, and passes lessons to the research agent | Every Sunday |
 
 The agents learn from each other: the analyst's lessons go into `data/insights.md`, and the research agent reads that file before it suggests new ideas.
@@ -46,7 +47,7 @@ Do setup step 3. After that, **Run workflow → `upload`** posts the next ready 
 Until YouTube is connected, `upload` just reminds you to post from Releases. To always post yourself, set `upload.mode: manual`.
 Note that Google keeps videos uploaded by a new self-made app **private** until it approves the app (its "API audit").
 
-From a terminal: `gh workflow run youtube-agents.yml -f task=create` (or `upload`, `research`, `analyze`, `sync`, `status`).
+From a terminal: `gh workflow run youtube-agents.yml -f task=create` (or `upload`, `instagram`, `instagram-check`, `research`, `analyze`, `sync`, `status`).
 
 ---
 
@@ -91,6 +92,19 @@ Without it, videos use animated colour backgrounds.
 
 > **Important:** while the Google app is in "Testing" mode, the refresh token expires after 7 days. To stop that, go to **OAuth consent screen → Publish app**. Google may also keep videos uploaded through a new, unverified app private until you request an API audit. Upload a few test videos as `private` first.
 
+### Instagram Reels (optional)
+Every new video is also posted to Instagram as a Reel, straight after it's made. Reels are **public** as soon as they go up.
+1. On developers.facebook.com, open your app → **Use cases → Customize → API setup with Unified login**.
+2. Under **Generate access tokens**, add your Instagram professional account (Creator or Business), then tap **Generate token**.
+3. Add two GitHub secrets: `IG_USER_ID` (the number under your username there) and `IG_ACCESS_TOKEN` (the token).
+4. Test it: **Actions → YouTube agents → Run workflow → `instagram-check`**. The log shows `Instagram connected: @yourname`.
+
+Settings are under `instagram:` in `config/channel.yaml`. Set `enabled: false` to stop posting. Only videos made on or after `since` are posted.
+To post waiting videos by hand, run the `instagram` task. The video stays in Releases until it's on both YouTube and Instagram.
+
+**Token expiry:** tokens from that page last about 60 days. Each run's log shows how many days are left, with a warning in the last 10 days. Then generate a new token and replace `IG_ACCESS_TOKEN`.
+To renew it automatically instead, add a secret `GH_SECRETS_TOKEN`: a GitHub fine-grained token for this repo with **Secrets: Read and write** permission.
+
 ### 4. Describe your channel
 Edit `config/channel.yaml` with your niche, audience, tone, keywords and format (`shorts` or `long`). Also set `youtube_channel_id` (the `UC…` part of your YouTube Studio link) so the agents can read your channel's public numbers.
 
@@ -112,6 +126,7 @@ python run.py research
 python run.py create
 python run.py status
 python run.py upload
+python run.py instagram   # or: python run.py instagram --check
 python run.py analyze
 ```
 
@@ -141,6 +156,7 @@ agents/video_maker.py   script + voice + video (stock style) and thumbnails
 agents/motion.py        motion-graphics style: script, word-timed voice, frame renderer
 agents/motion_template.html  the animated scene designs (edit to change the look)
 agents/uploader.py      YouTube upload
+agents/instagram.py     Instagram Reels posting
 agents/analyst.py       stats + report
 data/ideas.json         idea backlog
 data/queue/<id>/        scripts and metadata for each video

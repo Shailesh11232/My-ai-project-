@@ -19,6 +19,8 @@ on:
           - status      # show what is queued
           - upload      # auto mode only: upload the next ready video to YouTube
           - auto        # make a new video, and upload it in auto mode
+          - instagram   # post finished videos to Instagram as Reels
+          - instagram-check   # test the Instagram secrets without posting
       count:
         description: "How many (for create / research)"
         required: false
@@ -45,6 +47,9 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}   # optional: lets the agent save refreshed Instagram tokens
       GH_TOKEN: ${{ github.token }}
       WORKERS: "4"   # parallel browsers for blocky rendering
     steps:
@@ -86,7 +91,9 @@ jobs:
         run: |
           TASK="${{ steps.task.outputs.task }}"
           COUNT="${{ steps.task.outputs.count }}"
-          if [ -n "$COUNT" ] && { [ "$TASK" = "create" ] || [ "$TASK" = "research" ]; }; then
+          if [ "$TASK" = "instagram-check" ]; then
+            python run.py instagram --check
+          elif [ -n "$COUNT" ] && { [ "$TASK" = "create" ] || [ "$TASK" = "research" ]; }; then
             python run.py "$TASK" --count "$COUNT"
           else
             python run.py "$TASK"

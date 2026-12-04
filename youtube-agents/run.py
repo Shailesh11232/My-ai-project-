@@ -8,13 +8,14 @@
   python run.py auto              # create, then upload (auto mode) or leave it ready to post (manual mode)
   python run.py sync              # find videos you posted yourself and update view counts
   python run.py status            # show ideas, queue and uploads
+  python run.py instagram         # post finished videos to Instagram as Reels (--check: test the login only)
 """
 from __future__ import annotations
 
 import argparse
 import sys
 
-from agents import analyst, research, uploader, video_maker
+from agents import analyst, instagram, research, uploader, video_maker
 from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, youtube_ready
 
 
@@ -29,6 +30,13 @@ def status() -> None:
     print(f"Uploaded:        {len(published)}")
     for p in published[-5:]:
         print(f"   {p['uploaded_at'][:10]}  {p['title']}  {p['url']}")
+    if instagram.active():
+        waiting = instagram.pending()
+        print(f"Instagram:       connected, {len(waiting)} video(s) waiting to be posted")
+        for m in waiting:
+            print(f"   [{m['id']}] {m['title']}" + (f"  (last error: {m['instagram_error'][:80]})" if m.get("instagram_error") else ""))
+    else:
+        print("Instagram:       " + ("off (instagram.enabled: false)" if instagram.ready() else "not connected"))
 
 
 def main() -> int:
@@ -45,6 +53,9 @@ def main() -> int:
     sub.add_parser("auto", help="create one video and upload it (auto mode)")
     sub.add_parser("sync", help="find videos you posted yourself")
     sub.add_parser("status", help="show what is queued")
+    ig = sub.add_parser("instagram", help="post finished videos to Instagram as Reels")
+    ig.add_argument("--id", help="queue id to post")
+    ig.add_argument("--check", action="store_true", help="only test the Instagram login")
     args = p.parse_args()
 
     # auto mode uploads only once YouTube is connected; until then it works like manual mode
@@ -60,6 +71,7 @@ def main() -> int:
                     log("No ideas left, so the research agent is finding new ones first.")
                     research.run()
                 video_maker.create(args.idea if n == 0 else None)
+                instagram.post_pending()  # new video goes straight to Instagram
         elif args.cmd == "upload":
             if not auto_upload:
                 log(uploader.NOT_CONNECTED_MSG if load_config()["upload"].get("mode") == "auto" else uploader.MANUAL_MSG)
@@ -72,11 +84,22 @@ def main() -> int:
                 research.run()
             meta = video_maker.create()
             if auto_upload:
-                uploader.upload(meta["id"])
+                uploader.upload(meta["id"])  # also posts it to Instagram
+            else:
+                instagram.post_pending()
         elif args.cmd == "status":
             status()
         elif args.cmd == "sync":
+            instagram.post_pending()
             log("Sync done.")
+        elif args.cmd == "instagram":
+            if args.check:
+                instagram.check()
+            elif not instagram.ready():
+                raise RuntimeError(instagram.NOT_CONNECTED_MSG)
+            else:
+                posted = instagram.post_pending(args.id)
+                log(f"Posted {len(posted)} Reel(s) to Instagram." if posted else "Nothing new to post to Instagram.")
     except RuntimeError as e:
         log(f"ERROR: {e}")
         return 1

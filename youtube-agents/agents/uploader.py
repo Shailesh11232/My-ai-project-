@@ -1,7 +1,7 @@
 """Upload agent: uploads the next ready video in data/queue to YouTube."""
 from __future__ import annotations
 
-from . import seo
+from . import instagram, seo
 from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, youtube_can, youtube_ready, log, now_iso, read_json,
                      write_json, youtube)
 
@@ -106,7 +106,11 @@ def upload(video_id: str | None = None) -> dict:
 
     meta.update(status="uploaded", youtube_id=yt_id, url=url, uploaded_at=record["uploaded_at"])
     write_json(folder / "meta.json", meta)
-    for f in ("video.mp4", "thumbnail.jpg"):
-        (folder / f).unlink(missing_ok=True)
-    drop_video(meta["id"])
+    instagram.post_pending(meta["id"])  # same file, so it goes to Instagram before it's deleted
+    if not instagram.release_still_needed(read_json(folder / "meta.json", meta)):
+        for f in ("video.mp4", "thumbnail.jpg"):
+            (folder / f).unlink(missing_ok=True)
+        drop_video(meta["id"])
+    else:
+        log("Keeping the video in Releases until it's posted to Instagram.")
     return record

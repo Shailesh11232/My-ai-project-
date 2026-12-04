@@ -43,6 +43,15 @@ upload:
   made_for_kids: true          # required by YouTube (COPPA) when videos are aimed at children
   contains_synthetic_media: true  # YouTube asks you to label AI-generated voices/visuals
 
+instagram:
+  # Posts every new video to Instagram as a Reel, right after it's made (needs the GitHub
+  # secrets IG_USER_ID and IG_ACCESS_TOKEN). Reels are PUBLIC as soon as they're posted.
+  enabled: true                 # false = stop posting to Instagram
+  since: "2026-12-05"           # only videos made on or after this date (older ones are skipped)
+  share_to_feed: true           # also show the Reel in your profile grid
+  extra_hashtags: []            # e.g. ["#reelsindia"]; #shorts is swapped for #reels automatically
+  api_version: v24.0
+
 research:
   keywords:                     # what people search for in your niche (max 5 are used)
     - "hindi moral story"

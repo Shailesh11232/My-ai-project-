@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
+from . import instagram
 from .common import (INSIGHTS_FILE, PUBLISHED_FILE, QUEUE, REPORTS, ask_text, channel_brief, channel_feed,
                      drop_video, load_config, log, read_json, similar_title, write_json, youtube, youtube_analytics,
                      youtube_ready)
@@ -41,7 +42,8 @@ def sync_posted(cfg: dict) -> list[dict]:
                           "uploaded_at": hit["published"], "posted": "manually",
                           "duration_seconds": meta.get("duration_seconds")})
         known.add(hit["youtube_id"])
-        drop_video(meta["id"])
+        if not instagram.release_still_needed(meta):  # keep the file until the Reel is posted
+            drop_video(meta["id"])
         changed = True
 
     by_id = {f["youtube_id"]: f for f in feed}
