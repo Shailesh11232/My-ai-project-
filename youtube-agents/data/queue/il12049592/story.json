@@ -1,0 +1,153 @@
+{
+  "style": "2D flat vector cartoon illustration, simple rounded characters, soft gradients, cinematic warm lamp light at night, glowing windows, muted colours, Indian town",
+  "slug": "secret-tiffin-karma",
+  "title": "स्टेशन का गुप्त टिफिन - Secret Tiffin Karma",
+  "description": "एक बूढ़े चायवाले की निःस्वार्थ दया कैसे सालों बाद उसकी ज़िंदगी बदल देती है। एक दिल छू लेने वाली पारिवारिक कहानी।",
+  "tags": [
+    "hindi stories",
+    "emotional story",
+    "karma short",
+    "kahani",
+    "moral stories"
+  ],
+  "characters": [
+    {
+      "name": "Ramesh",
+      "look": "Elderly Indian man in his 60s, thin build, wrinkled kind face, short gray hair, wearing a faded maroon woolen sweater over a simple white cotton kurta."
+    },
+    {
+      "name": "Sonu",
+      "look": "Young Indian man in his mid 20s, clean-shaved, short neat black hair, tall athletic build, wearing a crisp navy blue formal suit jacket and white shirt."
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "हर रात स्टेशन के कोने पर एक बुझा हुआ दीपक जलता था, पर कोई नहीं जानता था क्यों।",
+      "highlight_words": [
+        "बुझा हुआ दीपक"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, simple rounded characters, soft gradients, cinematic warm lamp light at night, glowing windows, muted colours, Indian town. Wide shot of a quiet foggy Indian railway station platform at cold night, vintage yellow lights glowing. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [],
+      "camera": "pan_left",
+      "particles": "rain"
+    },
+    {
+      "spoken": "रमेश काका अपनी छोटी चाय की दुकान बंद करके हमेशा एक गरम टिफिन बेंच पर रख देते थे।",
+      "highlight_words": [
+        "गरम टिफिन"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, simple rounded characters, soft gradients, cinematic warm lamp light at night. Ramesh, an old man in maroon sweater and white kurta, placing a steel tiffin box on a green wooden station bench under a warm hanging lamp. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [
+        "Ramesh"
+      ],
+      "camera": "zoom_in",
+      "particles": "rain"
+    },
+    {
+      "spoken": "जैसे ही काका दूर जाते, एक छोटा अनाथ लड़का छुपकर आता और पेट भरकर खाना खाता।",
+      "highlight_words": [
+        "अनाथ लड़का"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, simple rounded characters, soft gradients. A young poor boy in torn oversized clothes eagerly opening the steel tiffin on the wooden bench, face glowing with joy, night street atmosphere. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "काका ने कभी उससे पैसे नहीं माँगे, बस हर रात चुपचाप खाना रखकर मुस्कुराते हुए चले जाते।",
+      "highlight_words": [
+        "चुपचाप"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, soft gradients. Medium shot of Ramesh walking away into the distance, turning back slightly with a gentle emotional smile, street lamp glow behind him. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [
+        "Ramesh"
+      ],
+      "camera": "pan_right",
+      "particles": "rain"
+    },
+    {
+      "spoken": "फिर एक रात वो लड़का अचानक गायब हो गया। काका रोज़ टिफिन रखते, पर वो अछूता ही रहता।",
+      "highlight_words": [
+        "अचानक गायब"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, muted colours, gloomy night. Close-up of an untouched steel tiffin box sitting alone on a wooden bench under soft raindrops, empty dark background. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [],
+      "camera": "still",
+      "particles": "rain"
+    },
+    {
+      "spoken": "दस साल बीत गए। काका और बूढ़े हो चुके थे और उनकी चाय की दुकान भी मंदी से जूझ रही थी।",
+      "highlight_words": [
+        "दस साल"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, warm autumn sunlight. Older Ramesh standing tired beside his small wooden tea stall in an Indian gali, blowing steam off a brass kettle, falling leaves around. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [
+        "Ramesh"
+      ],
+      "camera": "zoom_out",
+      "particles": "leaves"
+    },
+    {
+      "spoken": "एक सुबह नगर निगम के अफ़सर उनकी दुकान गिराने का नोटिस लेकर सामने आ खड़े हुए।",
+      "highlight_words": [
+        "नोटिस"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, daytime Indian market street. Official looking men in khaki uniforms holding papers standing in front of Ramesh's humble roadside chai stall, Ramesh looking worried. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [
+        "Ramesh"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "काका ने रोते हुए हाथ जोड़े, \"साहब, यह मेरी रोज़ी-रोटी है, इसे मत तोड़ो।\"",
+      "highlight_words": [
+        "हाथ जोड़े"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, emotional dramatic close-up. Ramesh with tears in his eyes, folding his trembling hands pleading humbly, soft warm light focusing on his face. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [
+        "Ramesh"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी एक काली गाड़ी रुकी और उसमें से एक नया बड़ा अफ़सर बाहर निकला।",
+      "highlight_words": [
+        "बड़ा अफ़सर"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, cinematic wide shot. A shiny black car stops by the roadside, Sonu, a handsome young man in a navy blue suit stepping out with authority. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [
+        "Sonu"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "उसने अफ़सरों को रोका, काका के पैर छुए और बोला, \"काका, आपने मुझे बचपन में कभी भूखा नहीं सोने दिया।\"",
+      "highlight_words": [
+        "पैर छुए"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, touching emotional moment. Sonu in navy suit bowing down touching the feet of surprised elderly Ramesh in front of the tea stall, warm glowing sunlight around them. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [
+        "Ramesh",
+        "Sonu"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "सोनू ने वो पूरी ज़मीन खरीदकर काका के नाम कर दी थी। इंसानियत की कमाई कभी बेकार नहीं जाती।",
+      "highlight_words": [
+        "इंसानियत की कमाई"
+      ],
+      "image_prompt": "2D flat vector cartoon illustration, happy golden hour light. Sonu handing legal land papers to teary-eyed smiling Ramesh, both standing together happily in front of the upgraded tea shop. Empty lower third. Vertical 9:16 aspect ratio.",
+      "characters": [
+        "Ramesh",
+        "Sonu"
+      ],
+      "camera": "zoom_out",
+      "particles": "sparkle"
+    }
+  ]
+}
