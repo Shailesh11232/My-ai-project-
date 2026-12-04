@@ -31,5 +31,7 @@
   "youtube_id": "uc0xVloExbQ",
   "url": "https://youtu.be/uc0xVloExbQ",
   "uploaded_at": "2026-12-04T16:15:31+00:00",
-  "instagram_error": "Instagram API error 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "instagram_id": "18069440444792901",
+  "instagram_url": "https://www.instagram.com/reel/DgiH3SSBJL5/",
+  "instagram_posted_at": "2026-12-04T16:23:07+00:00"
 }
