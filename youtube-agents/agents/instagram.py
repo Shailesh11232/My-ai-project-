@@ -186,6 +186,85 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
 
 # ---------------------------------------------------------------- posting
 
+def instagram_copy(video: Path) -> Path:
+    """Instagram rejects some videos YouTube accepts (e.g. full-range "yuvj420p" colour from the frame renderer).
+    Make a standard copy: H.264 High, yuv420p TV range, 30 fps, AAC 48 kHz stereo, moov atom first."""
+    out = video.with_name("instagram.mp4")
+    if out.exists() and out.stat().st_mtime >= video.stat().st_mtime:
+        return out
+    log("Instagram: making an Instagram-ready copy of the video…")
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video),
+         "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease:in_range=auto:out_range=tv,"
+                "pad=1080:1920:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
+         "-r", "30", "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-preset", "veryfast", "-crf", "21",
+         "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-color_range", "tv",
+         "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "128k", "-movflags", "+faststart", str(out)],
+        capture_output=True, text=True)
+    if r.returncode != 0:
+        log(f"  (couldn't convert the video, using the original: {r.stderr.strip()[-200:]})")
+        return video
+    return out
+
+
+def public_video_url(video_id: str, video: Path | None = None) -> str | None:
+    """Direct download link of the (Instagram-ready) video in GitHub Releases; works because the repo is public.
+    Resolves GitHub's redirect so Instagram gets the final file address."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        return None
+    name = "video.mp4"
+    if video is not None and video.name != "video.mp4":  # put the converted copy next to the original
+        up = subprocess.run(["gh", "release", "upload", f"video-{video_id}", str(video), "--clobber"],
+                            capture_output=True, text=True)
+        if up.returncode != 0:
+            log(f"  (couldn't add the Instagram copy to Releases: {up.stderr.strip()[:160]})")
+            return None
+        name = video.name
+    link = f"https://github.com/{repo}/releases/download/video-{video_id}/{name}"
+    try:
+        r = requests.head(link, allow_redirects=True, timeout=30)
+        if r.ok and "html" not in r.headers.get("content-type", ""):
+            return r.url
+    except requests.RequestException:
+        pass
+    return None
+
+
+def _container_from_url(uid: str, base: dict, url: str) -> str:
+    log("Instagram: Instagram is downloading the video from GitHub Releases…")
+    return _post(f"{uid}/media", video_url=url, **base)["id"]
+
+
+def _container_resumable(uid: str, base: dict, video: Path, size: int, cfg: dict) -> str:
+    container = _post(f"{uid}/media", upload_type="resumable", **base)
+    cid = container["id"]
+    upload_uri = container.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{settings(cfg)['api_version']}/{cid}"
+    log("Instagram: uploading video…")
+    r = requests.post(upload_uri, data=video.read_bytes(), timeout=600, headers={
+        "Authorization": f"OAuth {_token()}", "offset": "0", "file_size": str(size)})
+    result = _check(r)
+    if result.get("success") is False:
+        raise InstagramError(f"Instagram upload failed: {result}")
+    return cid
+
+
+def _wait_finished(cid: str) -> str:
+    log("Instagram: waiting for processing…")
+    waited, status = 0, {}
+    while waited < PROCESS_WAIT:
+        status = _get(cid, fields="status_code,status")
+        code = status.get("status_code")
+        if code in ("FINISHED", "PUBLISHED"):
+            return cid
+        if code in ("ERROR", "EXPIRED"):
+            raise InstagramError(f"Instagram couldn't process the video: {status.get('status') or code}")
+        time.sleep(10)
+        waited += 10
+    raise InstagramError(f"Instagram was still processing after {PROCESS_WAIT // 60} minutes "
+                         f"({status.get('status_code')}). It will try again on the next run.")
+
+
 def post(meta: dict, video: Path, cfg: dict | None = None) -> dict:
     """Upload one MP4 as a Reel and publish it. Returns {"id", "url"}."""
     cfg = cfg or load_config()
@@ -193,38 +272,30 @@ def post(meta: dict, video: Path, cfg: dict | None = None) -> dict:
         raise InstagramError(NOT_CONNECTED_MSG)
     uid = os.environ["IG_USER_ID"].strip()
     _refresh_token()
+    video = instagram_copy(video)
     size = video.stat().st_size
 
     log(f"Instagram: creating Reel for '{meta['title']}' ({size / 1e6:.1f} MB)…")
-    container = _post(f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption(meta, cfg),
-                      share_to_feed="true" if settings(cfg)["share_to_feed"] else "false")
-    cid = container["id"]
-    upload_uri = container.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{settings(cfg)['api_version']}/{cid}"
-
-    log("Instagram: uploading video…")
-    with open(video, "rb") as f:
-        r = requests.post(upload_uri, data=f, timeout=600, headers={
-            "Authorization": f"OAuth {_token()}", "offset": "0", "file_size": str(size),
-            "Content-Type": "application/octet-stream"})
-    result = _check(r)
-    if result.get("success") is False:
-        raise InstagramError(f"Instagram upload failed: {result}")
-
-    log("Instagram: waiting for processing…")
-    waited, status = 0, {}
-    while waited < PROCESS_WAIT:
-        status = _get(cid, fields="status_code,status")
-        code = status.get("status_code")
-        if code in ("FINISHED", "PUBLISHED"):
+    base = dict(media_type="REELS", caption=caption(meta, cfg),
+                share_to_feed="true" if settings(cfg)["share_to_feed"] else "false")
+    url = public_video_url(meta["id"], video)
+    methods = (["url", "resumable"] if url else ["resumable"])
+    if settings(cfg).get("upload_method") == "resumable":
+        methods = ["resumable"] + (["url"] if url else [])
+    cid, problems = None, []
+    for method in methods:
+        try:
+            cid = _container_from_url(uid, base, url) if method == "url" else _container_resumable(uid, base, video, size, cfg)
+            cid = _wait_finished(cid)
             break
-        if code in ("ERROR", "EXPIRED"):
-            raise InstagramError(f"Instagram couldn't process the video: {status.get('status') or code}")
-        time.sleep(10)
-        waited += 10
-    else:
-        raise InstagramError(f"Instagram was still processing after {PROCESS_WAIT // 60} minutes "
-                             f"({status.get('status_code')}). It will try again on the next run.")
-
+        except InstagramError as e:
+            if "token" in str(e) or "permission" in str(e) or "rate limit" in str(e):
+                raise
+            problems.append(f"{method}: {e}")
+            log(f"Instagram: {method} upload didn't work ({str(e)[:160]})")
+            cid = None
+    if not cid:
+        raise InstagramError("Instagram couldn't take the video. " + " | ".join(problems))
     media_id = None
     for attempt in range(3):  # publishing right after FINISHED occasionally fails once
         try:
@@ -301,6 +372,7 @@ def post_pending(video_id: str | None = None, limit: int = 3) -> list[dict]:
             write_json(folder / "meta.json", meta)
         if meta.get("status") in ("uploaded", "posted"):  # nothing else needs the file, so free the release
             video.unlink(missing_ok=True)
+            video.with_name("instagram.mp4").unlink(missing_ok=True)
             drop_video(meta["id"])
     return done
 

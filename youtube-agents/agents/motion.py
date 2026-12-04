@@ -206,7 +206,7 @@ def render(cfg: dict, script: MotionScript, work: Path, out: Path, make_voice, d
 
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS),
-         "-i", "-", "-i", str(audio), "-vf", "format=yuv420p",
+         "-i", "-", "-i", str(audio), "-vf", "scale=in_range=full:out_range=tv,format=yuv420p", "-color_range", "tv",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "copy", "-shortest",
          "-movflags", "+faststart", str(out)],
         stdin=subprocess.PIPE,
