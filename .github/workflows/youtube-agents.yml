@@ -12,7 +12,7 @@ on:
       task:
         description: "What should the agents do?"
         type: choice
-        default: create
+        default: daily
         options:
           - daily       # make the chosen slot's video and post it to YouTube + Instagram
           - create      # make a new video now (it appears under Releases, ready to post)
