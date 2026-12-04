@@ -21,6 +21,8 @@ on:
           - auto        # make a new video, and upload it in auto mode
           - instagram   # post finished videos to Instagram as Reels
           - instagram-check   # test the Instagram secrets without posting
+          - instagram-extra   # make one extra Instagram-only Reel now and post it
+          - instagram-research   # find new Instagram Reel ideas now
       count:
         description: "How many (for create / research)"
         required: false
@@ -35,7 +37,8 @@ concurrency:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    # Set the repository variable RUNNER to "self-hosted" to run on your own computer or a free cloud VM
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 150   # 3D blocky stories take a while to render on CPU
     defaults:
       run:
@@ -81,7 +84,7 @@ jobs:
       - name: Install tools
         run: |
           pip install -q -r requirements.txt
-          if [ "${{ steps.task.outputs.task }}" = "create" ] || [ "${{ steps.task.outputs.task }}" = "auto" ]; then
+          if [ "${{ steps.task.outputs.task }}" = "create" ] || [ "${{ steps.task.outputs.task }}" = "auto" ] || [ "${{ steps.task.outputs.task }}" = "instagram-extra" ]; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core espeak-ng
             python -m playwright install --with-deps chromium   # browser that draws the motion-graphics frames

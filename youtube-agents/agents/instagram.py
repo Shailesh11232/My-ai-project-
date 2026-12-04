@@ -9,6 +9,7 @@ Instagram to process it -> publish.
 """
 from __future__ import annotations
 
+import copy
 import os
 import re
 import subprocess
@@ -17,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-from .common import QUEUE, drop_video, fetch_video, load_config, log, now_iso, read_json, write_json
+from .common import IDEAS_FILE, QUEUE, drop_video, fetch_video, load_config, log, now_iso, read_json, write_json
 
 CAPTION_LIMIT = 2200   # Instagram's caption limit
 HASHTAG_LIMIT = 30     # Instagram rejects captions with more hashtags than this
@@ -164,7 +165,7 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
     desc = meta.get("description", "").strip()
     desc = re.sub(r"#shorts\b", "#reels", desc, flags=re.I)
     text = title + ("\n\n" + desc if desc else "")
-    extra = [h if h.startswith("#") else f"#{h}" for h in settings(cfg)["extra_hashtags"]]
+    extra = [h if h.startswith("#") else f"#{h}" for h in [*meta.get("ig_hashtags", []), *settings(cfg)["extra_hashtags"]]]
     if extra:
         text += "\n\n" + " ".join(extra)
     # keep the first 30 distinct hashtags, drop repeats and the rest
@@ -178,7 +179,8 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
         return m.group(0)
 
     text = re.sub(r"#[^\s#]+", keep, text)
-    text = re.sub(r"[ \t]+\n", "\n", re.sub(r"[ \t]{2,}", " ", text)).strip()
+    text = "\n".join(line.strip() for line in re.sub(r"[ \t]{2,}", " ", text).splitlines())
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
     return text[:CAPTION_LIMIT]
 
 
@@ -294,7 +296,10 @@ def post_pending(video_id: str | None = None, limit: int = 3) -> list[dict]:
         meta.update(instagram_id=res["id"], instagram_url=res["url"], instagram_posted_at=now_iso())
         write_json(folder / "meta.json", meta)
         done.append(meta)
-        if meta.get("status") == "uploaded":  # YouTube is done too, so the release isn't needed any more
+        if meta.get("platform") == "instagram":  # Instagram-only video: finished
+            meta["status"] = "posted"
+            write_json(folder / "meta.json", meta)
+        if meta.get("status") in ("uploaded", "posted"):  # nothing else needs the file, so free the release
             video.unlink(missing_ok=True)
             drop_video(meta["id"])
     return done
@@ -303,3 +308,106 @@ def post_pending(video_id: str | None = None, limit: int = 3) -> list[dict]:
 def release_still_needed(meta: dict) -> bool:
     """True if the video's release must be kept because it hasn't been posted to Instagram yet."""
     return active() and _eligible({**meta, "status": "ready"}, settings()["since"])
+
+
+# ---------------------------------------------------------------- Reel stats
+
+def refresh_stats() -> list[dict]:
+    """Fetch views, likes, shares and saves for every posted Reel; saves them on each video's meta.json.
+    Views/shares/saves need the instagram_business_manage_insights permission; likes work without it."""
+    if not ready():
+        return []
+    out = []
+    for meta_file in QUEUE.glob("*/meta.json"):
+        meta = read_json(meta_file, {})
+        mid = meta.get("instagram_id")
+        if not mid:
+            continue
+        stats = dict(meta.get("instagram_stats") or {})
+        try:
+            basic = _get(mid, fields="like_count,comments_count")
+            stats.update(likes=basic.get("like_count", 0), comments=basic.get("comments_count", 0))
+        except InstagramError as e:
+            log(f"  Couldn't read stats for '{meta['title'][:40]}': {str(e)[:120]}")
+            if "token" in str(e):
+                break
+        try:
+            for item in _get(f"{mid}/insights", metric="views,reach,shares,saved").get("data", []):
+                stats[{"saved": "saves"}.get(item["name"], item["name"])] = (item.get("values") or [{}])[0].get("value", 0)
+        except InstagramError:
+            pass  # no insights permission: likes still give a signal
+        if stats:
+            meta["instagram_stats"] = stats
+            write_json(meta_file, meta)
+        out.append({"title": meta["title"], "category": meta.get("category") or ("kids story" if meta.get("style") == "blocky" else "other"),
+                    "views": stats.get("views", 0), "likes": stats.get("likes", 0),
+                    "shares": stats.get("shares", 0), "saves": stats.get("saves", 0)})
+    out.sort(key=lambda r: (r["views"], r["likes"]), reverse=True)
+    if out:
+        log(f"Instagram stats updated for {len(out)} Reels.")
+    return out
+
+
+# ---------------------------------------------------------------- extra Instagram-only videos
+
+def extra_settings(cfg: dict | None = None) -> dict:
+    cfg = cfg or load_config()
+    return {"enabled": False, "per_day": 1, "seconds": 35, **((cfg.get("instagram") or {}).get("extra_videos") or {})}
+
+
+def ig_config(cfg: dict, idea: dict) -> dict:
+    """The channel settings, adjusted for an Instagram Reel aimed at adults instead of kids."""
+    c = copy.deepcopy(cfg)
+    ex = extra_settings(cfg)
+    c["format"] = "shorts"
+    c["platform"] = "instagram"
+    c["video"].update(style="motion", shorts_seconds=ex["seconds"])
+    c["channel"].update(
+        niche=f"{idea.get('category', 'surprising facts')} (Instagram Reels for {ex.get('brand', 'TheVideoVault')})",
+        audience="Indian adults 18-35 and parents on Instagram",
+        tone="fast, curious, confident, like a smart friend sharing a mind-blowing thing",
+        handle="@" + ex.get("account", "thevideovaultai"))
+    c["upload"]["made_for_kids"] = False
+    return c
+
+
+def make_extra(count: int | None = None) -> list[dict]:
+    """Make Instagram-only Reels from the Instagram ideas and post them. Never raises."""
+    from . import research, video_maker
+
+    cfg = load_config()
+    ex = extra_settings(cfg)
+    if not (active(cfg) and ex["enabled"]):
+        return []
+    made = []
+    for _ in range(count or int(ex["per_day"])):
+        ideas = read_json(IDEAS_FILE, [])
+        todo = [i for i in ideas if i.get("platform") == "instagram" and i["status"] == "new"]
+        if not todo:
+            log("No Instagram ideas left, so the research agent is finding new ones first.")
+            try:
+                research.run_instagram()
+            except Exception as e:
+                log(f"Instagram research failed: {e}")
+                break
+            todo = [i for i in read_json(IDEAS_FILE, []) if i.get("platform") == "instagram" and i["status"] == "new"]
+            if not todo:
+                break
+        idea = max(todo, key=lambda i: i.get("score", 0))
+        log(f"Making Instagram Reel: [{idea.get('category')}] {idea['title']}")
+        try:
+            meta = video_maker.create(idea["id"], cfg=ig_config(cfg, idea))
+        except Exception as e:
+            log(f"Instagram Reel failed: {e}")
+            ideas = read_json(IDEAS_FILE, [])
+            for i in ideas:
+                if i["id"] == idea["id"]:
+                    i["attempts"] = i.get("attempts", 0) + 1
+                    if i["attempts"] >= 2:
+                        i["status"] = "failed"
+            write_json(IDEAS_FILE, ideas)
+            continue
+        meta.update(platform="instagram", category=idea.get("category"), ig_hashtags=idea.get("hashtags", []))
+        write_json(QUEUE / meta["id"] / "meta.json", meta)
+        made += post_pending(meta["id"])
+    return made

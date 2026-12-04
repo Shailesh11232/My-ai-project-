@@ -102,6 +102,12 @@ Every new video is also posted to Instagram as a Reel, straight after it's made.
 Settings are under `instagram:` in `config/channel.yaml`. Set `enabled: false` to stop posting. Only videos made on or after `since` are posted.
 To post waiting videos by hand, run the `instagram` task. The video stays in Releases until it's on both YouTube and Instagram.
 
+**Extra Instagram-only Reels:** `instagram.extra_videos` makes extra Reels just for Instagram, on whatever gets the most views there (facts, money, motivation, and so on). The YouTube channel stays kids' stories only.
+- Every Monday the research agent checks Instagram trends and how each of our Reels did (views, likes, shares, saves). It adds about 70% ideas in the best categories and 30% tests of new ones, and writes `data/reports/instagram-<date>.md`.
+- Each daily `create` run makes `per_day` Reels in the motion style and posts them.
+- Run it now with the `instagram-extra` or `instagram-research` tasks.
+- Views, shares and saves need the `instagram_business_manage_insights` permission on the token. Without it, likes are used.
+
 **Token expiry:** tokens from that page last about 60 days. Each run's log shows how many days are left, with a warning in the last 10 days. Then generate a new token and replace `IG_ACCESS_TOKEN`.
 To renew it automatically instead, add a secret `GH_SECRETS_TOKEN`: a GitHub fine-grained token for this repo with **Secrets: Read and write** permission.
 
@@ -131,6 +137,15 @@ python run.py analyze
 ```
 
 ---
+
+## Running out of free GitHub minutes?
+
+Private repos get 2,000 free minutes a month, and blocky renders are long. Ways to get more, cheapest first:
+1. **Make the repo public** (Settings → General → Danger zone → Change visibility). Public repos get **unlimited free minutes**. Your secrets stay hidden, but the code, stories and Releases become visible to anyone.
+2. **Use your own computer as the runner** (free). Go to Settings → Actions → Runners → **New self-hosted runner** and follow the steps. Then add a repository variable `RUNNER` = `self-hosted` (Settings → Secrets and variables → Actions → Variables). Jobs only run while the computer is on.
+3. **A free cloud computer** that's always on, for example the Oracle Cloud "Always Free" Ampere VM (4 CPUs, 24 GB RAM). Install the self-hosted runner there the same way and set `RUNNER` = `self-hosted`.
+
+Delete the `RUNNER` variable to go back to GitHub's machines.
 
 ## Costs (rough)
 

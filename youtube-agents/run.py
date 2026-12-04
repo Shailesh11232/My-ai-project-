@@ -9,6 +9,8 @@
   python run.py sync              # find videos you posted yourself and update view counts
   python run.py status            # show ideas, queue and uploads
   python run.py instagram         # post finished videos to Instagram as Reels (--check: test the login only)
+  python run.py instagram-extra   # make an extra Instagram-only Reel and post it
+  python run.py instagram-research  # find Instagram Reel ideas (also runs with "research")
 """
 from __future__ import annotations
 
@@ -23,7 +25,8 @@ def status() -> None:
     ideas = read_json(IDEAS_FILE, [])
     published = read_json(PUBLISHED_FILE, [])
     queue = uploader.ready_videos()
-    print(f"Ideas waiting:   {sum(i['status'] == 'new' for i in ideas)}")
+    print(f"Ideas waiting:   {sum(i['status'] == 'new' and i.get('platform') != 'instagram' for i in ideas)}"
+          f" (+ {sum(i['status'] == 'new' and i.get('platform') == 'instagram' for i in ideas)} Instagram)")
     print(f"Videos ready:    {len(queue)}")
     for m in queue:
         print(f"   [{m['id']}] {m['title']} ({m.get('duration_seconds', '?')}s)")
@@ -56,6 +59,10 @@ def main() -> int:
     ig = sub.add_parser("instagram", help="post finished videos to Instagram as Reels")
     ig.add_argument("--id", help="queue id to post")
     ig.add_argument("--check", action="store_true", help="only test the Instagram login")
+    ix = sub.add_parser("instagram-extra", help="make extra Instagram-only Reels and post them")
+    ix.add_argument("--count", type=int)
+    ir = sub.add_parser("instagram-research", help="find ideas for Instagram-only Reels")
+    ir.add_argument("--count", type=int)
     args = p.parse_args()
 
     # auto mode uploads only once YouTube is connected; until then it works like manual mode
@@ -65,13 +72,23 @@ def main() -> int:
             analyst.sync_posted(load_config())  # quick, no AI: notices videos you posted yourself
         if args.cmd == "research":
             research.run(args.count)
+            if instagram.active() and instagram.extra_settings()["enabled"]:
+                research.run_instagram()
+        elif args.cmd == "instagram-research":
+            research.run_instagram(args.count)
+        elif args.cmd == "instagram-extra":
+            if not instagram.active():
+                raise RuntimeError(instagram.NOT_CONNECTED_MSG)
+            made = instagram.make_extra(args.count or 1)
+            log(f"Posted {len(made)} extra Reel(s) to Instagram.")
         elif args.cmd == "create":
             for n in range(args.count):
-                if not args.idea and video_maker.pick_style(load_config()) != "blocky" and not any(i["status"] == "new" for i in read_json(IDEAS_FILE, [])):
+                if not args.idea and video_maker.pick_style(load_config()) != "blocky" and not any(i["status"] == "new" and i.get("platform") != "instagram" for i in read_json(IDEAS_FILE, [])):
                     log("No ideas left, so the research agent is finding new ones first.")
                     research.run()
                 video_maker.create(args.idea if n == 0 else None)
                 instagram.post_pending()  # new video goes straight to Instagram
+            instagram.make_extra()  # plus the daily Instagram-only Reel(s), if instagram.extra_videos is on
         elif args.cmd == "upload":
             if not auto_upload:
                 log(uploader.NOT_CONNECTED_MSG if load_config()["upload"].get("mode") == "auto" else uploader.MANUAL_MSG)
@@ -80,7 +97,7 @@ def main() -> int:
         elif args.cmd == "analyze":
             analyst.run()
         elif args.cmd == "auto":
-            if not any(i["status"] == "new" for i in read_json(IDEAS_FILE, [])):
+            if not any(i["status"] == "new" and i.get("platform") != "instagram" for i in read_json(IDEAS_FILE, [])):
                 research.run()
             meta = video_maker.create()
             if auto_upload:

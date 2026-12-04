@@ -10,7 +10,7 @@ def ready_videos() -> list[dict]:
     items = []
     for meta_file in QUEUE.glob("*/meta.json"):
         meta = read_json(meta_file, {})
-        if meta.get("status") == "ready":
+        if meta.get("status") == "ready" and meta.get("platform") != "instagram":  # Instagram-only videos skip YouTube
             items.append(meta)
     return sorted(items, key=lambda m: m["created_at"])
 

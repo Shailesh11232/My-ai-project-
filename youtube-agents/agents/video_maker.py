@@ -292,14 +292,14 @@ def pick_style(cfg: dict) -> str:
     return style
 
 
-def create(idea_id: str | None = None) -> dict:
-    cfg = load_config()
+def create(idea_id: str | None = None, cfg: dict | None = None) -> dict:
+    cfg = cfg or load_config()
     cfg["video"]["style"] = pick_style(cfg) if not idea_id else (cfg["video"].get("style") if cfg["video"].get("style") != "mix" else "motion")
     if cfg["video"]["style"] == "blocky":
         from . import blocky
         return blocky.create(cfg, post_notes)
     ideas = read_json(IDEAS_FILE, [])
-    pending = [i for i in ideas if i["status"] == "new"]
+    pending = [i for i in ideas if i["status"] == "new" and i.get("platform") != "instagram"]  # Instagram ideas are made by the Instagram agent
     idea = next((i for i in ideas if i["id"] == idea_id), None) if idea_id else (pending[0] if pending else None)
     if not idea:
         raise RuntimeError("No new ideas left. Run the research agent first: python run.py research")

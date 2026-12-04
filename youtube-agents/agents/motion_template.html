@@ -238,14 +238,14 @@ const BUILD = {
       <div class="row kw"><span style="color:var(--muted)">comment</span><span style="color:var(--accent);font-weight:800">${esc(kw)}</span>
         <div class="check" style="background:var(--accent)">↑</div></div>
       <div class="card dm" style="padding:24px;border-color:var(--accent);box-shadow:0 0 40px rgba(239,35,60,.25)">
-        <div style="color:var(--muted);font-size:22px;margin-bottom:10px">Link in description</div>
-        <div style="font-size:30px;font-weight:600">${esc(v.items[0] || 'More in the description 👇')}</div></div>
+        <div style="color:var(--muted);font-size:22px;margin-bottom:10px">${window.IG ? 'Save & share' : 'Link in description'}</div>
+        <div style="font-size:30px;font-weight:600">${esc(v.items[0] || (window.IG ? 'Save this Reel 🔖' : 'More in the description 👇'))}</div></div>
     </div>`;
     const pc = $('.pc'), fb = $('.fb'), kwr = $('.kw'), dm = $('.dm');
     return t => {
       slide(pc, p(t, 0));
       const followed = t > 0.9;
-      fb.textContent = followed ? 'Subscribed ✓' : 'Subscribe';
+      fb.textContent = window.IG ? (followed ? 'Following ✓' : 'Follow') : (followed ? 'Subscribed ✓' : 'Subscribe');
       fb.style.background = followed ? 'transparent' : 'var(--accent)';
       fb.style.border = `2px solid var(--accent)`;
       slide(kwr, p(t, 1.1)); slide(dm, p(t, 1.6));
@@ -264,6 +264,7 @@ const BUILD = {
 // ---------- main
 function init(data) {
   DATA = data;
+  window.IG = data.platform === 'instagram';
   if (data.landscape) { document.body.classList.add('landscape'); document.documentElement.classList.add('landscape'); }
   if (data.accent) document.documentElement.style.setProperty('--accent', data.accent);
   if (data.bg) {

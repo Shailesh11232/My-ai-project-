@@ -30,7 +30,7 @@ def sync_posted(cfg: dict) -> list[dict]:
     changed = False
     for meta_file in sorted(QUEUE.glob("*/meta.json")):
         meta = read_json(meta_file, {})
-        if meta.get("status") != "ready":
+        if meta.get("status") != "ready" or meta.get("platform") == "instagram":
             continue
         hit = next((f for f in feed if f["youtube_id"] not in known and similar_title(f["title"], meta["title"])), None)
         if not hit:

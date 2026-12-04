@@ -106,8 +106,8 @@ For every scene:
 
 Rules:
 - Scene 1 starts with the hook. The last scene is a call to action using profile_cta, with label = "{cfg['channel'].get('handle', '@channel')}".
-  This is YouTube: ask viewers to subscribe and comment (YouTube has no DMs, so never promise to DM anyone);
-  any link or guide goes "in the description" or "in the pinned comment".
+  {"This is Instagram: ask viewers to follow, save and share the Reel, and comment the keyword. Put any extra info 'in the caption'. Never mention subscribing or a description." if cfg.get("platform") == "instagram" else """This is YouTube: ask viewers to subscribe and comment (YouTube has no DMs, so never promise to DM anyone);
+  any link or guide goes "in the description" or "in the pinned comment"."""}
 - Give real, specific value. Only state facts you are confident are true.
 - Keep on-screen text short: chips 1-3 words, checklist items under 5 words.
 - title: under 70 characters, honest. description: 2-3 short paragraphs plus 3-5 hashtags{' incl. #shorts' if cfg['format'] == 'shorts' else ''}.
@@ -220,7 +220,7 @@ def render(cfg: dict, script: MotionScript, work: Path, out: Path, make_voice, d
         except Exception:
             pass  # no internet for the web font: falls back to a system font
         page.evaluate("document.fonts.ready.then(() => true)")
-        page.evaluate("d => init(d)", {"scenes": scenes, "accent": cfg["video"].get("accent", "#ef233c"), "bg": cfg["video"].get("background"), "landscape": w > h})
+        page.evaluate("d => init(d)", {"scenes": scenes, "accent": cfg["video"].get("accent", "#ef233c"), "bg": cfg["video"].get("background"), "landscape": w > h, "platform": cfg.get("platform", "youtube")})
         for f in range(frames):
             page.evaluate(f"renderAt({f / FPS:.4f})")
             ff.stdin.write(page.screenshot(type="jpeg", quality=90))

@@ -51,6 +51,16 @@ instagram:
   share_to_feed: true           # also show the Reel in your profile grid
   extra_hashtags: []            # e.g. ["#reelsindia"]; #shorts is swapped for #reels automatically
   api_version: v24.0
+  # Extra Reels made ONLY for Instagram (not YouTube), on whatever topics get the most views there.
+  # Every Monday the research agent checks Instagram trends plus how our Reels did, and adds ideas.
+  # Each day's "create" run then makes `per_day` Reels in the motion style and posts them.
+  extra_videos:
+    enabled: true
+    per_day: 1                  # each one adds about 5 minutes of GitHub Actions time
+    seconds: 35                 # Reel length
+    ideas_per_run: 10
+    account: "thevideovaultai"
+    brand: "TheVideoVault: magical stories and mind-blowing facts in Hindi"
 
 research:
   keywords:                     # what people search for in your niche (max 5 are used)
