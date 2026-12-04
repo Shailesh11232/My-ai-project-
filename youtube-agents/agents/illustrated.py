@@ -179,7 +179,7 @@ def _cloudflare_image(cfg: dict, prompt: str, refs: list[bytes], out: Path, seed
         raise RuntimeError("not set up (secrets CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN)")
     model = _settings(cfg)["cloudflare_model"]
     r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}",
-                      headers={"Authorization": f"Bearer {tok}"}, json={"prompt": prompt[:2000], "steps": 6, "seed": seed},
+                      headers={"Authorization": f"Bearer {tok}"}, json={"prompt": prompt[:2000], "steps": 4},
                       timeout=120)
     data = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
     img = (data.get("result") or {}).get("image")
