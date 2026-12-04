@@ -91,7 +91,9 @@ def channel_brief(cfg: dict) -> str:
         f"Tone: {ch['tone']}\n"
         f"Language: {ch['language']}\n"
         f"Format: {length}\n"
-        + ("Faceless channel: fast motion-graphics explainers (animated UI cards, bold captions) with an AI voice."
+        + ("Faceless channel: 3D blocky toy-style animated stories told by an AI narrator, with word-by-word captions."
+           if cfg["video"].get("style") == "blocky"
+           else "Faceless channel: fast motion-graphics explainers (animated UI cards, bold captions) with an AI voice."
            if cfg["video"].get("style") == "motion"
            else "Faceless channel: narration by an AI voice over stock footage with on-screen text.")
         + ("\nMADE FOR KIDS: write for children aged 6-12. Simple words, short sentences, fun and exciting, "

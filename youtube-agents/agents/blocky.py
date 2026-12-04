@@ -58,6 +58,26 @@ class BlockyStory(BaseModel):
     lines: list[StoryLine]
 
 
+KIDS_BRIEF = """Write ONE original short animated story for kids (a YouTube Short, 40-60 seconds), told by a narrator.
+Style of our best videos: "In this town..." magic-rule stories (e.g. "In this town, every broken promise turns you gray")
+and heart-touching school/family stories (e.g. the slowest kid who stops to help the fallen champion).
+Hook in the first line (a surprising rule, a mystery or strong emotion), a problem, a twist, a warm ending with a
+small moral, never preachy. Kid-safe, kind, nothing scary or violent, no brands or real game characters."""
+
+STORY_TIME_BRIEF = """Write ONE original "story time" Short (40-60 seconds) told by a narrator, for EVERYONE: teens, adults,
+parents and kids watching together. Animated with blocky 3D toy characters, but the story must hook grown-ups too.
+Pick the type that fits best (vary it, don't repeat the last one):
+- "In this town..." magic rule with a clever adult twist (e.g. "In this town, every lie you tell shows on your forehead")
+- karma / instant-justice story (the rude rich man, the honest poor kid, the twist at the end)
+- emotional family story (a parent's sacrifice, a grandparent's secret, a sibling's promise) that makes people tear up
+- funny everyday-life story Indians relate to (relatives, school exams, neighbours, shaadi, cricket, office)
+- mystery with a twist ending people want to rewatch or comment about
+Hook in the FIRST line (a shocking rule, a question or a strong emotion), build tension, a twist, then a payoff with a
+life lesson that adults feel too, never preachy. End on a line that makes people comment or share.
+Clean and family-friendly: no gore, no romance beyond family love, no politics or religion, no real people or brands,
+no real game characters or game names."""
+
+
 CHARACTERS = """Characters (blocky 3D toy people, use only these ids):
 - kid: boy, blue shirt (the usual hero)      - leo: boy with a cap, orange shirt
 - mom: woman, purple shirt, long hair        - grandpa: grey hair, brown shirt
@@ -108,13 +128,11 @@ def write_story(cfg: dict) -> str:
     best = "\n".join(f"- {v['title']} ({v['views']} views)" for v in sorted(own, key=lambda v: -v["views"])[:10]) or "none yet"
     example = "\n".join(f'  {{ shot: "{m.group(1)}", text: "{m.group(2)}" }}'
                         for m in re.finditer(r'shot: "(\w+)",\s*text: "([^"]+)"', (STORIES / "kachhua_race.mjs").read_text(encoding="utf-8")))
+    for_all = cfg.get("story_audience") == "all"
+    brief = STORY_TIME_BRIEF if for_all else KIDS_BRIEF
     prompt = f"""{channel_brief(cfg)}
 
-Write ONE original short animated story for kids (a YouTube Short, 40-60 seconds), told by a narrator.
-Style of our best videos: "In this town..." magic-rule stories (e.g. "In this town, every broken promise turns you gray")
-and heart-touching school/family stories (e.g. the slowest kid who stops to help the fallen champion).
-Hook in the first line (a surprising rule, a mystery or strong emotion), a problem, a twist, a warm ending with a
-small moral, never preachy. Kid-safe, kind, nothing scary or violent, no brands or real game characters.
+{brief}
 
 Our channel's videos and views (learn what works):
 {best}
@@ -130,7 +148,7 @@ Do NOT repeat these stories:
 {MOVES}
 
 Rules for the lines:
-- 9-13 lines. Each line is one narrator sentence or two, max 16 words, simple words kids understand.
+- 9-13 lines. Each line is one narrator sentence or two, max 16 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
 - Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
 - title: a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱"). No hashtags; the keyword is added automatically.
@@ -219,7 +237,8 @@ def next_handmade() -> str | None:
 
 def create(cfg: dict, post_notes) -> dict:
     """Make one blocky story video and put it in the queue (like video_maker.create)."""
-    name = next_handmade()
+    for_all = cfg.get("story_audience") == "all"
+    name = None if for_all else next_handmade()  # hand-made stories are kids' stories
     if name:
         log(f"Using hand-made story '{name}' from handmade_queue.txt")
     else:
@@ -242,7 +261,11 @@ def create(cfg: dict, post_notes) -> dict:
             "description": meta_in.get("description", ""), "tags": tags,
             "duration_seconds": round(dur, 1), "has_thumbnail": False, "style": "blocky", "story": name,
             "made_by": meta_in.get("made_by", "hand-made")}
-    meta = seo.polish(meta, cfg)
+    if for_all:  # story time for everyone: general audience, its own search keywords
+        meta.update(audience="general", made_for_kids=False, category="story time", style="story")
+        meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **cfg.get("story_time", {}).get("seo", {})}})
+    else:
+        meta = seo.polish(meta, cfg)
     write_json(folder / "meta.json", meta)
     notes = folder / "post.md"
     notes.write_text(post_notes(cfg, meta), encoding="utf-8")

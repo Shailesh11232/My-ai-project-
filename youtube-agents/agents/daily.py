@@ -1,6 +1,7 @@
 """Daily posting: makes one video for a time slot and posts it to YouTube and Instagram.
 
 config/channel.yaml -> daily.slots lists the style of each daily slot, e.g. [motion, blocky, motion]:
+  story  = Hindi 3D blocky "story time" for EVERYONE (twists, karma, family, funny life), general audience
   blocky = Hindi 3D kids' story ("In this town..."), made for kids
   motion = trending-topic video from the daily trend research (facts, money, motivation...), for a general audience
 """
@@ -26,11 +27,27 @@ def _trend_idea(cfg: dict) -> dict:
     return max(todo, key=lambda i: (i.get("score", 0), i.get("created_at", "")))
 
 
+def story_config(cfg: dict) -> dict:
+    """Blocky 3D "story time" for everyone (not only kids)."""
+    import copy
+    c = copy.deepcopy(cfg)
+    st = cfg.get("story_time") or {}
+    c["story_audience"] = "all"
+    c["video"]["style"] = "blocky"
+    c["upload"]["made_for_kids"] = False
+    c["channel"].update(niche=st.get("niche", "Hindi 3D animated story time for the whole family: twists, karma, emotions, funny life"),
+                        audience=st.get("audience", "everyone in India: teens, adults, parents and kids"),
+                        tone=st.get("tone", "gripping storyteller: suspense, emotion and a twist, warm and clean"))
+    return c
+
+
 def make(style: str) -> dict:
     cfg = load_config()
     if style == "blocky":
         c = {**cfg, "video": {**cfg["video"], "style": "blocky"}}
         meta = video_maker.create(None, cfg=c)
+    elif style == "story":
+        meta = video_maker.create(None, cfg=story_config(cfg))
     elif style == "motion":
         idea = _trend_idea(cfg)
         log(f"Making trend video: [{idea.get('category')}] {idea['title']}")
@@ -51,7 +68,7 @@ def make(style: str) -> dict:
                     ig_hashtags=idea.get("hashtags", []))
         write_json(QUEUE / meta["id"] / "meta.json", meta)
     else:
-        raise RuntimeError(f"Unknown daily style '{style}'. Use blocky or motion.")
+        raise RuntimeError(f"Unknown daily style '{style}'. Use story, blocky or motion.")
     return meta
 
 
