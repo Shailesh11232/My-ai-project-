@@ -62,17 +62,19 @@ instagram:
     account: "thevideovaultai"
     brand: "TheVideoVault: magical stories and mind-blowing facts in Hindi"
 
-# 3 videos a day, each posted to YouTube AND Instagram (times are in .github/workflows/youtube-agents.yml).
+# 5 videos a day, each posted to YouTube AND Instagram (cron-job.org starts them; GitHub's timer is the backup).
 #   illustrated = AI-drawn picture story for EVERYONE: emotional life lessons; the art style changes every video
 #   story  = Hindi 3D blocky "story time" for EVERYONE: twists, karma, family, funny life (not "made for kids")
 #   motion = trending-topic video from today's research (facts, money, motivation...), general audience
 #   blocky = Hindi 3D kids-only story, made for kids
 daily:
-  slots: [story, motion, illustrated]   # 10:11 AM, 2:41 PM and 7:11 PM India time
+  # 5 videos a day (YouTube's free upload quota allows about 6 a day, so 5 is the safe maximum).
+  # In time order: 10:11 story, 12:41 illustrated, 14:41 trend, 19:11 illustrated, 21:41 story.
+  slots: [story, motion, illustrated, illustrated, story]
   # Times (India) of the research and the 3 slots, as set in cron-job.org. They're used to skip GitHub's backup
   # timer when it starts a job more than max_late_hours late. Each job only ever runs once a day.
   research_time: "08:47"
-  times: ["10:11", "14:41", "19:11"]
+  times: ["10:11", "14:41", "19:11", "12:41", "21:41"]   # slot 0, 1, 2, 3, 4 (India time)
   max_late_hours: 6
 
 # Illustrated stories: an AI draws every scene. Image services are tried in order:

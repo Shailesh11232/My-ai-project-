@@ -14,14 +14,18 @@ The agents learn from each other: the analyst's lessons go into `data/insights.m
 
 ---
 
-## Daily schedule (3 videos a day on YouTube + Instagram)
+## Daily schedule (5 videos a day on YouTube + Instagram)
 
 | India time | What happens |
 |---|---|
-| 8:47 AM | **Trend research**: what's viral on YouTube Shorts and Instagram Reels today, across all topics, plus how our own videos did. Adds ideas and writes `data/reports/trends-<date>.md` |
-| 10:11 AM | Slot 0: a **story time** video: a 3D blocky story for everyone (twists, karma, family, funny life), posted to YouTube and Instagram |
-| 2:41 PM | Slot 1: a **trend video** (motion style) made from today's best idea, posted to YouTube and Instagram |
-| 7:11 PM | Slot 2: an **illustrated story** (AI-drawn pictures, a new art style each day), posted to YouTube and Instagram |
+| 8:47 AM | **Trend research**: what's viral on YouTube Shorts and Instagram Reels today, plus how our own videos did. Writes `data/reports/trends-<date>.md` |
+| 10:11 AM | Slot 0: **story time** (3D blocky story for everyone) |
+| 12:41 PM | Slot 3: **illustrated story** (AI-drawn pictures, new art style each time) |
+| 2:41 PM | Slot 1: **trend video** (motion style, from today's best idea) |
+| 7:11 PM | Slot 2: **illustrated story** |
+| 9:41 PM | Slot 4: **story time** (3D) |
+
+Every video goes to YouTube and Instagram. YouTube's free upload quota (10,000 units a day; one upload costs 1,600) allows about 6 uploads a day, so 5 is the safe maximum.
 
 Styles for `daily.slots` in `config/channel.yaml`:
 - `illustrated`: an AI-drawn picture story for all ages, with emotional life lessons. The art style changes every video (2D cartoon, 3D film, anime, watercolour, paper cut-out, clay). It has slow camera moves, snow, rain or fireflies, and Hindi captions with highlighted words. Pictures come from the first image service that works:
@@ -170,6 +174,8 @@ GitHub's own timer often starts jobs hours late, or skips them. A free cron-job.
 | Slot 0 | 10:11 daily | `{"ref":"main","inputs":{"task":"daily","slot":"0","scheduled":"yes"}}` |
 | Slot 1 | 14:41 daily | `{"ref":"main","inputs":{"task":"daily","slot":"1","scheduled":"yes"}}` |
 | Slot 2 | 19:11 daily | `{"ref":"main","inputs":{"task":"daily","slot":"2","scheduled":"yes"}}` |
+| Slot 3 | 12:41 daily | `{"ref":"main","inputs":{"task":"daily","slot":"3","scheduled":"yes"}}` |
+| Slot 4 | 21:41 daily | `{"ref":"main","inputs":{"task":"daily","slot":"4","scheduled":"yes"}}` |
 
 Every job uses the same settings:
 - URL: `https://api.github.com/repos/Shailesh11232/My-ai-project-/actions/workflows/youtube-agents.yml/dispatches`

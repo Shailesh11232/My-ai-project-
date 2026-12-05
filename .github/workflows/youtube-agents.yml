@@ -6,6 +6,8 @@ on:
     - cron: "41 4 * * *"    # Daily slot 0: 10:11 India time (style from daily.slots in channel.yaml)
     - cron: "11 9 * * *"    # Daily slot 1: 14:41 India time
     - cron: "41 13 * * *"   # Daily slot 2: 19:11 India time
+    - cron: "11 7 * * *"    # Daily slot 3: 12:41 India time
+    - cron: "11 16 * * *"   # Daily slot 4: 21:41 India time
     - cron: "23 7 * * 0"    # Analyst agent: Sundays 07:23 UTC
   push:   # run requests: change youtube-agents/run-request.txt on main to start the tasks listed in it
     branches: [main]
@@ -34,7 +36,7 @@ on:
         required: false
         default: "1"
       slot:
-        description: "Daily slot for the daily task (0, 1 or 2; see daily.slots)"
+        description: "Daily slot for the daily task (0-4; see daily.slots)"
         required: false
         default: "0"
       scheduled:
@@ -92,6 +94,8 @@ jobs:
             "41 4 * * *") TASK=daily; SLOT=0; FLAGS="--once --backup" ;;
             "11 9 * * *") TASK=daily; SLOT=1; FLAGS="--once --backup" ;;
             "41 13 * * *") TASK=daily; SLOT=2; FLAGS="--once --backup" ;;
+            "11 7 * * *") TASK=daily; SLOT=3; FLAGS="--once --backup" ;;
+            "11 16 * * *") TASK=daily; SLOT=4; FLAGS="--once --backup" ;;
             "23 7 * * 0") TASK=analyze;  COUNT="" ;;
             *)            TASK="${{ inputs.task }}"; COUNT="${{ inputs.count }}"
                           if [ "${{ inputs.scheduled }}" = "yes" ]; then FLAGS="--once"; fi ;;
