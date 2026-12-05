@@ -135,7 +135,8 @@ jobs:
             if [ -n "$COUNT" ] && [ "$COUNT" != "1" ]; then python run.py research --count "$COUNT" $FLAGS; else python run.py research $FLAGS; fi
           elif [ "$TASK" = "batch" ]; then   # one task per line, e.g. "upload", "daily 2", "instagram-check"
             FAILED=0
-            while read -r T ARG; do
+            # the list is read on file descriptor 3, so tools that read standard input (ffmpeg) can't eat the next lines
+            while read -r T ARG <&3; do
               case "$T" in ""|\#*) continue ;; esac
               echo "::group::Task: $T $ARG"
               case "$T" in
@@ -145,7 +146,7 @@ jobs:
                 *) python run.py "$T" || FAILED=1 ;;
               esac
               echo "::endgroup::"
-            done < run-request.txt
+            done 3< run-request.txt
             exit $FAILED
           elif [ "$TASK" = "daily" ]; then
             python run.py daily --slot "${{ steps.task.outputs.slot }}" $FLAGS

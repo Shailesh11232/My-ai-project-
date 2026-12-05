@@ -41,7 +41,8 @@ def _top_videos(cfg: dict) -> list[dict]:
     yt = youtube()
     since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
     results = []
-    for kw in cfg["research"]["keywords"][:5]:  # each search costs 100 quota units
+    n = int(cfg["research"].get("youtube_searches", 3))
+    for kw in cfg["research"]["keywords"][:n]:  # each search costs 100 of YouTube's 10,000 daily quota units
         params = dict(q=kw, part="id", type="video", order="viewCount", publishedAfter=since,
                       maxResults=10, relevanceLanguage=lang_code(cfg))
         if cfg["format"] == "shorts":

@@ -88,8 +88,18 @@ def run(slot: int | None = None, style: str | None = None) -> dict:
     style = style or slot_style(cfg, slot or 0)
     log(f"Daily slot {slot if slot is not None else '-'}: making a {style} video")
     meta = make(style)
-    if cfg["upload"].get("mode", "manual") == "auto" and youtube_ready():
-        uploader.upload(meta["id"])  # also posts it to Instagram
+    ig_only = slot is not None and slot in ((cfg.get("daily") or {}).get("instagram_only_slots") or [])
+    if ig_only:  # keeps YouTube under its daily upload quota (see daily.instagram_only_slots)
+        log("This slot posts to Instagram only (YouTube's daily upload quota is kept for the other slots).")
+        meta["platform"] = "instagram"
+        write_json(QUEUE / meta["id"] / "meta.json", meta)
+        instagram.post_pending(meta["id"])
+    elif cfg["upload"].get("mode", "manual") == "auto" and youtube_ready():
+        try:
+            uploader.upload(meta["id"])  # also posts it to Instagram
+        except uploader.YouTubeQuotaError as e:
+            log(f"{e} Posting to Instagram now; run the `upload` task after 1:30 PM to put it on YouTube too.")
+            instagram.post_pending(meta["id"])
     else:
         log(uploader.MANUAL_MSG if cfg["upload"].get("mode") != "auto" else uploader.NOT_CONNECTED_MSG)
         instagram.post_pending(meta["id"])

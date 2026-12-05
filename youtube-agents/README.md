@@ -20,12 +20,12 @@ The agents learn from each other: the analyst's lessons go into `data/insights.m
 |---|---|
 | 8:47 AM | **Trend research**: what's viral on YouTube Shorts and Instagram Reels today, plus how our own videos did. Writes `data/reports/trends-<date>.md` |
 | 10:11 AM | Slot 0: **story time** (3D blocky story for everyone) |
-| 12:41 PM | Slot 3: **illustrated story** (AI-drawn pictures, new art style each time) |
+| 12:41 PM | Slot 3: **illustrated story** (AI-drawn pictures, new art style each time), **Instagram only** |
 | 2:41 PM | Slot 1: **trend video** (motion style, from today's best idea) |
 | 7:11 PM | Slot 2: **illustrated story** |
 | 9:41 PM | Slot 4: **story time** (3D) |
 
-Every video goes to YouTube and Instagram. YouTube's free upload quota (10,000 units a day; one upload costs 1,600) allows about 6 uploads a day, so 5 is the safe maximum.
+Instagram gets all 5 videos and YouTube gets 4. YouTube's free API quota is 10,000 units a day, and one upload costs 1,600. It resets at 1:30 PM India time, so slot 3 (`daily.instagram_only_slots`) posts to Instagram only. If YouTube ever refuses an upload because the quota is used up, the video still goes to Instagram. Run the `upload` task after 1:30 PM to add it to YouTube too.
 
 Styles for `daily.slots` in `config/channel.yaml`:
 - `illustrated`: an AI-drawn picture story for all ages, with emotional life lessons. The art style changes every video (2D cartoon, 3D film, anime, watercolour, paper cut-out, clay). It has slow camera moves, snow, rain or fireflies, and Hindi captions with highlighted words. Pictures come from the first image service that works:

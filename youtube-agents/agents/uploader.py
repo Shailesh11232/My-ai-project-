@@ -6,6 +6,10 @@ from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, 
                      write_json, youtube)
 
 
+class YouTubeQuotaError(RuntimeError):
+    """YouTube refused the upload because today's API quota (10,000 units, ~6 uploads) is used up."""
+
+
 def ready_videos() -> list[dict]:
     items = []
     for meta_file in QUEUE.glob("*/meta.json"):
@@ -79,10 +83,15 @@ def upload(video_id: str | None = None) -> dict:
     request = yt.videos().insert(part="snippet,status", body=body,
                                  media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True))
     response = None
-    while response is None:
-        status, response = request.next_chunk()
-        if status:
-            log(f"  {int(status.progress() * 100)}%")
+    try:
+        while response is None:
+            status, response = request.next_chunk()
+            if status:
+                log(f"  {int(status.progress() * 100)}%")
+    except HttpError as e:
+        if "quotaExceeded" in str(e) or "uploadLimitExceeded" in str(e) or "rateLimitExceeded" in str(e):
+            raise YouTubeQuotaError("YouTube's daily upload quota is used up (it resets at 1:30 PM India time).") from e
+        raise
     yt_id = response["id"]
     url = f"https://youtu.be/{yt_id}"
     log(f"Uploaded: {url}")
