@@ -1,0 +1,134 @@
+{
+  "style": "3D animated family film still, soft global illumination, expressive characters, warm colours, shallow depth of field",
+  "slug": "dadi-glowing-bangle-story",
+  "title": "दादी के कंगन का सच 🥺",
+  "description": "एक पोते को अपनी दादी के चमकते कंगन का ऐसा सच पता चला कि उसकी आँखों में आँसू आ गए। देखिए दादी के निस्वार्थ प्यार की यह भावुक कहानी।",
+  "tags": [
+    "HindiStories",
+    "EmotionalStory",
+    "3DAnimation",
+    "FamilyStory",
+    "MoralStories"
+  ],
+  "hook_text": "दादी का *अजीब* कंगन 🥺",
+  "characters": [
+    {
+      "name": "Rohan",
+      "look": "10-year-old Indian boy, messy short black hair, expressive big brown eyes, wearing a faded blue cotton kurta."
+    },
+    {
+      "name": "Dadi",
+      "look": "68-year-old Indian grandmother, silver hair neatly tied in a bun, warm wrinkled face, kind brown eyes, wearing a simple yellow cotton saree and a thick old brass bangle on her right wrist."
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "रोहन की दादी जब भी झूठ बोलतीं, उनका पुराना कंगन तेज़ी से चमकने लगता।",
+      "highlight_words": [
+        "झूठ बोलतीं",
+        "कंगन तेज़ी से"
+      ],
+      "image_prompt": "Extreme close-up of 68-year-old Dadi smiling softly, her right wrist featuring a thick vintage brass bangle that radiates a surreal golden light. In the background, 10-year-old Rohan looks astonished with wide open eyes inside a cozy Indian living room.",
+      "characters": [
+        "Rohan",
+        "Dadi"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "स्कूल से लौटकर रोहन ने पूछा, 'दादी, क्या आपने आज खाना खाया?'",
+      "highlight_words": [
+        "स्कूल से लौटकर",
+        "खाना खाया"
+      ],
+      "image_prompt": "Medium shot of 10-year-old Rohan wearing his blue kurta, backpack over one shoulder, standing in a sunny rustic courtyard and asking a question to Dadi who is sitting on a woven wooden charpoy.",
+      "characters": [
+        "Rohan",
+        "Dadi"
+      ],
+      "camera": "pan_left",
+      "particles": "dust"
+    },
+    {
+      "spoken": "दादी प्यार से सिर सहलाकर बोलीं, 'हाँ बेटा, मेरा पेट एकदम भरा है!'",
+      "highlight_words": [
+        "प्यार से सिर",
+        "पेट एकदम भरा"
+      ],
+      "image_prompt": "Close-up shot of Dadi gently stroking 10-year-old Rohan's hair with a motherly smile, sunlight warming her silver hair bun and serene expression.",
+      "characters": [
+        "Rohan",
+        "Dadi"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "लेकिन तभी उनका पुराना पीतल का कंगन फिर से ज़ोरदार तेज़ी से चमका!",
+      "highlight_words": [
+        "पीतल का कंगन",
+        "तेज़ी से चमका"
+      ],
+      "image_prompt": "Close-up focus on Dadi's wrist as the heavy brass bangle illuminates brightly with a magical golden aura, illuminating her hands and casting warm highlights on Rohan's stunned face.",
+      "characters": [
+        "Rohan",
+        "Dadi"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "रोहन ने चुपके से रसोई में जाकर देखा, रोटी का डिब्बा बिल्कुल खाली था।",
+      "highlight_words": [
+        "रसोई में जाकर",
+        "बिल्कुल खाली"
+      ],
+      "image_prompt": "Medium shot of 10-year-old Rohan inside a modest Indian kitchen, opening a round stainless steel roti container to reveal it completely empty, a look of sudden deep sadness on his face.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "पर उसे नहीं पता था, दादी ने अपनी आखिरी रोटी उसके लिए बचा रखी थी।",
+      "highlight_words": [
+        "आखिरी रोटी",
+        "बचा रखी"
+      ],
+      "image_prompt": "Close-up shot of a small covered plate sitting quietly on a wooden kitchen shelf, slightly uncovered to reveal one warm fresh roti kept aside lovingly.",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "रोहन ने रोते हुए अपनी रोटी के दो टुकड़े किए और दादी की तरफ बढ़ाए।",
+      "highlight_words": [
+        "दो टुकड़े किए",
+        "दादी की तरफ"
+      ],
+      "image_prompt": "Emotional close-up of 10-year-old Rohan with tears glistening on his cheeks, holding out half of a flatbread towards Dadi with a tender tearful smile.",
+      "characters": [
+        "Rohan",
+        "Dadi"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "उस दिन रोहन समझा, दादी का कंगन झूठ पर नहीं, बेइंतहा प्यार पर चमकता था।",
+      "highlight_words": [
+        "बेइंतहा प्यार",
+        "चमकता था"
+      ],
+      "image_prompt": "Wide atmospheric shot in a golden twilight courtyard, Dadi tightly hugging Rohan with emotional joy while her brass bangle glows softly with a warm, beautiful golden light enveloping them both.",
+      "characters": [
+        "Rohan",
+        "Dadi"
+      ],
+      "camera": "zoom_out",
+      "particles": "sparkle"
+    }
+  ]
+}
