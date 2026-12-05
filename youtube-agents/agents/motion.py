@@ -117,13 +117,13 @@ Rules:
 
 # ---------------------------------------------------------------- voice with word timings
 
-def tts_words(text: str, voice: str, out: Path) -> list[tuple[float, float]]:
+def tts_words(text: str, voice: str, out: Path, rate: str = "+0%") -> list[tuple[float, float]]:
     """Speak `text` into `out` (mp3). Returns (start, end) seconds for each spoken word."""
     import edge_tts
 
     async def go():
         bounds = []
-        comm = edge_tts.Communicate(text, voice, boundary="WordBoundary", **tts_network_options())
+        comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary", **tts_network_options())
         with open(out, "wb") as f:
             async for chunk in comm.stream():
                 if chunk["type"] == "audio":

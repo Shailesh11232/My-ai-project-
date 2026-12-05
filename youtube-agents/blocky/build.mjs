@@ -16,7 +16,10 @@ const work = join(here, "work", STORY.name);
 mkdirSync(work, { recursive: true });
 // shots.js + cues.js live in work/<name>/ so builds of different stories can run at the same time
 writeFileSync(join(work, "shots.js"), readFileSync(join(here, "stories", storyName + ".shots.js"), "utf8"));
-const FPS = 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = 0.5, GAP = 0.45, TAIL = 3.2;
+// Timing: the voice starts almost at once, short pauses between lines and a short end card keep viewers watching
+// (analytics: people swipe away in the first seconds). A story can override with STORY.timing = { lead, gap, tail }.
+const TIMING = { lead: 0.15, gap: 0.28, tail: 1.8, ...(STORY.timing || {}) };
+const FPS = 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = TIMING.lead, GAP = TIMING.gap, TAIL = TIMING.tail;
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString();
 const dur = (f) => Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]));
 

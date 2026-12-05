@@ -199,6 +199,11 @@ def youtube_trending(cfg: dict) -> list[dict]:
     return top_videos(c)
 
 
+def retention_lessons() -> str:
+    from .retention import lessons
+    return lessons() or "No data yet."
+
+
 def run_trends(count: int | None = None) -> list[dict]:
     """Daily research: what's viral on YouTube and Instagram, how our own videos did, and new video ideas
     (posted to both platforms). Writes data/reports/trends-<date>.md."""
@@ -254,6 +259,9 @@ Our Instagram Reels by category (average views):
 
 Best Reels so far:
 {reels_txt}
+
+What keeps viewers watching (our own analytics):
+{retention_lessons()}
 
 Today's web research on what's viral:
 {notes or 'Not available.'}

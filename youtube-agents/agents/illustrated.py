@@ -23,13 +23,13 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from . import seo
+from . import retention, seo
 from .common import QUEUE, ask_structured, channel_brief, log, now_iso, read_json, store_video, write_json
 from .motion import FPS, time_words, tts_words
 
 TEMPLATE = Path(__file__).with_name("illustrated_template.html")
 DONE_FILE = Path(__file__).resolve().parent.parent / "data" / "illustrated_done.json"
-GAP = 0.25
+GAP = 0.12   # short pause between scenes (the picture crossfade covers it)
 
 DEFAULT_STYLES = [
     "2D flat vector cartoon illustration, simple rounded characters, soft gradients, cinematic warm lamp light at "
@@ -64,6 +64,7 @@ class IllustratedStory(BaseModel):
     title: str             # Hindi hook under 55 characters with 1 emoji, no hashtags
     description: str       # 2-3 short lines + a question for viewers, no hashtags
     tags: list[str]
+    hook_text: str = ""    # 3-6 words shown big on screen in the first 2.5 s (see watch-time rules)
     characters: list[Character]
     scenes: list[IllustratedScene]
 
@@ -72,7 +73,7 @@ def _settings(cfg: dict) -> dict:
     return {"image_model": "gemini-2.5-flash-image", "image_fallback_models": ["gemini-3-pro-image-preview"],
             "image_providers": ["gemini", "cloudflare", "pollinations"],
             "cloudflare_model": "@cf/black-forest-labs/flux-1-schnell", "pollinations_model": "flux",
-            "styles": DEFAULT_STYLES, "scenes": "10-14", "brand": "TheVideoVault",
+            "styles": DEFAULT_STYLES, "scenes": "7-9", "voice_rate": "+8%", "brand": "TheVideoVault",
             **(cfg.get("illustrated") or {})}
 
 
@@ -85,13 +86,14 @@ def pick_style(cfg: dict) -> str:
     return styles[len(_done()) % len(styles)]  # rotate so every day looks different
 
 
-BRIEF = """Write ONE original emotional "story time" Short (60-80 seconds) told by a narrator, for EVERYONE: adults,
-parents, teens and kids. It is shown as a sequence of illustrated pictures with slow camera moves.
+BRIEF = """Write ONE original emotional "story time" Short (30-45 seconds) told by a narrator, for EVERYONE: adults,
+parents, teens and kids. It is shown as a fast sequence of illustrated pictures with camera moves.
 Pick a story type (vary it): a forgotten promise and its lesson, a parent's or grandparent's silent sacrifice,
 kindness to a stranger that comes back, karma with a twist, a poor child's honesty, a lesson about time, money,
 greed or ego, friendship tested. Indian everyday settings (gali, chai stall, village, railway station, school, home).
-Structure: a hook in the first line that creates emotion or curiosity, a clear problem, rising tension, a twist or
-painful realisation, and a final line with a life lesson people want to share or comment on. Never preachy.
+Structure: open on the most dramatic or emotional moment (in the middle of the action), then quickly the problem,
+a turn in the middle, a twist or painful realisation, and a final line with a life lesson that ties back to the
+opening, so people want to rewatch, share or comment. Never preachy.
 Clean and family-friendly: no gore, no romance beyond family love, no politics or religion, no real people or brands.
 Completely original: do not retell famous viral stories or other creators' videos."""
 
@@ -108,17 +110,20 @@ Art style of every picture (do not mention it in the narration): {style}
 Do NOT repeat these stories:
 {past}
 
+{retention.rules()}
+
 Rules:
-- {s['scenes']} scenes. Each scene = one picture + 1-2 narrator sentences (max 22 words) in simple spoken Hindi,
-  Devanagari script. Dialogue goes in quotes inside the narration.
+- {s['scenes']} scenes. Each scene = one picture + ONE narrator sentence (max 14 words) in simple spoken Hindi,
+  Devanagari script. Dialogue goes in quotes inside the narration. Title in Hindi (Devanagari) only, with 1 emoji.
 - characters: 1-4 named characters. `look` is a fixed, very specific description (age, build, face, hair, exact
   clothes and colours) so every picture draws them the same way.
 - image_prompt: describe ONE moment clearly: who (by name), pose and expression, place, time of day, lighting,
   framing (wide / medium / close-up). Vertical 9:16 composition with the main subject in the middle, empty space at
   the bottom third for captions. Never ask for text, letters or logos in the picture.
-- Vary framing: start wide to set the place, use close-ups for emotion, at least 3 different locations if the story
-  allows. Use night, rain or snow when it adds emotion.
-- camera: zoom_in for tension or emotion, zoom_out to reveal, pan_left / pan_right for walking or wide places.
+- Scene 1 is the hook picture: a close-up of the hero's face at the most dramatic or emotional instant. Never
+  start with an empty place or a calm wide shot. Then vary framing (close-ups for emotion, wide only to reveal), at
+  least 3 different locations if the story allows. Use night, rain or snow when it adds emotion.
+- camera: mostly zoom_in (tension, emotion); zoom_out only to reveal; pan_left / pan_right for walking or wide places.
 - particles: snow / rain for cold or sadness, dust for daytime streets, fireflies for night magic, sparkle for joy,
   leaves for autumn or time passing, none otherwise.
 - highlight_words: 1-3 key words copied exactly from that scene's narration.
@@ -286,12 +291,73 @@ def _data_uri(p: Path) -> str:
     return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
 
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
+def _whoosh(path: Path) -> None:
+    """A short airy whoosh for scene cuts (filtered noise swell), generated so there's no copyright."""
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
+                    "anoisesrc=d=0.5:c=pink:a=0.6:r=48000", "-af",
+                    "highpass=f=350,lowpass=f=5000,afade=t=in:d=0.22:curve=exp,afade=t=out:st=0.22:d=0.28,volume=0.9",
+                    "-ac", "2", str(path)], check=False)
+
+
+def _music(total: float, work: Path) -> Path | None:
+    """assets/story_music.mp3 (or music.mp3) if you add one, else the engine's composed piano score
+    (sad, then hopeful for the ending; copyright-free, the same one the 3D stories use)."""
+    for name in ("story_music.mp3", "music.mp3"):
+        f = ROOT_DIR / "assets" / name
+        if f.exists():
+            return f
+    out = work / "score.wav"
+    engine = (ROOT_DIR / "blocky" / "audio.mjs").as_uri()
+    code = (f"import {{ makeSoundtrack }} from '{engine}';"
+            f"makeSoundtrack({str(out)!r}, {total:.2f}, {{ hopefulAt: {total * 0.68:.2f}, poofs: [], sparkles: [] }});")
+    r = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True)
+    if r.returncode != 0 or not out.exists():
+        log(f"  (no background music: {r.stderr.strip()[-160:]})")
+        return None
+    return out
+
+
+def mix_audio(parts: list[Path], cuts: list[float], total: float, work: Path) -> Path:
+    """One audio track: the voice lines with short pauses, quiet music under them, a whoosh on every cut."""
+    n = len(parts)
+    filt = "".join(f"[{i}:a]aresample=48000,apad=pad_dur={GAP}[a{i}];" for i in range(n))
+    filt += "".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1,aformat=channel_layouts=stereo[vo]"
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for a in parts:
+        cmd += ["-i", str(a)]
+    mixes, idx = ["[vo]"], n
+    music = _music(total, work)
+    if music:
+        loop = ["-stream_loop", "-1"] if music.suffix == ".mp3" else []
+        cmd += [*loop, "-i", str(music)]
+        filt += f";[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={0.13 if loop else 0.24}[mu]"
+        mixes.append("[mu]")
+        idx += 1
+    whoosh = work / "whoosh.wav"
+    _whoosh(whoosh)
+    if whoosh.exists() and cuts:
+        for k, c in enumerate(cuts):
+            cmd += ["-i", str(whoosh)]
+            ms = max(0, int((c - 0.2) * 1000))
+            filt += f";[{idx}:a]adelay={ms}|{ms},volume=0.35[w{k}]"
+            mixes.append(f"[w{k}]")
+            idx += 1
+    filt += f";{''.join(mixes)}amix=inputs={len(mixes)}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]"
+    audio = work / "voice_all.m4a"
+    cmd += ["-filter_complex", filt, "-map", "[out]", "-t", f"{total:.2f}", "-c:a", "aac", "-b:a", "160k", str(audio)]
+    subprocess.run(cmd, check=True)
+    return audio
+
+
 def render(cfg: dict, story: IllustratedStory, images: list[Path], work: Path, out: Path, duration) -> Path:
     voice = cfg["video"].get("story_voice") or cfg["video"]["voice"]
     scenes, parts, t = [], [], 0.0
     for i, (sc, img) in enumerate(zip(story.scenes, images)):
         mp3 = work / f"voice{i}.mp3"
-        bounds = tts_words(sc.spoken, voice, mp3)
+        bounds = tts_words(sc.spoken, voice, mp3, rate=_settings(cfg)["voice_rate"])
         d = duration(mp3)
         words = time_words(sc.spoken, sc.highlight_words, bounds, d)
         scenes.append({"start": round(t, 3), "end": round(t + d + GAP, 3), "img": _data_uri(img),
@@ -301,21 +367,7 @@ def render(cfg: dict, story: IllustratedStory, images: list[Path], work: Path, o
     total = t + 0.6
     scenes[-1]["end"] = total
 
-    filt = "".join(f"[{i}:a]aresample=44100,apad=pad_dur={GAP}[a{i}];" for i in range(len(parts)))
-    filt += "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[out]"
-    audio = work / "voice_all.m4a"
-    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
-    for a in parts:
-        cmd += ["-i", str(a)]
-    music = Path(__file__).resolve().parent.parent / "assets" / "story_music.mp3"
-    if not music.exists():
-        music = music.with_name("music.mp3")
-    if music.exists():
-        cmd += ["-stream_loop", "-1", "-i", str(music)]
-        filt = filt.replace("[out]", "[vo]") + f";[{len(parts)}:a]volume=0.10[m];[vo][m]amix=inputs=2:duration=first[out]"
-    cmd += ["-filter_complex", filt, "-map", "[out]", "-c:a", "aac", "-b:a", "160k", str(audio)]
-    subprocess.run(cmd, check=True)
-
+    audio = mix_audio(parts, [sc["start"] for sc in scenes[1:]], total, work)
     w, h = 1080, 1920
     frames = int(total * FPS)
     log(f"  Animating {frames} frames ({total:.1f}s)…")
@@ -364,6 +416,8 @@ def create(cfg: dict, post_notes, duration) -> dict:
     write_json(folder / "story.json", {"style": style, **story.model_dump()})
     images = draw(cfg, story, style, work)
     video = render(cfg, story, images, work, folder / "video.mp4", duration)
+    retention.polish(video, story.hook_text.strip() or retention.hook_from_title(story.title),
+                     accent=cfg["video"].get("accent", "#ffd60a"), hook_top=330, trim=False)
     thumb = folder / "thumbnail.jpg"  # first scene picture, for the release page
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(images[0]), str(thumb)], check=False)
     shutil.rmtree(work, ignore_errors=True)

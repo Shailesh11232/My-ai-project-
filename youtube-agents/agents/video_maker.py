@@ -321,6 +321,8 @@ def create(idea_id: str | None = None, cfg: dict | None = None) -> dict:
     video = folder / "video.mp4"
     if style == "motion":
         motion.render(cfg, script, work, video, make_voice, duration)
+        from . import retention
+        retention.polish(video, None)  # instant start + impact sound (motion videos already show a big headline)
         first = video
     else:
         scenes = []

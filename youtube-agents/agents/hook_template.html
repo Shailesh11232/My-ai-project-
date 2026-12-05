@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@800;900&family=Poppins:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #ffd60a; }
+  html, body { margin: 0; width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+  #wrap { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+  #box { max-width: 940px; padding: 26px 38px 30px; border-radius: 34px; background: rgba(8, 10, 22, .62);
+         box-shadow: 0 18px 60px rgba(0,0,0,.45); text-align: center; transform-origin: 50% 50%;
+         font: 900 86px/1.32 "Noto Sans Devanagari", Poppins, "Lohit Devanagari", sans-serif; color: #fff;
+         text-shadow: 0 4px 0 rgba(0,0,0,.35); letter-spacing: .3px; }
+  #box .hl { background: var(--accent); color: #111; border-radius: 14px; padding: 0 14px; text-shadow: none;
+             box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="box"></div></div>
+<script>
+let D;
+function esc(s) { return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function init(d) {
+  D = d;
+  document.documentElement.style.setProperty('--accent', d.accent || '#ffd60a');
+  document.querySelector('#wrap').style.top = (d.top || 300) + 'px';
+  // *word* -> highlighted word
+  document.querySelector('#box').innerHTML = esc(d.text).replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>');
+}
+const clamp = x => Math.max(0, Math.min(1, x));
+function renderAt(t) {
+  const box = document.querySelector('#box'), end = D.seconds || 2.6;
+  // pop in (visible from the very first frame), small bounce, hold, then lift + fade out
+  let s = t < 0.12 ? 0.88 + 0.2 * (t / 0.12) : t < 0.26 ? 1.08 - 0.08 * ((t - 0.12) / 0.14) : 1;
+  const out = clamp((t - (end - 0.32)) / 0.32);
+  s *= 1 - 0.06 * out;
+  box.style.transform = `translateY(${-30 * out}px) scale(${s})`;
+  box.style.opacity = 1 - out;
+}
+</script>
+</body>
+</html>

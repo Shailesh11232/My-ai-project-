@@ -107,7 +107,7 @@ jobs:
           T="${{ steps.task.outputs.task }}"
           if [ "$T" = "create" ] || [ "$T" = "auto" ] || [ "$T" = "instagram-extra" ] || [ "$T" = "daily" ] || [ "$T" = "batch" ]; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core espeak-ng
+            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji espeak-ng
             python -m playwright install --with-deps chromium   # browser that draws the motion-graphics frames
           fi
 

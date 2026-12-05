@@ -1,0 +1,12 @@
+Instagram Reels analytics, 8 Reels (Dec 2-5, 2026), from Metricool:
+- BEST: "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹": 2,527 views, only 24% swiped away in the first 3 s, 36 s
+  average watch, 77 likes. It works because a bizarre magic rule with a visible body transformation is stated
+  in the first second, it has a school-kid hero and a warm twist.
+- Also good (skip 28-31%, 19-24 s watched): "सबसे धीमे बच्चे ने रेस में जो किया, सब रो पड़े 🥹",
+  "इस शहर में हर झूठे वादे से रंग उड़ जाता है", "इस शहर में सच बोलते ही जादू होता है". All start with a magic rule or
+  an emotional promise ("…सब रो पड़े").
+- WORST: the illustrated "स्टेशन का गुप्त टिफिन" (87 s long). 53% swiped away in the first 3 s and viewers watched
+  12 s on average. It opened with slow scene-setting, had a mixed Hindi/English title and was far too long. The
+  3D "चुपके से मदद करने पर जादू" (62 s) lost 36% at the start, and viewers watched only 10 s.
+- So: say the magic rule / shocking moment in the first second, show a transformation or strong face reaction,
+  keep it 30-45 s, use Hindi-only titles with one emoji, and promise an emotional payoff ("आखिर में रो दोगे").

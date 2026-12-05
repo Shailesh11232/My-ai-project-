@@ -18,7 +18,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from . import seo
+from . import retention, seo
 from .common import (PUBLISHED_FILE, QUEUE, ROOT, ask_structured, channel_brief, channel_feed, log, now_iso,
                      read_json, store_video, write_json)
 
@@ -55,16 +55,17 @@ class BlockyStory(BaseModel):
     description: str
     tags: list[str]
     end_card: str
+    hook_text: str = ""
     lines: list[StoryLine]
 
 
-KIDS_BRIEF = """Write ONE original short animated story for kids (a YouTube Short, 40-60 seconds), told by a narrator.
+KIDS_BRIEF = """Write ONE original short animated story for kids (a YouTube Short, 30-45 seconds), told by a narrator.
 Style of our best videos: "In this town..." magic-rule stories (e.g. "In this town, every broken promise turns you gray")
 and heart-touching school/family stories (e.g. the slowest kid who stops to help the fallen champion).
 Hook in the first line (a surprising rule, a mystery or strong emotion), a problem, a twist, a warm ending with a
 small moral, never preachy. Kid-safe, kind, nothing scary or violent, no brands or real game characters."""
 
-STORY_TIME_BRIEF = """Write ONE original "story time" Short (40-60 seconds) told by a narrator, for EVERYONE: teens, adults,
+STORY_TIME_BRIEF = """Write ONE original "story time" Short (30-45 seconds) told by a narrator, for EVERYONE: teens, adults,
 parents and kids watching together. Animated with blocky 3D toy characters, but the story must hook grown-ups too.
 Pick the type that fits best (vary it, don't repeat the last one):
 - "In this town..." magic rule with a clever adult twist (e.g. "In this town, every lie you tell shows on your forehead")
@@ -91,8 +92,9 @@ MOVES = """Each line is one shot. For every shot choose:
 - effect: none | sparkle | poof | flash (camera flashes) | glow (first cast member starts glowing) | gray (first cast member turns gray)
 - cast: 1-4 characters, each with an action (idle, walk, run, talk, cheer, wave, point, sad, cry, shock, laugh, fall,
   jump, hug, think, dance) and a mood (happy, sad, shock, laugh, cry, determined, neutral).
-Vary places and cameras between shots: use at least 3 different places, at most 3 "close" shots, and start
-with a "wide" or "medium" shot that shows the town. Keep the same main character through the story.
+Vary places and cameras between shots: use at least 3 different places and at most 3 "close" shots.
+The FIRST shot is the hook moment: a "close", "low" or "medium" shot of the hero in the middle of the magic or the
+shock (with an effect if it fits). Never open on a slow wide view of the town. Keep the same main character.
 Show the story's magic with effects (glow, sparkle, gray, poof) on the shot where it happens."""
 
 
@@ -143,18 +145,21 @@ Today's trend research (if one of the "kids' story themes" fits, build the story
 Do NOT repeat these stories:
 {chr(10).join('- ' + t for t in _past_titles()) or '- none'}
 
+{retention.rules()}
+
 {CHARACTERS}
 
 {MOVES}
 
 Rules for the lines:
-- 9-13 lines. Each line is one narrator sentence or two, max 16 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
+- 7-9 lines (30-45 seconds). Each line is one narrator sentence, max 14 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
 - Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
 - title: a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱"). No hashtags; the keyword is added automatically.
 - description: 2-3 short lines in the same language (what happens + the moral) + a question for viewers. No hashtags.
 - tags: 5 specific tags about THIS story's topic (Hindi and Hinglish spellings), e.g. "सच बोलना", "sach bolna", "honesty story".
 - end_card: a 3-5 word question shown at the end (same language).
+- hook_text: see the watch-time rules (3-6 words, one *starred* word, at most one emoji).
 
 Example of the line style (a different story, for tone only):
 {example}"""
@@ -190,6 +195,7 @@ export const STORY = {{
         "window.SPEC = " + json.dumps(spec, ensure_ascii=False) + ";\n" + (ENGINE / "library.shots.js").read_text(encoding="utf-8"),
         encoding="utf-8")
     write_json(RUNS / name / "upload.json", {"title": story.title, "description": story.description, "tags": story.tags,
+                                             "hook_text": story.hook_text.strip(),
                                              "madeForKids": bool(cfg["upload"].get("made_for_kids")), "made_by": "gemini"})
     log(f"Story written: {name} - {story.title} ({len(lines)} shots)")
     return name
@@ -251,6 +257,8 @@ def create(cfg: dict, post_notes) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
     video = folder / "video.mp4"
     shutil.move(str(video_src), video)
+    hook = (meta_in.get("hook_text") or "").strip() or retention.hook_from_title(meta_in.get("title") or "")
+    retention.polish(video, hook or None, accent=cfg["video"].get("accent", "#ffd60a"))
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
                                capture_output=True, text=True).stdout.strip() or 0)
     title = meta_in.get("title") or name.replace("_", " ").title()

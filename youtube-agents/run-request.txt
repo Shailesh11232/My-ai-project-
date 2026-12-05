@@ -1,4 +1,4 @@
 # Run request: when this file changes on main, GitHub runs these tasks one after another.
 # One task per line. Examples: upload | daily 0 | daily 1 | daily 2 | instagram-check | instagram | research | status
-# (request 2026-12-04 #2: post the two waiting videos to Instagram)
-instagram
+# (request 2026-12-05 #1: today's 7:11 PM illustrated slot, which GitHub never started, with the new watch-time changes)
+daily 2
