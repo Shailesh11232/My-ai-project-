@@ -22,7 +22,9 @@ RULES = """WATCH-TIME RULES (most important: our analytics show viewers decide i
 1. The FIRST line is the hook, spoken in the first second: the strange rule, the shocking moment or the big
    question. Never open with scene-setting ("बहुत ठंड थी", "एक गाँव में एक लड़का रहता था"...).
 2. Start in the middle of the action and explain later. One clear hero the viewer cares about.
-3. Short and fast: every line moves the story, max 14 words each. Cut anything slow or obvious.
+3. FAST PACE: every line is an event, a reveal or a line of dialogue, 6-12 words. No description of weather,
+   places or feelings, no "एक दिन…", no slow build-up. Jump straight between moments (skip travel, waiting and
+   explanations). Use dialogue in quotes, questions and exclamations; it feels quicker than narration.
 4. Around the middle, a turn that re-hooks ("लेकिन तभी…", "फिर जो हुआ…", "पर उसे नहीं पता था…").
 5. Show big visual moments: transformations, reveals, faces reacting.
 6. The payoff is a twist in the last 2 lines, and the final line ties back to the hook so the video loops.

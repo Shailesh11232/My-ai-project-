@@ -17,7 +17,7 @@ from .common import ask_structured, channel_brief, log, tts_network_options
 
 TEMPLATE = Path(__file__).with_name("motion_template.html")
 FPS = 30
-GAP = 0.18  # pause between scenes, seconds
+GAP = 0.08  # pause between scenes, seconds (short = fast pace)
 
 VisualType = Literal["app_flow", "big_number", "card_grid", "line_chart", "checklist",
                      "questions", "countdown", "bars", "profile_cta", "text_punch"]
@@ -171,7 +171,7 @@ def render(cfg: dict, script: MotionScript, work: Path, out: Path, make_voice, d
     for i, sc in enumerate(script.scenes):
         mp3 = work / f"voice{i}.mp3"
         try:
-            bounds = tts_words(sc.spoken, voice, mp3)
+            bounds = tts_words(sc.spoken, voice, mp3, rate=cfg["video"].get("voice_rate", "+20%"))
         except Exception as e:
             log(f"  word-timed voice failed ({type(e).__name__}); using fallback voice")
             make_voice(sc.spoken, mp3, voice)

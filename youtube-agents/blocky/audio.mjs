@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 const SR = 48000;
 const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
-export function makeSoundtrack(path, total, { hopefulAt, poofs = [], sparkles = [] }) {
+export function makeSoundtrack(path, total, { hopefulAt, poofs = [], sparkles = [], bar: barLen = 3.2 }) {
   const N = Math.ceil(total * SR), L = new Float32Array(N), R = new Float32Array(N);
   let seed = 99; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * 2 - 1;
   const add = (i, l, r) => { if (i >= 0 && i < N) { L[i] += l; R[i] += r; } };
@@ -21,7 +21,7 @@ export function makeSoundtrack(path, total, { hopefulAt, poofs = [], sparkles = 
   // progressions (MIDI chords) — Am F C G (sad), then F G C Am -> F G C (hopeful, brighter voicing)
   const sad = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
   const hope = [[53, 57, 60, 64], [55, 59, 62, 67], [48, 55, 60, 64], [57, 60, 64, 69]];
-  const bar = 3.2;
+  const bar = barLen;   // seconds per chord: smaller = faster, more energy
   for (let t = 0.3, k = 0; t < total - 1; t += bar, k++) {
     const h = t >= hopefulAt, ch = (h ? hope : sad)[k % 4];
     piano(ch[0] - 12, t, 0.9, -0.2);

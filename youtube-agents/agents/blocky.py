@@ -176,7 +176,8 @@ export const STORY = {{
   name: {json.dumps(name)},
   out: {json.dumps(name + ".mp4")},
   endCard: {json.dumps(story.end_card.strip(), ensure_ascii=False)},
-  voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: "+10%", pitch: "+15Hz" }},
+  voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: {json.dumps(cfg["video"].get("voice_rate", "+20%"))}, pitch: "+15Hz" }},
+  music: {{ bar: {float(cfg["video"].get("music_bar", 2.5))} }},
   sound: (shots) => {{
     const at = (id) => (shots.find((s) => s.id === id) || shots[0]).lineStart + 0.6;
     return {{ sparkles: {json.dumps(sparkles)}.map(at), poofs: {json.dumps(poofs)}.map(at), hopefulAt: at({json.dumps(hopeful)}) - 0.9 }};

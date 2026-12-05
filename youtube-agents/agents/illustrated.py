@@ -29,7 +29,7 @@ from .motion import FPS, time_words, tts_words
 
 TEMPLATE = Path(__file__).with_name("illustrated_template.html")
 DONE_FILE = Path(__file__).resolve().parent.parent / "data" / "illustrated_done.json"
-GAP = 0.12   # short pause between scenes (the picture crossfade covers it)
+GAP = 0.05   # almost no pause between scenes: the next picture comes in as the voice continues
 
 DEFAULT_STYLES = [
     "2D flat vector cartoon illustration, simple rounded characters, soft gradients, cinematic warm lamp light at "
@@ -73,7 +73,7 @@ def _settings(cfg: dict) -> dict:
     return {"image_model": "gemini-2.5-flash-image", "image_fallback_models": ["gemini-3-pro-image-preview"],
             "image_providers": ["gemini", "cloudflare", "pollinations"],
             "cloudflare_model": "@cf/black-forest-labs/flux-1-schnell", "pollinations_model": "flux",
-            "styles": DEFAULT_STYLES, "scenes": "7-8", "voice_rate": "+8%", "brand": "TheVideoVault",
+            "styles": DEFAULT_STYLES, "scenes": "7-8", "voice_rate": None, "brand": "TheVideoVault",
             **(cfg.get("illustrated") or {})}
 
 
@@ -347,6 +347,9 @@ def _whoosh(path: Path) -> None:
                     "-ac", "2", str(path)], check=False)
 
 
+MUSIC_BAR = 2.5  # set from video.music_bar when rendering
+
+
 def _music(total: float, work: Path) -> Path | None:
     """assets/story_music.mp3 (or music.mp3) if you add one, else the engine's composed piano score
     (sad, then hopeful for the ending; copyright-free, the same one the 3D stories use)."""
@@ -357,7 +360,8 @@ def _music(total: float, work: Path) -> Path | None:
     out = work / "score.wav"
     engine = (ROOT_DIR / "blocky" / "audio.mjs").as_uri()
     code = (f"import {{ makeSoundtrack }} from '{engine}';"
-            f"makeSoundtrack({str(out)!r}, {total:.2f}, {{ hopefulAt: {total * 0.68:.2f}, poofs: [], sparkles: [] }});")
+            f"makeSoundtrack({str(out)!r}, {total:.2f}, {{ hopefulAt: {total * 0.68:.2f}, poofs: [], sparkles: [], "
+            f"bar: {float(MUSIC_BAR)} }});")
     r = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True)
     if r.returncode != 0 or not out.exists():
         log(f"  (no background music: {r.stderr.strip()[-160:]})")
@@ -398,11 +402,13 @@ def mix_audio(parts: list[Path], cuts: list[float], total: float, work: Path) ->
 
 
 def render(cfg: dict, story: IllustratedStory, images: list[Path], work: Path, out: Path, duration) -> Path:
+    global MUSIC_BAR
+    MUSIC_BAR = float(cfg["video"].get("music_bar", 2.5))
     voice = cfg["video"].get("story_voice") or cfg["video"]["voice"]
     scenes, parts, t = [], [], 0.0
     for i, (sc, img) in enumerate(zip(story.scenes, images)):
         mp3 = work / f"voice{i}.mp3"
-        bounds = tts_words(sc.spoken, voice, mp3, rate=_settings(cfg)["voice_rate"])
+        bounds = tts_words(sc.spoken, voice, mp3, rate=_settings(cfg)["voice_rate"] or cfg["video"].get("voice_rate", "+20%"))
         d = duration(mp3)
         words = time_words(sc.spoken, sc.highlight_words, bounds, d)
         scenes.append({"start": round(t, 3), "end": round(t + d + GAP, 3), "img": _data_uri(img),

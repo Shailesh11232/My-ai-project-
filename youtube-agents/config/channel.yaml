@@ -23,6 +23,8 @@ video:
   style: mix
   mix: [blocky]  # every video is a blocky kids story (focus on one topic, see data/reports/audit-2026-12-02.md)
   story_voice: hi-IN-MadhurNeural  # narrator for blocky stories
+  voice_rate: "+20%"            # narration speed for every video (fast pace keeps viewers; +0% = normal)
+  music_bar: 2.5                # seconds per chord in the composed score (smaller = faster, more energy)
   accent: "#ffd60a"             # highlight colour (bright yellow for kids)
   background: "#160f4a"         # background colour (deep blue/purple)
   voice: "hi-IN-MadhurNeural"   # Hindi male. Others: hi-IN-SwaraNeural (Hindi female), en-IN-PrabhatNeural, en-US-AndrewNeural, en-US-AriaNeural

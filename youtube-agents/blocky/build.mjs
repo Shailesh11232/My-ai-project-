@@ -18,7 +18,7 @@ mkdirSync(work, { recursive: true });
 writeFileSync(join(work, "shots.js"), readFileSync(join(here, "stories", storyName + ".shots.js"), "utf8"));
 // Timing: the voice starts almost at once, short pauses between lines and a short end card keep viewers watching
 // (analytics: people swipe away in the first seconds). A story can override with STORY.timing = { lead, gap, tail }.
-const TIMING = { lead: 0.15, gap: 0.28, tail: 1.8, ...(STORY.timing || {}) };
+const TIMING = { lead: 0.05, gap: 0.12, tail: 1.3, ...(STORY.timing || {}) };
 const FPS = 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = TIMING.lead, GAP = TIMING.gap, TAIL = TIMING.tail;
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString();
 const dur = (f) => Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]));
@@ -121,7 +121,7 @@ if (args[0] === "--stills" || args[0] === "--shots" || args[0] === "--bench" || 
 
 // ---- 4. audio mix ----
 const music = join(work, "music.wav");
-makeSoundtrack(music, TOTAL, { hopefulAt, poofs, sparkles });
+makeSoundtrack(music, TOTAL, { hopefulAt, poofs, sparkles, bar: STORY.music?.bar ?? 2.5 });
 const vin = lines.flatMap((ln) => ["-i", ln.wav]);
 const vf = lines.map((ln, k) => `[${k + 1}]adelay=${Math.round(ln.start * 1000)}|${Math.round(ln.start * 1000)}[v${k}]`).join(";");
 const mix = join(work, "mix.wav");
