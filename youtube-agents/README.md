@@ -160,6 +160,30 @@ python run.py analyze
 
 ---
 
+## On-time posting with cron-job.org (recommended)
+
+GitHub's own timer often starts jobs hours late, or skips them. A free cron-job.org account starts each job on the minute instead:
+
+| cron-job.org job | Time (India) | Request body |
+|---|---|---|
+| Research | 08:47 daily | `{"ref":"main","inputs":{"task":"research","scheduled":"yes"}}` |
+| Slot 0 | 10:11 daily | `{"ref":"main","inputs":{"task":"daily","slot":"0","scheduled":"yes"}}` |
+| Slot 1 | 14:41 daily | `{"ref":"main","inputs":{"task":"daily","slot":"1","scheduled":"yes"}}` |
+| Slot 2 | 19:11 daily | `{"ref":"main","inputs":{"task":"daily","slot":"2","scheduled":"yes"}}` |
+
+Every job uses the same settings:
+- URL: `https://api.github.com/repos/Shailesh11232/My-ai-project-/actions/workflows/youtube-agents.yml/dispatches`
+- Method: POST
+- Headers:
+  - `Authorization: Bearer <token>`
+  - `Accept: application/vnd.github+json`
+  - `X-GitHub-Api-Version: 2022-11-28`
+  - `Content-Type: application/json`
+
+The token is a GitHub fine-grained token for this repo with **Actions: Read and write**.
+
+GitHub's own timer stays on as a backup. Each job runs once a day (see `data/slots_done.json`), and backup runs more than `daily.max_late_hours` late are skipped, so you never get duplicate posts. If you change a time in cron-job.org, also change `daily.times` in `config/channel.yaml`.
+
 ## Running out of free GitHub minutes?
 
 Private repos get 2,000 free minutes a month, and blocky renders are long. Ways to get more, cheapest first:

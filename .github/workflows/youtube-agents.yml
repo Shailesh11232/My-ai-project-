@@ -37,6 +37,10 @@ on:
         description: "Daily slot for the daily task (0, 1 or 2; see daily.slots)"
         required: false
         default: "0"
+      scheduled:
+        description: "yes = started by a timer (cron-job.org): skip if this job already ran today"
+        required: false
+        default: "no"
 
 permissions:
   contents: write   # commit ideas/reports and keep queued videos as releases
@@ -70,6 +74,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Use the latest main   # a queued run must see what the run before it saved (no duplicate posts)
+        run: git fetch -q --depth=1 origin main && git reset -q --hard origin/main
+
       - name: Pick the task
         id: task
         run: |
@@ -78,15 +85,19 @@ jobs:
             echo "Running the tasks in run-request.txt:"; grep -v '^\s*#' run-request.txt | sed '/^\s*$/d'
             exit 0
           fi
+          # GitHub's own timer is a backup for cron-job.org: it only runs a job that hasn't run today and isn't too late
+          FLAGS=""
           case "${{ github.event.schedule }}" in
-            "17 3 * * *") TASK=research; COUNT="" ;;
-            "41 4 * * *") TASK=daily; SLOT=0 ;;
-            "11 9 * * *") TASK=daily; SLOT=1 ;;
-            "41 13 * * *") TASK=daily; SLOT=2 ;;
+            "17 3 * * *") TASK=research; COUNT=""; FLAGS="--once --backup" ;;
+            "41 4 * * *") TASK=daily; SLOT=0; FLAGS="--once --backup" ;;
+            "11 9 * * *") TASK=daily; SLOT=1; FLAGS="--once --backup" ;;
+            "41 13 * * *") TASK=daily; SLOT=2; FLAGS="--once --backup" ;;
             "23 7 * * 0") TASK=analyze;  COUNT="" ;;
-            *)            TASK="${{ inputs.task }}"; COUNT="${{ inputs.count }}" ;;
+            *)            TASK="${{ inputs.task }}"; COUNT="${{ inputs.count }}"
+                          if [ "${{ inputs.scheduled }}" = "yes" ]; then FLAGS="--once"; fi ;;
           esac
           echo "task=$TASK" >> "$GITHUB_OUTPUT"
+          echo "flags=$FLAGS" >> "$GITHUB_OUTPUT"
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
           echo "slot=${SLOT:-${{ inputs.slot }}}" >> "$GITHUB_OUTPUT"
           echo "Running task: $TASK"
@@ -115,7 +126,10 @@ jobs:
         run: |
           TASK="${{ steps.task.outputs.task }}"
           COUNT="${{ steps.task.outputs.count }}"
-          if [ "$TASK" = "batch" ]; then   # one task per line, e.g. "upload", "daily 2", "instagram-check"
+          FLAGS="${{ steps.task.outputs.flags }}"
+          if [ "$TASK" = "research" ]; then   # count "1" is just the form's default: use the configured number
+            if [ -n "$COUNT" ] && [ "$COUNT" != "1" ]; then python run.py research --count "$COUNT" $FLAGS; else python run.py research $FLAGS; fi
+          elif [ "$TASK" = "batch" ]; then   # one task per line, e.g. "upload", "daily 2", "instagram-check"
             FAILED=0
             while read -r T ARG; do
               case "$T" in ""|\#*) continue ;; esac
@@ -130,7 +144,7 @@ jobs:
             done < run-request.txt
             exit $FAILED
           elif [ "$TASK" = "daily" ]; then
-            python run.py daily --slot "${{ steps.task.outputs.slot }}"
+            python run.py daily --slot "${{ steps.task.outputs.slot }}" $FLAGS
           elif [ "$TASK" = "instagram-check" ]; then
             python run.py instagram --check
           elif [ -n "$COUNT" ] && { [ "$TASK" = "create" ] || [ "$TASK" = "research" ]; }; then

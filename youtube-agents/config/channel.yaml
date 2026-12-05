@@ -69,6 +69,11 @@ instagram:
 #   blocky = Hindi 3D kids-only story, made for kids
 daily:
   slots: [story, motion, illustrated]   # 10:11 AM, 2:41 PM and 7:11 PM India time
+  # Times (India) of the research and the 3 slots, as set in cron-job.org. They're used to skip GitHub's backup
+  # timer when it starts a job more than max_late_hours late. Each job only ever runs once a day.
+  research_time: "08:47"
+  times: ["10:11", "14:41", "19:11"]
+  max_late_hours: 6
 
 # Illustrated stories: an AI draws every scene. Image services are tried in order:
 #   gemini       = best (keeps characters identical) but usually needs billing on the Gemini key

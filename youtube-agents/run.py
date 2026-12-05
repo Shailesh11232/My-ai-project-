@@ -18,7 +18,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from agents import analyst, daily, instagram, research, uploader, video_maker
+from agents import analyst, daily, instagram, research, schedule, uploader, video_maker
 from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, youtube_ready
 
 
@@ -48,6 +48,8 @@ def main() -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("research", help="find trends and add video ideas")
     r.add_argument("--count", type=int, help="how many ideas to add")
+    r.add_argument("--once", action="store_true", help="skip if research already ran today")
+    r.add_argument("--backup", action="store_true", help="started by GitHub's (late) timer")
     c = sub.add_parser("create", help="make videos from the next ideas")
     c.add_argument("--count", type=int, default=1)
     c.add_argument("--idea", help="idea id to use")
@@ -60,6 +62,8 @@ def main() -> int:
     d = sub.add_parser("daily", help="make one video for a daily slot and post it everywhere")
     d.add_argument("--slot", type=int, default=0)
     d.add_argument("--style", choices=["illustrated", "story", "blocky", "motion"], help="override the slot's style")
+    d.add_argument("--once", action="store_true", help="skip if this slot already ran today")
+    d.add_argument("--backup", action="store_true", help="started by GitHub's (late) timer")
     ig = sub.add_parser("instagram", help="post finished videos to Instagram as Reels")
     ig.add_argument("--id", help="queue id to post")
     ig.add_argument("--check", action="store_true", help="only test the Instagram login")
@@ -75,9 +79,16 @@ def main() -> int:
         if args.cmd in ("create", "auto", "status", "sync", "daily"):
             analyst.sync_posted(load_config())  # quick, no AI: notices videos you posted yourself
         if args.cmd == "research":
+            if args.once and not schedule.should_run("research", args.backup):
+                return 0
             research.run_trends(args.count)
+            schedule.mark_done("research")
         elif args.cmd == "daily":
+            key = f"slot{args.slot}"
+            if args.once and not schedule.should_run(key, args.backup):
+                return 0
             daily.run(args.slot, args.style)
+            schedule.mark_done(key)
         elif args.cmd == "instagram-research":
             research.run_instagram(args.count)
         elif args.cmd == "instagram-extra":
