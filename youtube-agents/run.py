@@ -12,13 +12,14 @@
   python run.py instagram         # post finished videos to Instagram as Reels (--check: test the login only)
   python run.py instagram-extra   # make an extra Instagram-only Reel and post it
   python run.py instagram-research  # find Instagram Reel ideas (also runs with "research")
+  python run.py post-inbox        # post hand-made videos from youtube-agents/inbox/<name>/video.mp4
 """
 from __future__ import annotations
 
 import argparse
 import sys
 
-from agents import analyst, daily, instagram, research, schedule, uploader, video_maker
+from agents import analyst, daily, inbox, instagram, research, schedule, uploader, video_maker
 from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, youtube_ready
 
 
@@ -69,6 +70,7 @@ def main() -> int:
     ig.add_argument("--check", action="store_true", help="only test the Instagram login")
     ix = sub.add_parser("instagram-extra", help="make extra Instagram-only Reels and post them")
     ix.add_argument("--count", type=int)
+    sub.add_parser("post-inbox", help="post the hand-made videos in youtube-agents/inbox/")
     ir = sub.add_parser("instagram-research", help="find ideas for Instagram-only Reels")
     ir.add_argument("--count", type=int)
     args = p.parse_args()
@@ -89,6 +91,9 @@ def main() -> int:
                 return 0
             daily.run(args.slot, args.style)
             schedule.mark_done(key)
+        elif args.cmd == "post-inbox":
+            done = inbox.run()
+            log(f"Posted {len(done)} hand-made video(s).")
         elif args.cmd == "instagram-research":
             research.run_instagram(args.count)
         elif args.cmd == "instagram-extra":

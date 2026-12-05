@@ -6,3 +6,5 @@ client_secret*.json
 data/queue/*/video.mp4
 data/queue/*/thumbnail.jpg
 data/queue/*/work/
+!inbox/*/video.mp4
+!hosted/*.mp4
