@@ -18,7 +18,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from . import retention, seo
+from . import formats, retention, seo
 from .common import (PUBLISHED_FILE, QUEUE, ROOT, ask_structured, channel_brief, channel_feed, log, now_iso,
                      read_json, store_video, write_json)
 
@@ -67,14 +67,8 @@ small moral, never preachy. Kid-safe, kind, nothing scary or violent, no brands 
 
 STORY_TIME_BRIEF = """Write ONE original "story time" Short (30-45 seconds) told by a narrator, for EVERYONE: teens, adults,
 parents and kids watching together. Animated with blocky 3D toy characters, but the story must hook grown-ups too.
-Pick the type that fits best (vary it, don't repeat the last one):
-- "In this town..." magic rule with a clever adult twist (e.g. "In this town, every lie you tell shows on your forehead")
-- karma / instant-justice story (the rude rich man, the honest poor kid, the twist at the end)
-- emotional family story (a parent's sacrifice, a grandparent's secret, a sibling's promise) that makes people tear up
-- funny everyday-life story Indians relate to (relatives, school exams, neighbours, shaadi, cricket, office)
-- mystery with a twist ending people want to rewatch or comment about
-Hook in the FIRST line (a shocking rule, a question or a strong emotion), build tension, a twist, then a payoff with a
-life lesson that adults feel too, never preachy. End on a line that makes people comment or share.
+Indian everyday settings. Hook in the FIRST line, build tension, a twist, then a payoff adults feel too, never
+preachy. End on a line that makes people comment or share.
 Clean and family-friendly: no gore, no romance beyond family love, no politics or religion, no real people or brands,
 no real game characters or game names."""
 
@@ -95,7 +89,8 @@ MOVES = """Each line is one shot. For every shot choose:
 Vary places and cameras between shots: use at least 3 different places and at most 3 "close" shots.
 The FIRST shot is the hook moment: a "close", "low" or "medium" shot of the hero in the middle of the magic or the
 shock (with an effect if it fits). Never open on a slow wide view of the town. Keep the same main character.
-Show the story's magic with effects (glow, sparkle, gray, poof) on the shot where it happens."""
+Use effects (glow, sparkle, gray, poof, flash) only on a shot where something magical or surprising really happens;
+many formats need none, and never use glow/sparkle just to show that someone was good."""
 
 
 def _done() -> dict:
@@ -131,7 +126,8 @@ def write_story(cfg: dict) -> str:
     example = "\n".join(f'  {{ shot: "{m.group(1)}", text: "{m.group(2)}" }}'
                         for m in re.finditer(r'shot: "(\w+)",\s*text: "([^"]+)"', (STORIES / "kachhua_race.mjs").read_text(encoding="utf-8")))
     for_all = cfg.get("story_audience") == "all"
-    brief = STORY_TIME_BRIEF if for_all else KIDS_BRIEF
+    fmt = formats.next_format() if for_all else None
+    brief = (STORY_TIME_BRIEF + "\n\n" + formats.prompt_block(fmt)) if for_all else KIDS_BRIEF
     prompt = f"""{channel_brief(cfg)}
 
 {brief}
@@ -196,6 +192,7 @@ export const STORY = {{
         encoding="utf-8")
     write_json(RUNS / name / "upload.json", {"title": story.title, "description": story.description, "tags": story.tags,
                                              "hook_text": story.hook_text.strip(),
+                                             "category": fmt["name"] if fmt else "kids story", "format": fmt["key"] if fmt else "kids",
                                              "madeForKids": bool(cfg["upload"].get("made_for_kids")), "made_by": "gemini"})
     log(f"Story written: {name} - {story.title} ({len(lines)} shots)")
     return name
@@ -270,7 +267,8 @@ def create(cfg: dict, post_notes) -> dict:
             "duration_seconds": round(dur, 1), "has_thumbnail": False, "style": "blocky", "story": name,
             "made_by": meta_in.get("made_by", "hand-made")}
     if for_all:  # story time for everyone: general audience, its own search keywords
-        meta.update(audience="general", made_for_kids=False, category="story time", style="story")
+        meta.update(audience="general", made_for_kids=False, style="story",
+                    category=meta_in.get("category", "story time"), format=meta_in.get("format"))
         meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **cfg.get("story_time", {}).get("seo", {})}})
     else:
         meta = seo.polish(meta, cfg)

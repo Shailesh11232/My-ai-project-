@@ -23,7 +23,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from . import retention, seo
+from . import formats, retention, seo
 from .common import QUEUE, ask_structured, channel_brief, log, now_iso, read_json, store_video, write_json
 from .motion import FPS, time_words, tts_words
 
@@ -86,24 +86,25 @@ def pick_style(cfg: dict) -> str:
     return styles[len(_done()) % len(styles)]  # rotate so every day looks different
 
 
-BRIEF = """Write ONE original emotional "story time" Short (30-45 seconds) told by a narrator, for EVERYONE: adults,
-parents, teens and kids. It is shown as a fast sequence of illustrated pictures with camera moves.
-Pick a story type (vary it): a forgotten promise and its lesson, a parent's or grandparent's silent sacrifice,
-kindness to a stranger that comes back, karma with a twist, a poor child's honesty, a lesson about time, money,
-greed or ego, friendship tested. Indian everyday settings (gali, chai stall, village, railway station, school, home).
-Structure: open on the most dramatic or emotional moment (in the middle of the action), then quickly the problem,
-a turn in the middle, a twist or painful realisation, and a final line with a life lesson that ties back to the
-opening, so people want to rewatch, share or comment. Never preachy.
+BRIEF = """Write ONE original "story time" Short (30-45 seconds) told by a narrator, for EVERYONE: adults, parents,
+teens and kids. It is shown as a fast sequence of illustrated pictures with camera moves. Indian everyday settings
+(gali, chai stall, village, railway station, school, home, market, bus).
+Structure: open on the most dramatic, funny or mysterious moment (in the middle of the action), then quickly the
+problem, a turn in the middle, a twist, and a final line that ties back to the opening, so people want to rewatch,
+share or comment. Never preachy.
 Clean and family-friendly: no gore, no romance beyond family love, no politics or religion, no real people or brands.
 Completely original: do not retell famous viral stories or other creators' videos."""
 
 
-def write_story(cfg: dict, style: str) -> IllustratedStory:
+def write_story(cfg: dict, style: str, fmt: dict | None = None) -> IllustratedStory:
     s = _settings(cfg)
+    fmt = fmt or formats.next_format()
     past = "\n".join(f"- {v['title']}" for v in list(_done().values())[-40:]) or "- none"
     prompt = f"""{channel_brief(cfg)}
 
 {BRIEF}
+
+{formats.prompt_block(fmt)}
 
 Art style of every picture (do not mention it in the narration): {style}
 
@@ -451,7 +452,8 @@ def render(cfg: dict, story: IllustratedStory, images: list[Path], work: Path, o
 def create(cfg: dict, post_notes, duration) -> dict:
     style = pick_style(cfg)
     log(f"Illustrated story, art style: {style[:60]}…")
-    story = write_story(cfg, style)
+    fmt = formats.next_format()
+    story = write_story(cfg, style, fmt)
     log(f"Story: {story.title} ({len(story.scenes)} scenes)")
     qid = f"il{date.today().strftime('%m%d')}{random.randint(0, 9999):04d}"
     folder = QUEUE / qid
@@ -469,7 +471,7 @@ def create(cfg: dict, post_notes, duration) -> dict:
     meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": story.title[:100],
             "description": story.description, "tags": story.tags, "duration_seconds": round(duration(video), 1),
             "has_thumbnail": False, "style": "illustrated", "art_style": style, "audience": "general",
-            "made_for_kids": False, "category": "illustrated story"}
+            "made_for_kids": False, "category": fmt["name"], "format": fmt["key"]}
     meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **(cfg.get("story_time") or {}).get("seo", {})}})
     write_json(folder / "meta.json", meta)
     notes = folder / "post.md"

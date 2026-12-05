@@ -27,8 +27,9 @@ RULES = """WATCH-TIME RULES (most important: our analytics show viewers decide i
 5. Show big visual moments: transformations, reveals, faces reacting.
 6. The payoff is a twist in the last 2 lines, and the final line ties back to the hook so the video loops.
 7. hook_text: 3-6 words shown huge on screen during the first 2.5 seconds. It creates a curiosity gap and is
-   different from the first spoken line, e.g. "इस शहर का *अजीब* नियम 😱", "आखिर में *रो* दोगे 🥺",
-   "उसने *वादा* तोड़ा… 😢". Put *stars* around the one most important word. At most one emoji."""
+   different from the first spoken line, e.g. "*कौन* था चोर? 🤔", "मम्मी को *पता* चल गया 😂",
+   "रात *12* बजे की आवाज़ 👻", "आखिर में *रो* दोगे 🥺". Put *stars* around the one most important word. At most
+   one emoji. Match it to this story's format, not to our older videos."""
 
 
 def lessons() -> str:

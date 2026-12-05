@@ -8,5 +8,9 @@ Instagram Reels analytics, 8 Reels (Dec 2-5, 2026), from Metricool:
 - WORST: the illustrated "स्टेशन का गुप्त टिफिन" (87 s long). 53% swiped away in the first 3 s and viewers watched
   12 s on average. It opened with slow scene-setting, had a mixed Hindi/English title and was far too long. The
   3D "चुपके से मदद करने पर जादू" (62 s) lost 36% at the start, and viewers watched only 10 s.
-- So: say the magic rule / shocking moment in the first second, show a transformation or strong face reaction,
-  keep it 30-45 s, use Hindi-only titles with one emoji, and promise an emotional payoff ("आखिर में रो दोगे").
+- So: say the hook (strange rule, mystery, shocking moment) in the first second, show a strong face reaction or
+  reveal, keep it 30-45 s, use Hindi-only titles with one emoji, and promise a payoff ("आखिर में रो दोगे").
+- VARIETY (owner feedback, Dec 5): the agent's last 4 stories were all "इस शहर में + a good deed → something glows /
+  magic ✨" and followers find that boring and repetitive. Every video must feel new: different format (comedy,
+  mystery, spooky twist, clever trick, riddle, sacrifice, karma, what-if, underdog, dilemma, plot twist), different
+  setting and different emotion. Magic only when the format calls for it, and never "glow because they were good".
