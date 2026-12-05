@@ -47,7 +47,7 @@
     "privacy": "private",
     "duration_seconds": 68.5,
     "stats": {
-      "viewCount": 0,
+      "viewCount": 3,
       "likeCount": 1
     }
   },
@@ -58,6 +58,19 @@
     "title": "स्टेशन का गुप्त टिफिन - Secret Tiffin Karma | Hindi Story #shorts",
     "uploaded_at": "2026-12-04T16:15:31+00:00",
     "privacy": "private",
-    "duration_seconds": 87.1
+    "duration_seconds": 87.1,
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "b12053826",
+    "youtube_id": "Y6ADyqu26jc",
+    "url": "https://youtu.be/Y6ADyqu26jc",
+    "title": "इस शहर में चुपके से मदद करने पर जादू होता है! ✨ | Hindi Story #shorts",
+    "uploaded_at": "2026-12-05T14:25:05+00:00",
+    "privacy": "private",
+    "duration_seconds": 62.4
   }
 ]
