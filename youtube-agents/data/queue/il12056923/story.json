@@ -1,0 +1,113 @@
+{
+  "style": "3D animated family film still, soft global illumination, expressive characters, warm colours, shallow depth of field",
+  "slug": "grandmas-magical-shadow",
+  "title": "दादी की जादुई परछाई 🥹",
+  "description": "एक पोते की नादानी और दादी के निस्वार्थ प्यार की एक जादुई भावुक कहानी।",
+  "tags": [
+    "hindi animated story",
+    "moral stories hindi",
+    "emotional short",
+    "karma story",
+    "family storytime"
+  ],
+  "hook_text": "उसने *दादी* को धोखा दिया 😱",
+  "characters": [
+    {
+      "name": "Aarav",
+      "look": "10-year-old Indian boy, messy dark hair, big expressive brown eyes, wearing a yellow t-shirt and blue shorts"
+    },
+    {
+      "name": "Dadi",
+      "look": "70-year-old Indian grandmother, silver hair bun, round glasses, wearing a soft green cotton saree"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "आरव ने जैसे ही दादी का आख़िरी गहना बेचा, उसकी अपनी परछाईं गायब हो गई!",
+      "highlight_words": [
+        "गहना बेचा",
+        "परछाईं गायब"
+      ],
+      "image_prompt": "Close-up shot of 10-year-old Aarav looking down in shock at the sunlit dirt road where his shadow is completely missing, 3D animated style, soft global illumination, warm sunlight in an Indian alley, shallow depth of field",
+      "characters": [
+        "Aarav"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "वो चुपके से उन पैसों से अपना मनपसंद खिलौना खरीदने भागा।",
+      "highlight_words": [
+        "खिलौना खरीदने"
+      ],
+      "image_prompt": "Medium shot of Aarav running excitedly holding a bright red toy car through a colorful Indian market street, warm afternoon lighting, 3D animated family film still",
+      "characters": [
+        "Aarav"
+      ],
+      "camera": "pan_right",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "लेकिन घर पहुँचते ही देखा, दादी अँधेरे कमरे में चुपचाप रो रही थीं।",
+      "highlight_words": [
+        "चुपचाप रो रही"
+      ],
+      "image_prompt": "Medium shot of 70-year-old Dadi sitting on a wooden cot in a dimly lit cozy room, holding an empty velvet box with quiet tears, 3D animated style",
+      "characters": [
+        "Dadi"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी मेज़ पर रखी एक पुरानी रसीद पर आरव की नज़र पड़ी।",
+      "highlight_words": [
+        "पुरानी रसीद"
+      ],
+      "image_prompt": "Close-up of Aarav's hand picking up a small paper receipt beside a flickering oil lamp on an old wooden table, dramatic soft glow, 3D animated style",
+      "characters": [
+        "Aarav"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "'दादी ने अपनी दवाइयाँ छोड़कर, आरव के स्कूल की फीस भरी थी।'",
+      "highlight_words": [
+        "फीस भरी थी"
+      ],
+      "image_prompt": "Medium close-up shot of Aarav reading the note, eyes wide with deep sadness and regret, warm emotional indoor lighting, 3D animated style",
+      "characters": [
+        "Aarav"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "आरव रोते हुए दौड़ा और वो खिलौना दुकानवाले को वापस लौटा दिया।",
+      "highlight_words": [
+        "खिलौना वापस लौटा"
+      ],
+      "image_prompt": "Wide shot of Aarav standing at a wooden toy shop counter handing the red toy car back to an old shopkeeper, golden sunset tint, 3D animated style",
+      "characters": [
+        "Aarav"
+      ],
+      "camera": "pan_left",
+      "particles": "leaves"
+    },
+    {
+      "spoken": "गहना वापस मिलते ही दादी मुस्कुराईं, और आरव की परछाईं फिर लौट आई!",
+      "highlight_words": [
+        "परछाईं फिर लौट",
+        "दादी मुस्कुराईं"
+      ],
+      "image_prompt": "Close-up shot of Aarav hugging Dadi warmly inside their glowing room as afternoon sunlight creates two distinct clear shadows on the wall behind them, 3D animated style",
+      "characters": [
+        "Aarav",
+        "Dadi"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    }
+  ]
+}
