@@ -152,7 +152,7 @@ Do NOT repeat these stories:
 {MOVES}
 
 Rules for the lines:
-- 7-9 lines (30-45 seconds). Each line is one narrator sentence, max 14 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
+- 7-8 lines (30-45 seconds). Each line is one narrator sentence, max 12 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
 - Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
 - title: a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱"). No hashtags; the keyword is added automatically.

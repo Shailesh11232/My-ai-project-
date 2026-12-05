@@ -73,7 +73,7 @@ def _settings(cfg: dict) -> dict:
     return {"image_model": "gemini-2.5-flash-image", "image_fallback_models": ["gemini-3-pro-image-preview"],
             "image_providers": ["gemini", "cloudflare", "pollinations"],
             "cloudflare_model": "@cf/black-forest-labs/flux-1-schnell", "pollinations_model": "flux",
-            "styles": DEFAULT_STYLES, "scenes": "7-9", "voice_rate": "+8%", "brand": "TheVideoVault",
+            "styles": DEFAULT_STYLES, "scenes": "7-8", "voice_rate": "+8%", "brand": "TheVideoVault",
             **(cfg.get("illustrated") or {})}
 
 
@@ -113,7 +113,7 @@ Do NOT repeat these stories:
 {retention.rules()}
 
 Rules:
-- {s['scenes']} scenes. Each scene = one picture + ONE narrator sentence (max 14 words) in simple spoken Hindi,
+- {s['scenes']} scenes. Each scene = one picture + ONE narrator sentence (max 12 words) in simple spoken Hindi,
   Devanagari script. Dialogue goes in quotes inside the narration. Title in Hindi (Devanagari) only, with 1 emoji.
 - characters: 1-4 named characters. `look` is a fixed, very specific description (age, build, face, hair, exact
   clothes and colours) so every picture draws them the same way.
@@ -136,11 +136,31 @@ Rules:
 
 # ---------------------------------------------------------------- images
 
-_disabled: set[str] = set()  # providers that refused this run (e.g. no free image quota): skip them
+_disabled: set[str] = set()
+_gentle: set[str] = set()   # providers whose filter refused a prompt: send the gentler wording first  # providers that refused this run (e.g. no free image quota): skip them
+
+
+BLOCKED = ("nsfw", "safety", "blocked", "content policy", "inappropriate", "moderation", "not allowed")
+FATAL = ("not set up", "http 401", "http 403", "http 429", "404 not_found", "is not found", "quota", "billing",
+         "resource_exhausted", "unauthor", "permission")
+
+
+def _safe_prompt(prompt: str) -> str:
+    """Gentler wording for over-strict content filters (they sometimes flag harmless prompts about children)."""
+    p = re.sub(r"\b\d{1,2}[- ]?(?:year|yr)s?[- ]?old\b", "young", prompt, flags=re.I)
+    p = re.sub(r"\ban (?=young\b)", "a ", p, flags=re.I)
+    p = re.sub(r"\b(little |small |young )?(girl|boy|child|kid|baby|daughter|son)s?\b",
+               lambda m: f"cartoon {m.group(2).lower()}", p, flags=re.I)
+    p = re.sub(r"\ban (?=cartoon\b)", "a ", p, flags=re.I)
+    p = re.sub(r"\b(thin|skinny|bare|barefoot|naked|bath\w*|bed|blood\w*|wound\w*|tears?|crying)\b", "", p, flags=re.I)
+    return ("Wholesome, fully clothed, family-friendly cartoon illustration for all ages. " + p)[:1900]
 
 
 def _image(cfg: dict, prompt: str, refs: list[bytes], out: Path, seed: int = 0) -> Path:
-    """Draw one picture, trying the providers in illustrated.image_providers in order."""
+    """Draw one picture, trying the providers in illustrated.image_providers in order.
+    A provider is only skipped for the rest of the run when it can't work at all (not set up, no quota,
+    model missing). A content-filter refusal is retried once with gentler wording; a busy server just
+    moves on to the next provider for this picture."""
     errors_seen = []
     for name in _settings(cfg)["image_providers"]:
         if name in _disabled:
@@ -148,14 +168,26 @@ def _image(cfg: dict, prompt: str, refs: list[bytes], out: Path, seed: int = 0) 
         fn = {"gemini": _gemini_image, "cloudflare": _cloudflare_image, "pollinations": _pollinations_image}.get(name)
         if not fn:
             continue
-        try:
-            fn(cfg, prompt, refs, out, seed)
-            _fix_size(out)
-            return out
-        except Exception as e:
-            errors_seen.append(f"{name}: {str(e)[:160]}")
-            log(f"    {name} couldn't draw it ({str(e)[:120]}); trying the next image service")
-            _disabled.add(name)
+        tries = (_safe_prompt(prompt),) if name in _gentle else (prompt, _safe_prompt(prompt))
+        for attempt, text in enumerate(tries):
+            try:
+                fn(cfg, text, refs, out, seed)
+                _fix_size(out)
+                return out
+            except Exception as e:
+                msg = str(e)
+                low = msg.lower()
+                if attempt == 0 and len(tries) == 2 and any(b in low for b in BLOCKED):
+                    log(f"    {name}: its filter refused this picture; using gentler wording from now on")
+                    _gentle.add(name)
+                    continue
+                errors_seen.append(f"{name}: {msg[:160]}")
+                if any(f in low for f in FATAL):
+                    _disabled.add(name)
+                    log(f"    {name} can't be used this run ({msg[:120]})")
+                else:
+                    log(f"    {name} couldn't draw this picture ({msg[:120]}); trying the next image service")
+                break
     raise RuntimeError("No image service could draw the picture: " + " | ".join(errors_seen))
 
 
@@ -206,10 +238,12 @@ def _pollinations_image(cfg: dict, prompt: str, refs: list[bytes], out: Path, se
     wait = 16 - (time.time() - _last_pollinations)
     if wait > 0:
         time.sleep(wait)
-    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500])
-           + f"?width=1080&height=1920&seed={seed}&nologo=true&model={_settings(cfg)['pollinations_model']}")
+    base = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:1500])
+    model = _settings(cfg)["pollinations_model"]
     last = None
-    for attempt in range(3):
+    for attempt in range(4):  # the free service is often busy (HTTP 503): wait longer each time
+        m = model if attempt < 2 else "turbo"
+        url = base + f"?width=1080&height=1920&seed={seed + attempt}&nologo=true&model={m}"
         try:
             r = requests.get(url, timeout=180)
             _last_pollinations = time.time()
@@ -217,10 +251,12 @@ def _pollinations_image(cfg: dict, prompt: str, refs: list[bytes], out: Path, se
                 out.write_bytes(r.content)
                 return
             last = f"HTTP {r.status_code}"
+            if r.status_code in (400, 401, 403):
+                break
         except requests.RequestException as e:
             last = type(e).__name__
-        time.sleep(20 * (attempt + 1))
-    raise RuntimeError(f"failed after 3 tries ({last})")
+        time.sleep(30 * (attempt + 1))
+    raise RuntimeError(f"busy, failed after retries ({last})")
 
 
 def _gemini_image(cfg: dict, prompt: str, refs: list[bytes], out: Path, seed: int = 0) -> None:
@@ -272,7 +308,7 @@ def draw(cfg: dict, story: IllustratedStory, style: str, work: Path) -> list[Pat
         except Exception as e:
             log(f"    Gemini can't draw on this key ({str(e)[:120]}); using the free image services")
             _disabled.add("gemini")
-    images = []
+    images, failed = [], 0
     for i, sc in enumerate(story.scenes):
         log(f"  Drawing scene {i + 1}/{len(story.scenes)}")
         who = "\n".join(f"- {n}: {looks[n]}" for n in sc.characters if n in looks)
@@ -280,7 +316,15 @@ def draw(cfg: dict, story: IllustratedStory, style: str, work: Path) -> list[Pat
                   + (f"Characters (draw them exactly like in the reference sheet):\n{who}\n" if who else "")
                   + "Keep the bottom third of the picture calm and darker (captions go there). "
                     "No text, letters, watermarks or logos anywhere in the image.")
-        images.append(_image(cfg, prompt, [ref] if (who and ref) else [], work / f"scene{i:02d}.png", seed))
+        try:
+            images.append(_image(cfg, prompt, [ref] if (who and ref) else [], work / f"scene{i:02d}.png", seed))
+        except RuntimeError as e:
+            failed += 1
+            if not images or failed > len(story.scenes) // 3:
+                raise
+            log(f"    Scene {i + 1}: no picture ({str(e)[:100]}); reusing the previous one with a new camera move")
+            images.append(images[-1])
+            sc.camera = {"zoom_in": "pan_right", "pan_right": "zoom_out"}.get(sc.camera, "zoom_in")
     return images
 
 
