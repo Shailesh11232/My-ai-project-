@@ -293,12 +293,13 @@ function wrap(text, maxW) {
   for (const w of words) { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; }
   if (cur) out.push(cur); return out;
 }
+let VL = 0, VR = 1e5;
 function bubble(text, hx, hy, lt, thought, z = 1) {
   if (!text) return;
   const pop = lt < 0.08 ? 0 : Math.min(1, (lt - 0.08) / 0.16), over = 1 + 0.12 * Math.sin(Math.min(1, pop) * Math.PI);
   c.font = '800 54px "Noto Sans Devanagari", Poppins, sans-serif';
   const lines = wrap(text, 560), lh = 72, bw = Math.max(...lines.map(l => c.measureText(l).width)) + 80, bh = lines.length * lh + 50;
-  let bx = clamp(hx - bw / 2, OX + 40 - (OX ? 400 : 0), OX + BW - 40 - bw + (OX ? 400 : 0)), by = Math.max(VIEWTOP + (OX ? 60 : 170) / z, hy - 90 - bh);
+  let bx = clamp(hx - bw / 2, VL + 30, Math.max(VL + 30, VR - 30 - bw)), by = Math.max(VIEWTOP + (OX ? 60 : 170) / z, hy - 90 - bh);
   c.save(); c.translate(hx, hy - 60); c.scale(pop * over, pop * over); c.translate(-hx, -(hy - 60));
   c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 7;
   if (thought) { circle(hx, hy - 40, 12, '#fff'); circle(hx + 18, hy - 75, 18, '#fff'); }
@@ -345,7 +346,7 @@ function drawScene(sc, t) {
     ch._p = travel ? Math.min(1, lt / Math.max(0.6, len * (ch.action === 'run' ? 0.5 : 0.8))) : 1;
     ch._x = OX + (travel ? ch.from_x + (ch.x - ch.from_x) * ease(ch._p) : ch.x) * BW;
   }
-  const fx = focus ? focus._x : WW / 2, fy = GY - 330;
+  const fx = chars.length > 1 ? (focus._x * 0.4 + chars.reduce((m, ch) => m + ch._x, 0) / chars.length * 0.6) : (focus ? focus._x : WW / 2), fy = GY - 330;   // keep everyone in view
   const p = ease(clamp(lt / len, 0, 1));
   let z = 1, sx = 0, sy = 0;
   if (sc.camera === 'zoom_in') z = 1.0 + 0.32 * p;
@@ -361,7 +362,7 @@ function drawScene(sc, t) {
   const hw = WW / 2 / z, hh = VH / 2 / z;
   const cx = z > 1.01 ? clamp(fx * 0.85 + WW / 2 * 0.15, hw, WW - hw) : WW / 2;
   const cy = z > 1.01 ? clamp(fy * 0.85 + (VY + VH / 2) * 0.15, VY + hh, VY + VH - hh) : VY + VH / 2;
-  c.translate(-cx, -cy); VIEWTOP = cy - hh;
+  c.translate(-cx, -cy); VIEWTOP = cy - hh; VL = cx - hw; VR = cx + hw;
   const set = BG[sc.background] || BG.park;
   if (OX > 0) for (const o of [OX - BW, OX + BW]) { c.save(); c.translate(o, 0); set(t); c.restore(); }
   c.save(); c.translate(OX, 0); set(t); c.restore();

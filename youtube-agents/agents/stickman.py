@@ -13,7 +13,6 @@ import shutil
 import subprocess
 from datetime import date
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Literal
 
 from pydantic import BaseModel
@@ -263,12 +262,44 @@ def render(cfg: dict, story: StickStory, work: Path, out: Path, duration, landsc
     return out
 
 
+# ---------------------------------------------------------------- thumbnail
+
+def make_thumbnail(cfg: dict, story: StickStory, out: Path) -> Path:
+    """1280x720 thumbnail drawn by the same engine (so Hindi text renders): the story's first scene, no captions,
+    with the title in big yellow letters along the bottom."""
+    from playwright.sync_api import sync_playwright
+
+    text = (story.thumbnail_text or retention.hook_from_title(story.title)).replace("*", "").strip()
+    scene = _scene_data(story.scenes[0], 0.0, 4.0, [])
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": 1920, "height": 1080})
+        page.goto(TEMPLATE.as_uri())
+        page.evaluate("document.fonts.ready.then(() => true)")
+        page.evaluate("d => init(d)", {"scenes": [scene], "brand": "", "accent": cfg["video"].get("accent", "#ffd60a"),
+                                       "landscape": True})
+        page.evaluate("() => window.ready")
+        page.evaluate("renderAt(1.4)")
+        page.evaluate("""t => { document.querySelector('#cap').style.display = 'none';
+            const d = document.createElement('div'); d.textContent = t;
+            d.style.cssText = 'position:absolute;left:60px;right:60px;bottom:40px;text-align:center;color:#ffe600;' +
+              'font:800 150px/1.15 "Noto Sans Devanagari",Poppins,sans-serif;-webkit-text-stroke:14px #000;' +
+              'paint-order:stroke fill;text-shadow:0 8px 0 #000';
+            document.body.appendChild(d); }""", text)
+        page.wait_for_timeout(300)
+        shot = out.with_suffix(".png")
+        page.screenshot(path=str(shot))
+        browser.close()
+    from PIL import Image
+    Image.open(shot).convert("RGB").resize((1280, 720), Image.LANCZOS).save(out, "JPEG", quality=92)
+    shot.unlink(missing_ok=True)
+    return out
+
+
 # ---------------------------------------------------------------- create
 
 def create(cfg: dict, post_notes, duration, story: StickStory | None = None) -> dict:
     """Make one stickman video (Short or long) and queue it. `story` lets a test supply a hand-written story."""
-    from .video_maker import make_thumbnail
-
     long = is_long(cfg)
     fmt = formats.next_format()
     story = story or write_story(cfg, fmt)
@@ -282,9 +313,7 @@ def create(cfg: dict, post_notes, duration, story: StickStory | None = None) -> 
     accent = cfg["video"].get("accent", "#ffd60a")
     if long:
         retention.polish(video, None, accent=accent, trim=False)   # impact sound only: no big hook card
-        make_thumbnail({**cfg, "video": {**cfg["video"], "style": "stickman"}},
-                       SimpleNamespace(thumbnail_text=story.thumbnail_text or retention.hook_from_title(story.title)),
-                       video, folder / "thumbnail.jpg")
+        make_thumbnail(cfg, story, folder / "thumbnail.jpg")
     else:
         retention.polish(video, story.hook_text.strip() or retention.hook_from_title(story.title),
                          accent=accent, hook_top=330, trim=False)
