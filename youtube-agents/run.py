@@ -3,6 +3,7 @@
 
   python run.py research          # daily trend research (YouTube + Instagram), adds ideas and a report
   python run.py daily --slot 0    # make the slot's video (see daily.slots) and post it to YouTube + Instagram
+  python run.py daily --style stickman       # or: python run.py stickman / stickman-long (5-10 min horizontal)
   python run.py create            # make the next video from an idea
   python run.py upload            # upload the next ready video to YouTube
   python run.py analyze           # report on how uploaded videos are doing
@@ -62,7 +63,7 @@ def main() -> int:
     sub.add_parser("status", help="show what is queued")
     d = sub.add_parser("daily", help="make one video for a daily slot and post it everywhere")
     d.add_argument("--slot", type=int, default=0)
-    d.add_argument("--style", choices=["illustrated", "story", "blocky", "motion"], help="override the slot's style")
+    d.add_argument("--style", choices=["illustrated", "stickman", "stickman-long", "story", "blocky", "motion"], help="override the slot's style")
     d.add_argument("--once", action="store_true", help="skip if this slot already ran today")
     d.add_argument("--backup", action="store_true", help="started by GitHub's (late) timer")
     ig = sub.add_parser("instagram", help="post finished videos to Instagram as Reels")
@@ -70,6 +71,8 @@ def main() -> int:
     ig.add_argument("--check", action="store_true", help="only test the Instagram login")
     ix = sub.add_parser("instagram-extra", help="make extra Instagram-only Reels and post them")
     ix.add_argument("--count", type=int)
+    sub.add_parser("stickman", help="make one stickman Short now and post it (does not use up a daily slot)")
+    sub.add_parser("stickman-long", help="make one 5-10 minute horizontal stickman video and post it to YouTube")
     sub.add_parser("post-inbox", help="post the hand-made videos in youtube-agents/inbox/")
     ir = sub.add_parser("instagram-research", help="find ideas for Instagram-only Reels")
     ir.add_argument("--count", type=int)
@@ -78,7 +81,7 @@ def main() -> int:
     # auto mode uploads only once YouTube is connected; until then it works like manual mode
     auto_upload = load_config()["upload"].get("mode", "manual") == "auto" and youtube_ready()
     try:
-        if args.cmd in ("create", "auto", "status", "sync", "daily"):
+        if args.cmd in ("create", "auto", "status", "sync", "daily", "stickman", "stickman-long"):
             analyst.sync_posted(load_config())  # quick, no AI: notices videos you posted yourself
         if args.cmd == "research":
             if args.once and not schedule.should_run("research", args.backup):
@@ -91,6 +94,8 @@ def main() -> int:
                 return 0
             daily.run(args.slot, args.style)
             schedule.mark_done(key)
+        elif args.cmd in ("stickman", "stickman-long"):
+            daily.run(None, args.cmd)   # no slot: the daily slots' once-a-day guard is untouched
         elif args.cmd == "post-inbox":
             done = inbox.run()
             log(f"Posted {len(done)} hand-made video(s).")

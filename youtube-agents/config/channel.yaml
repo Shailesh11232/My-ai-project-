@@ -160,3 +160,10 @@ seo:
     - "नैतिक कहानी"
     - "3d animation story"
 
+
+# Stickman videos: stick figures and scenes drawn in code (free, no image API). Not in daily.slots by default:
+# add `stickman` to daily.slots to use it daily, or run the `stickman` / `stickman-long` tasks by hand.
+#   stickman      = vertical Short (30-45 s), posted to YouTube + Instagram
+#   stickman-long = horizontal video of video.long_minutes (5-10 min) with a real thumbnail, YouTube only
+stickman:
+  brand: "TheVideoVault"   # small label at the top-left of the video

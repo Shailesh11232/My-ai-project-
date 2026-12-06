@@ -2,6 +2,7 @@
 
 config/channel.yaml -> daily.slots lists the style of each daily slot, e.g. [motion, blocky, motion]:
   illustrated = AI-drawn picture story (2D cartoon, 3D film, anime, watercolour...), for EVERYONE
+  stickman = Hindi stickman story drawn in code (free, no image API); stickman-long = 5-10 min horizontal version
   story  = Hindi 3D blocky "story time" for EVERYONE (twists, karma, family, funny life), general audience
   blocky = Hindi 3D kids' story ("In this town..."), made for kids
   motion = trending-topic video from the daily trend research (facts, money, motivation...), for a general audience
@@ -58,6 +59,17 @@ def make(style: str) -> dict:
         except Exception as e:  # e.g. image model needs billing: don't lose the day's slot
             log(f"Illustrated story failed ({e}); making a 3D story time video instead.")
             meta = video_maker.create(None, cfg=story_config(cfg))
+    elif style in ("stickman", "stickman-long"):
+        from . import stickman
+        c = story_config(cfg)
+        c["video"]["style"] = "stickman"
+        c["format"] = "long" if style == "stickman-long" else "shorts"
+        try:
+            meta = stickman.create(c, video_maker.post_notes, video_maker.duration)
+        except Exception as e:  # don't lose the day's slot
+            log(f"Stickman video failed ({e}); making a 3D story time video instead.")
+            c = story_config(cfg)
+            meta = video_maker.create(None, cfg=c)
     elif style == "motion":
         idea = _trend_idea(cfg)
         log(f"Making trend video: [{idea.get('category')}] {idea['title']}")
@@ -78,7 +90,7 @@ def make(style: str) -> dict:
                     ig_hashtags=idea.get("hashtags", []))
         write_json(QUEUE / meta["id"] / "meta.json", meta)
     else:
-        raise RuntimeError(f"Unknown daily style '{style}'. Use illustrated, story, blocky or motion.")
+        raise RuntimeError(f"Unknown daily style '{style}'. Use illustrated, stickman, stickman-long, story, blocky or motion.")
     return meta
 
 

@@ -278,3 +278,16 @@ Moves in the library:
 - Cameras: wide, medium, close, low, high, orbit, follow.
 - Effects: sparkle, poof, flash, glow, gray.
 - Actions: idle, walk, run, talk, cheer, wave, point, sad, cry, shock, laugh, fall, jump, hug, think, dance.
+
+
+## Stickman style
+
+Stick figures and scenes drawn in code (`agents/stickman_template.html`): free, no image API. The AI writes the
+story (Hindi narration, scene settings, characters, speech bubbles); the engine draws it, adds the voice, captions,
+score and sound effects.
+
+- Short (vertical, 30-45 s): `python run.py stickman`, or put `stickman` in `daily.slots`.
+- Long (horizontal, `video.long_minutes` = 5-10 min, real thumbnail, YouTube only): `python run.py stickman-long`.
+  The story is written as an outline, then 10-14 scenes per part. Rendering ~10k frames takes a while.
+- From GitHub Actions: run the workflow with task `stickman` or `stickman-long`.
+- Settings: the `stickman:` section of `config/channel.yaml`. The daily slots and upload privacy are unchanged.
