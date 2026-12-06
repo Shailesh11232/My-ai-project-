@@ -20,6 +20,8 @@ on:
         default: daily
         options:
           - daily       # make the chosen slot's video and post it to YouTube + Instagram
+          - stickman    # make one stickman Short now and post it (see stickman: in channel.yaml)
+          - stickman-long   # make one 5-10 minute horizontal stickman video and post it to YouTube
           - create      # make a new video now (it appears under Releases, ready to post)
           - research    # find trends, add ideas
           - analyze     # write a performance report
@@ -120,7 +122,7 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           T="${{ steps.task.outputs.task }}"
-          if [ "$T" = "create" ] || [ "$T" = "auto" ] || [ "$T" = "instagram-extra" ] || [ "$T" = "daily" ] || [ "$T" = "batch" ]; then
+          if [ "$T" = "create" ] || [ "$T" = "auto" ] || [ "$T" = "instagram-extra" ] || [ "$T" = "daily" ] || [ "$T" = "batch" ] || [ "$T" = "stickman" ] || [ "$T" = "stickman-long" ]; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji espeak-ng
             python -m playwright install --with-deps chromium   # browser that draws the motion-graphics frames
