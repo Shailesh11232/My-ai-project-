@@ -114,6 +114,7 @@ def prompt_block(fmt: dict) -> str:
 {fmt['brief']}
 {magic}
 Hook-title ideas in this format's spirit (write your own, don't copy): {' | '.join(fmt['hooks'])}
+The *stars* mark the one word shown big on screen. Use stars only in hook_text, never in the title, description, tags or end card.
 
 VARIETY: our last story videos are below. Do NOT reuse their idea, moral, magic, setting or title pattern, and
 only start the title with "इस शहर में" if the format is the magic-rule town. Avoid the words चमक / जादू unless the

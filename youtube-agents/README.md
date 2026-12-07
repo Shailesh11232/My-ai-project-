@@ -138,10 +138,15 @@ To post waiting videos by hand, run the `instagram` task (it posts right away, w
 - Every Monday the research agent checks Instagram trends and how each of our Reels did (views, likes, shares, saves). It adds about 70% ideas in the best categories and 30% tests of new ones, and writes `data/reports/instagram-<date>.md`.
 - Each daily `create` run makes `per_day` Reels in the motion style and posts them.
 - Run it now with the `instagram-extra` or `instagram-research` tasks.
-- Views, shares and saves need the `instagram_business_manage_insights` permission on the token. Without it, likes are used.
+- Views, reach, shares, saves and watch time need the insights permission on the token. Its name depends on the kind of token, and `instagram-check` says which kind you have ("via graph.facebook.com" or "via graph.instagram.com").
+  - **Facebook-login token** (graph.facebook.com): `instagram_manage_insights`, plus `pages_read_engagement`.
+  - **Instagram-login token** (starts with `IG`, graph.instagram.com): `instagram_business_manage_insights`.
+  - Add the permission on the Meta app (Use cases → Customize → Permissions and features), then generate a **new** token (an old token never gains it) and save it as `IG_ACCESS_TOKEN`.
+  - Run `instagram-check`: it logs "Instagram insights: allowed" or "NOT allowed" with the permission name. Without the permission, likes and comments are used.
 
-**Token expiry:** tokens from that page last about 60 days. Each run's log shows how many days are left, with a warning in the last 10 days. Then generate a new token and replace `IG_ACCESS_TOKEN`.
-To renew it automatically instead, add a secret `GH_SECRETS_TOKEN`: a GitHub fine-grained token for this repo with **Secrets: Read and write** permission.
+**Token expiry:** a token that starts with `IG` lasts about 60 days. Each run's log shows how many days are left, with a warning in the last 10 days. Then generate a new token and replace `IG_ACCESS_TOKEN`.
+A Facebook-login token (graph.facebook.com) is not checked for expiry: a Page token made from a long-lived user token normally does not expire, while a plain user token lasts about 60 days. If posting stops with "token is invalid or expired", generate a new token and replace `IG_ACCESS_TOKEN`.
+To renew an `IG` token automatically instead, add a secret `GH_SECRETS_TOKEN`: a GitHub fine-grained token for this repo with **Secrets: Read and write** permission.
 
 ### 4. Describe your channel
 Edit `config/channel.yaml` with your niche, audience, tone, keywords and format (`shorts` or `long`). Also set `youtube_channel_id` (the `UC…` part of your YouTube Studio link) so the agents can read your channel's public numbers.

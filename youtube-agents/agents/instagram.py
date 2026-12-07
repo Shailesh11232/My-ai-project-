@@ -120,6 +120,16 @@ def check() -> dict:
         log(f"  Note: the API reports id {info.get('id')}, but IG_USER_ID is {uid}. "
             f"If posting fails, set IG_USER_ID to {info.get('id')}.")
     _refresh_token()
+    try:
+        allowed = insights_check()
+    except Exception as e:   # a diagnostic must never break the login check
+        log(f"  (Insights test failed: {str(e)[:160]})")
+        allowed = None
+    if allowed:
+        log("Instagram insights: allowed (views, reach, shares, saves and watch time are tracked).")
+    elif allowed is False:
+        log(f"Instagram insights: NOT allowed. Add the {insights_permission()} permission, generate a new token and save it "
+            "as IG_ACCESS_TOKEN (README, 'Instagram Reels'). Until then only likes and comments are tracked.")
     return info
 
 
@@ -250,7 +260,8 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
         key = str(meta.get("id") or hook)
         lines = [hook, "", teaser, "" if teaser else None, cta["ask"] + question if question else None,
                  _pick(cta["share"], key), cta["follow"].format(account=st["account"])]
-        text = "\n".join(ln for ln in lines if ln is not None)
+        # *stars* only mark the big word of the on-screen hook; Instagram would show them as they are
+        text = "\n".join(ln for ln in lines if ln is not None).replace("*", "")
 
         # hashtags: the video's own (trend videos), configured extras, 2 topic tags, then the core ones
         topical = [_hashtag(t) for t in meta.get("tags", [])[:2]]
@@ -537,8 +548,35 @@ def release_still_needed(meta: dict) -> bool:
 
 # ---------------------------------------------------------------- Reel stats
 
+def insights_permission() -> str:
+    """The permission that unlocks views, reach, shares, saves and watch time. Its name depends on how the token was
+    made: tokens from "Instagram login" start with IG (graph.instagram.com), the others come from Facebook login."""
+    token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    return "instagram_business_manage_insights" if token.startswith("IG") else "instagram_manage_insights"
+
+
+def insights_check() -> bool | None:
+    """Ask for the views of the newest Reel we posted. True: the token can read insights. False: it lacks the
+    permission. None: nothing to test with, or Instagram refused for some other reason."""
+    reels = []
+    for meta_file in QUEUE.glob("*/meta.json"):
+        meta = read_json(meta_file, {})
+        if meta.get("instagram_id"):
+            reels.append((str(meta.get("instagram_posted_at", "")), str(meta["instagram_id"])))
+    if not reels:
+        return None
+    try:
+        _get(f"{max(reels)[1]}/insights", metric="views")
+        return True
+    except InstagramError as e:
+        if "permission" in str(e):
+            return False
+        log(f"  (Insights test inconclusive: {str(e)[:160]})")
+        return None
+
+
 # One request per metric: if Instagram refuses one (not offered for this Reel, or no permission), the others still
-# come back. views/reach/shares/saved/watch time need the instagram_business_manage_insights permission.
+# come back. views/reach/shares/saved/watch time need the insights permission (see insights_permission()).
 INSIGHT_METRICS = {"views": "views", "reach": "reach", "shares": "shares", "saved": "saves",
                    "total_interactions": "interactions", "ig_reels_avg_watch_time": "avg_watch_ms"}
 
@@ -568,7 +606,7 @@ def refresh_stats() -> list[dict]:
             except InstagramError as e:
                 if "permission" in str(e):   # no insights permission: don't ask again for every metric and Reel
                     insights_allowed = False
-                    log("  Instagram views/reach/saves need the instagram_business_manage_insights permission: "
+                    log(f"  Instagram views/reach/saves need the {insights_permission()} permission: "
                         "generate a new token with it (README, 'Instagram Reels').")
                     break
                 continue

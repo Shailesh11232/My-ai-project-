@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from agents import instagram, retention  # noqa: E402
+from agents import formats, instagram, retention, seo  # noqa: E402
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -85,6 +85,38 @@ class CaptionTests(unittest.TestCase):
     def test_never_longer_than_instagram_allows(self):
         long = {**YOUTUBE_META, "description": "बहुत लंबी कहानी। " * 400 + "क्या आप सहमत हैं?"}
         self.assertLessEqual(len(instagram.caption(long, CFG)), instagram.CAPTION_LIMIT)
+
+
+class StarTests(unittest.TestCase):
+    """*Stars* mark the big word of the on-screen hook. The AI once copied the starred hook into the title
+    ("मम्मी को *पता* चल गया 😂"), so the stars went to YouTube and into the Instagram caption."""
+    META = {"id": "b12071514", "title": "मम्मी को *पता* चल गया 😂 | Hindi Story #shorts",
+            "description": "इंटरनेट बंद होते ही घर का माहौल बदल गया।\n\nक्या मम्मी ने *सच में* पासवर्ड बदल दिया?",
+            "tags": ["wifi", "*funny*"]}
+    SEO_CFG = {"format": "shorts", "seo": {"keyword": "Hindi Story", "hashtags": ["#shorts"]}}
+
+    def test_the_caption_has_no_stars(self):
+        text = instagram.caption(self.META, CFG)
+        self.assertNotIn("*", text)
+        self.assertEqual(text.splitlines()[0], "मम्मी को पता चल गया 😂")
+
+    def test_polish_removes_stars_from_title_description_and_tags(self):
+        meta = seo.polish(dict(self.META), self.SEO_CFG)
+        self.assertEqual(meta["title"], "मम्मी को पता चल गया 😂 | Hindi Story #shorts")
+        self.assertNotIn("*", meta["description"])
+        self.assertIn("funny", meta["tags"])
+        self.assertFalse(any("*" in t for t in meta["tags"]))
+
+    def test_stars_go_even_when_the_channel_has_no_seo_keyword(self):
+        meta = seo.polish({"title": "मम्मी को *पता* चल गया", "description": "*x*", "tags": ["*a*"]}, {})
+        self.assertEqual((meta["title"], meta["description"], meta["tags"]), ("मम्मी को पता चल गया", "x", ["a"]))
+
+    def test_a_hand_made_caption_is_left_as_written(self):
+        text = instagram.caption({**self.META, "instagram_caption": "own *caption*"}, CFG)
+        self.assertEqual(text.splitlines()[0], "own *caption*")
+
+    def test_the_story_prompt_says_where_stars_belong(self):
+        self.assertIn("only in hook_text", formats.prompt_block(formats.FORMATS[1]))
 
 
 class WindowTests(unittest.TestCase):

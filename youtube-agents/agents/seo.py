@@ -12,7 +12,19 @@ def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip(" |-")
 
 
+def unstar(meta: dict) -> dict:
+    """Remove the *stars* that mark the big word of an on-screen hook. The AI sometimes copies the starred hook into the
+    title (the first comedy story went out as "मम्मी को *पता* चल गया"); YouTube and Instagram would show them as they are."""
+    for key in ("title", "description"):
+        if isinstance(meta.get(key), str):
+            meta[key] = meta[key].replace("*", "")
+    if isinstance(meta.get("tags"), list):
+        meta["tags"] = [t.replace("*", "") if isinstance(t, str) else t for t in meta["tags"]]
+    return meta
+
+
 def polish(meta: dict, cfg: dict) -> dict:
+    unstar(meta)   # before the keyword check: a channel without an SEO keyword still must not show stars
     seo = cfg.get("seo") or {}
     keyword = seo.get("keyword", "")
     if not keyword:

@@ -74,6 +74,78 @@ class RefreshStatsTests(unittest.TestCase):
             self.assertEqual(instagram.refresh_stats(), [])
 
 
+class InsightsCheckTests(unittest.TestCase):
+    """`instagram-check` says whether the token may read views and saves, with the permission name for its kind."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.queue = Path(self.tmp.name)
+        for vid, posted in (("old", "2026-12-04T16:20:00+00:00"), ("new", "2026-12-07T11:13:38+00:00")):
+            (self.queue / vid).mkdir()
+            (self.queue / vid / "meta.json").write_text(json.dumps(
+                {"id": vid, "title": vid, "instagram_id": f"m_{vid}", "instagram_posted_at": posted}), encoding="utf-8")
+        (self.queue / "unposted").mkdir()
+        (self.queue / "unposted" / "meta.json").write_text(json.dumps({"id": "unposted", "title": "x"}), encoding="utf-8")
+
+    def run_check(self, get):
+        with mock.patch.object(instagram, "QUEUE", self.queue), mock.patch.object(instagram, "_get", side_effect=get) as g:
+            return instagram.insights_check(), g
+
+    def test_it_asks_about_the_newest_posted_reel(self):
+        allowed, g = self.run_check(lambda path, **p: insight("views", 10))
+        self.assertIs(allowed, True)
+        g.assert_called_once_with("m_new/insights", metric="views")
+
+    def test_a_permission_refusal_means_the_token_lacks_it(self):
+        def get(path, **params):
+            raise instagram.InstagramError("Instagram refused permission ((#10) Application does not have permission)")
+        self.assertIs(self.run_check(get)[0], False)
+
+    def test_another_error_is_inconclusive_not_a_missing_permission(self):
+        def get(path, **params):
+            raise instagram.InstagramError("Instagram API error 400 (code 100): metric not supported")
+        self.assertIsNone(self.run_check(get)[0])
+
+    def test_nothing_to_test_without_a_posted_reel(self):
+        with tempfile.TemporaryDirectory() as empty, mock.patch.object(instagram, "QUEUE", Path(empty)), \
+                mock.patch.object(instagram, "_get") as g:
+            self.assertIsNone(instagram.insights_check())
+        g.assert_not_called()
+
+    def test_the_permission_name_depends_on_the_kind_of_token(self):
+        with mock.patch.dict("os.environ", {"IG_ACCESS_TOKEN": "IGAAxyz"}):
+            self.assertEqual(instagram.insights_permission(), "instagram_business_manage_insights")
+        with mock.patch.dict("os.environ", {"IG_ACCESS_TOKEN": "EAABxyz"}):
+            self.assertEqual(instagram.insights_permission(), "instagram_manage_insights")
+
+    def check_log(self, allowed):
+        lines = []
+        env = {"IG_USER_ID": "1", "IG_ACCESS_TOKEN": "EAABxyz"}
+        with mock.patch.dict("os.environ", env), mock.patch.object(instagram, "_get", return_value={"id": "1", "username": "me"}), \
+                mock.patch.object(instagram, "_refresh_token"), mock.patch.object(instagram, "insights_check", return_value=allowed), \
+                mock.patch.object(instagram, "log", side_effect=lines.append):
+            instagram.check()
+        return "\n".join(lines)
+
+    def test_check_says_when_insights_are_allowed(self):
+        self.assertIn("insights: allowed", self.check_log(True))
+
+    def test_check_names_the_missing_permission(self):
+        out = self.check_log(False)
+        self.assertIn("NOT allowed", out)
+        self.assertIn("instagram_manage_insights", out)
+
+    def test_check_stays_quiet_when_the_test_was_inconclusive(self):
+        self.assertNotIn("insights", self.check_log(None))
+
+    def test_a_crash_in_the_test_never_breaks_the_login_check(self):
+        env = {"IG_USER_ID": "1", "IG_ACCESS_TOKEN": "EAABxyz"}
+        with mock.patch.dict("os.environ", env), mock.patch.object(instagram, "_get", return_value={"id": "1", "username": "me"}), \
+                mock.patch.object(instagram, "_refresh_token"), mock.patch.object(instagram, "insights_check", side_effect=ValueError("boom")), \
+                mock.patch.object(instagram, "log"):
+            self.assertEqual(instagram.check()["username"], "me")
+
+
 class AnalystRowsTests(unittest.TestCase):
     REEL = {"title": "वादा तोड़ा तो परछाई भागी 😱", "category": "story time", "views": 1527, "reach": 1178, "likes": 30,
             "comments": 0, "shares": 1, "saves": 0, "avg_watch_s": 23.6, "duration_seconds": 38.8,
