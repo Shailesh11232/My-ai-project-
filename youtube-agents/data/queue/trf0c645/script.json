@@ -1,0 +1,153 @@
+{
+  "title": "ATM Pin Mein 4 Digit Hi Kyun Hote Hain?",
+  "description": "Did you know ATM PINs were originally designed to be 6 digits long? Discover the funny reason why the inventor changed it to 4 digits for the entire world.  Subscribe to Video Vault for daily mind-blowing facts, hidden history, and crazy mysteries in Hinglish!  #shorts #facts #atm #everydaymysteries #videovault",
+  "tags": [
+    "atm pin secret",
+    "why atm pin is 4 digits",
+    "everyday mysteries",
+    "fun facts hinglish",
+    "video vault",
+    "mind blowing facts",
+    "history of atm",
+    "tech facts hindi"
+  ],
+  "thumbnail_text": "ATM PIN 4 Digits Kyun?",
+  "scenes": [
+    {
+      "title": "ATM PIN Secret",
+      "pill": "Mind Blowing Fact",
+      "visual": {
+        "type": "big_number",
+        "items": [
+          "Security",
+          "Standard"
+        ],
+        "number": "6",
+        "label": "ORIGINAL PIN DIGITS",
+        "highlight": "6"
+      },
+      "spoken": "ATM PIN पहले 6 digit का होने वाला था, पर एक सिंपल वजह से 4 digit का बन गया!",
+      "caption": "ATM PIN pehle 6 digit ka hone wala tha, par ek simple wajah se 4 digit ka ban gaya!",
+      "highlight_words": [
+        "6 digit",
+        "4 digit"
+      ]
+    },
+    {
+      "title": "The Inventor",
+      "pill": "1967 Mystery",
+      "visual": {
+        "type": "text_punch",
+        "items": [],
+        "number": "",
+        "label": "ATM INVENTOR",
+        "highlight": "Shepherd-Barron"
+      },
+      "spoken": "1967 में John Shepherd-Barron ने ATM machine invent की थी।",
+      "caption": "1967 mein John Shepherd-Barron ne ATM machine invent ki thi.",
+      "highlight_words": [
+        "John Shepherd-Barron"
+      ]
+    },
+    {
+      "title": "Original Plan",
+      "pill": "6 Digit Security",
+      "visual": {
+        "type": "checklist",
+        "items": [
+          "6 Digit PIN Idea",
+          "Maximum Security",
+          "Global Patent"
+        ],
+        "number": "",
+        "label": "ORIGINAL IDEA",
+        "highlight": ""
+      },
+      "spoken": "उनका original plan था कि PIN हमेशा 6 digits का होना चाहिए।",
+      "caption": "Unka original plan tha ki PIN hamesha 6 digits ka hona chahiye.",
+      "highlight_words": [
+        "6 digits"
+      ]
+    },
+    {
+      "title": "The Wife Test",
+      "pill": "Memory Fail",
+      "visual": {
+        "type": "questions",
+        "items": [
+          "5th Digit?",
+          "6th Digit?",
+          "Forgot!"
+        ],
+        "number": "",
+        "label": "WIFE TEST",
+        "highlight": ""
+      },
+      "spoken": "पर जब उन्होंने अपनी wife Caroline पर test किया, तो वो सिर्फ 4 digits ही याद रख पाईं!",
+      "caption": "Par jab unhone apni wife Caroline par test kiya, to woh sirf 4 digits hi yaad rakh payi!",
+      "highlight_words": [
+        "wife Caroline"
+      ]
+    },
+    {
+      "title": "The Big Change",
+      "pill": "Wife Approved",
+      "visual": {
+        "type": "big_number",
+        "items": [
+          "Easy to Remember",
+          "Wife Approved"
+        ],
+        "number": "4",
+        "label": "FINAL PIN SIZE",
+        "highlight": "4"
+      },
+      "spoken": "5th और 6th digit भूलने की वजह से, उन्होंने PIN को 4 digits का कर दिया।",
+      "caption": "5th aur 6th digit bhoolne ki wajah se, unhone PIN ko 4 digits ka kar diya.",
+      "highlight_words": [
+        "4 digits"
+      ]
+    },
+    {
+      "title": "Global Standard",
+      "pill": "Worldwide Rule",
+      "visual": {
+        "type": "card_grid",
+        "items": [
+          "India",
+          "USA",
+          "UK",
+          "Japan",
+          "Global Standard"
+        ],
+        "number": "",
+        "label": "GLOBAL STANDARD",
+        "highlight": "Global Standard"
+      },
+      "spoken": "और वही 4 digit PIN आज पूरी दुनिया में global standard बन चुका है!",
+      "caption": "Aur wahi 4 digit PIN aaj poori duniya mein global standard ban chuka hai!",
+      "highlight_words": [
+        "global standard"
+      ]
+    },
+    {
+      "title": "Follow Video Vault",
+      "pill": "Daily Facts",
+      "visual": {
+        "type": "profile_cta",
+        "items": [
+          "Follow for daily facts!"
+        ],
+        "number": "",
+        "label": "@thevideovaultai",
+        "highlight": "ATM"
+      },
+      "spoken": "ऐसे ही mind-blowing facts के लिए Video Vault को follow करें और दोस्तों के साथ share करें!",
+      "caption": "Aise hi mind-blowing facts ke liye Video Vault ko follow karein aur dosto ke sath share karein!",
+      "highlight_words": [
+        "follow",
+        "share"
+      ]
+    }
+  ]
+}
