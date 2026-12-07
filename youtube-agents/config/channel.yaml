@@ -30,6 +30,9 @@ video:
   voice: "hi-IN-MadhurNeural"   # Hindi male. Others: hi-IN-SwaraNeural (Hindi female), en-IN-PrabhatNeural, en-US-AndrewNeural, en-US-AriaNeural
   shorts_seconds: 50
   long_minutes: 6
+  # Story length limit, checked in code: our stories ran 45-68 s although 30-45 s was asked for, and viewers left
+  # early. A story over the limit is sent back to the AI once to be rewritten shorter (about 0.47 s per spoken word).
+  story_max_seconds: 45
 
 upload:
   # auto   = the "upload" command posts the next video for you, once YouTube is connected
@@ -38,9 +41,22 @@ upload:
   # Either way, every video's title, description and tags are ready to copy in its release.
   mode: auto
   # The settings below are used in auto mode.
-  # Start with "private" and check the first few videos in YouTube Studio.
-  # Change to "public" once you're happy with them.
-  privacy: private              # private | unlisted | public
+  # How a new video goes live on YouTube:
+  #   scheduled = YouTube's own "Schedule" option. The video is uploaded with a publish time and YouTube makes it
+  #               public by itself at that time. In YouTube Studio -> Content it shows as "Scheduled" with the date.
+  #               Each new video takes the next free time in publish_times, so uploads that come in a bunch
+  #               (late timers, catch-up runs) are spread over the day.
+  #   public    = live the moment it is uploaded.
+  #   unlisted / private = only people with the link / only you (you can publish it yourself in Studio).
+  # Every upload before Dec 7 was "private" (data/published.json), and nobody can watch a private video: that is why the
+  # agents' Hindi stories have ~0 YouTube views. Google may also keep uploads from a new self-made app private
+  # ("locked") until it approves the app (API audit), whatever is set here. The analysis checks it: if a scheduled
+  # video is still private after its time, the report and the log say so (README: "Why are my YouTube uploads private?").
+  privacy: scheduled            # scheduled | public | unlisted | private
+  # India time. Chosen so a video made by a daily job (10:11, 14:41, 19:11, 21:41, each takes about 40 minutes) goes
+  # public about an hour after the job starts: 4 videos a day, the same as the 4 slots that upload to YouTube.
+  publish_times: ["11:30", "16:00", "20:30", "23:00"]
+  publish_min_lead_minutes: 20  # never schedule closer than this to the upload (a time that is too close waits for the next one)
   category_id: 27               # 27 = Education, 24 = Entertainment, 28 = Science & Tech, 22 = People & Blogs
   made_for_kids: true          # required by YouTube (COPPA) when videos are aimed at children
   contains_synthetic_media: true  # YouTube asks you to label AI-generated voices/visuals
@@ -53,6 +69,18 @@ instagram:
   share_to_feed: true           # also show the Reel in your profile grid
   extra_hashtags: []            # e.g. ["#reelsindia"]; #shorts is swapped for #reels automatically
   api_version: v24.0
+  # Caption: hook line, short teaser, the question people answer, a "send this / save this" line (Instagram shows a
+  # Reel to new people when it is sent and saved) and a few hashtags (the YouTube keyword tail is not used here).
+  hashtag_count: 5              # a few relevant hashtags work better than 30
+  core_hashtags: ["#HindiStory", "#HindiKahani", "#reels"]   # always used; the video's own 2 topic tags come first
+  # When to post. Only the dead of night is held: Reels posted at 19:35-23:00 and 00:57 India time did well, so a daytime
+  # window would just stall posting (GitHub's timers start jobs in the evening). A Reel finished outside the window is
+  # held and the next daily/research run posts it. Use [] to post the moment a video is ready.
+  post_window: ["07:00", "23:30"]
+  timezone: Asia/Kolkata
+  # Never post two Reels back to back: if the last one went out less than this long ago, wait (up to max_wait_minutes).
+  min_gap_minutes: 90
+  max_wait_minutes: 20
   # Extra Reels made ONLY for Instagram (not YouTube), on whatever topics get the most views there.
   # Every Monday the research agent checks Instagram trends plus how our Reels did, and adds ideas.
   # Each day's "create" run then makes `per_day` Reels in the motion style and posts them.
@@ -80,7 +108,11 @@ daily:
   # YouTube's free API quota is 10,000 units a day (an upload costs 1,600) and resets at 1:30 PM India time.
   # 5 uploads + research would hit the limit, so these slots post to Instagram only: YouTube gets 4 a day.
   instagram_only_slots: [3]
-  max_late_hours: 6
+  # GitHub's own timer starts jobs 6-9 hours late on this repo (Dec 6: every job started 6.6-9.3 h late). Backup runs are
+  # therefore only skipped when they are more than this many hours late, and a timer that fires after midnight makes up
+  # the day before. (With the old limit of 6 hours every late timer was skipped and no video was made on Dec 6.)
+  # The real fix is the on-time cron-job.org trigger: see "On-time posting with cron-job.org" in the README.
+  max_late_hours: 14
 
 # Illustrated stories: an AI draws every scene. Image services are tried in order:
 #   gemini       = best (keeps characters identical) but usually needs billing on the Gemini key

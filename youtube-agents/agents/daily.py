@@ -9,8 +9,8 @@ config/channel.yaml -> daily.slots lists the style of each daily slot, e.g. [mot
 """
 from __future__ import annotations
 
-from . import instagram, research, uploader, video_maker
-from .common import IDEAS_FILE, QUEUE, load_config, log, read_json, write_json, youtube_ready
+from . import analyst, instagram, research, uploader, video_maker
+from .common import IDEAS_FILE, PUBLISHED_FILE, QUEUE, load_config, log, read_json, write_json, youtube_ready
 
 
 def slot_style(cfg: dict, slot: int) -> str:
@@ -94,10 +94,34 @@ def make(style: str) -> dict:
     return meta
 
 
+def post_held_reel() -> None:
+    """A Reel finished outside the posting window (instagram.post_window) was held back: post it now, before the
+    next video is made (a render takes a long time). One per run, so held Reels never go out in a burst."""
+    try:
+        if instagram.active():
+            instagram.post_pending(limit=1)
+    except Exception as e:
+        log(f"(couldn't post the held Instagram Reel: {str(e)[:200]})")
+
+
+def check_scheduled() -> None:
+    """Scheduled YouTube uploads (upload.privacy: scheduled): once a video's time has passed, did YouTube really make it
+    public? Google locks uploads from a new unapproved app to private. This asks YouTube at every daily job, so a lock
+    shows up in the log within hours (WARNING ... still shows it as private) instead of at the weekly analysis."""
+    try:
+        published = read_json(PUBLISHED_FILE, [])
+        if youtube_ready() and any(p.get("privacy") == "scheduled" for p in published):
+            analyst.refresh_visibility(published)
+    except Exception as e:
+        log(f"(couldn't check the scheduled videos: {str(e)[:200]})")
+
+
 def run(slot: int | None = None, style: str | None = None) -> dict:
     """Make the slot's video, upload it to YouTube (auto mode) and post it to Instagram."""
     cfg = load_config()
     style = style or slot_style(cfg, slot or 0)
+    post_held_reel()
+    check_scheduled()
     log(f"Daily slot {slot if slot is not None else '-'}: making a {style} video")
     meta = make(style)
     ig_only = slot is not None and slot in ((cfg.get("daily") or {}).get("instagram_only_slots") or [])

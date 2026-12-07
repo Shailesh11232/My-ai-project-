@@ -14,3 +14,22 @@ Instagram Reels analytics, 8 Reels (Dec 2-5, 2026), from Metricool:
   magic ✨" and followers find that boring and repetitive. Every video must feel new: different format (comedy,
   mystery, spooky twist, clever trick, riddle, sacrifice, karma, what-if, underdog, dilemma, plot twist), different
   setting and different emotion. Magic only when the format calls for it, and never "glow because they were good".
+- SENDS AND SAVES (Dec 7): 12 Reels (10,460 views) got 5 saves, 3 shares and 0 comments in total, and the account has 6
+  followers. Instagram shows a Reel to new people when it is sent and saved, so every story needs a send-worthy moment
+  (something every Indian family knows, a twist people want to forward) and a closing question that invites a comment
+  or a send ("किसे भेजोगे ये?").
+- LENGTH (Dec 7): our 3D stories ran 45-68 s (94-146 words) although 30-45 s was asked for, while viewers watch only 6-36 s
+  on average (best Reel: 36 s). A program now checks it: at most 95 spoken words in total, about 8 lines, so the twist
+  lands before most viewers leave.
+- CONFLICT FIRST (Dec 7): a grandmother's-shadow story titled "वादा तोड़ा तो परछाई भागी 😱" (the action and its consequence)
+  got 1,527 views and only 23% swiped away; another grandmother-and-shadow story titled "दादी की जादुई परछाई 🥹" (a
+  description) got 136 views and 47% swiped away. YouTube's own Studio advice for the channel is the same: lead with the
+  visual conflict before explaining anything. (Different videos, so this is a hint, not a proof.)
+- RULE HOOKS (Dec 7, 12 Reels): the 8 "इस शहर में <rule>" stories averaged 1,084 views, the 4 other stories 447. The two whose
+  rule has a bad consequence (झूठे वादे से रंग उड़ता है, वादा तोड़ा तो परछाई भागी) averaged 1,361. The six "be good ->
+  something glows" ones fell from 1,575 (first three) to 409 (the three on Dec 5): repetition or simpler automatic
+  shots, the data can't tell, so every rule must be NEW. YouTube agrees: its top Short is "every broken promise turns
+  you gray" (26 views).
+- FIRST 3 SECONDS (Dec 7): the 7 Reels where under a third swiped away averaged 1,255 views, the 5 where more did averaged 335.
+- POSTING (Dec 7): views follow posting. Daily account views were 4,531 / 1,697 / 740 / 2,872 on the days with 3 / 2 / 2 / 5
+  Reels and 532 on the day with none. Post every day.

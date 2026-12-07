@@ -148,18 +148,18 @@ Do NOT repeat these stories:
 {MOVES}
 
 Rules for the lines:
-- 7-8 lines (30-45 seconds). Each line is one narrator sentence, max 12 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
+- 7-8 lines and at most {retention.max_words(cfg)} spoken words in TOTAL (30-45 seconds). Each line is one narrator sentence of 6-12 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
 - Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
 - title: a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱"). No hashtags; the keyword is added automatically.
-- description: 2-3 short lines in the same language (what happens + the moral) + a question for viewers. No hashtags.
+- description: 1-2 short teaser lines in the same language that do NOT reveal the twist, then ONE question for viewers that ends with "?". No hashtags.
 - tags: 5 specific tags about THIS story's topic (Hindi and Hinglish spellings), e.g. "सच बोलना", "sach bolna", "honesty story".
-- end_card: a 3-5 word question shown at the end (same language).
+- end_card: a 3-5 word question shown at the end (same language) that makes people comment or SEND the Reel to someone, e.g. "किसे भेजोगे ये?" or "आप होते तो क्या करते?".
 - hook_text: see the watch-time rules (3-6 words, one *starred* word, at most one emoji).
 
 Example of the line style (a different story, for tone only):
 {example}"""
-    story: BlockyStory = ask_structured(cfg, prompt, BlockyStory)
+    story: BlockyStory = retention.ask_within_budget(cfg, prompt, BlockyStory, lambda st: [ln.text for ln in st.lines])
     if len(story.lines) < 5:
         raise RuntimeError("Gemini wrote a story that is too short.")
 
@@ -192,7 +192,7 @@ export const STORY = {{
         "window.SPEC = " + json.dumps(spec, ensure_ascii=False) + ";\n" + (ENGINE / "library.shots.js").read_text(encoding="utf-8"),
         encoding="utf-8")
     write_json(RUNS / name / "upload.json", {"title": story.title, "description": story.description, "tags": story.tags,
-                                             "hook_text": story.hook_text.strip(),
+                                             "hook_text": story.hook_text.strip(), "end_card": story.end_card.strip(),
                                              "category": fmt["name"] if fmt else "kids story", "format": fmt["key"] if fmt else "kids",
                                              "madeForKids": bool(cfg["upload"].get("made_for_kids")), "made_by": "gemini"})
     log(f"Story written: {name} - {story.title} ({len(lines)} shots)")
@@ -266,7 +266,7 @@ def create(cfg: dict, post_notes) -> dict:
     meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": title[:100],
             "description": meta_in.get("description", ""), "tags": tags,
             "duration_seconds": round(dur, 1), "has_thumbnail": False, "style": "blocky", "story": name,
-            "made_by": meta_in.get("made_by", "hand-made")}
+            "made_by": meta_in.get("made_by", "hand-made"), "end_card": meta_in.get("end_card", "")}
     if for_all:  # story time for everyone: general audience, its own search keywords
         meta.update(audience="general", made_for_kids=False, style="story",
                     category=meta_in.get("category", "story time"), format=meta_in.get("format"))

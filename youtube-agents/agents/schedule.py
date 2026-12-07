@@ -3,7 +3,10 @@
 
 data/slots_done.json remembers which jobs finished on which day (India time).
   --once    skip if this job already ran today (used by cron-job.org and GitHub's timer)
-  --backup  also skip if it's more than daily.max_late_hours after the job's time (GitHub's late timer)
+  --backup  GitHub's own timer. It starts jobs 6-9 hours late on this repo, so a late start is NOT a reason to skip:
+            the job runs if the occurrence it belongs to hasn't run yet and is at most daily.max_late_hours old.
+            A timer that fires after midnight is treated as the previous day's job (a "catch-up").
+            (Before this, every late timer was skipped, so on Dec 6 no video was made at all.)
 """
 from __future__ import annotations
 
@@ -31,29 +34,41 @@ def job_time(cfg: dict, key: str) -> str | None:
     return None
 
 
+_EARLY = timedelta(minutes=30)   # a timer may start up to this long before the job's time
+_catching_up: dict[str, str] = {}   # job key -> the day (India date) the current run is for
+
+
 def should_run(key: str, backup: bool = False) -> bool:
     cfg = load_config()
     now = _now()
-    done = read_json(DONE_FILE, {})
-    if key in done.get(now.strftime("%Y-%m-%d"), {}):
-        log(f"Skipping {key}: it already ran today at {done[now.strftime('%Y-%m-%d')][key]} (India time).")
-        return False
+    today = now.strftime("%Y-%m-%d")
+    day = today
     at = job_time(cfg, key)
     if backup and at:
         h, m = map(int, at.split(":"))
         due = now.replace(hour=h, minute=m, second=0, microsecond=0)
-        late = now - due
-        limit = timedelta(hours=float((cfg.get("daily") or {}).get("max_late_hours", 6)))
-        if late < timedelta(minutes=-30) or late > limit:
-            log(f"Skipping {key}: GitHub's timer started it at {now:%H:%M}, too far from its time {at} "
-                f"(India time). The next job will run on time.")
+        if now < due - _EARLY:   # before today's time: this is a late start of yesterday's job
+            due -= timedelta(days=1)
+        day = due.strftime("%Y-%m-%d")
+        limit = timedelta(hours=float((cfg.get("daily") or {}).get("max_late_hours", 14)))
+        if now - due > limit:
+            log(f"Skipping {key}: GitHub's timer started it at {now:%H:%M}, more than {limit.total_seconds() / 3600:.0f} h "
+                f"after its time {at} (India time). The next job will run on time.")
             return False
+    done = read_json(DONE_FILE, {})
+    if key in done.get(day, {}):
+        log(f"Skipping {key}: it already ran on {day} at {done[day][key]} (India time).")
+        return False
+    if day != today:
+        log(f"{key} is catching up on {day}: GitHub's timer started it late, at {now:%H:%M}.")
+    _catching_up[key] = day
     return True
 
 
 def mark_done(key: str) -> None:
     now = _now()
+    day = _catching_up.pop(key, now.strftime("%Y-%m-%d"))   # a catch-up run counts for the day it made up
     done = read_json(DONE_FILE, {})
-    done.setdefault(now.strftime("%Y-%m-%d"), {})[key] = now.strftime("%H:%M")
+    done.setdefault(day, {})[key] = now.strftime("%H:%M")
     keep = sorted(done)[-14:]  # two weeks of history is plenty
     write_json(DONE_FILE, {d: done[d] for d in keep})

@@ -126,7 +126,13 @@ Every new video is also posted to Instagram as a Reel, straight after it's made.
 4. Test it: **Actions → YouTube agents → Run workflow → `instagram-check`**. The log shows `Instagram connected: @yourname`.
 
 Settings are under `instagram:` in `config/channel.yaml`. Set `enabled: false` to stop posting. Only videos made on or after `since` are posted.
-To post waiting videos by hand, run the `instagram` task. The video stays in Releases until it's on both YouTube and Instagram.
+To post waiting videos by hand, run the `instagram` task (it posts right away, whatever the time). The video stays in Releases until it's on both YouTube and Instagram.
+
+**What makes a Reel get seen** (all in `config/channel.yaml`, tests in `tests/test_reach.py`; run them with `python -m unittest discover -s tests`):
+- **Caption.** Instagram gets its own caption, not the YouTube text: a hook line, a short teaser, the question people answer, a "send this / save this" line, a follow line and 3-5 hashtags (`hashtag_count`, `core_hashtags`). The YouTube search keyword ("| Hindi Story") and the generic channel intro are left out. A hand-made video can bring its own `instagram_caption` in its inbox `meta.json`.
+- **When it goes out.** `post_window` (07:00-23:30 India time, so only the dead of night is held): a Reel finished outside it is held and the next daily or research job posts it first. `min_gap_minutes`: never two Reels back to back (it waits up to `max_wait_minutes`). Metricool's timestamps are UTC, so check them against India time.
+- **Length.** Stories are limited to `video.story_max_seconds` (45 s, about 95 spoken words). A story over the limit is sent back to the AI once to be rewritten shorter.
+- **Sends and saves.** The story rules (`agents/retention.py`) ask for a send-worthy moment and a closing question that invites a comment or a send.
 
 **Extra Instagram-only Reels:** `instagram.extra_videos` makes extra Reels just for Instagram, on whatever gets the most views there (facts, money, motivation, and so on). The YouTube channel stays kids' stories only.
 - Every Monday the research agent checks Instagram trends and how each of our Reels did (views, likes, shares, saves). It adds about 70% ideas in the best categories and 30% tests of new ones, and writes `data/reports/instagram-<date>.md`.
@@ -166,7 +172,7 @@ python run.py analyze
 
 ## On-time posting with cron-job.org (recommended)
 
-GitHub's own timer often starts jobs hours late, or skips them. A free cron-job.org account starts each job on the minute instead:
+**Do this: it is the most important setting for views.** GitHub's own timer starts jobs hours late on this repo (on Dec 6 every job was 6.6-9.3 hours late), so without cron-job.org the videos are made late and in a bunch, and posting depends on the catch-up described below. Views follow posting: the account got 4,531 views on a day with 3 Reels and 532 on the day with none. A free cron-job.org account starts each job on the minute instead:
 
 | cron-job.org job | Time (India) | Request body |
 |---|---|---|
@@ -188,7 +194,17 @@ Every job uses the same settings:
 
 The token is a GitHub fine-grained token for this repo with **Actions: Read and write**.
 
-GitHub's own timer stays on as a backup. Each job runs once a day (see `data/slots_done.json`), and backup runs more than `daily.max_late_hours` late are skipped, so you never get duplicate posts. If you change a time in cron-job.org, also change `daily.times` in `config/channel.yaml`.
+GitHub's own timer stays on as a backup. Each job runs once a day (see `data/slots_done.json`), so you never get duplicate posts. A late backup run is **not** skipped any more: it makes the video as long as it is at most `daily.max_late_hours` (14) late, and a timer that fires after midnight makes up the day before. Backup runs more than that late are skipped. If you change a time in cron-job.org, also change `daily.times` in `config/channel.yaml`.
+
+You can see whether cron-job.org works: in GitHub → Actions, its runs show as "Run workflow" (event `workflow_dispatch`) at the minute you set. Runs that only say `schedule` are GitHub's own late timer.
+
+## Why are my YouTube uploads private?
+
+Two reasons, and both can apply:
+1. `upload.privacy` in `config/channel.yaml` was `private` (the safe start). Every upload before Dec 7, listed in `data/published.json`, is private and shows no views to anyone. It is now `scheduled`, YouTube's own Schedule option: each new video is uploaded with a publish time (`upload.publish_times`, India time, default 11:30, 16:00, 20:30 and 23:00; each video takes the next free time) and YouTube makes it public by itself then. In **YouTube Studio → Content** it shows as "Scheduled" with the date, and you can change the time or publish it at once there. Set `public` to go live the moment a video is uploaded.
+2. Google keeps videos uploaded by a new self-made app private ("locked") until it approves the app (its "API audit"), whatever `privacy` says, so a scheduled video would stay private after its time. The daily analysis checks this: if a scheduled video is still private after its time, the report and the run log say "STILL private although it was due". Check it yourself: **YouTube Studio → Content**, look at the **Visibility** of the newest agent video. If it still says private or locked, either request the audit (Google's "YouTube API Services Audit and Quota Extension" form), or post the YouTube version yourself from Releases (`upload.mode: manual`), or schedule it through Metricool (the YouTube channel is connected there, and Metricool publishes through its own connection to YouTube, which this limit should not touch; not tested yet).
+
+To make an old private video public, open it in YouTube Studio and change Visibility (Shorts that are older than a few days rarely get pushed, so new videos matter more).
 
 ## Running out of free GitHub minutes?
 
@@ -210,7 +226,7 @@ Delete the `RUNNER` variable to go back to GitHub's machines.
 
 - `contains_synthetic_media: true` labels videos as AI-made, as YouTube requires. Leave it on.
 - YouTube won't pay channels whose videos are repetitive or mass-produced. Quality matters more than quantity, so 1 good video a day beats 10 weak ones.
-- Watch your first videos before switching `privacy` to `public`.
+- Look at your first scheduled videos in YouTube Studio → Content: they stay editable (time, title, delete) until they go public.
 - Stock clips from Pexels are free to use. Don't add copyrighted music or clips.
 
 ## Files

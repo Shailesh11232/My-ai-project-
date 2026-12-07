@@ -141,10 +141,11 @@ Do NOT repeat these stories:
 {retention.rules()}
 
 {RULES}
-- 7-9 scenes, scene 1 is the most dramatic instant (never a calm empty place).
+- 7-9 scenes and at most {retention.max_words(cfg)} spoken words in TOTAL, scene 1 is the most dramatic instant (never a calm empty place).
 - Title in Hindi only, with 1 emoji. hook_text: 3-6 words shown big at the start. thumbnail_text: 2-5 words.
 - slug: 2-4 English words. tags: 5 specific tags (Hindi and Hinglish)."""
-        story = ask_structured(cfg, prompt, StickStory, max_tokens=12000)
+        story = retention.ask_within_budget(cfg, prompt, StickStory, lambda st: [sc.spoken for sc in st.scenes],
+                                            max_tokens=12000)
         if len(story.scenes) < 6:
             raise RuntimeError("The AI wrote a story that is too short.")
         return story

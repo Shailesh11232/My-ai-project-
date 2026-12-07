@@ -62,7 +62,7 @@ class IllustratedScene(BaseModel):
 class IllustratedStory(BaseModel):
     slug: str
     title: str             # Hindi hook under 55 characters with 1 emoji, no hashtags
-    description: str       # 2-3 short lines + a question for viewers, no hashtags
+    description: str       # 1-2 teaser lines (no spoiler) + ONE question ending with "?", no hashtags
     tags: list[str]
     hook_text: str = ""    # 3-6 words shown big on screen in the first 2.5 s (see watch-time rules)
     characters: list[Character]
@@ -114,7 +114,7 @@ Do NOT repeat these stories:
 {retention.rules()}
 
 Rules:
-- {s['scenes']} scenes. Each scene = one picture + ONE narrator sentence (max 12 words) in simple spoken Hindi,
+- {s['scenes']} scenes and at most {retention.max_words(cfg)} spoken words in TOTAL. Each scene = one picture + ONE narrator sentence (6-12 words) in simple spoken Hindi,
   Devanagari script. Dialogue goes in quotes inside the narration. Title in Hindi (Devanagari) only, with 1 emoji.
 - characters: 1-4 named characters. `look` is a fixed, very specific description (age, build, face, hair, exact
   clothes and colours) so every picture draws them the same way.
@@ -129,7 +129,8 @@ Rules:
   leaves for autumn or time passing, none otherwise.
 - highlight_words: 1-3 key words copied exactly from that scene's narration.
 - slug: 2-4 English words for a file name. tags: 5 specific tags (Hindi and Hinglish)."""
-    story = ask_structured(cfg, prompt, IllustratedStory, max_tokens=12000)
+    story = retention.ask_within_budget(cfg, prompt, IllustratedStory, lambda st: [sc.spoken for sc in st.scenes],
+                                        max_tokens=12000)
     if len(story.scenes) < 6:
         raise RuntimeError("The AI wrote a story that is too short.")
     return story

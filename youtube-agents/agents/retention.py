@@ -13,12 +13,26 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .common import DATA, log
+from .common import DATA, ask_structured, log
 
 LESSONS_FILE = DATA / "retention.md"
 HOOK_TEMPLATE = Path(__file__).with_name("hook_template.html")
 
-RULES = """WATCH-TIME RULES (most important: our analytics show viewers decide in the first 3 seconds):
+# Length budget. Our own renders (data/queue) run 0.44-0.48 seconds per spoken Hindi word, final video included.
+# The AI kept writing 9-12 lines / 100-146 words (45-68 s) when asked for "30-45 seconds", so the length is now
+# checked in code (ask_within_budget) instead of only being asked for.
+STORY_MAX_SECONDS = 45
+SECONDS_PER_WORD = 0.47
+MAX_WORDS = int(STORY_MAX_SECONDS / SECONDS_PER_WORD)   # 95
+
+
+def max_words(cfg: dict | None = None) -> int:
+    """Most spoken words a story may have (video.story_max_seconds in the config, default 45 s)."""
+    secs = float(((cfg or {}).get("video") or {}).get("story_max_seconds", STORY_MAX_SECONDS))
+    return int(secs / SECONDS_PER_WORD)
+
+
+RULES = f"""WATCH-TIME RULES (most important: our analytics show viewers decide in the first 3 seconds):
 1. The FIRST line is the hook, spoken in the first second: the strange rule, the shocking moment or the big
    question. Never open with scene-setting ("बहुत ठंड थी", "एक गाँव में एक लड़का रहता था"...).
 2. Start in the middle of the action and explain later. One clear hero the viewer cares about.
@@ -31,7 +45,18 @@ RULES = """WATCH-TIME RULES (most important: our analytics show viewers decide i
 7. hook_text: 3-6 words shown huge on screen during the first 2.5 seconds. It creates a curiosity gap and is
    different from the first spoken line, e.g. "*कौन* था चोर? 🤔", "मम्मी को *पता* चल गया 😂",
    "रात *12* बजे की आवाज़ 👻", "आखिर में *रो* दोगे 🥺". Put *stars* around the one most important word. At most
-   one emoji. Match it to this story's format, not to our older videos."""
+   one emoji. Match it to this story's format, not to our older videos.
+8. LENGTH IS CHECKED BY A PROGRAM: at most {MAX_WORDS} spoken words in TOTAL (about 8 lines of 8-12 words, 30-45
+   seconds). Our last stories had 100-146 words (45-68 s) and viewers left before the end. Count your words.
+9. MAKE IT WORTH SENDING: Instagram shows a Reel to new people when it is sent to friends and saved. Give viewers a
+   reason to send it: a moment every Indian family knows ("ये तो बिल्कुल मेरे पापा/दादी जैसा है"), a twist that makes
+   people say "इसे उसे भेजना है", or a two-sided question. The closing question (end card or last spoken line)
+   must invite a comment or a send ("किसे भेजोगे ये?", "आप होते तो क्या करते?"), never "like and subscribe".
+10. TITLE AND DESCRIPTION: title in Hindi only, one emoji, no "| keyword" and no hashtags. Lead with the CONFLICT: name
+   the action and what happened ("वादा तोड़ा तो परछाई भागी 😱" got 1,527 views, while another grandmother-and-shadow
+   story titled "दादी की जादुई परछाई 🥹" got 136).
+   description = 1-2 short teaser lines that do NOT reveal the twist, then ONE question ending with "?" that
+   viewers will answer in the comments. No hashtags (they are added automatically)."""
 
 
 def lessons() -> str:
@@ -42,6 +67,42 @@ def lessons() -> str:
 def rules() -> str:
     les = lessons()
     return RULES + (f"\n\nLessons from our own Reels' analytics:\n{les}" if les else "")
+
+
+def narration_words(texts) -> int:
+    """Spoken words in a list of narration lines."""
+    return sum(len(str(t).split()) for t in texts)
+
+
+def ask_within_budget(cfg: dict, prompt: str, schema, texts_of, **kwargs):
+    """ask_structured(), then check the narration length. If it is over budget, ask once more for a shorter
+    version of the same story. Never fails because of length: the shorter of the two drafts is used.
+    `texts_of(story)` returns the narrated lines of a draft."""
+    limit = max_words(cfg)
+    story = ask_structured(cfg, prompt, schema, **kwargs)
+    words = narration_words(texts_of(story))
+    if words <= limit * 1.08:   # small tolerance: the final voice pace is a little faster than the calibration
+        return story
+    log(f"  Story is too long: {words} words (about {words * SECONDS_PER_WORD:.0f} s), limit {limit}. "
+        "Asking for a shorter version…")
+    draft = "\n".join(f"- {t}" for t in texts_of(story))
+    retry = f"""{prompt}
+
+YOUR LAST DRAFT WAS TOO LONG: {words} spoken words (about {words * SECONDS_PER_WORD:.0f} seconds). The limit is
+{limit} words in TOTAL. This was its narration:
+{draft}
+
+Write the whole story again, shorter. Keep the hook as the first line, the turn in the middle, the twist and the
+closing question. Delete every line that only describes, explains or repeats, and tighten the rest. Stay under
+{limit} words in total and still follow every other rule above."""
+    try:
+        shorter = ask_structured(cfg, retry, schema, **kwargs)
+    except Exception as e:  # keep the long draft rather than lose the day's video
+        log(f"  (shorter draft failed: {str(e)[:160]}; using the long one)")
+        return story
+    w2 = narration_words(texts_of(shorter))
+    log(f"  Shorter draft: {w2} words (about {w2 * SECONDS_PER_WORD:.0f} s).")
+    return shorter if w2 < words else story
 
 
 def hook_from_title(title: str) -> str:

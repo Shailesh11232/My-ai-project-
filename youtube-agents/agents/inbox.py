@@ -3,6 +3,8 @@
   inbox/<name>/video.mp4    the finished vertical (9:16) video
   inbox/<name>/meta.json    {"title": "...", "description": "...", "tags": [...],
                              "hook_text": "optional *hook* for the first 2.6 s (leave out if the video has one)",
+                             "instagram_caption": "optional finished Instagram caption (hook, question, send/save line, 3-5 hashtags);
+                                                   leave out and one is built from the title and description",
                              "made_for_kids": false}
 
 Each video is uploaded to YouTube (auto mode) and posted to Instagram, then its inbox folder is removed.
@@ -53,6 +55,8 @@ def run() -> list[dict]:
                 "duration_seconds": round(_duration(video), 1), "has_thumbnail": False, "style": "handmade",
                 "category": meta_in.get("category", "hand-drawn story"), "made_for_kids": kids,
                 "audience": "kids" if kids else "general", "source": f"inbox/{folder.name}"}
+        if meta_in.get("instagram_caption"):
+            meta["instagram_caption"] = meta_in["instagram_caption"]
         st = (cfg.get("story_time") or {}).get("seo", {})
         meta = seo.polish(meta, cfg if kids else {**cfg, "seo": {**cfg.get("seo", {}), **st}})
         write_json(q / "meta.json", meta)
