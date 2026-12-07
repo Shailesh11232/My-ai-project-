@@ -136,6 +136,12 @@ def run(slot: int | None = None, style: str | None = None) -> dict:
         except uploader.YouTubeQuotaError as e:
             log(f"{e} Posting to Instagram now; run the `upload` task after 1:30 PM to put it on YouTube too.")
             instagram.post_pending(meta["id"])
+        except Exception as e:
+            # Whatever went wrong on YouTube, the Reel is the part that gets views: it goes out now. The job still ends
+            # as failed (and is not marked done), so the error is seen.
+            log(f"YouTube upload failed ({str(e)[:300]}). Posting to Instagram now.")
+            instagram.post_pending(meta["id"])
+            raise
     else:
         log(uploader.MANUAL_MSG if cfg["upload"].get("mode") != "auto" else uploader.NOT_CONNECTED_MSG)
         instagram.post_pending(meta["id"])

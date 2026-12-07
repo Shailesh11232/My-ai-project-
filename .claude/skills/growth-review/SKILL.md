@@ -14,9 +14,11 @@ Everything below was learned from our own data on 2026-12-07; check it still hol
 - Events: `workflow_dispatch` at the configured minutes (10:11, 12:41, 14:41, 19:11, 21:41 India time, plus 08:47 research) means cron-job.org works.
   Only `schedule` events, started hours late, means GitHub's own late timer is all there is (it started jobs 6.6-9.3 h late).
 - Count Reels per day from the Metricool reel list below; views follow posting (4,531 views on a 3-Reel day, 532 on a 0-Reel day).
-- `youtube-agents/data/published.json`: every record has `privacy` (what we asked for: `scheduled` with `publish_at`, `public`, `private`) and, after an analysis run,
-  `youtube_status` (what YouTube really shows). `private` means nobody can watch it; `scheduled` + `youtube_status: private` after `publish_at` means the upload
-  is locked (see README, "Why are my YouTube uploads private?").
+- `youtube-agents/data/published.json`: every record has `privacy` = what we ASKED for (`scheduled` with `publish_at`, `public`, `private`). Uploads were asked for `private`
+  until Dec 7 and the user made most of them public by hand, so it is NOT the real state. After an analysis run each record also has `youtube_status` (what YouTube shows).
+  To see what is public right now, without a login, read the channel's public feed (public videos only, with views and likes):
+  `cd youtube-agents && python -c "from agents.common import channel_feed, load_config; [print(f['published'][:16], f['views'], f['title'][:50]) for f in channel_feed(load_config()['channel']['youtube_channel_id'])]"`
+  `scheduled` + `youtube_status: private` after `publish_at` means the upload did not go live (see README, "Why are my YouTube uploads private?").
 
 ## 2. Instagram numbers from Metricool
 - Brand id: `getBrandSettings` (the brand `thevideovaultai`, id 8601442 on 2026-12-07; timezone Asia/Kolkata).

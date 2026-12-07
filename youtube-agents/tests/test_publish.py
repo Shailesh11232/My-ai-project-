@@ -241,5 +241,35 @@ class CheckScheduledTests(unittest.TestCase):
         self.check([{"privacy": "scheduled"}], refresh_error=RuntimeError("quota"))
 
 
+class DailyUploadFailureTests(unittest.TestCase):
+    """A YouTube problem must not keep the Reel from going out."""
+
+    def run_daily(self, upload_error):
+        cfg = {"upload": {"mode": "auto"}, "daily": {"instagram_only_slots": []}}
+        with mock.patch.object(daily, "load_config", return_value=cfg), \
+                mock.patch.object(daily, "slot_style", return_value="story"), \
+                mock.patch.object(daily, "post_held_reel"), mock.patch.object(daily, "check_scheduled"), \
+                mock.patch.object(daily, "make", return_value={"id": "v1"}), \
+                mock.patch.object(daily, "youtube_ready", return_value=True), \
+                mock.patch.object(daily.uploader, "upload", side_effect=upload_error), \
+                mock.patch.object(daily.instagram, "post_pending") as post, mock.patch.object(daily, "log"):
+            try:
+                daily.run(0)
+                error = None
+            except Exception as e:
+                error = e
+        return post, error
+
+    def test_a_used_up_quota_still_posts_the_reel_and_the_job_succeeds(self):
+        post, error = self.run_daily(daily.uploader.YouTubeQuotaError("quota"))
+        post.assert_called_once_with("v1")
+        self.assertIsNone(error)
+
+    def test_any_other_youtube_error_posts_the_reel_and_then_fails_the_job(self):
+        post, error = self.run_daily(RuntimeError("invalidPublishAt"))
+        post.assert_called_once_with("v1")
+        self.assertIsInstance(error, RuntimeError)
+
+
 if __name__ == "__main__":
     unittest.main()
