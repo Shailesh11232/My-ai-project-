@@ -126,7 +126,13 @@ Every new video is also posted to Instagram as a Reel, straight after it's made.
 4. Test it: **Actions → YouTube agents → Run workflow → `instagram-check`**. The log shows `Instagram connected: @yourname`.
 
 Settings are under `instagram:` in `config/channel.yaml`. Set `enabled: false` to stop posting. Only videos made on or after `since` are posted.
-To post waiting videos by hand, run the `instagram` task. The video stays in Releases until it's on both YouTube and Instagram.
+To post waiting videos by hand, run the `instagram` task (it posts right away, whatever the time). The video stays in Releases until it's on both YouTube and Instagram.
+
+**What makes a Reel get seen** (all in `config/channel.yaml`, tests in `tests/test_reach.py`; run them with `python -m unittest discover -s tests`):
+- **Caption.** Instagram gets its own caption, not the YouTube text: a hook line, a short teaser, the question people answer, a "send this / save this" line, a follow line and 3-5 hashtags (`hashtag_count`, `core_hashtags`). The YouTube search keyword ("| Hindi Story") and the generic channel intro are left out. A hand-made video can bring its own `instagram_caption` in its inbox `meta.json`.
+- **When it goes out.** `post_window` (08:00-20:30 India time): a Reel finished outside it is held and the next daily run posts it first. `min_gap_minutes`: never two Reels back to back (it waits up to `max_wait_minutes`). Metricool's timestamps are UTC, so check them against India time.
+- **Length.** Stories are limited to `video.story_max_seconds` (45 s, about 95 spoken words). A story over the limit is sent back to the AI once to be rewritten shorter.
+- **Sends and saves.** The story rules (`agents/retention.py`) ask for a send-worthy moment and a closing question that invites a comment or a send.
 
 **Extra Instagram-only Reels:** `instagram.extra_videos` makes extra Reels just for Instagram, on whatever gets the most views there (facts, money, motivation, and so on). The YouTube channel stays kids' stories only.
 - Every Monday the research agent checks Instagram trends and how each of our Reels did (views, likes, shares, saves). It adds about 70% ideas in the best categories and 30% tests of new ones, and writes `data/reports/instagram-<date>.md`.

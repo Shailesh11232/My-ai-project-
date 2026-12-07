@@ -14,7 +14,10 @@ import os
 import re
 import subprocess
 import time
+import zlib
+from datetime import datetime, time as dtime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -35,9 +38,17 @@ def ready() -> bool:
 def settings(cfg: dict | None = None) -> dict:
     cfg = cfg or load_config()
     ig = cfg.get("instagram") or {}
+    window = ig.get("post_window", ["08:00", "20:30"])
     return {"enabled": ig.get("enabled", True), "since": str(ig.get("since") or ""),
             "api_version": ig.get("api_version", "v24.0"), "share_to_feed": ig.get("share_to_feed", True),
-            "extra_hashtags": ig.get("extra_hashtags", [])}
+            "extra_hashtags": ig.get("extra_hashtags", []),
+            "account": (ig.get("extra_videos") or {}).get("account", "thevideovaultai"),
+            "hashtag_count": int(ig.get("hashtag_count", 5)),
+            "core_hashtags": ig.get("core_hashtags") or ["#HindiStory", "#HindiKahani", "#reels"],
+            "post_window": window if isinstance(window, (list, tuple)) and len(window) == 2 else None,
+            "timezone": ig.get("timezone", "Asia/Kolkata"),
+            "min_gap_minutes": int(ig.get("min_gap_minutes", 90)),
+            "max_wait_minutes": int(ig.get("max_wait_minutes", 20))}
 
 
 def active(cfg: dict | None = None) -> bool:
@@ -159,29 +170,163 @@ def _save_token(token: str) -> bool:
 
 # ---------------------------------------------------------------- caption
 
+# A Reel's caption is read in the feed under the video: a hook, a question people answer, a reason to send or save
+# it, and only a few relevant hashtags. (The YouTube title/description also carry a search keyword tail like
+# "| Hindi Story" and a generic channel intro, which are noise on Instagram.)
+CTA = {
+    "hi": {"ask": "👇 ",
+           "share": ["📩 इसे उस इंसान को भेजो जिसे ये सुनना चाहिए",
+                     "🔖 Save कर लो, बाद में फिर देखना",
+                     "👨‍👩‍👧 इसे अपने परिवार को भेजो",
+                     "💬 किसे भेजोगे ये? उसे Tag करो"],
+           "follow": "➕ रोज़ एक नया वीडियो देखने के लिए Follow करो @{account}"},
+    "en": {"ask": "👇 ",
+           "share": ["📩 Send this to someone who needs to see it",
+                     "🔖 Save this, you will watch it again",
+                     "👨‍👩‍👧 Share it with your family",
+                     "💬 Who will you send this to? Tag them"],
+           "follow": "➕ Follow @{account} for a new video every day"},
+}
+ANY_HASHTAG = re.compile(r"#[^\s#]*")
+DEVANAGARI_WORD = r"[\wऀ-ॿ]"
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def _hashtag(text: str) -> str:
+    """'moral story hindi' -> '#MoralStoryHindi' (Devanagari is kept as it is)."""
+    words = re.findall(f"{DEVANAGARI_WORD}+", text)
+    tag = "".join(w[:1].upper() + w[1:] for w in words)
+    return f"#{tag}" if 2 <= len(tag) <= 30 else ""
+
+
+def _intros(cfg: dict) -> set[str]:
+    """The generic channel intro lines the SEO step puts at the top of every description."""
+    seo_blocks = [cfg.get("seo") or {}, (cfg.get("story_time") or {}).get("seo") or {}]
+    return {_norm(b["description_intro"]) for b in seo_blocks if b.get("description_intro")}
+
+
+def _sentences(desc: str, intros: set[str]) -> list[str]:
+    desc = ANY_HASHTAG.sub("", desc)
+    lines = [ln.strip() for ln in desc.splitlines() if ln.strip() and _norm(ln) not in intros]
+    parts = re.split(r"(?<=[।!?.])\s+", " ".join(lines))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _pick(options: list[str], key: str) -> str:
+    """A stable choice (not random) so re-posting the same video gives the same caption."""
+    return options[zlib.crc32(key.encode("utf-8")) % len(options)]
+
+
 def caption(meta: dict, cfg: dict | None = None) -> str:
-    """Title + description, with YouTube-only bits (#shorts) swapped for Instagram ones."""
-    title = re.sub(r"\s*#shorts\b", "", meta.get("title", ""), flags=re.I).strip(" |")
-    desc = meta.get("description", "").strip()
-    desc = re.sub(r"#shorts\b", "#reels", desc, flags=re.I)
-    text = title + ("\n\n" + desc if desc else "")
-    extra = [h if h.startswith("#") else f"#{h}" for h in [*meta.get("ig_hashtags", []), *settings(cfg)["extra_hashtags"]]]
-    if extra:
-        text += "\n\n" + " ".join(extra)
-    # keep the first 30 distinct hashtags, drop repeats and the rest
-    seen: set[str] = set()
+    """Instagram caption: hook line, short teaser, the question for comments, a send/save line, a follow line
+    and 3-5 hashtags. A video can bring its own finished caption in meta["instagram_caption"]."""
+    cfg = cfg or load_config()
+    st = settings(cfg)
+    own = (meta.get("instagram_caption") or "").strip()
+    if own:
+        text = own
+    else:
+        lang = "en" if str((cfg.get("channel") or {}).get("language", "")).lower().startswith("en") else "hi"
+        cta = CTA[lang]
+        title = ANY_HASHTAG.sub("", meta.get("title", ""))
+        head = title.split("|")[0].strip(" |-–—")
+        hook = head if len(head) >= 8 else re.sub(r"\s*\|\s*", " ", title).strip()
+
+        sentences = _sentences(meta.get("description", ""), _intros(cfg))
+        question = next((s for s in reversed(sentences) if "?" in s), "")
+        if not question and str(meta.get("end_card", "")).strip().endswith("?"):
+            question = meta["end_card"].strip()
+        teaser = ""
+        for sent in (s for s in sentences if s != question):
+            if len(teaser) + len(sent) > 220 and teaser:
+                break
+            teaser = f"{teaser} {sent}".strip()
+            if len(teaser.split("।")) > 2:   # two sentences are plenty
+                break
+
+        key = str(meta.get("id") or hook)
+        lines = [hook, "", teaser, "" if teaser else None, cta["ask"] + question if question else None,
+                 _pick(cta["share"], key), cta["follow"].format(account=st["account"])]
+        text = "\n".join(ln for ln in lines if ln is not None)
+
+        # hashtags: the video's own (trend videos), configured extras, 2 topic tags, then the core ones
+        topical = [_hashtag(t) for t in meta.get("tags", [])[:2]]
+        own_tags = [h if h.startswith("#") else f"#{h}" for h in meta.get("ig_hashtags", [])[:2]]
+        extra = [h if h.startswith("#") else f"#{h}" for h in st["extra_hashtags"]]
+        tags, seen = [], set()
+        for h in [*own_tags, *extra, *topical, *st["core_hashtags"]]:
+            if h and h.lower() not in seen:
+                seen.add(h.lower())
+                tags.append(h)
+        text += "\n\n" + " ".join(tags[:max(1, st["hashtag_count"])])
+    # YouTube-only tag -> Instagram one, and never more hashtags than Instagram allows
+    text = re.sub(r"#shorts\b", "#reels", text, flags=re.I)
+    seen_tags: set[str] = set()
 
     def keep(m: re.Match) -> str:
         tag = m.group(0).lower()
-        if tag in seen or len(seen) >= HASHTAG_LIMIT:
+        if tag in seen_tags or len(seen_tags) >= HASHTAG_LIMIT:
             return ""
-        seen.add(tag)
+        seen_tags.add(tag)
         return m.group(0)
 
-    text = re.sub(r"#[^\s#]+", keep, text)
+    text = ANY_HASHTAG.sub(keep, text)
     text = "\n".join(line.strip() for line in re.sub(r"[ \t]{2,}", " ", text).splitlines())
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     return text[:CAPTION_LIMIT]
+
+
+# ---------------------------------------------------------------- when to post
+
+def _tz(cfg: dict | None = None) -> ZoneInfo:
+    return ZoneInfo(settings(cfg)["timezone"])
+
+
+def window_text(cfg: dict | None = None) -> str:
+    w = settings(cfg)["post_window"]
+    return f"{w[0]}-{w[1]} {settings(cfg)['timezone']}" if w else "any time"
+
+
+def in_window(cfg: dict | None = None, now: datetime | None = None) -> bool:
+    """True when it is a good time to publish. Our audience is awake from about 08:00 to 20:30 India time
+    (Metricool's best hours for this account are 10-12 and 17-19; nothing happens after 21:00), so a Reel that is
+    finished outside that window is held and posted by the next run instead of going out at night."""
+    window = settings(cfg)["post_window"]
+    if not window:
+        return True
+    now = (now or datetime.now(_tz(cfg))).astimezone(_tz(cfg))
+    start, end = (dtime(*map(int, w.split(":"))) for w in window)
+    t = now.time().replace(tzinfo=None)
+    return start <= t <= end if start <= end else (t >= start or t <= end)
+
+
+def last_post_time() -> datetime | None:
+    """When we last published a Reel (from the saved video records)."""
+    stamps = []
+    for f in QUEUE.glob("*/meta.json"):
+        raw = read_json(f, {}).get("instagram_posted_at")
+        try:
+            stamps.append(datetime.fromisoformat(raw)) if raw else None
+        except ValueError:
+            pass
+    return max(stamps) if stamps else None
+
+
+def wait_for_gap(cfg: dict | None = None) -> None:
+    """Never post two Reels back to back (we had two only 2 and 6 minutes apart). Waits up to max_wait_minutes."""
+    st = settings(cfg)
+    last = last_post_time()
+    if not st["min_gap_minutes"] or last is None:
+        return
+    since_last = (datetime.now(timezone.utc) - last).total_seconds()
+    wait = min(st["min_gap_minutes"] * 60 - since_last, st["max_wait_minutes"] * 60)
+    if wait > 0:
+        log(f"Instagram: the last Reel went out {max(since_last, 0) / 60:.0f} min ago; waiting {wait / 60:.0f} min "
+            "so Reels aren't posted back to back…")
+        time.sleep(wait)
 
 
 # ---------------------------------------------------------------- posting
@@ -327,9 +472,11 @@ def pending(cfg: dict | None = None) -> list[dict]:
     return sorted((m for m in metas if _eligible(m, since)), key=lambda m: m["created_at"])
 
 
-def post_pending(video_id: str | None = None, limit: int = 3) -> list[dict]:
+def post_pending(video_id: str | None = None, limit: int = 3, force: bool = False) -> list[dict]:
     """Post videos that aren't on Instagram yet (oldest first). Errors are logged, not raised,
-    so a problem with Instagram never stops the YouTube work."""
+    so a problem with Instagram never stops the YouTube work.
+    Outside the posting window (instagram.post_window) videos are held, and the next run posts them
+    (daily runs call this first). force=True (the `instagram` task) posts right now, whatever the time."""
     cfg = load_config()
     if not active(cfg):
         if video_id:
@@ -340,6 +487,10 @@ def post_pending(video_id: str | None = None, limit: int = 3) -> list[dict]:
         todo = [m for m in todo if m["id"] == video_id]
         if not todo:
             log(f"Video {video_id} isn't waiting for Instagram (already posted, skipped, or not found).")
+    if todo and not force and not in_window(cfg):
+        log(f"Instagram: it is outside the posting window ({window_text(cfg)}), so {len(todo)} Reel(s) are held "
+            "and the next run posts them when it opens (use the `instagram` task to post right now).")
+        return []
     done = []
     for meta in todo[:limit]:
         folder = QUEUE / meta["id"]
@@ -355,6 +506,8 @@ def post_pending(video_id: str | None = None, limit: int = 3) -> list[dict]:
             log(f"Instagram: skipping '{meta['title']}', video file missing.")
             continue
         try:
+            if not force:
+                wait_for_gap(cfg)
             res = post(meta, video, cfg)
         except Exception as e:
             log(f"Instagram posting failed: {e}")

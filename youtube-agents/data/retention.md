@@ -14,3 +14,8 @@ Instagram Reels analytics, 8 Reels (Dec 2-5, 2026), from Metricool:
   magic ✨" and followers find that boring and repetitive. Every video must feel new: different format (comedy,
   mystery, spooky twist, clever trick, riddle, sacrifice, karma, what-if, underdog, dilemma, plot twist), different
   setting and different emotion. Magic only when the format calls for it, and never "glow because they were good".
+- SENDS AND SAVES (Dec 7): 12 Reels got 4 saves and 3 shares in total, and 0 comments on 11 of 12. Instagram shows a Reel
+  to new people when it is sent and saved, so every story needs a send-worthy moment (something every Indian family knows,
+  a twist people want to forward) and a closing question that invites a comment or a send ("किसे भेजोगे ये?").
+- LENGTH (Dec 7): our 3D stories actually ran 45-68 s (94-146 words) although 30-45 s was asked for. A program now checks
+  it: at most 95 spoken words in total, about 8 lines. The Reels that kept viewers had 8 lines or fewer.

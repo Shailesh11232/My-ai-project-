@@ -23,7 +23,7 @@ Exact shape (ES module):
 export const STORY = {
   name: "<name>",
   out: "in_this_town_<name>.mp4",            // Hindi: "in_this_town_<name>_hindi.mp4"
-  endCard: "<3-5 WORD QUESTION>",            // first 2 words show on line 1, rest on line 2
+  endCard: "<3-5 WORD QUESTION that makes people comment or SEND it, e.g. किसे भेजोगे ये?>",  // first 2 words on line 1, rest on line 2
   voice: { engine: "edge", name: "hi-IN-SwaraNeural", rate: "+15%", pitch: "+12Hz" }, // Hindi only; omit for English (Windows voice)
   sound: (shots) => {
     const at = (id, re) => { const s = shots.find((x) => x.id === id); return s.words.find((w) => re.test(w.w))?.t ?? s.lineStart + 0.5; };
@@ -40,12 +40,17 @@ export const STORY = {
 };
 ```
 Rules:
-- Line 1 is ALWAYS the hook: "In this town, <magic rule>." / "इस शहर में, <rule>।"
-- 11-13 lines, each one sentence or two short ones (max ~18 words). Target 55-75 seconds total.
-- Narrated by the kid in first person ("my mom", "मेरा दोस्त"). Structure: rule -> 1-2 funny/visual
-  examples (mayor, townsfolk) -> the misunderstood person -> the kid believes the others and pulls away ->
-  a night discovery -> the twist (they were good all along) -> the kid stands up for them in public ->
-  the magic finally works for them -> one-line heart moral.
+- Line 1 is ALWAYS the hook, spoken in the first second: the strange rule ("इस शहर में, <rule>।"), a mystery or the
+  shocking moment. Never scene-setting. Do not reuse the previous story's rule or moral (the channel was called
+  repetitive); see `../agents/formats.py` for other formats and `../data/retention.md` for what our Reels' numbers say.
+- LENGTH IS A HARD LIMIT: 7-9 lines, each ONE sentence of 6-12 words, at most 95 spoken words in total
+  (30-45 seconds; our renders run 0.47 s per word). Our 9-12 line stories ran 45-68 s and viewers left before the end.
+  Count the words before you finish (see "Validate" below).
+- Narrated by the kid in first person ("my mom", "मेरा दोस्त"). Structure, compressed to fit: the rule -> 1 funny/visual
+  example -> the misunderstood person -> the kid pulls away -> the twist (they were good all along) -> the kid
+  stands up for them -> the magic works for them -> the closing question. Cut every line that only describes.
+- Make it worth SENDING: a moment every Indian family knows, or a twist that makes people say "इसे उसे भेजना है".
+  Instagram shows a Reel to new people when it is sent and saved, and our 12 Reels got 4 saves and 3 shares in total.
 - Every `shot` id is a short unique snake_case id; each line must be something the director can stage with
   the set and cast listed in the brief (street/houses, stage, school gate, night kitchen).
 - Hindi: simple spoken Hindi (Devanagari), not formal/shuddh; end sentences with "।". English: simple words
@@ -57,15 +62,18 @@ Rules:
 
 Validate with:
 ```
-node --input-type=module -e "const {STORY}=await import('./stories/<name>.mjs'); const ids=STORY.lines.map(l=>l.shot); if(new Set(ids).size!==ids.length) throw 'dup shot ids'; console.log(STORY.lines.length,'lines', ids.join(','))"
+node --input-type=module -e "const {STORY}=await import('./stories/<name>.mjs'); const ids=STORY.lines.map(l=>l.shot); if(new Set(ids).size!==ids.length) throw 'dup shot ids'; const w=STORY.lines.reduce((n,l)=>n+l.text.trim().split(/\s+/).length,0); if(w>102) throw 'too long: '+w+' words (limit 95)'; console.log(STORY.lines.length,'lines', w,'words', ids.join(','))"
 ```
 
 ## Write `runs/<name>/upload.json`
 ```json
 {
-  "title": "<under 70 chars, curiosity hook, emoji ok, no hashtags>",
-  "description": "<2-3 short lines in the story's language + moral + a question to drive comments, no hashtags>",
-  "hashtags": ["#shorts", "#<8-12 kid-safe hashtags, story language + English>"]
+  "title": "<Hindi only, under 55 chars, one emoji, curiosity gap, no '| keyword', no hashtags>",
+  "description": "<1-2 teaser lines that do NOT reveal the twist, then ONE question ending with '?' that people answer in the comments; no hashtags>",
+  "tags": ["<5 specific tags about THIS story, Hindi and Hinglish; the first two become its Instagram hashtags>"],
+  "hook_text": "<3-6 words shown huge in the first 2.5 s, one *starred* word, at most one emoji>",
+  "end_card": "<the same 3-5 word closing question as endCard>",
+  "hashtags": ["#shorts", "#<at most 5 hashtags, story language + English>"]
 }
 ```
 UTF-8, Devanagari allowed. No brand names. Use the title/hashtag styles that the research brief's YouTube data

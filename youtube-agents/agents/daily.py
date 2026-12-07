@@ -94,10 +94,21 @@ def make(style: str) -> dict:
     return meta
 
 
+def post_held_reel() -> None:
+    """A Reel finished outside the posting window (instagram.post_window) was held back: post it now, before the
+    next video is made (a render takes a long time). One per run, so held Reels never go out in a burst."""
+    try:
+        if instagram.active():
+            instagram.post_pending(limit=1)
+    except Exception as e:
+        log(f"(couldn't post the held Instagram Reel: {str(e)[:200]})")
+
+
 def run(slot: int | None = None, style: str | None = None) -> dict:
     """Make the slot's video, upload it to YouTube (auto mode) and post it to Instagram."""
     cfg = load_config()
     style = style or slot_style(cfg, slot or 0)
+    post_held_reel()
     log(f"Daily slot {slot if slot is not None else '-'}: making a {style} video")
     meta = make(style)
     ig_only = slot is not None and slot in ((cfg.get("daily") or {}).get("instagram_only_slots") or [])

@@ -26,7 +26,9 @@ Prompt: name, language, path of the brief. Then validate it yourself (from `yout
 ```
 node --input-type=module -e "const {STORY}=await import('./stories/<name>.mjs'); console.log(STORY.lines.length, STORY.lines.map(l=>l.shot).join(','))"
 ```
-and check `runs/<name>/upload.json` parses. If something is wrong, send the error back to the same writer (SendMessage).
+and check `runs/<name>/upload.json` parses. The writer's validation also prints the word count: more than 95
+spoken words means a video over 45 s, which our Reels data says viewers leave. If something is wrong, send the error
+back to the same writer (SendMessage).
 
 ## 3. Direction: subagent `shot-director`
 Prompt: name and "write stories/<name>.shots.js, render --shots stills, review every image, fix, max 4 rounds".

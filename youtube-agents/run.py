@@ -140,7 +140,7 @@ def main() -> int:
             elif not instagram.ready():
                 raise RuntimeError(instagram.NOT_CONNECTED_MSG)
             else:
-                posted = instagram.post_pending(args.id)
+                posted = instagram.post_pending(args.id, force=True)  # explicit request: post now, whatever the time
                 log(f"Posted {len(posted)} Reel(s) to Instagram." if posted else "Nothing new to post to Instagram.")
     except RuntimeError as e:
         log(f"ERROR: {e}")
