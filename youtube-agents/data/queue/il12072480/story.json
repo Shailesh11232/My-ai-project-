@@ -1,0 +1,134 @@
+{
+  "style": "hand-painted anime film still, detailed painted backgrounds, soft light, gentle colours",
+  "slug": "father-silent-sacrifice",
+  "title": "पापा हर दोपहर टिफिन खाली क्यों लाते थे? 🥺",
+  "description": "आरव को लगा उसके पापा कंजूस हैं, पर जब सच सामने आया तो आँखें भर आईं। क्या आपके पापा ने भी आपके लिए ऐसी कुर्बानी दी है?",
+  "tags": [
+    "HindiStories",
+    "StoryTime",
+    "FatherLove",
+    "EmotionalStory",
+    "MoralStories"
+  ],
+  "hook_text": "पापा का *कड़वा* सच! 🥺",
+  "characters": [
+    {
+      "name": "आरव",
+      "look": "15-year-old Indian boy, short dark hair, wearing a dark blue polo shirt and jeans"
+    },
+    {
+      "name": "रमेश",
+      "look": "42-year-old Indian father, tired face with gentle eyes, wearing a grey button-up shirt and dark trousers"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "पापा हर दोपहर टिफिन खाली वापस क्यों लाते थे?",
+      "highlight_words": [
+        "टिफिन",
+        "खाली"
+      ],
+      "image_prompt": "hand-painted anime film still, detailed background, close-up of 15-year-old Indian boy Aarav looking shocked and suspicious at an empty stainless steel tiffin box on a wooden table inside a humble home, dramatic warm lighting",
+      "characters": [
+        "आरव"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "आरव ने सोचा पापा कंजूस हैं, उसे नई किताबें नहीं दिलाते।",
+      "highlight_words": [
+        "कंजूस",
+        "किताबें"
+      ],
+      "image_prompt": "hand-painted anime film still, medium shot of 15-year-old boy Aarav sitting angrily at his small desk with torn old school notebooks, sunlight coming through a small window",
+      "characters": [
+        "आरव"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "एक दिन आरव छुपकर पापा की गैरेज दुकान पहुँचा।",
+      "highlight_words": [
+        "छुपकर",
+        "गैरेज"
+      ],
+      "image_prompt": "hand-painted anime film still, wide shot of 15-year-old Aarav hiding behind a dusty pillar outside a crowded rustic Indian auto repair shop, watching secretly",
+      "characters": [
+        "आरव",
+        "रमेश"
+      ],
+      "camera": "pan_left",
+      "particles": "dust"
+    },
+    {
+      "spoken": "वहाँ पापा ने अपना टिफिन एक भूखे आवारा कुत्ते को दे दिया!",
+      "highlight_words": [
+        "टिफिन",
+        "कुत्ते"
+      ],
+      "image_prompt": "hand-painted anime film still, medium shot of 42-year-old father Ramesh kneeling down in the mechanic shop, kindly sharing his roti from lunchbox with a stray dog",
+      "characters": [
+        "रमेश"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "\"पापा, आप खुद क्यों नहीं खाते?\" आरव ने गुस्सा होकर पूछा।",
+      "highlight_words": [
+        "खुद",
+        "गुस्सा"
+      ],
+      "image_prompt": "hand-painted anime film still, medium shot of Aarav confronting his father Ramesh in the garage, pointing at the empty metal box with emotional angry eyes",
+      "characters": [
+        "आरव",
+        "रमेश"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा मुस्कुराए, \"बेटा, इस कुत्ते की दुआ से तेरी किताबें आ गईं!\"",
+      "highlight_words": [
+        "दुआ",
+        "किताबें"
+      ],
+      "image_prompt": "hand-painted anime film still, close-up of father Ramesh smiling warmly as he holds out a thick new red study textbook towards Aarav",
+      "characters": [
+        "आरव",
+        "रमेश"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गैरेज मालिक बोला, \"तेरे पापा तीन महीने से चाय-समोसा छोड़कर पैसे जोड़ रहे थे!\"",
+      "highlight_words": [
+        "पैसे",
+        "जोड़"
+      ],
+      "image_prompt": "hand-painted anime film still, emotional close-up of Aarav holding the shiny new textbook with tears streaming down his face, realizing the truth",
+      "characters": [
+        "आरव"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "क्या आपके पापा ने भी आपके लिए कोई कुर्बानी दी है?",
+      "highlight_words": [
+        "पापा",
+        "कुर्बानी"
+      ],
+      "image_prompt": "hand-painted anime film still, warm emotional medium shot of 15-year-old Aarav tightly hugging his father Ramesh inside the dimly lit garage, soft golden backlighting",
+      "characters": [
+        "आरव",
+        "रमेश"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    }
+  ]
+}

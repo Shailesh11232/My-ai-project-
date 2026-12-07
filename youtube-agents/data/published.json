@@ -151,7 +151,7 @@
     "privacy": "scheduled",
     "duration_seconds": 27.0,
     "publish_at": "2026-12-07T15:00:00+00:00",
-    "youtube_status": "private",
+    "youtube_status": "public",
     "stats": {
       "viewCount": 0,
       "likeCount": 0,
