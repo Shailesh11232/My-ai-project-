@@ -201,8 +201,8 @@ You can see whether cron-job.org works: in GitHub → Actions, its runs show as 
 ## Why are my YouTube uploads private?
 
 Two reasons, and both can apply:
-1. `upload.privacy` in `config/channel.yaml` was `private` (the safe start). It is `public` now. Every upload before that, listed in `data/published.json`, is private and shows no views to anyone.
-2. Google keeps videos uploaded by a new self-made app private ("locked") until it approves the app (its "API audit"), whatever `privacy` says. Check it: **YouTube Studio → Content**, look at the **Visibility** of the newest agent video. If it still says private or locked, either request the audit (Google's "YouTube API Services Audit and Quota Extension" form), or post the YouTube version yourself from Releases (`upload.mode: manual`), or schedule it through Metricool (the YouTube channel is connected there, and Metricool publishes through its own connection to YouTube, which this limit should not touch; not tested yet).
+1. `upload.privacy` in `config/channel.yaml` was `private` (the safe start). Every upload before Dec 7, listed in `data/published.json`, is private and shows no views to anyone. It is now `scheduled`, YouTube's own Schedule option: each new video is uploaded with a publish time (`upload.publish_times`, India time, default 11:30, 16:00, 20:30 and 23:00; each video takes the next free time) and YouTube makes it public by itself then. In **YouTube Studio → Content** it shows as "Scheduled" with the date, and you can change the time or publish it at once there. Set `public` to go live the moment a video is uploaded.
+2. Google keeps videos uploaded by a new self-made app private ("locked") until it approves the app (its "API audit"), whatever `privacy` says, so a scheduled video would stay private after its time. The daily analysis checks this: if a scheduled video is still private after its time, the report and the run log say "STILL private although it was due". Check it yourself: **YouTube Studio → Content**, look at the **Visibility** of the newest agent video. If it still says private or locked, either request the audit (Google's "YouTube API Services Audit and Quota Extension" form), or post the YouTube version yourself from Releases (`upload.mode: manual`), or schedule it through Metricool (the YouTube channel is connected there, and Metricool publishes through its own connection to YouTube, which this limit should not touch; not tested yet).
 
 To make an old private video public, open it in YouTube Studio and change Visibility (Shorts that are older than a few days rarely get pushed, so new videos matter more).
 
@@ -226,7 +226,7 @@ Delete the `RUNNER` variable to go back to GitHub's machines.
 
 - `contains_synthetic_media: true` labels videos as AI-made, as YouTube requires. Leave it on.
 - YouTube won't pay channels whose videos are repetitive or mass-produced. Quality matters more than quantity, so 1 good video a day beats 10 weak ones.
-- Watch your first videos before switching `privacy` to `public`.
+- Look at your first scheduled videos in YouTube Studio → Content: they stay editable (time, title, delete) until they go public.
 - Stock clips from Pexels are free to use. Don't add copyrighted music or clips.
 
 ## Files

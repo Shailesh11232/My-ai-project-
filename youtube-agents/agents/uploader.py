@@ -1,13 +1,68 @@
 """Upload agent: uploads the next ready video in data/queue to YouTube."""
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
+
 from . import instagram, seo
 from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, youtube_can, youtube_ready, log, now_iso, read_json,
                      write_json, youtube)
+from .schedule import TZ
 
 
 class YouTubeQuotaError(RuntimeError):
     """YouTube refused the upload because today's API quota (10,000 units, ~6 uploads) is used up."""
+
+
+PRIVACY_CHOICES = ("scheduled", "public", "unlisted", "private")
+DEFAULT_PUBLISH_TIMES = ["11:30", "16:00", "20:30", "23:00"]   # India time
+
+
+def _clock(text) -> tuple[int, int]:
+    hour, minute = str(text).strip().split(":")
+    return int(hour), int(minute)
+
+
+def _utc(text: str) -> datetime:
+    return datetime.fromisoformat(str(text).replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def next_publish_time(cfg: dict, published: list[dict], now: datetime | None = None) -> datetime:
+    """When a video uploaded now goes public (upload.privacy: scheduled), in UTC.
+
+    It is the next of upload.publish_times (India time) that is at least upload.publish_min_lead_minutes away and
+    that no other scheduled video has yet, so a burst of uploads (late timers, catch-up runs) is spread over the day."""
+    up = cfg.get("upload") or {}
+    times = sorted(up.get("publish_times") or DEFAULT_PUBLISH_TIMES, key=_clock)
+    earliest = ((now or datetime.now(timezone.utc)).astimezone(TZ)
+                + timedelta(minutes=float(up.get("publish_min_lead_minutes", 20))))
+    taken = {_utc(p["publish_at"]) for p in published if p.get("publish_at")}
+    for days in range(31):
+        day = (earliest + timedelta(days=days)).date()
+        for t in times:
+            hour, minute = _clock(t)
+            at = datetime(day.year, day.month, day.day, hour, minute, tzinfo=TZ).astimezone(timezone.utc)
+            if at >= earliest and at not in taken:
+                return at
+    return earliest.astimezone(timezone.utc).replace(second=0, microsecond=0)   # every time is taken: as soon as allowed
+
+
+def api_time(when: datetime) -> str:
+    """The format YouTube wants for status.publishAt, e.g. 2026-12-08T05:30:00.000Z"""
+    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def status_body(cfg: dict, meta: dict, publish_at: datetime | None) -> dict:
+    """The "status" part of the upload request. A scheduled video is uploaded as private with a publish time:
+    that is how YouTube's own Schedule option works, and YouTube makes it public at that time by itself."""
+    up = cfg["upload"]
+    status = {
+        "privacyStatus": "private" if publish_at else up["privacy"],
+        "selfDeclaredMadeForKids": bool(meta.get("made_for_kids", up["made_for_kids"])),
+        "containsSyntheticMedia": bool(up["contains_synthetic_media"]),
+    }
+    if publish_at:
+        status["publishAt"] = api_time(publish_at)
+    return status
 
 
 def ready_videos() -> list[dict]:
@@ -35,6 +90,9 @@ def upload(video_id: str | None = None) -> dict:
     cfg = load_config()
     if cfg["upload"].get("mode", "manual") != "auto":
         raise RuntimeError(MANUAL_MSG)
+    privacy = cfg["upload"].get("privacy", "private")
+    if privacy not in PRIVACY_CHOICES:
+        raise RuntimeError(f"upload.privacy in config/channel.yaml is '{privacy}': use scheduled, public, unlisted or private.")
     if not youtube_ready():
         raise RuntimeError(NOT_CONNECTED_MSG)
     queue = ready_videos()
@@ -51,6 +109,8 @@ def upload(video_id: str | None = None) -> dict:
     if meta.get("audience") != "general":  # the kids'-story SEO rules don't fit trend videos
         meta = seo.polish(meta, cfg)  # latest SEO rules, also for videos made before they existed
     up = cfg["upload"]
+    publish_at = next_publish_time(cfg, read_json(PUBLISHED_FILE, [])) if privacy == "scheduled" else None
+    shown = f"scheduled (public on {publish_at.astimezone(TZ):%a %d %b %H:%M} India time)" if publish_at else privacy
     body = {
         "snippet": {
             "title": meta["title"][:100],
@@ -60,11 +120,7 @@ def upload(video_id: str | None = None) -> dict:
             "defaultLanguage": lang_code(cfg),
             "defaultAudioLanguage": lang_code(cfg),
         },
-        "status": {
-            "privacyStatus": up["privacy"],
-            "selfDeclaredMadeForKids": bool(meta.get("made_for_kids", up["made_for_kids"])),
-            "containsSyntheticMedia": bool(up["contains_synthetic_media"]),
-        },
+        "status": status_body(cfg, meta, publish_at),
     }
     yt = youtube()
     if not youtube_can("upload"):
@@ -79,7 +135,7 @@ def upload(video_id: str | None = None) -> dict:
             names = ", ".join(f"{c['snippet']['title']} ({c['id']})" for c in mine) or "none"
             raise RuntimeError(f"Safety stop: the connected Google account manages {names}, "
                                f"not channel {expected}. Reconnect with the right account/channel.")
-    log(f"Uploading '{meta['title']}' as {up['privacy']}…")
+    log(f"Uploading '{meta['title']}' as {shown}…")
     request = yt.videos().insert(part="snippet,status", body=body,
                                  media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True))
     response = None
@@ -97,7 +153,7 @@ def upload(video_id: str | None = None) -> dict:
     log(f"Uploaded: {url}")
     landed = response.get("snippet", {}).get("channelId")
     if expected and landed and landed != expected:
-        log(f"WARNING: the video went to channel {landed}, not {expected}. It is {up['privacy']}; "
+        log(f"WARNING: the video went to channel {landed}, not {expected}. It is {shown}; "
             "delete it in YouTube Studio and reconnect with the right channel.")
 
     thumb = folder / "thumbnail.jpg"
@@ -110,11 +166,16 @@ def upload(video_id: str | None = None) -> dict:
 
     published = read_json(PUBLISHED_FILE, [])
     record = {"id": meta["id"], "youtube_id": yt_id, "url": url, "title": meta["title"],
-              "uploaded_at": now_iso(), "privacy": up["privacy"], "duration_seconds": meta.get("duration_seconds")}
+              "uploaded_at": now_iso(), "privacy": "scheduled" if publish_at else privacy,
+              "duration_seconds": meta.get("duration_seconds")}
+    if publish_at:
+        record["publish_at"] = publish_at.isoformat(timespec="seconds")
     published.append(record)
     write_json(PUBLISHED_FILE, published)
 
     meta.update(status="uploaded", youtube_id=yt_id, url=url, uploaded_at=record["uploaded_at"])
+    if publish_at:
+        meta["publish_at"] = record["publish_at"]
     write_json(folder / "meta.json", meta)
     instagram.post_pending(meta["id"])  # same file, so it goes to Instagram before it's deleted
     if not instagram.release_still_needed(read_json(folder / "meta.json", meta)):

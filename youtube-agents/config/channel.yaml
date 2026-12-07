@@ -41,13 +41,22 @@ upload:
   # Either way, every video's title, description and tags are ready to copy in its release.
   mode: auto
   # The settings below are used in auto mode.
-  # Start with "private" and check the first few videos in YouTube Studio.
-  # Change to "public" once you're happy with them.
-  # Every upload so far was "private" (data/published.json), and nobody can watch a private video: that is why the
-  # agents' Hindi stories have ~0 YouTube views. Now "public". Google may still keep uploads from a new self-made app
-  # private ("locked") until it approves the app (API audit): in YouTube Studio -> Content, check the Visibility of the
-  # newest agent video. If it says locked/private, see "Why are my YouTube uploads private?" in the README.
-  privacy: public               # private | unlisted | public
+  # How a new video goes live on YouTube:
+  #   scheduled = YouTube's own "Schedule" option. The video is uploaded with a publish time and YouTube makes it
+  #               public by itself at that time. In YouTube Studio -> Content it shows as "Scheduled" with the date.
+  #               Each new video takes the next free time in publish_times, so uploads that come in a bunch
+  #               (late timers, catch-up runs) are spread over the day.
+  #   public    = live the moment it is uploaded.
+  #   unlisted / private = only people with the link / only you (you can publish it yourself in Studio).
+  # Every upload before Dec 7 was "private" (data/published.json), and nobody can watch a private video: that is why the
+  # agents' Hindi stories have ~0 YouTube views. Google may also keep uploads from a new self-made app private
+  # ("locked") until it approves the app (API audit), whatever is set here. The analysis checks it: if a scheduled
+  # video is still private after its time, the report and the log say so (README: "Why are my YouTube uploads private?").
+  privacy: scheduled            # scheduled | public | unlisted | private
+  # India time. Chosen so a video made by a daily job (10:11, 14:41, 19:11, 21:41, each takes about 40 minutes) goes
+  # public about an hour after the job starts: 4 videos a day, the same as the 4 slots that upload to YouTube.
+  publish_times: ["11:30", "16:00", "20:30", "23:00"]
+  publish_min_lead_minutes: 20  # never schedule closer than this to the upload (a time that is too close waits for the next one)
   category_id: 27               # 27 = Education, 24 = Entertainment, 28 = Science & Tech, 22 = People & Blogs
   made_for_kids: true          # required by YouTube (COPPA) when videos are aimed at children
   contains_synthetic_media: true  # YouTube asks you to label AI-generated voices/visuals
