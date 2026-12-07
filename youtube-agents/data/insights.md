@@ -1,8 +1,8 @@
-Updated 2026-12-06
+Updated 2026-12-07
 
-* **Focus on School & Daily Life Scenarios:** Research topics directly tied to a kid's daily life, such as lunchbox sharing, school exams, playing cricket, or sibling rivalries.
-* **Create High-Contrast Visual Concepts:** Suggest morals where the consequence is immediately visible (e.g., turning invisible, glowing bright blue, growing floating stars).
-* **Vary Hook Structures:** Provide alternative headline formulas beyond "In this town..." so video titles stay fresh.
-* **Target Simple Hinglish Keywords:** Focus research on simple Hinglish terms that 6-12 year olds in India easily understand and engage with.
-* **Emphasize Emotional Payoffs:** Look for core emotional triggers like feeling proud, helping a friend, or standing up for truth.
-* **Keep Story Arc Under 45 Seconds:** Pitch concepts with concise 3-act structures that fit naturally into a ~45-50 second pace without feeling rushed.
+- **Stick to the core trope:** "Is shehar mein..." (In this town...) is the primary hook that drives curiosity.
+- **Lead with moral themes of Honesty & Sharing:** Stories about telling the truth and sharing toys/food consistently outperform other moral lessons.
+- **Incorporate visual magic elements:** Ensure stories feature immediate, colorful consequences (e.g., glowing bodies, magical sparkles, stars appearing).
+- **Keep script pacing tight:** Aim for scripts that translate to ~50 seconds of audio narration; avoid scripts exceeding 70 seconds.
+- **Craft high-stakes early hooks:** Research simple, exciting opening lines tailored to kids aged 6–12 to stop the scroll immediately.
+- **Treat low-count view data with caution:** Rely on engagement signals (likes/shares) over raw view counts while channel data remains thin.

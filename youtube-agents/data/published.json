@@ -15,7 +15,8 @@
       "averageViewDuration": 21,
       "averageViewPercentage": 31.59,
       "subscribersGained": 0
-    }
+    },
+    "youtube_status": "public"
   },
   {
     "id": "b12028464",
@@ -29,7 +30,8 @@
       "viewCount": 0,
       "likeCount": 0,
       "commentCount": 0
-    }
+    },
+    "youtube_status": "public"
   },
   {
     "id": "b12048537",
@@ -43,7 +45,8 @@
       "viewCount": 0,
       "likeCount": 0,
       "commentCount": 0
-    }
+    },
+    "youtube_status": "public"
   },
   {
     "id": "b12040708",
@@ -56,8 +59,13 @@
     "stats": {
       "viewCount": 3,
       "likeCount": 1,
-      "commentCount": 0
-    }
+      "commentCount": 0,
+      "views": 3,
+      "averageViewDuration": 20,
+      "averageViewPercentage": 29.13,
+      "subscribersGained": 0
+    },
+    "youtube_status": "public"
   },
   {
     "id": "il12049592",
@@ -71,7 +79,8 @@
       "viewCount": 0,
       "likeCount": 0,
       "commentCount": 0
-    }
+    },
+    "youtube_status": "public"
   },
   {
     "id": "b12053826",
@@ -85,7 +94,8 @@
       "viewCount": 0,
       "likeCount": 0,
       "commentCount": 0
-    }
+    },
+    "youtube_status": "public"
   },
   {
     "id": "b12057627",
@@ -99,7 +109,8 @@
       "viewCount": 0,
       "likeCount": 0,
       "commentCount": 0
-    }
+    },
+    "youtube_status": "public"
   },
   {
     "id": "b12052753",
@@ -113,7 +124,8 @@
       "viewCount": 0,
       "likeCount": 0,
       "commentCount": 0
-    }
+    },
+    "youtube_status": "public"
   },
   {
     "id": "il12056923",
@@ -127,7 +139,8 @@
       "viewCount": 0,
       "likeCount": 0,
       "commentCount": 0
-    }
+    },
+    "youtube_status": "private"
   },
   {
     "id": "b12071514",
@@ -137,6 +150,12 @@
     "uploaded_at": "2026-12-07T11:12:49+00:00",
     "privacy": "scheduled",
     "duration_seconds": 27.0,
-    "publish_at": "2026-12-07T15:00:00+00:00"
+    "publish_at": "2026-12-07T15:00:00+00:00",
+    "youtube_status": "private",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0,
+      "commentCount": 0
+    }
   }
 ]
