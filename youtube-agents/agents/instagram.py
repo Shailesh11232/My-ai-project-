@@ -38,7 +38,7 @@ def ready() -> bool:
 def settings(cfg: dict | None = None) -> dict:
     cfg = cfg or load_config()
     ig = cfg.get("instagram") or {}
-    window = ig.get("post_window", ["08:00", "20:30"])
+    window = ig.get("post_window", ["07:00", "23:30"])
     return {"enabled": ig.get("enabled", True), "since": str(ig.get("since") or ""),
             "api_version": ig.get("api_version", "v24.0"), "share_to_feed": ig.get("share_to_feed", True),
             "extra_hashtags": ig.get("extra_hashtags", []),
@@ -291,9 +291,9 @@ def window_text(cfg: dict | None = None) -> str:
 
 
 def in_window(cfg: dict | None = None, now: datetime | None = None) -> bool:
-    """True when it is a good time to publish. Our audience is awake from about 08:00 to 20:30 India time
-    (Metricool's best hours for this account are 10-12 and 17-19; nothing happens after 21:00), so a Reel that is
-    finished outside that window is held and posted by the next run instead of going out at night."""
+    """True when it is a good time to publish. Only the dead of night (23:30-07:00 India time by default) is held:
+    our Reels posted between 19:35 and 00:57 did fine, so a daytime-only window would just stall posting. A Reel
+    finished outside the window is held and posted by the next run."""
     window = settings(cfg)["post_window"]
     if not window:
         return True
@@ -537,12 +537,18 @@ def release_still_needed(meta: dict) -> bool:
 
 # ---------------------------------------------------------------- Reel stats
 
+# One request per metric: if Instagram refuses one (not offered for this Reel, or no permission), the others still
+# come back. views/reach/shares/saved/watch time need the instagram_business_manage_insights permission.
+INSIGHT_METRICS = {"views": "views", "reach": "reach", "shares": "shares", "saved": "saves",
+                   "total_interactions": "interactions", "ig_reels_avg_watch_time": "avg_watch_ms"}
+
+
 def refresh_stats() -> list[dict]:
-    """Fetch views, likes, shares and saves for every posted Reel; saves them on each video's meta.json.
-    Views/shares/saves need the instagram_business_manage_insights permission; likes work without it."""
+    """Fetch views, reach, likes, comments, shares, saves and average watch time for every posted Reel; saves them on each
+    video's meta.json. Likes and comments work without the insights permission; the rest need it (see README)."""
     if not ready():
         return []
-    out = []
+    out, insights_allowed = [], True
     for meta_file in QUEUE.glob("*/meta.json"):
         meta = read_json(meta_file, {})
         mid = meta.get("instagram_id")
@@ -556,17 +562,30 @@ def refresh_stats() -> list[dict]:
             log(f"  Couldn't read stats for '{meta['title'][:40]}': {str(e)[:120]}")
             if "token" in str(e):
                 break
-        try:
-            for item in _get(f"{mid}/insights", metric="views,reach,shares,saved").get("data", []):
-                stats[{"saved": "saves"}.get(item["name"], item["name"])] = (item.get("values") or [{}])[0].get("value", 0)
-        except InstagramError:
-            pass  # no insights permission: likes still give a signal
+        for metric, key in (INSIGHT_METRICS.items() if insights_allowed else ()):
+            try:
+                items = _get(f"{mid}/insights", metric=metric).get("data", [])
+            except InstagramError as e:
+                if "permission" in str(e):   # no insights permission: don't ask again for every metric and Reel
+                    insights_allowed = False
+                    log("  Instagram views/reach/saves need the instagram_business_manage_insights permission: "
+                        "generate a new token with it (README, 'Instagram Reels').")
+                    break
+                continue
+            for item in items:
+                value = (item.get("values") or [{}])[0].get("value", 0)
+                if key == "avg_watch_ms":
+                    stats["avg_watch_s"] = round(float(value or 0) / 1000, 1)
+                else:
+                    stats[key] = value
         if stats:
             meta["instagram_stats"] = stats
             write_json(meta_file, meta)
         out.append({"title": meta["title"], "category": meta.get("category") or ("kids story" if meta.get("style") == "blocky" else "other"),
-                    "views": stats.get("views", 0), "likes": stats.get("likes", 0),
-                    "shares": stats.get("shares", 0), "saves": stats.get("saves", 0)})
+                    "views": stats.get("views", 0), "reach": stats.get("reach", 0), "likes": stats.get("likes", 0),
+                    "comments": stats.get("comments", 0), "shares": stats.get("shares", 0), "saves": stats.get("saves", 0),
+                    "avg_watch_s": stats.get("avg_watch_s"), "duration_seconds": meta.get("duration_seconds"),
+                    "posted_at": meta.get("instagram_posted_at", "")})
     out.sort(key=lambda r: (r["views"], r["likes"]), reverse=True)
     if out:
         log(f"Instagram stats updated for {len(out)} Reels.")

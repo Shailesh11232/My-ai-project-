@@ -15,7 +15,9 @@ FORMATS = [
      "brief": "An 'इस शहर में…' story with a NEW, strange rule that has a funny or painful side effect, not a "
               "reward for being good. Think: lying steals your voice, every promise appears written on your hand, "
               "anger makes you shrink, each complaint turns the sky grey. The hero breaks or exploits the rule and "
-              "pays for it, then finds a clever way out.",
+              "pays for it, then finds a clever way out. Show the consequence on screen in the first second, and "
+              "name the action AND its result in the title, like our best titles: 'वादा तोड़ा तो परछाई भागी 😱', "
+              "'हर झूठे वादे से रंग उड़ जाता है'.",
      "hooks": ["इस शहर का *अजीब* नियम 😱", "यहाँ *झूठ* बोला तो… 🤐"], "magic": True},
     {"key": "comedy", "name": "Family comedy",
      "brief": "Everyday Indian family comedy that escalates: result day, relatives at a wedding, mummy's chappal, "
@@ -74,12 +76,21 @@ FORMATS = [
 
 BY_KEY = {f["key"]: f for f in FORMATS}
 
+# Rotation order. Our Reels' numbers (Dec 2-5, 12 Reels, see data/retention.md): the 8 "In this town <rule>" stories averaged
+# 1,084 views and the 4 other stories 447; the two whose rule has a bad consequence ("झूठे वादे से रंग उड़ जाता है",
+# "वादा तोड़ा तो परछाई भागी") averaged 1,361 (a small sample). The six "be good -> something glows" stories fell from 1,575
+# (first three) to 409 (the three on Dec 5), so the rule must be NEW each time. The magic-rule format (written as a new
+# rule with a side effect, never "be good -> glow") therefore comes every third story, and the other formats fill the
+# gaps, so no two neighbours feel alike.
+ROTATION = ["magic_rule", "comedy", "sacrifice", "magic_rule", "mystery", "underdog", "magic_rule", "spooky", "karma",
+            "magic_rule", "clever", "riddle", "magic_rule", "what_if", "dilemma", "magic_rule", "plot_twist"]
+
 
 def next_format() -> dict:
     """The next story format in the rotation (shared by every story video so neighbours differ)."""
     state = read_json(STATE_FILE, {"next": 0, "history": []})
-    fmt = FORMATS[state["next"] % len(FORMATS)]
-    state["next"] = (state["next"] + 1) % len(FORMATS)
+    fmt = BY_KEY[ROTATION[state["next"] % len(ROTATION)]]
+    state["next"] = (state["next"] + 1) % len(ROTATION)
     state["history"] = (state.get("history", []) + [fmt["key"]])[-30:]
     write_json(STATE_FILE, state)
     return fmt

@@ -86,6 +86,7 @@ def main() -> int:
         if args.cmd == "research":
             if args.once and not schedule.should_run("research", args.backup):
                 return 0
+            daily.post_held_reel()   # a Reel held back overnight goes out as soon as any job starts in the daytime
             research.run_trends(args.count)
             schedule.mark_done("research")
         elif args.cmd == "daily":

@@ -43,7 +43,11 @@ upload:
   # The settings below are used in auto mode.
   # Start with "private" and check the first few videos in YouTube Studio.
   # Change to "public" once you're happy with them.
-  privacy: private              # private | unlisted | public
+  # Every upload so far was "private" (data/published.json), and nobody can watch a private video: that is why the
+  # agents' Hindi stories have ~0 YouTube views. Now "public". Google may still keep uploads from a new self-made app
+  # private ("locked") until it approves the app (API audit): in YouTube Studio -> Content, check the Visibility of the
+  # newest agent video. If it says locked/private, see "Why are my YouTube uploads private?" in the README.
+  privacy: public               # private | unlisted | public
   category_id: 27               # 27 = Education, 24 = Entertainment, 28 = Science & Tech, 22 = People & Blogs
   made_for_kids: true          # required by YouTube (COPPA) when videos are aimed at children
   contains_synthetic_media: true  # YouTube asks you to label AI-generated voices/visuals
@@ -60,10 +64,10 @@ instagram:
   # Reel to new people when it is sent and saved) and a few hashtags (the YouTube keyword tail is not used here).
   hashtag_count: 5              # a few relevant hashtags work better than 30
   core_hashtags: ["#HindiStory", "#HindiKahani", "#reels"]   # always used; the video's own 2 topic tags come first
-  # When to post. Our audience is awake about 08:00-20:30 India time (Metricool's best hours for this account:
-  # 10:00-12:00 and 17:00-19:00; almost nothing after 21:00). A Reel that is finished outside the window is held,
-  # and the next daily run posts it first thing. Use [] to post the moment a video is ready.
-  post_window: ["08:00", "20:30"]
+  # When to post. Only the dead of night is held: Reels posted at 19:35-23:00 and 00:57 India time did well, so a daytime
+  # window would just stall posting (GitHub's timers start jobs in the evening). A Reel finished outside the window is
+  # held and the next daily/research run posts it. Use [] to post the moment a video is ready.
+  post_window: ["07:00", "23:30"]
   timezone: Asia/Kolkata
   # Never post two Reels back to back: if the last one went out less than this long ago, wait (up to max_wait_minutes).
   min_gap_minutes: 90
@@ -95,7 +99,11 @@ daily:
   # YouTube's free API quota is 10,000 units a day (an upload costs 1,600) and resets at 1:30 PM India time.
   # 5 uploads + research would hit the limit, so these slots post to Instagram only: YouTube gets 4 a day.
   instagram_only_slots: [3]
-  max_late_hours: 6
+  # GitHub's own timer starts jobs 6-9 hours late on this repo (Dec 6: every job started 6.6-9.3 h late). Backup runs are
+  # therefore only skipped when they are more than this many hours late, and a timer that fires after midnight makes up
+  # the day before. (With the old limit of 6 hours every late timer was skipped and no video was made on Dec 6.)
+  # The real fix is the on-time cron-job.org trigger: see "On-time posting with cron-job.org" in the README.
+  max_late_hours: 14
 
 # Illustrated stories: an AI draws every scene. Image services are tried in order:
 #   gemini       = best (keeps characters identical) but usually needs billing on the Gemini key

@@ -52,7 +52,9 @@ RULES = f"""WATCH-TIME RULES (most important: our analytics show viewers decide 
    reason to send it: a moment every Indian family knows ("ये तो बिल्कुल मेरे पापा/दादी जैसा है"), a twist that makes
    people say "इसे उसे भेजना है", or a two-sided question. The closing question (end card or last spoken line)
    must invite a comment or a send ("किसे भेजोगे ये?", "आप होते तो क्या करते?"), never "like and subscribe".
-10. TITLE AND DESCRIPTION: title in Hindi only, one emoji, a curiosity gap, no "| keyword" and no hashtags.
+10. TITLE AND DESCRIPTION: title in Hindi only, one emoji, no "| keyword" and no hashtags. Lead with the CONFLICT: name
+   the action and what happened ("वादा तोड़ा तो परछाई भागी 😱" got 1,527 views, while another grandmother-and-shadow
+   story titled "दादी की जादुई परछाई 🥹" got 136).
    description = 1-2 short teaser lines that do NOT reveal the twist, then ONE question ending with "?" that
    viewers will answer in the comments. No hashtags (they are added automatically)."""
 

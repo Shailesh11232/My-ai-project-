@@ -86,6 +86,26 @@ def watch_stats() -> dict[str, dict]:
         return {}
 
 
+def instagram_rows() -> list[str]:
+    """One line per posted Reel with the numbers Instagram gives us (empty when Instagram isn't connected)."""
+    try:
+        reels = instagram.refresh_stats()
+    except Exception as e:
+        log(f"Could not read Instagram stats ({str(e)[:120]}).")
+        return []
+    return [f"- {r['title']} | {r['category']} | posted {r['posted_at'][:10]} | {r['views']} views, {r['reach']} reached, "
+            f"{r['likes']} likes, {r['comments']} comments, {r['shares']} shares, {r['saves']} saves"
+            + (f", watched {r['avg_watch_s']} s on average" if r.get("avg_watch_s") else "")
+            + (f" | {r['duration_seconds']:.0f} s long" if r.get("duration_seconds") else "")
+            for r in reels]
+
+
+def ig_section(ig_rows: list[str]) -> str:
+    if not ig_rows:
+        return ""
+    return "\nInstagram Reels of the same videos (Instagram usually gets the account far more views than YouTube):\n" + "\n".join(ig_rows) + "\n"
+
+
 def run() -> str:
     cfg = load_config()
     feed = sync_posted(cfg)
@@ -109,6 +129,7 @@ def run() -> str:
                 f"- {p['title']} | posted {p['uploaded_at'][:10]} | {s.get('viewCount', 0)} views, "
                 f"{s.get('likeCount', 0)} likes, {s.get('commentCount', 0)} comments"
                 + (f", avg viewed {w.get('averageViewPercentage', 0):.0f}%, +{w.get('subscribersGained', 0)} subs" if w else "")
+                + (f" | visibility: {p['privacy']}" if p.get("privacy") else "")
             )
         write_json(PUBLISHED_FILE, published)
         source = "every video the agents made, with full YouTube stats"
@@ -118,14 +139,16 @@ def run() -> str:
                         + (" | made by the agents" if f["youtube_id"] in ours else ""))
         source = "the channel's 15 most recent uploads (public numbers: views and likes)"
 
-    if not rows:
+    ig_rows = instagram_rows()
+    if not rows and not ig_rows:
         log("Nothing to analyse yet.")
         return ""
 
     prompt = f"""{channel_brief(cfg)}
 
 You are the analyst agent. Here is {source}:
-{chr(10).join(rows)}
+{chr(10).join(rows) or '- none'}
+{ig_section(ig_rows)}
 
 Write a short report in Markdown with these sections:
 ## Summary  (2-3 sentences)
@@ -134,6 +157,9 @@ Write a short report in Markdown with these sections:
 ## Next actions  (3-6 specific changes for the next videos)
 ## Lessons for the research agent  (5-8 bullet points, short and specific)
 
+Compare Instagram with YouTube if both are given (which platform gets the views, which hooks and formats win on
+each). If videos show a "private" visibility, say that nobody can watch them, so their views say nothing about the
+content.
 Be honest: with only a few videos or few views, say the data is too thin to draw firm conclusions."""
     report = ask_text(cfg, prompt)
 

@@ -50,7 +50,7 @@ Rules:
   example -> the misunderstood person -> the kid pulls away -> the twist (they were good all along) -> the kid
   stands up for them -> the magic works for them -> the closing question. Cut every line that only describes.
 - Make it worth SENDING: a moment every Indian family knows, or a twist that makes people say "इसे उसे भेजना है".
-  Instagram shows a Reel to new people when it is sent and saved, and our 12 Reels got 4 saves and 3 shares in total.
+  Instagram shows a Reel to new people when it is sent and saved, and our 12 Reels (10,460 views) got 5 saves, 3 shares and 0 comments in total.
 - Every `shot` id is a short unique snake_case id; each line must be something the director can stage with
   the set and cast listed in the brief (street/houses, stage, school gate, night kitchen).
 - Hindi: simple spoken Hindi (Devanagari), not formal/shuddh; end sentences with "।". English: simple words

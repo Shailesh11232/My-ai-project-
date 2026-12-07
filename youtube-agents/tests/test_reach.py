@@ -91,19 +91,21 @@ class WindowTests(unittest.TestCase):
     def at(self, hour, minute=0):
         return datetime(2026, 12, 8, hour, minute, tzinfo=IST)
 
-    def test_daytime_is_inside_and_night_is_outside(self):
-        c = cfg()   # default window 08:00-20:30 India time
-        for h, m, expected in [(10, 11, True), (12, 41, True), (19, 11, True), (20, 30, True),
-                               (20, 31, False), (21, 41, False), (22, 5, False), (2, 40, False), (7, 59, False),
-                               (8, 0, True)]:
+    def test_only_the_dead_of_night_is_outside(self):
+        c = cfg()   # default window 07:00-23:30 India time
+        for h, m, expected in [(10, 11, True), (12, 41, True), (19, 11, True), (20, 31, True), (21, 41, True),
+                               (22, 5, True), (23, 30, True), (23, 31, False), (2, 40, False), (6, 59, False),
+                               (7, 0, True)]:
             self.assertEqual(instagram.in_window(c, self.at(h, m)), expected, f"{h}:{m:02d}")
 
     def test_other_timezones_are_converted(self):
         c = cfg()
-        utc_10 = datetime(2026, 12, 8, 10, 0, tzinfo=timezone.utc)    # 15:30 India
-        utc_17_30 = datetime(2026, 12, 8, 17, 30, tzinfo=timezone.utc)  # 23:00 India (the Dec 5 posts)
+        utc_10 = datetime(2026, 12, 8, 10, 0, tzinfo=timezone.utc)      # 15:30 India
+        utc_17_30 = datetime(2026, 12, 8, 17, 30, tzinfo=timezone.utc)  # 23:00 India (a Dec 5 post): fine
+        utc_21_10 = datetime(2026, 12, 3, 21, 10, tzinfo=timezone.utc)  # 02:40 India (the weakest reel): held
         self.assertTrue(instagram.in_window(c, utc_10))
-        self.assertFalse(instagram.in_window(c, utc_17_30))
+        self.assertTrue(instagram.in_window(c, utc_17_30))
+        self.assertFalse(instagram.in_window(c, utc_21_10))
 
     def test_empty_window_means_always(self):
         self.assertTrue(instagram.in_window(cfg(post_window=[]), self.at(3)))
