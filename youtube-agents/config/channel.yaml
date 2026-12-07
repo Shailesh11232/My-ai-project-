@@ -48,10 +48,11 @@ upload:
   #               (late timers, catch-up runs) are spread over the day.
   #   public    = live the moment it is uploaded.
   #   unlisted / private = only people with the link / only you (you can publish it yourself in Studio).
-  # Every upload before Dec 7 was "private" (data/published.json), and nobody can watch a private video: that is why the
-  # agents' Hindi stories have ~0 YouTube views. Google may also keep uploads from a new self-made app private
-  # ("locked") until it approves the app (API audit), whatever is set here. The analysis checks it: if a scheduled
-  # video is still private after its time, the report and the log say so (README: "Why are my YouTube uploads private?").
+  # Until Dec 7 every upload was "private" (the safe start), so each had to be made public by hand in YouTube Studio.
+  # data/published.json still says "private" for those: its privacy field is only what was asked for (the real state is
+  # saved as youtube_status by the analysis). Google can also keep uploads from a new unapproved app private ("locked")
+  # whatever is set here; that does not seem to apply to this channel. The analysis checks it: if a scheduled video is
+  # still private after its time, the report and the log say so (README: "Why are my YouTube uploads private?").
   privacy: scheduled            # scheduled | public | unlisted | private
   # India time. Chosen so a video made by a daily job (10:11, 14:41, 19:11, 21:41, each takes about 40 minutes) goes
   # public about an hour after the job starts: 4 videos a day, the same as the 4 slots that upload to YouTube.
