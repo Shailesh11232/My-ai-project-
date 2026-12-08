@@ -167,7 +167,11 @@
     "privacy": "scheduled",
     "duration_seconds": 39.3,
     "publish_at": "2026-12-08T06:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 1,
+      "likeCount": 0
+    }
   },
   {
     "id": "il12083529",
@@ -178,7 +182,11 @@
     "privacy": "scheduled",
     "duration_seconds": 37.2,
     "publish_at": "2026-12-08T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12081557",
@@ -188,6 +196,21 @@
     "uploaded_at": "2026-12-08T05:51:25+00:00",
     "privacy": "scheduled",
     "duration_seconds": 34.6,
-    "publish_at": "2026-12-08T15:00:00+00:00"
+    "publish_at": "2026-12-08T15:00:00+00:00",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    },
+    "youtube_status": "public"
+  },
+  {
+    "id": "b12087938",
+    "youtube_id": "e4PMljHDYYE",
+    "url": "https://youtu.be/e4PMljHDYYE",
+    "title": "सबसे छोटे बच्चे ने आखिरी गेंद पर जो किया! 🏏 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-08T16:26:06+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.2,
+    "publish_at": "2026-12-08T17:30:00+00:00"
   }
 ]
