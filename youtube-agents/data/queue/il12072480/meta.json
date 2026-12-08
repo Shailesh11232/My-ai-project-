@@ -32,5 +32,9 @@
   "platform": "instagram",
   "instagram_id": "18081189467450038",
   "instagram_url": "https://www.instagram.com/reel/DgrAgabRHeu/",
-  "instagram_posted_at": "2026-12-08T03:11:53+00:00"
+  "instagram_posted_at": "2026-12-08T03:11:53+00:00",
+  "instagram_stats": {
+    "likes": 3,
+    "comments": 0
+  }
 }
