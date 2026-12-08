@@ -1,0 +1,131 @@
+{
+  "style": "layered paper cut-out diorama, handmade craft look, soft shadows, warm light",
+  "slug": "magic-rule-shouting-balloon-boy",
+  "title": "इस शहर में चिल्लाए तो पेट फूला 😱",
+  "description": "अगर बिना बात के चिल्लाने पर पेट गुब्बारे की तरह फूल जाए तो क्या होगा? क्या आपके घर में भी कोई रोहन जैसा चिल्लाता है?",
+  "tags": [
+    "hindi stories",
+    "storytime",
+    "animation",
+    "moral stories",
+    "funny story"
+  ],
+  "hook_text": "चिल्लाया तो *फूला* पेट 😱",
+  "characters": [
+    {
+      "name": "Rohan",
+      "look": "10-year-old Indian boy, round face, bright yellow t-shirt, blue denim shorts, messy black hair, mischievous expressions."
+    },
+    {
+      "name": "Mummy",
+      "look": "35-year-old Indian mother, maroon cotton saree with gold border, hair tied in a neat bun, warm expressive face."
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "इस शहर में किसी पर बेवजह चिल्लाए, तो पेट गुब्बारे जैसा फूलता है!",
+      "highlight_words": [
+        "बेवजह चिल्लाए",
+        "गुब्बारे जैसा"
+      ],
+      "image_prompt": "Extreme close-up shot of Rohan looking shocked with wide eyes as his tummy bulges like a big round paper balloon under his yellow t-shirt, indoor Indian home background, layered paper cut-out diorama art style, handmade craft texture, warm cozy lighting, vertical 9:16 framing, empty space at bottom third.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "दस साल का रोहन सब्ज़ीवाले पर चिल्लाया, ताकि मुफ़्त धनिया मिले।",
+      "highlight_words": [
+        "रोहन",
+        "सब्ज़ीवाले पर"
+      ],
+      "image_prompt": "Medium wide shot of Rohan in a yellow t-shirt shouting rudely at a colorful Indian vegetable cart in a vibrant market street, wooden crates of red tomatoes and coriander around, layered paper cut-out diorama craft style, soft sunlight, vertical 9:16 layout.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "pan_right",
+      "particles": "dust"
+    },
+    {
+      "spoken": "तभी रोहन का पेट फूला और वो गुब्बारे की तरह हवा में उड़ा!",
+      "highlight_words": [
+        "पेट फूला",
+        "हवा में उड़ा"
+      ],
+      "image_prompt": "Full shot of Rohan floating mid-air above the outdoor street market, his round inflated belly causing him to drift upward like a human balloon, villagers looking up in amazement, layered paper cut-out diorama style, paper textures, vertical 9:16 framing.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "कमरे की छत से चिपके रोहन को नीचे रखे समोसे ललचा रहे थे।",
+      "highlight_words": [
+        "छत से चिपके",
+        "समोसे"
+      ],
+      "image_prompt": "Low angle shot inside a cozy Indian dining room, Rohan stuck floating flat against the ceiling rafters, looking down hungrily at a plate of fresh hot samosas on a wooden table, paper diorama layers, warm lamp lighting, vertical 9:16 frame.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "मम्मी बोलीं, 'जब तक प्यार से नहीं बोलोगे, नीचे नहीं आओगे!'",
+      "highlight_words": [
+        "प्यार से",
+        "मम्मी"
+      ],
+      "image_prompt": "Medium shot of Mummy in a maroon saree standing by the dining table with hands on her hips, smiling playfully up at the ceiling, traditional warm kitchen interior, handcrafted paper cut-out diorama style, vertical 9:16 framing.",
+      "characters": [
+        "Mummy"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "रोहन तड़पकर बोला, 'मम्मी, आपकी बनाई चटनी सबसे बेस्ट है!'",
+      "highlight_words": [
+        "आपकी बनाई",
+        "बेस्ट है"
+      ],
+      "image_prompt": "Close-up shot of Rohan floating against the ceiling, joining his hands together politely with a forced sweet smile, warm indoor light, paper cut-out craft style, soft paper details, vertical 9:16 composition.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "फस्स! रोहन नीचे गिरा, पर समोसा झपटकर फिर चिल्ला पड़ा, 'ये मेरा है!'",
+      "highlight_words": [
+        "नीचे गिरा",
+        "फिर चिल्ला"
+      ],
+      "image_prompt": "Dynamic shot of Rohan landing back on the floor, greedily snatching a hot samosa from the table while shouting selfishly with mouth open wide, paper diorama layered style, soft shadows, vertical 9:16 framing.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "धड़ाम! रोहन फिर से छत पर जा चिपका! किसे भेजोगे ये?",
+      "highlight_words": [
+        "छत पर",
+        "किसे भेजोगे"
+      ],
+      "image_prompt": "Wide shot showing Rohan instantly floating right back up to stick against the ceiling holding his samosa, while Mummy laughs down below, layered paper cut-out diorama artwork, warm ambient light, vertical 9:16 layout.",
+      "characters": [
+        "Rohan",
+        "Mummy"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    }
+  ]
+}

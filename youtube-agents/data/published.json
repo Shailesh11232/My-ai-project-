@@ -211,6 +211,11 @@
     "uploaded_at": "2026-12-08T16:26:06+00:00",
     "privacy": "scheduled",
     "duration_seconds": 32.2,
-    "publish_at": "2026-12-08T17:30:00+00:00"
+    "publish_at": "2026-12-08T17:30:00+00:00",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    },
+    "youtube_status": "public"
   }
 ]

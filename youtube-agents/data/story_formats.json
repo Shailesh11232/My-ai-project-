@@ -1,5 +1,5 @@
 {
-  "next": 6,
+  "next": 7,
   "history": [
     "magic_rule",
     "magic_rule",
@@ -9,6 +9,7 @@
     "sacrifice",
     "magic_rule",
     "mystery",
-    "underdog"
+    "underdog",
+    "magic_rule"
   ]
 }
