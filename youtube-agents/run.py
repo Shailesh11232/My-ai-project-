@@ -21,7 +21,7 @@ import argparse
 import sys
 
 from agents import analyst, daily, inbox, instagram, research, schedule, uploader, video_maker
-from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, youtube_ready
+from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, redact, youtube_ready
 
 
 def status() -> None:
@@ -40,7 +40,7 @@ def status() -> None:
         waiting = instagram.pending()
         print(f"Instagram:       connected, {len(waiting)} video(s) waiting to be posted")
         for m in waiting:
-            print(f"   [{m['id']}] {m['title']}" + (f"  (last error: {m['instagram_error'][:80]})" if m.get("instagram_error") else ""))
+            print(f"   [{m['id']}] {m['title']}" + (f"  (last error: {redact(m['instagram_error'])[:80]})" if m.get("instagram_error") else ""))
     else:
         print("Instagram:       " + ("off (instagram.enabled: false)" if instagram.ready() else "not connected"))
 
@@ -149,5 +149,13 @@ def main() -> int:
     return 0
 
 
+def _redacted_excepthook(kind, value, tb) -> None:
+    """Crashes print a traceback; strip tokens from it too (request URLs can carry access_token=...)."""
+    import traceback
+
+    sys.stderr.write(redact("".join(traceback.format_exception(kind, value, tb))))
+
+
 if __name__ == "__main__":
+    sys.excepthook = _redacted_excepthook
     sys.exit(main())

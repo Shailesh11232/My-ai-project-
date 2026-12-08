@@ -21,7 +21,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from .common import IDEAS_FILE, QUEUE, drop_video, fetch_video, load_config, log, now_iso, read_json, write_json
+from .common import (IDEAS_FILE, QUEUE, drop_video, fetch_video, load_config, log, mask_in_actions_log, now_iso, redact,
+                     read_json, write_json)
 
 CAPTION_LIMIT = 2200   # Instagram's caption limit
 HASHTAG_LIMIT = 30     # Instagram rejects captions with more hashtags than this
@@ -142,6 +143,7 @@ def _refresh_token() -> None:
         return
     days = int(data.get("expires_in", 0)) // 86400
     new = data.get("access_token", "")
+    mask_in_actions_log(new)  # a new value isn't a registered secret yet, so GitHub wouldn't hide it
     saved = _save_token(new) if new and new != _token() else False
     if saved:
         log(f"Instagram token refreshed and saved: valid for {days} more days.")
@@ -511,7 +513,7 @@ def post_pending(video_id: str | None = None, limit: int = 3, force: bool = Fals
             res = post(meta, video, cfg)
         except Exception as e:
             log(f"Instagram posting failed: {e}")
-            meta["instagram_error"] = str(e)[:300]
+            meta["instagram_error"] = redact(e)[:300]  # saved in the public repo
             write_json(folder / "meta.json", meta)
             if "rate limit" in str(e) or "token" in str(e) or "permission" in str(e):
                 break  # the next video would fail the same way

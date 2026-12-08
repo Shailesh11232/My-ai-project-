@@ -41,8 +41,36 @@ def _load_dotenv() -> None:
 _load_dotenv()
 
 
+# The repository is public, so its Actions logs are too. GitHub hides a secret only where the whole value
+# appears; a cut-off error message ("...access_token=IGAAx") would show part of it. Everything printed goes
+# through redact() first.
+SECRET_ENV = ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "PEXELS_API_KEY", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN",
+              "IG_ACCESS_TOKEN", "CLOUDFLARE_API_TOKEN", "GH_SECRETS_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+_SECRET_PARAM = re.compile(r"(?i)\b((?:access_|refresh_|id_)?token|key|api_key|client_secret|code|password)=[^&\s'\"]+")
+_BEARER = re.compile(r"(?i)\b(bearer|token)\s+[A-Za-z0-9._~+/=-]{12,}")
+_KNOWN_KEY = re.compile(r"\b(?:AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}"
+                        r"|ya29\.[\w.-]{20,}|1//[\w-]{20,}|GOCSPX-[\w-]{10,}|IG[A-Za-z0-9]{30,}|EAA[A-Za-z0-9]{30,})")
+
+
+def redact(text) -> str:
+    text = str(text)
+    for name in SECRET_ENV:
+        value = (os.environ.get(name) or "").strip()
+        if len(value) >= 8:
+            text = text.replace(value, "***")
+    text = _SECRET_PARAM.sub(lambda m: f"{m.group(1)}=***", text)
+    text = _BEARER.sub(lambda m: f"{m.group(1)} ***", text)
+    return _KNOWN_KEY.sub("***", text)
+
+
+def mask_in_actions_log(value: str) -> None:
+    """Tell GitHub Actions to hide this value (e.g. a token obtained during the run) in every later log line."""
+    if value and os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::add-mask::{value}", flush=True)
+
+
 def log(msg: str) -> None:
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] {redact(msg)}", flush=True)
 
 
 def now_iso() -> str:
