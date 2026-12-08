@@ -1,0 +1,128 @@
+{
+  "style": "Indian storybook watercolour illustration, soft paper texture, warm pastel colours",
+  "slug": "blue-face-excuse-magic-rule",
+  "title": "बहाना बनाया तो चेहरा नीला पड़ा 😱",
+  "description": "रोहन ने काम टालने के लिए एक छोटा सा बहाना बनाया, पर इस शहर का अजीब नियम उस पर भारी पड़ गया! क्या आप भी बचपन में ऐसा बहाना बनाते थे?",
+  "tags": [
+    "hindi stories",
+    "storytime",
+    "family comedy",
+    "magic rule",
+    "moral short"
+  ],
+  "hook_text": "*नीला* पड़ा चेहरा! 😱",
+  "characters": [
+    {
+      "name": "Rohan",
+      "look": "12-year-old Indian schoolboy, messy short black hair, expressive big eyes, wearing a yellow t-shirt and blue denim jeans."
+    },
+    {
+      "name": "Sanjay",
+      "look": "40-year-old Indian father, neat black hair, well-trimmed moustache, wearing a traditional light green cotton kurta."
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "इस शहर में बहाना बनाते ही चेहरा तुरंत नीला पड़ जाता है!",
+      "highlight_words": [
+        "बहाना",
+        "नीला"
+      ],
+      "image_prompt": "Indian storybook watercolour illustration, close-up of 12-year-old Indian boy Rohan looking shocked into a mirror as his cheeks and nose turn pastel bright blue, bright indoor room lighting, warm pastel paper texture.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "रविवार सुबह पापा ने सफाई के लिए बुलाया, तो रोहन बहाना बनाने लगा।",
+      "highlight_words": [
+        "सफाई",
+        "बहाना"
+      ],
+      "image_prompt": "Indian storybook watercolour illustration, wide shot of Sunday morning inside cozy Indian home, father Sanjay holding a broom while Rohan lazy lying on living room sofa, warm morning light, pastel storybook art style.",
+      "characters": [
+        "Rohan",
+        "Sanjay"
+      ],
+      "camera": "pan_right",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पापा, आज मेरे पेट में बहुत तेज़ दर्द हो रहा है!",
+      "highlight_words": [
+        "तेज़ दर्द"
+      ],
+      "image_prompt": "Indian storybook watercolour illustration, medium close-up of Rohan clutching his stomach with a fake painful expression, soft warm lighting, vertical framing.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "बोलते ही रोहन की पूरी नाक और गाल नीले हो गए!",
+      "highlight_words": [
+        "नीले हो गए"
+      ],
+      "image_prompt": "Indian storybook watercolour illustration, close-up reaction shot of Rohan with bright pastel blue face staring in surprise, father Sanjay visible in background smiling knowingly.",
+      "characters": [
+        "Rohan",
+        "Sanjay"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "पापा मुस्कुराए, अरे वाह! फिर तो सिरप वाली कड़वी दवाई पी लो!",
+      "highlight_words": [
+        "कड़वी दवाई"
+      ],
+      "image_prompt": "Indian storybook watercolour illustration, medium shot of father Sanjay holding a giant bottle of dark bitter medicine and a large spoon with a funny playful grin.",
+      "characters": [
+        "Sanjay"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "रोहन डरकर चिल्लाया, पापा, मैं तो बिल्कुल ठीक हूँ, सफ़ाई करता हूँ!",
+      "highlight_words": [
+        "बिल्कुल ठीक"
+      ],
+      "image_prompt": "Indian storybook watercolour illustration, medium shot of Rohan jumping off the sofa in fear of the bitter medicine, quickly grabbing the broom from father Sanjay's hand.",
+      "characters": [
+        "Rohan",
+        "Sanjay"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "सच बोलते ही उसका नीला चेहरा वापस नॉर्मल हो गया!",
+      "highlight_words": [
+        "नॉर्मल"
+      ],
+      "image_prompt": "Indian storybook watercolour illustration, close-up of Rohan happily sweeping the living room floor, his skin tone completely restored to normal color, warm smiling expression.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "क्या आपने भी कभी ऐसा बहाना बनाया है? सच बताना!",
+      "highlight_words": [
+        "बहाना",
+        "सच"
+      ],
+      "image_prompt": "Indian storybook watercolour illustration, Rohan winking playfully at the camera with a finger on his chin, warm cozy Indian living room background, soft pastel colours.",
+      "characters": [
+        "Rohan"
+      ],
+      "camera": "still",
+      "particles": "none"
+    }
+  ]
+}
