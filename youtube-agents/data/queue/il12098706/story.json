@@ -1,0 +1,127 @@
+{
+  "style": "3D clay stop-motion style, handmade clay characters, miniature set, soft studio light",
+  "slug": "night-school-mystery",
+  "title": "रात 12 बजे बंद स्कूल से आई चीख 😨",
+  "description": "राहुल ने आधी रात को बंद स्कूल की खिड़की से अंदर झांका तो उसकी रूह कांप गई। जानिए उस अंधेरे कमरे का पूरा सच! क्या आप भी डर जाते?",
+  "tags": [
+    "HindiStory",
+    "3DAnimation",
+    "SpookyStory",
+    "MoralStory",
+    "StoryTime"
+  ],
+  "hook_text": "रात *12* बजे की चीख 😨",
+  "characters": [
+    {
+      "name": "Rahul",
+      "look": "12-year-old Indian boy, short black hair, wearing a yellow knitted sweater and dark blue jeans"
+    },
+    {
+      "name": "Somu Dada",
+      "look": "65-year-old Indian village watchman, white hair and thick mustache, wearing a faded khaki uniform jacket"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "रात के ठीक बारह बजे बंद स्कूल से रोने की आवाज़ आई!",
+      "highlight_words": [
+        "बारह बजे",
+        "रोने की आवाज़"
+      ],
+      "image_prompt": "3D clay stop-motion style, dramatic close-up of Rahul with wide scared eyes holding a glowing flashlight in the dark, night scene, miniature set, soft dramatic lighting",
+      "characters": [
+        "Rahul"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "राहुल ने हिम्मत जुटाई और टॉर्च लेकर खिड़की से अंदर झांका।",
+      "highlight_words": [
+        "हिम्मत जुटाई",
+        "खिड़की"
+      ],
+      "image_prompt": "3D clay stop-motion style, medium shot of Rahul peeking cautiously through an old wooden school window frame into a pitch dark classroom, night light",
+      "characters": [
+        "Rahul"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "अंधेरे कमरे में एक भारी परछाई धीरे-धीरे आगे बढ़ी!",
+      "highlight_words": [
+        "अंधेरे कमरे",
+        "परछाई"
+      ],
+      "image_prompt": "3D clay stop-motion style, interior of dark dusty classroom, a tall menacing clay shadow cast against the weathered clay wall, moonlight streaming in",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "राहुल कांपते हुए चिल्लाया, \"कौन छिपा है वहाँ?\"",
+      "highlight_words": [
+        "कांपते हुए",
+        "कौन छिपा"
+      ],
+      "image_prompt": "3D clay stop-motion style, close-up of Rahul trembling in fear, opening his mouth to speak with tears in his eyes, illuminated by torchlight",
+      "characters": [
+        "Rahul"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी टॉर्च की रोशनी में एक छोटा पिल्ला दिखा!",
+      "highlight_words": [
+        "रोशनी",
+        "छोटा पिल्ला"
+      ],
+      "image_prompt": "3D clay stop-motion style, floor level shot, flashlight beam highlighting a cute tiny brown clay puppy lying near old wooden desks",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "बूढ़े वॉचमैन दादा चुपचाप उसके गले की रस्सी खोल रहे थे।",
+      "highlight_words": [
+        "वॉचमैन दादा",
+        "रस्सी"
+      ],
+      "image_prompt": "3D clay stop-motion style, medium shot of old watchman Somu Dada kneeling gently on the floor, untangling a tight rope from the puppy's neck",
+      "characters": [
+        "Somu Dada"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादा मुस्कुराए, \"बेचारा कांटों में फंस गया था बेटा।\"",
+      "highlight_words": [
+        "दादा मुस्कुराए",
+        "फंस गया"
+      ],
+      "image_prompt": "3D clay stop-motion style, close-up of Somu Dada smiling warmly, cradling the tiny cute puppy gently in his rough clay hands",
+      "characters": [
+        "Somu Dada"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "डरावनी आवाज़ का ये प्यारा सच किसे भेजोगे?",
+      "highlight_words": [
+        "प्यारा सच",
+        "किसे भेजोगे"
+      ],
+      "image_prompt": "3D clay stop-motion style, medium wide shot of Rahul smiling with relief alongside Somu Dada holding the happy puppy in the school veranda at night",
+      "characters": [
+        "Rahul",
+        "Somu Dada"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    }
+  ]
+}
