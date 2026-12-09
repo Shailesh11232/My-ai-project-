@@ -31,5 +31,6 @@
   "youtube_id": "ElFBkmSXhno",
   "url": "https://youtu.be/ElFBkmSXhno",
   "uploaded_at": "2026-12-08T21:21:45+00:00",
-  "publish_at": "2026-12-09T06:00:00+00:00"
+  "publish_at": "2026-12-09T06:00:00+00:00",
+  "instagram_error": "[Errno 2] No such file or directory: 'ffmpeg'"
 }
