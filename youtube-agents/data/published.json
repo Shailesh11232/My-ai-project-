@@ -227,7 +227,11 @@
     "privacy": "scheduled",
     "duration_seconds": 42.9,
     "publish_at": "2026-12-09T06:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "il12098706",
@@ -238,7 +242,11 @@
     "privacy": "scheduled",
     "duration_seconds": 32.3,
     "publish_at": "2026-12-09T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 1,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12099512",
@@ -248,6 +256,21 @@
     "uploaded_at": "2026-12-09T02:38:00+00:00",
     "privacy": "scheduled",
     "duration_seconds": 37.4,
-    "publish_at": "2026-12-09T15:00:00+00:00"
+    "publish_at": "2026-12-09T15:00:00+00:00",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    },
+    "youtube_status": "public"
+  },
+  {
+    "id": "b12094954",
+    "youtube_id": "_K3gJ8LCNXY",
+    "url": "https://youtu.be/_K3gJ8LCNXY",
+    "title": "गुस्सा करते ही कद छोटा हो गया 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-09T19:07:33+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.9,
+    "publish_at": "2026-12-10T06:00:00+00:00"
   }
 ]
