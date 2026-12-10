@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone
 
-from . import instagram
-from .common import (INSIGHTS_FILE, PUBLISHED_FILE, QUEUE, REPORTS, ask_text, channel_brief, channel_feed,
+from . import formats, instagram
+from .common import (INSIGHTS_FILE, PUBLISHED_FILE, QUEUE, REPORTS, ask_structured, ask_text, channel_brief, channel_feed,
                      drop_video, load_config, log, read_json, similar_title, write_json, youtube, youtube_analytics,
                      youtube_ready)
 from .schedule import TZ
@@ -214,6 +214,8 @@ def run() -> str:
 You are the analyst agent. Here is {source}:
 {chr(10).join(rows) or '- none'}
 {ig_section(ig_rows)}
+Story-structure experiments (each story video tests one "loop" structure; Reels show it as "loop:<name>"):
+{formats.scores_table()}
 
 Write a short report in Markdown with these sections:
 ## Summary  (2-3 sentences)
@@ -228,6 +230,10 @@ content. A video that is "scheduled" is private until its time, so count its vie
 "STILL private although it was due", put that first in the Summary: it means the upload is locked.
 Be honest: with only a few videos or few views, say the data is too thin to draw firm conclusions."""
     report = ask_text(cfg, prompt)
+    try:
+        report += "\n\n## Loop experiments\n" + formats.review_loops(lambda p, schema: ask_structured(cfg, p, schema))
+    except Exception as e:
+        log(f"Loop review skipped ({str(e)[:120]}).")
 
     REPORTS.mkdir(parents=True, exist_ok=True)
     path = REPORTS / f"{date.today().isoformat()}.md"

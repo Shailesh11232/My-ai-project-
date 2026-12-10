@@ -47,7 +47,8 @@ Everything below was learned from our own data on 2026-12-07; check it still hol
 5. YouTube: compare views per video with Instagram's; check traffic split (channel page / external / Shorts feed) and stayed-to-watch.
 6. Policy: re-uploaded or copyrighted content (anime edits, game clips) hurts a new channel; off-niche uploads blur what the channel is.
 
-7. **Loop experiments** (the self-improvement step): every story video records a `loop` in its meta.json (`cascade`, `cold_open`,
+7. **Loop experiments** (the Sunday analyst run now does this by itself: `formats.review_loops()` retires the worst variant
+   and has the AI write a new one into `youtube-agents/data/loop_variants.json`; check its choice and correct it if the numbers disagree): every story video records a `loop` in its meta.json (`cascade`, `cold_open`,
    `false_ending`, `promise`, `open_end`; see `LOOP_VARIANTS` in `youtube-agents/agents/formats.py`) and the analytics rows show
    it as `· loop:<key>`. Per variant compare skip rate (did the first line open a loop?), average watch time as a share of
    duration (did the rehooks hold?), and sends + saves + comments per 1,000 views (did the ending land?). With at least 3 Reels

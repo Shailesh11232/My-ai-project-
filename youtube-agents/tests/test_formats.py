@@ -55,5 +55,44 @@ class LoopTests(unittest.TestCase):
         self.assertGreaterEqual(len(formats.LOOP_VARIANTS), 4)
 
 
+class LoopReviewTests(unittest.TestCase):
+    def _queue(self, tmp, reels):
+        q = Path(tmp) / "queue"
+        for i, (loop, views, watch, shares) in enumerate(reels):
+            (q / str(i)).mkdir(parents=True)
+            formats.write_json(q / str(i) / "meta.json", {"loop": loop, "duration_seconds": 40,
+                               "instagram_stats": {"views": views, "avg_watch_s": watch, "shares": shares, "saves": 0}})
+        return q
+
+    def test_too_little_data_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(formats, "QUEUE", self._queue(tmp, [("cascade", 500, 20, 1)] * 3)), \
+                mock.patch.object(formats, "VARIANTS_FILE", Path(tmp) / "v.json"):
+            note = formats.review_loops(lambda p, s: self.fail("must not ask"))
+            self.assertIn("not enough data", note)
+            self.assertFalse((Path(tmp) / "v.json").exists())
+
+    def test_worst_variant_is_retired_and_a_new_one_rotates_in(self):
+        reels = ([("cascade", 900, 25, 5)] * 3 + [("cold_open", 600, 18, 2)] * 3 + [("promise", 200, 6, 0)] * 3
+                 + [("open_end", 10, 1, 0)] * 5)   # open_end: too few views to count
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(formats, "QUEUE", self._queue(tmp, reels)), \
+                mock.patch.object(formats, "VARIANTS_FILE", Path(tmp) / "v.json"), \
+                mock.patch.object(formats, "STATE_FILE", Path(tmp) / "state.json"):
+            note = formats.review_loops(lambda p, s: formats.NewVariant(key="Liar Narrator", rule="The narrator lies."))
+            keys = [v["key"] for v in formats.active_variants()]
+            loops = {formats.next_format()["loop"] for _ in range(len(keys))}
+            saved = formats.read_json(Path(tmp) / "v.json", {})
+            new_block, retired_block = formats.loop_block("liar_narrator"), formats.loop_block("promise")
+        self.assertIn("retired **promise**", note)
+        self.assertNotIn("promise", keys)
+        self.assertIn("liar_narrator", keys)
+        self.assertEqual(len(keys), len(formats.LOOP_VARIANTS))
+        self.assertEqual(loops, set(keys))
+        self.assertEqual(saved["best_so_far"], "cascade")
+        self.assertEqual(saved["retired"][0]["key"], "promise")
+        self.assertIn("The narrator lies.", new_block)
+        self.assertIn("LOOP EXPERIMENT FOR THIS VIDEO (promise)", retired_block)   # older videos' keys still resolve
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,9 +6,16 @@ data/story_formats.json and on each video's meta.json (category) so the analytic
 """
 from __future__ import annotations
 
-from .common import DATA, QUEUE, read_json, write_json
+from statistics import mean, median
+
+from pydantic import BaseModel
+
+from .common import DATA, QUEUE, log, read_json, write_json
 
 STATE_FILE = DATA / "story_formats.json"
+VARIANTS_FILE = DATA / "loop_variants.json"   # written by review_loops(); overrides LOOP_VARIANTS when present
+MIN_REELS = 3          # a variant is judged only after this many Reels with numbers
+MIN_VIEWS = 30         # Reels with fewer views are too new to count
 
 FORMATS = [
     {"key": "magic_rule", "name": "Magic-rule town",
@@ -127,15 +134,30 @@ LOOP_VARIANTS = [
 LOOP_BY_KEY = {v["key"]: v for v in LOOP_VARIANTS}
 
 
+def active_variants() -> list[dict]:
+    """The loop experiments now running: the self-reviewed list in data/loop_variants.json, else the built-in one."""
+    data = read_json(VARIANTS_FILE, {})
+    act = [v for v in data.get("active", []) if v.get("key") and v.get("rule")]
+    return act if len(act) >= 2 else LOOP_VARIANTS
+
+
+def _variant(key: str | None) -> dict | None:
+    for v in active_variants() + read_json(VARIANTS_FILE, {}).get("retired", []) + LOOP_VARIANTS:
+        if v.get("key") == key:
+            return v
+    return None
+
+
 def next_format() -> dict:
     """The next story format in the rotation (shared by every story video so neighbours differ), with this video's
     loop experiment attached as fmt["loop"]."""
     state = read_json(STATE_FILE, {"next": 0, "history": []})
     fmt = dict(BY_KEY[ROTATION[state["next"] % len(ROTATION)]])
     state["next"] = (state["next"] + 1) % len(ROTATION)
+    variants = active_variants()
     li = state.get("loop_next", 0)
-    fmt["loop"] = LOOP_VARIANTS[li % len(LOOP_VARIANTS)]["key"]
-    state["loop_next"] = (li + 1) % len(LOOP_VARIANTS)
+    fmt["loop"] = variants[li % len(variants)]["key"]
+    state["loop_next"] = (li + 1) % len(variants)
     state["history"] = (state.get("history", []) + [fmt["key"]])[-30:]
     state["loop_history"] = (state.get("loop_history", []) + [fmt["loop"]])[-30:]
     write_json(STATE_FILE, state)
@@ -144,7 +166,7 @@ def next_format() -> dict:
 
 def loop_block(loop_key: str | None) -> str:
     """The Dopamine Loop rules plus this video's loop experiment (if any)."""
-    v = LOOP_BY_KEY.get(loop_key or "")
+    v = _variant(loop_key)
     return LOOP_RULES + (f"\n\nLOOP EXPERIMENT FOR THIS VIDEO ({v['key']}), take the risk, do not play it safe:\n{v['rule']}"
                          if v else "")
 
@@ -175,3 +197,90 @@ VARIETY: our last story videos are below. Do NOT reuse their idea, moral, magic,
 only start the title with "इस शहर में" if the format is the magic-rule town. Avoid the words चमक / जादू unless the
 format needs magic.
 {rec}"""
+
+
+# --------------------------------------------------------------------------------------------- self-improvement
+class NewVariant(BaseModel):
+    key: str     # short snake_case name, new
+    rule: str    # 1-3 sentences: the structure the writer must follow
+
+
+def loop_scores() -> dict[str, dict]:
+    """Per loop variant, from the Instagram numbers saved on each video's meta.json."""
+    by: dict[str, list[dict]] = {}
+    for f in QUEUE.glob("*/meta.json"):
+        m = read_json(f, {})
+        st = m.get("instagram_stats") or {}
+        views = st.get("views") or 0
+        if not m.get("loop") or views < MIN_VIEWS:
+            continue
+        watch = (st.get("avg_watch_s") or 0) / m["duration_seconds"] if m.get("duration_seconds") else None
+        acts = ((st.get("shares") or 0) + (st.get("saves") or 0) + (st.get("comments") or 0)) * 1000 / views
+        by.setdefault(m["loop"], []).append({"views": views, "watch": watch, "acts": acts})
+    out = {}
+    for k, rows in by.items():
+        w = [r["watch"] for r in rows if r["watch"] is not None]
+        out[k] = {"reels": len(rows), "median_views": median(r["views"] for r in rows),
+                  "watch_share": round(mean(w), 3) if w else 0.0, "acts_per_1000": round(mean(r["acts"] for r in rows), 1)}
+    return out
+
+
+def _ranked(scores: dict[str, dict]) -> list[str]:
+    """Best first: sum of the variant's rank on views, share of the video watched, and sends+saves+comments."""
+    keys = list(scores)
+    total = {k: 0 for k in keys}
+    for metric in ("median_views", "watch_share", "acts_per_1000"):
+        for i, k in enumerate(sorted(keys, key=lambda k: -scores[k][metric])):
+            total[k] += i
+    return sorted(keys, key=lambda k: (total[k], -scores[k]["median_views"]))
+
+
+def scores_table(scores: dict[str, dict] | None = None) -> str:
+    scores = loop_scores() if scores is None else scores
+    if not scores:
+        return "- no story Reel with a loop experiment has numbers yet"
+    return "\n".join(f"- loop:{k} | {s['reels']} Reels | median {s['median_views']:.0f} views | watched "
+                     f"{s['watch_share'] * 100:.0f}% of the video on average | {s['acts_per_1000']} sends+saves+comments "
+                     f"per 1,000 views" for k, s in ((k, scores[k]) for k in _ranked(scores)))
+
+
+def review_loops(ask) -> str:
+    """Weekly: retire the worst loop experiment and replace it with a new, riskier one written by the AI.
+    `ask(prompt, schema)` returns a parsed NewVariant. Returns a Markdown note for the report."""
+    scores = loop_scores()
+    active = active_variants()
+    judged = {k: s for k, s in scores.items() if s["reels"] >= MIN_REELS and k in {v["key"] for v in active}}
+    if len(judged) < 3:
+        return (f"Loop experiments: not enough data to change anything yet (need {MIN_REELS}+ Reels for at least 3 "
+                f"variants).\n{scores_table(scores)}")
+    order = _ranked(judged)
+    best, loser = order[0], order[-1]
+    data = read_json(VARIANTS_FILE, {})
+    retired = data.get("retired", [])
+    taken = {v["key"] for v in active + retired + LOOP_VARIANTS}
+    prompt = f"""You improve the story structure of short vertical story videos (Hindi, 30-45 s, ~8 narrated lines).
+Every story already follows this base:
+{LOOP_RULES}
+
+On top of it each video tests one structure ("loop experiment"). Results so far, best first:
+{scores_table(judged)}
+
+Running experiments: {'; '.join(f"{v['key']}: {v['rule']}" for v in active)}
+Already retired (do not bring back): {', '.join(v['key'] for v in retired) or 'none'}
+
+We are retiring "{loser}" (the weakest). The best is "{best}". Invent ONE new experiment that is bolder and
+different from every one above (not a small tweak), that still fits 8 lines and a family audience, and that keeps
+viewers to the last line. Ideas to beat: two timelines cross-cut, the narrator lies and we catch it, a clue in line 2
+the viewer can solve, start with the answer and hide the question, reverse chronology. Give a new snake_case key
+(not {', '.join(sorted(taken))}) and a rule of 1-3 sentences written as an instruction to the writer."""
+    new = ask(prompt, NewVariant)
+    key = "".join(c for c in new.key.lower().replace(" ", "_") if c.isalnum() or c == "_")[:30] or "experiment"
+    while key in taken:
+        key += "_2"
+    retired_v = next(v for v in active if v["key"] == loser)
+    active = [v for v in active if v["key"] != loser] + [{"key": key, "rule": new.rule.strip()}]
+    write_json(VARIANTS_FILE, {"active": active, "retired": retired + [{**retired_v, "scores": judged[loser]}],
+                               "best_so_far": best})
+    log(f"Loop experiments: retired {loser}, added {key}.")
+    return (f"Loop experiments: retired **{loser}** (weakest), kept the rest, best so far **{best}**. New experiment "
+            f"**{key}**: {new.rule.strip()}\n{scores_table(scores)}")
