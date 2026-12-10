@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stationery &amp; Xerox shop layout</title>
+<meta name="claude:search" content="An architect-style drawing set for a small 12 by 13 foot stationery and photocopy shop with a 9 foot ceiling. It shows the existing floor plan with problems marked, a proposed floor plan, wall elevations, a counter section, a furniture schedule with sizes and rough costs, and a product placement guide. Looks like a drafting sheet with coloured zones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a practical architect's drawing set, calm and exact, for a shop owner and a carpenter.
+   IDEA: a drafting sheet with a title block; plans and elevations drawn to scale (1 ft grid).
+   PICTURE: the proposed floor plan, large, with the work route drawn in orange.
+   COLOUR and TYPE: white paper, ink; zone tints from the shop itself (signboard yellow, machine blue, wood); Barlow Condensed labels.
+   LAYOUT: title block + key numbers, then plan before/after, elevations, section, schedule, placement, steps. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#10141b);--ink:light-dark(#1b2230,#e6e9ef);--mut:light-dark(#5b6474,#9aa3b2);--line:light-dark(#d8d5cc,#2a313d);--acc:#e4572e;--sign:light-dark(#f2b705,#f2b705);
+--st:light-dark(#ead9bd,#4a3a24);--dp:light-dark(#ffe48a,#5c4a0c);--mc:light-dark(#cfe0f7,#1d3558);--sf:light-dark(#cfead8,#1d4530);--wk:light-dark(#f6d0c0,#5a2c20);--jk:light-dark(#eeece8,#272b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}h3{font-size:21px;font-weight:600}
+p{max-width:68ch;margin:.3em 0 .9em}.mut{color:var(--mut)}small,.sm{font-size:14px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:3px solid var(--ink);background:linear-gradient(90deg,var(--sign) 0 10px,transparent 10px)}
+.tb{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:end}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink)}
+.kv div{padding:10px 12px;border-inline-start:1px solid var(--ink)}.kv div:first-child{border:0}
+.kv b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.kv span{font-size:14px;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.nums div{padding:14px 14px 4px 0}.nums b{font:700 clamp(26px,3vw,34px)/1 "Barlow Condensed",sans-serif;display:block}.nums span{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg);z-index:5}
+nav.scroll a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--jk);outline:2px solid var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+figure{margin:0}figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px;max-width:70ch}
+.sheet{border:1.5px solid var(--ink);padding:10px;background:var(--bg)}
+.sheet .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 17px "Barlow Condensed",sans-serif;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}.legend i{display:inline-block;width:16px;height:12px;border:1px solid var(--ink);vertical-align:-1px;margin-inline-end:6px}
+ol.prob{padding-inline-start:0;list-style:none;counter-reset:p}ol.prob li{counter-increment:p;position:relative;padding-inline-start:36px;margin:0 0 10px}
+ol.prob li::before{content:counter(p);position:absolute;inset-inline-start:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/24px Barlow;text-align:center}
+svg text{font-family:"Barlow Condensed",sans-serif;fill:currentColor}
+.st{fill:var(--st)}.dp{fill:var(--dp)}.mc{fill:var(--mc)}.sf{fill:var(--sf)}.wk{fill:var(--wk)}.jk{fill:var(--jk)}
+.st,.dp,.mc,.sf,.wk,.jk{stroke:currentColor;stroke-width:1.2}.jk{stroke-dasharray:4 3}
+.gap{fill:none;stroke:currentColor;stroke-dasharray:3 3}.wall{fill:currentColor}.ov{fill:none;stroke:currentColor;stroke-dasharray:8 5;stroke-width:1.2}
+.cell{fill:none;stroke:currentColor;stroke-width:.6;opacity:.55}.shelf{stroke:#2a8bd1;stroke-width:3}
+.dim line{stroke:currentColor;stroke-width:.8}.dim text{font-size:12px}.lbl{font-size:13px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+.big{font-size:15px}.flow{fill:none;stroke:var(--acc);stroke-width:2.4;marker-end:url(#ar)}.ft{fill:var(--acc);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.mk circle{fill:var(--acc)}.mk text{fill:#fff;font-weight:700;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 15px "Barlow Condensed",sans-serif;border-bottom:2px solid var(--ink)}td.n{text-align:end;white-space:nowrap}td.c{font:700 18px "Barlow Condensed",sans-serif}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.card{border-top:3px solid var(--ink);padding-top:10px}
+.card ul{margin:0;padding-inline-start:18px}.card li{margin-bottom:6px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;padding:0}
+.steps li{counter-increment:s;border:1.5px solid var(--ink);padding:14px}.steps li::before{content:"Step " counter(s);display:block;font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.v3{position:relative;height:clamp(380px,62vh,620px);border:1.5px solid var(--ink);background:light-dark(#eef1f5,#0c1016);touch-action:none}.v3 canvas{display:block;width:100%!important;height:100%!important}
+.vbtn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.vbtn button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}.vbtn button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.vbtn button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.alt{background:light-dark(#f2efe8,#151a23)}
+@media(max-width:900px){.tb,.pair{grid-template-columns:minmax(0,1fr)}.cols,.steps{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.kv b{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:10 6;animation:f 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+ <div class="tb">
+  <div>
+   <p class="mut sm" style="margin:0 0 6px">Stationery &amp; Xerox shop · interior re-plan · drawing set</p>
+   <h1>All machines on one wall, all stock behind doors, every product visible from the road</h1>
+   <p>Drawn from your 9 photos and the size you gave. Plan, wall elevations, counter section, furniture sizes for the carpenter, and where each product should go.</p>
+  </div>
+  <div class="kv" aria-label="Shop size">
+   <div><b>12'0"</b><span>Width (aadu) — front side</span></div>
+   <div><b>13'0"</b><span>Depth (undhu)</span></div>
+   <div><b>9'0"</b><span>Height (ubhu)</span></div>
+  </div>
+ </div>
+ <div class="nums">
+  <div><b>5 → 3</b><span>machine spots on the floor (rest on one wall + under counter)</span></div>
+  <div><b>≈130 cu ft</b><span>new closed, dust-free storage</span></div>
+  <div><b>3'0"</b><span>clear space in front of every machine</span></div>
+  <div><b>₹1.1–1.6 L</b><span>rough cost if you reuse existing shelves and glass</span></div>
+ </div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#plan">Plan</a><a href="#view3d">3D view</a><a href="#elev">Wall drawings</a><a href="#section">Counter section</a><a href="#furniture">Furniture list</a><a href="#placement">What goes where</a><a href="#steps">How to do it</a></nav>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2>The proposed plan: one line of machines, one route for every job</h2>
+ <p>Plotter and copiers move to the right wall in one row. The back and left walls become full display walls with closed stock below and lofts above. A small table on wheels in the middle does lamination, binding and cutting. Orange arrows show the route of a print job: order at billing → print → finish → hand over.</p>
+ <div class="legend"><span><i style="background:var(--dp)"></i>Display (customer sees)</span><span><i style="background:var(--st)"></i>Closed storage / wood</span><span><i style="background:var(--mc)"></i>Machines</span><span><i style="background:var(--sf)"></i>Staff / billing</span><span><i style="background:var(--wk)"></i>Finishing work</span><span><i style="background:var(--jk)"></i>Other</span></div>
+ <div class="pair">
+  <figure class="sheet"><div class="h"><span>Existing plan (from photos, approx.)</span><span>Scale: 1 sq = 1 ft</span></div><div id="p0"></div>
+   <figcaption>Red numbers = problems listed below.</figcaption></figure>
+  <figure class="sheet"><div class="h"><span>Proposed plan</span><span>Dashed = overhead cabinets at 6'6"</span></div><div id="p1"></div>
+   <figcaption>Clear aisles: 2'3" beside the stationery wall, 3'0" in front of machines, 2'6" in front of the back wall, 5'0" staff area behind the counter.</figcaption></figure>
+ </div>
+ <h3 style="margin-top:28px">What is wrong today</h3>
+ <ol class="prob">
+  <li>The large Canon plotter stands in front of the back glass shelves, so the lower shelves cannot be reached or seen.</li>
+  <li>Copiers and printers sit in four different places (middle, back corner, right side). Staff walk around them all day and cables cross the floor.</li>
+  <li>Almost no closed storage. Stock is in open piles and under cloth covers, so dust settles on paper and on machines.</li>
+  <li>Stationery, cosmetics, toys and registers are mixed. A customer standing at the road cannot see at a glance what you sell.</li>
+  <li>The PC desk stands in the middle of the room. Billing at the counter and printing at the PC are far apart.</li>
+  <li>The old green-panel Canon copier takes about 6 sq ft of floor. If it is only a backup, selling it pays for part of this work.</li>
+  <li>Water jug, rolls and loose items stand on the floor next to the machines: a spill and trip risk.</li>
+ </ol>
+</div></section>
+
+<section class="band alt" id="view3d"><div class="wrap">
+ <h2>3D view: walk around the new layout</h2>
+ <p>Drag to turn, scroll or pinch to zoom, right-drag to slide. Same sizes as the drawings (1 unit = 1 ft). Front wall is open and side walls are see-through so nothing hides the furniture.</p>
+ <div class="vbtn" role="group" aria-label="Camera views"><button data-v="road">From the road</button><button data-v="top">Top view</button><button data-v="staff">Staff seat</button><button data-v="corner">Corner, from above</button></div>
+ <div id="v3" class="v3"><p class="mut" id="v3msg" style="padding:20px">Loading 3D view…</p></div>
+</div></section>
+
+<section class="band" id="elev"><div class="wrap">
+ <h2>Wall drawings for the carpenter</h2>
+ <p>Seen from inside the shop, standing in the middle. All heights from the floor. Blue lines = 8 mm toughened glass shelves with an LED strip under each.</p>
+ <div class="pair">
+  <figure class="sheet"><div class="h"><span>Elevation A — left wall (stationery wall)</span><span>Back ← → Front</span></div><div id="eA"></div>
+   <figcaption>Four modules of 2'9". Front module is a pegboard for hanging packs, so it is seen from the road. Pigeonholes 11" wide × 12" high.</figcaption></figure>
+  <figure class="sheet"><div class="h"><span>Elevation B — back wall (display wall)</span><span>Left ← → Right</span></div><div id="eB"></div>
+   <figcaption>The first thing a customer sees. Heavy items low, best-margin items at eye level (5'0"–6'6"), light toys on top.</figcaption></figure>
+  <figure class="sheet"><div class="h"><span>Elevation C — right wall (machine wall)</span><span>Front ← → Back</span></div><div id="eC"></div>
+   <figcaption>Colour copier closest to the counter (used most). Each machine gets its own 16 A socket on a trunking line at 4'3".</figcaption></figure>
+  <figure class="sheet" id="section"><div class="h"><span>Section D — billing counter</span><span>Customer ← → Staff</span></div><div id="sD"></div>
+   <figcaption>Customer side stays 3'3" high with a glass display. Staff side drops to 2'6" so the PC is used seated; the Epson printer slides out from under it.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band alt" id="furniture"><div class="wrap">
+ <h2>Furniture list with sizes</h2>
+ <p>Sizes are width × depth × height. Material for all new work: 18 mm BWR plywood, 1 mm laminate outside, white inside, soft-close hinges, one lock per bank. Costs are rough local carpenter rates; take 2–3 quotes.</p>
+ <table class="stack">
+  <thead><tr><th>Code</th><th>Item</th><th>Size</th><th>Details</th><th>Approx. cost</th></tr></thead>
+  <tbody id="sched"></tbody>
+ </table>
+ <p class="sm mut" style="margin-top:14px">Reusing your existing wooden pigeonholes and glass shelves: about ₹1.1–1.6 lakh in total. All new: about ₹1.8–2.4 lakh. Selling the old copier is not counted.</p>
+</div></section>
+
+<section class="band" id="placement"><div class="wrap">
+ <h2>What goes where</h2>
+ <p>Rule of thumb: what sells fast and earns well goes where eyes land first (back wall 5'–6'6" and the counter tops). Heavy and slow stock goes low or behind doors.</p>
+ <div class="cols" id="place"></div>
+</div></section>
+
+<section class="band alt" id="steps"><div class="wrap">
+ <h2>How to do it with the shop mostly open</h2>
+ <ol class="steps" id="stepl"></ol>
+ <p class="sm mut" style="margin-top:16px">Before ordering, re-measure on site: wall lengths, the plotter's width and stand, each copier's footprint with trays open, and where the electric meter and main switch sit. Change the drawing sizes to match.</p>
+</div></section>
+
+<script>
+{
+const S=40,M=52,H9=9;
+const fmt=v=>{let f=Math.floor(v+1e-6),i=Math.round((v-f)*12);if(i===12){f++;i=0}return `${f}'${i}"`};
+const defs=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e4572e"/></marker><pattern id="peg" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.3" fill="currentColor" opacity=".5"/></pattern><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" opacity=".4"/></pattern></defs>`;
+const sheet=(w,h,label,body,s=S)=>`<svg viewBox="0 0 ${w*s+M*2} ${h*s+M*2}" role="img" aria-label="${label}">${defs}<g transform="translate(${M},${M})">${body}</g></svg>`;
+function box(x,y,w,h,c,t,s=S,fs){const X=x*s,Y=y*s,W=w*s,Hh=h*s;let r=`<rect class="${c}" x="${X}" y="${Y}" width="${W}" height="${Hh}"/>`;
+ if(!t)return r;const L=t.split('|'),cx=X+W/2,cy=Y+Hh/2,rot=Hh>W*1.25&&W<110,z=fs||13;
+ const ts=L.map((l,i)=>`<tspan x="${cx}" dy="${i?z+2:-(L.length-1)*(z+2)/2+z*.35}">${l}</tspan>`).join('');
+ return r+`<text class="lbl" style="font-size:${z}px" text-anchor="middle" x="${cx}" y="${cy}"${rot?` transform="rotate(-90 ${cx} ${cy})"`:''}>${ts}</text>`}
+function dH(x1,x2,y,t,s=S){const a=x1*s,b=x2*s,Y=y*s;return `<g class="dim"><line x1="${a}" y1="${Y}" x2="${b}" y2="${Y}"/><line x1="${a-4}" y1="${Y+4}" x2="${a+4}" y2="${Y-4}"/><line x1="${b-4}" y1="${Y+4}" x2="${b+4}" y2="${Y-4}"/><text class="lbl" x="${(a+b)/2}" y="${Y-5}" text-anchor="middle">${t||fmt(x2-x1)}</text></g>`}
+function dV(y1,y2,x,t,s=S){const a=y1*s,b=y2*s,X=x*s,m=(a+b)/2;return `<g class="dim"><line x1="${X}" y1="${a}" x2="${X}" y2="${b}"/><line x1="${X-4}" y1="${a+4}" x2="${X+4}" y2="${a-4}"/><line x1="${X-4}" y1="${b+4}" x2="${X+4}" y2="${b-4}"/><text class="lbl" x="${X-5}" y="${m}" text-anchor="middle" transform="rotate(-90 ${X-5} ${m})">${t||fmt(y2-y1)}</text></g>`}
+const grid=(w,h,s=S)=>{let g='';for(let i=1;i<w;i++)g+=`<line x1="${i*s}" y1="0" x2="${i*s}" y2="${h*s}"/>`;for(let j=1;j<h;j++)g+=`<line x1="0" y1="${j*s}" x2="${w*s}" y2="${j*s}"/>`;return `<g stroke="currentColor" opacity=".08">${g}</g>`};
+const walls=()=>grid(12,13)+`<rect class="wall" x="${-.3*S}" y="${-.3*S}" width="${12.6*S}" height="${.3*S}"/><rect class="wall" x="${-.3*S}" y="0" width="${.3*S}" height="${13.3*S}"/><rect class="wall" x="${12*S}" y="0" width="${.3*S}" height="${13.3*S}"/><line x1="0" y1="${13*S}" x2="${12*S}" y2="${13*S}" stroke="currentColor" stroke-dasharray="10 5" stroke-width="1.5"/><text class="lbl" x="${6*S}" y="${13.65*S}" text-anchor="middle">Shutter line · road side, customers stand here</text>`+dH(0,12,-.85)+dV(0,13,-.85);
+const ex=[[0,.6,1.25,8.6,'st','Wooden pigeonholes'],[1.6,0,9.4,1,'dp','Glass shelves'],[1.4,1.3,1.4,2,'jk','Cloth|pile'],[3,1.3,4.8,2.3,'mc','Plotter|(blocks shelves)'],[9.6,1.2,2.2,2.2,'mc','Copier'],[8.1,3.6,1,1,'jk','Jug'],[9.6,4.6,2.3,2.5,'mc','Old|copier'],[6.3,5.6,2.6,2.5,'mc','Colour|copier'],[2,6.8,4.2,2.2,'sf','PC desk|+ Epson'],[0,10.9,1.4,2,'jk','Cooler'],[1.5,11,4.8,2,'sf','Counter'],[8,11,4,2,'dp','Glass counter']];
+const mk=[[5.4,3.3,1],[8.2,8.4,2],[2.1,3.65,3],[10.4,.5,4],[4.1,9.4,5],[10.75,7.4,6],[8.6,4.9,7]];
+document.getElementById('p0').innerHTML=sheet(12,13.8,'Existing floor plan with seven problems marked',walls()+ex.map(e=>box(...e)).join('')+`<circle class="sf" cx="${7.5*S}" cy="${9.4*S}" r="${.8*S}"/>`+mk.map(([x,y,n])=>`<g class="mk"><circle cx="${x*S}" cy="${y*S}" r="11"/><text x="${x*S}" y="${y*S+4.5}" text-anchor="middle">${n}</text></g>`).join(''));
+const pr=[[0,0,1.25,11,'st','A · Stationery wall'],[1.25,0,8.25,1.5,'dp','B · Display wall, stock cabinets below'],[9.5,0,2.5,1.5,'st','G · Rolls'],[9.5,1.7,2.5,4.5,'mc','Plotter'],[9.5,6.4,2.5,2,'mc','B/W|copier'],[9.5,8.6,2.5,2.3,'mc','Colour|copier'],[3.5,4,3,2,'wk','F · Finishing|table (wheels)'],[0,11.15,1.4,1.85,'jk','Cooler'],[1.5,11,4.5,2,'sf','D · Billing + PC|Epson below'],[6,11,2,2,'gap','Flap'],[8,11,4,2,'dp','E · Glass counter']];
+const p1=walls()+pr.map(e=>box(...e)).join('')+`<rect class="ov" x="${10.75*S}" y="${1.7*S}" width="${1.25*S}" height="${9.2*S}"/><circle class="sf" cx="${3.6*S}" cy="${9.7*S}" r="${.75*S}"/><text class="lbl" x="${3.6*S}" y="${9.7*S+4}" text-anchor="middle">Chair</text>`
+ +dH(1.25,3.5,7)+dH(6.5,9.5,7)+dV(1.5,4,5)+dV(6,11,2)
+ +`<path class="flow" d="M${4.6*S},${10.8*S} C${6.5*S},${9.9*S} ${8*S},${9.9*S} ${9.3*S},${9.8*S}"/><text class="ft" x="${7*S}" y="${9.55*S}" text-anchor="middle">1 print</text>`
+ +`<path class="flow" d="M${9.3*S},${8.9*S} C${8*S},${8*S} ${7.2*S},${7.2*S} ${6*S},${6.2*S}"/><text class="ft" x="${8.4*S}" y="${7.7*S}">2 finish</text>`
+ +`<path class="flow" d="M${5.6*S},${6.2*S} C${5.6*S},${8.5*S} ${6.6*S},${9.5*S} ${7*S},${10.85*S}"/><text class="ft" x="${5.2*S}" y="${8.4*S}" text-anchor="end">3 hand over</text>`;
+document.getElementById('p1').innerHTML=sheet(12,13.8,'Proposed floor plan: machines in one row on the right wall, display walls at back and left, finishing table in the middle',p1);
+
+const e=(x,z,w,h,c,t,fs)=>box(x,H9-z-h,w,h,c,t,S,fs);
+const frame=(w,t)=>`<line x1="${-.3*S}" y1="${H9*S}" x2="${(w+.3)*S}" y2="${H9*S}" stroke="currentColor" stroke-width="3"/><line x1="0" y1="0" x2="${w*S}" y2="0" stroke="currentColor" stroke-dasharray="6 4"/><text class="lbl" x="${w*S}" y="-6" text-anchor="end" style="font-size:12px">Ceiling 9'0"</text>`;
+const zv=(a,b,x)=>dV(H9-b,H9-a,x);
+let A=frame(13);const lab=['Pens & pencils','Files & folders','Art & craft','Hanging packs'];
+for(let m=0;m<4;m++){const x=m*2.75;A+=e(x,.33,2.75,2.42,'st',m?'':'Stock|(shutters)',12)+e(x,7,2.75,2,'st',m?'':'Loft|overstock',12)+e(x,6.75,2.75,.25,'jk','');
+ if(m<3){A+=e(x,2.75,2.75,4,'dp','');for(let c=0;c<3;c++)for(let r=0;r<4;r++)A+=`<rect class="cell" x="${(x+c*2.75/3)*S+3}" y="${(H9-2.75-(r+1))*S+3}" width="${2.75/3*S-6}" height="${S-6}"/>`}
+ else A+=`<rect class="dp" x="${x*S}" y="${(H9-6.75)*S}" width="${2.75*S}" height="${4*S}"/><rect x="${x*S}" y="${(H9-6.75)*S}" width="${2.75*S}" height="${4*S}" fill="url(#peg)"/>`;
+ A+=`<text class="lbl" x="${(x+1.375)*S}" y="${(H9-4.75)*S}" text-anchor="middle">${lab[m]}</text>`}
+A+=e(11.2,0,1.6,3,'jk','Cooler',12)+`<rect x="0" y="${(H9-.33)*S}" width="${11*S}" height="${.33*S}" fill="url(#hat)" stroke="currentColor"/>`+zv(0,2.75,-.6)+zv(2.75,6.75,-.6)+zv(7,9,-.6)+dH(0,2.75,9.6)+dH(0,11,10.2);
+document.getElementById('eA').innerHTML=sheet(13,10.4,'Left wall elevation: base shutters, pigeonholes, pegboard module and loft',A);
+
+let B=frame(12)+e(0,0,1.25,9,'st','A (side)',12)+e(1.25,.33,8.25,2.42,'st','Closed cabinets — notebook & register stock')+e(1.25,7.25,9,1.75,'st','Loft — seasonal stock (Holi, Diwali, school)',12)+e(10.4,6.9,1.45,1.9,'wk','Mandir',12);
+for(let d=1;d<4;d++)B+=`<line x1="${(1.25+d*8.25/4)*S}" y1="${(H9-2.75)*S}" x2="${(1.25+d*8.25/4)*S}" y2="${(H9-.33)*S}" stroke="currentColor"/>`;
+B+=`<rect x="${1.25*S}" y="${(H9-.33)*S}" width="${8.25*S}" height="${.33*S}" fill="url(#hat)" stroke="currentColor"/>`;
+const sh=[3.5,4.25,5,5.75,6.5],bands=[[2.75,'Registers, long books (heavy)'],[3.5,'Notebooks, diaries'],[4.25,'Art books, gift items'],[5,'Perfume, deo — eye level'],[5.75,'Creams, cosmetics'],[6.5,'Soft toys (seen from road)']];
+B+=e(1.25,2.75,10.75,4.5,'dp','')+e(9.5,0,2.5,3.6,'st','G · Rolls|(vertical)',12);
+sh.forEach(z=>B+=`<line class="shelf" x1="${(z<3.6?1.25:1.25)*S}" x2="${(z<4?9.5:(z>=6.5?10.3:12))*S}" y1="${(H9-z)*S}" y2="${(H9-z)*S}"/>`);
+bands.forEach(([z,t])=>B+=`<text class="lbl" x="${5.6*S}" y="${(H9-z-.375)*S+4}" text-anchor="middle">${t}</text>`);
+B+=zv(0,2.75,-.6)+zv(2.75,6.5,-.6)+zv(7.25,9,-.6)+dV(H9-4.25,H9-3.5,12.5,'9"')+dH(1.25,9.5,9.6)+dH(0,12,10.2);
+document.getElementById('eB').innerHTML=sheet(13,10.4,'Back wall elevation: closed stock cabinets, five glass display shelves by product, loft and mandir',B);
+
+let C=frame(13)+e(0,0,2,3.25,'dp','E',12)+e(2.1,0,2.3,3.9,'mc','Colour|copier')+e(4.6,0,2,3.6,'mc','B/W|copier')+e(6.8,0,4.5,3.6,'mc','Plotter (on stand)')+e(11.5,0,1.5,3.6,'st','G',12)
+ +e(2,6.5,9.5,2,'st','Overhead cabinets — toner, ink, A3/legal paper')+e(.25,6.8,1.5,1.5,'jk','Meter|+ MCB',12)+e(.2,4.5,1.6,1.7,'dp','Rate card|+ QR',12)+e(7.8,4.6,1.4,1.6,'wk','Poster',12);
+for(let d=1;d<4;d++)C+=`<line x1="${(2+d*9.5/4)*S}" y1="${(H9-8.5)*S}" x2="${(2+d*9.5/4)*S}" y2="${(H9-6.5)*S}" stroke="currentColor"/>`;
+C+=`<line x1="${.5*S}" x2="${12.5*S}" y1="${(H9-4.25)*S}" y2="${(H9-4.25)*S}" stroke="currentColor" stroke-width="6" opacity=".35"/><text class="lbl" x="${10.2*S}" y="${(H9-4.25)*S-9}" text-anchor="middle" style="font-size:12px">PVC trunking</text>`;
+[3.25,5.6,9.05].forEach(x=>C+=`<rect x="${x*S-9}" y="${(H9-4.25)*S-9}" width="18" height="18" fill="var(--bg)" stroke="currentColor"/><circle cx="${x*S}" cy="${(H9-4.25)*S}" r="3" fill="currentColor"/>`);
+C+=zv(0,4.25,-.6)+zv(6.5,8.5,-.6)+dH(2.1,4.4,9.6)+dH(4.6,6.6,9.6)+dH(6.8,11.3,9.6)+dH(0,13,10.2);
+document.getElementById('eC').innerHTML=sheet(13,10.4,'Right wall elevation: colour copier, B/W copier and plotter in a row, sockets on trunking, overhead cabinets',C);
+
+const s2=60,Hs=4.5,d=(x,z,w,h,c,t,fs)=>box(x,Hs-z-h,w,h,c,t,s2,fs);
+let D=`<line x1="${-.6*s2}" y1="${Hs*s2}" x2="${4.6*s2}" y2="${Hs*s2}" stroke="currentColor" stroke-width="3"/>`
+ +d(0,.25,1,2.25,'sf','Photo paper|front display',12)+d(0,2.5,1,.75,'dp','Glass top',12)+d(1,2.4,1,.1,'sf','')+d(1.05,.3,.9,1.1,'mc','Epson|pull-out',12)+d(1.1,2.15,.8,.08,'jk','')+d(1.45,2.5,.1,.15,'jk','')+d(1.3,2.65,.4,1.05,'mc','Monitor',11)+d(1.05,1.5,.9,.45,'jk','UPS',11)
+ +`<path d="M${3.6*s2},${(Hs-1.55)*s2} h${-1.1*s2} v${.12*s2} h${1.1*s2}z M${3.55*s2},${(Hs-1.55)*s2} l${.25*s2},${-1.6*s2} M${3.05*s2},${(Hs-1.43)*s2} v${1.25*s2}" class="sf" fill="none"/><text class="lbl" x="${3.05*s2}" y="${(Hs-1.75)*s2}" text-anchor="middle">Chair</text>`
+ +`<text class="lbl" x="${-.3*s2}" y="${(Hs-3.6)*s2}" text-anchor="middle">Customer</text><text class="lbl" x="${2.35*s2}" y="${(Hs-2.1)*s2}" style="font-size:12px">← keyboard tray</text>`
+ +dV(Hs-3.25,Hs,-.6+.1,`3'3"`,s2)+dV(Hs-2.5,Hs,2.25,`2'6"`,s2)+dH(0,2,Hs+.45,`2'0"`,s2)+dH(0,1,-.35,`1'0"`,s2);
+document.getElementById('sD').innerHTML=sheet(4.6,5.1,'Section through the billing counter: tall customer side with glass top, low staff desk with monitor, keyboard tray, UPS and Epson pull-out',D,s2);
+
+const rows=[['A','Stationery wall (left)',"11'0\" × 1'3\" × 9'0\"",'4 modules of 2\'9". Base shutters up to 2\'9"; open pigeonholes 4 rows (11" × 12") to 6\'9"; front module pegboard; loft 7\'0"–9\'0" with shutters.','₹25–35k reuse · ₹70–95k new'],
+['B','Display wall (back)',"10'9\" × 1'6\" low / 1'0\" shelves × 9'0\"",'Lower cabinets 2\'9" high, 4 shutters. 5 glass shelves at 9" spacing on SS wall channels (reuse your glass). White grooved back panel. Loft 1\'9". Mandir bracket at right.','₹30–40k reuse · ₹50–65k new'],
+['C','Overhead cabinets (right)',"9'6\" × 1'3\" × 2'0\"",'Bottom at 6\'6" so you clear it standing at the copiers. 4 shutters with lock: toner, ink, A3/legal paper.','₹15–20k'],
+['D','Billing counter (modify)',"4'6\" × 2'0\"",'Customer side 3\'3" with glass top. Staff desk 2\'6" with keyboard tray, grommet for wires, shelf for UPS, pull-out shelf for Epson on 100 kg slides, dustbin space.','₹12–18k'],
+['E','Glass counter + flap',"4'0\" × 2'0\" × 3'3\"",'Keep as is. Add 2\'0" hinged flap between D and E for staff entry. Spinner rack on top.','₹3–5k'],
+['F','Finishing table on wheels',"3'0\" × 2'0\" × 3'0\"",'Laminate top for lamination machine, spiral binder, cutter. 2 shelves below for about 30 A4 reams. 4 lockable castors.','₹10–14k'],
+['G','Roll store (back-right corner)',"2'6\" × 1'6\" × 3'6\"",'Vertical tube slots (6" each) for plotter rolls, vinyl and lamination rolls. Next to the plotter.','₹4–6k'],
+['H','Electrical','—','3 dedicated 16 A sockets with MCB on right wall at 4\'3" (one per machine), 1 board at counter, PVC trunking, LAN cable in ceiling from PC to copiers.','₹8–12k'],
+['I','Lights and labels','—','LED strip under every glass shelf and in pigeonholes; printed labels on every shelf; clear bins for small items.','₹6–9k']];
+document.getElementById('sched').innerHTML=rows.map(r=>`<tr><td class="c">${r[0]}</td><td><b>${r[1]}</b></td><td style="white-space:nowrap">${r[2]}</td><td>${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('');
+
+const place=[['Back wall (B) — seen first',['5\'0"–6\'6": perfume, deo, creams (best margin)','3\'6"–5\'0": notebooks, diaries, art books','2\'9" ledge: registers and long books','Top shelf: soft toys, light and colourful','Loft: Holi, Diwali, school-season stock']],
+['Left wall (A) — stationery',['Front pegboard: pens, scales, glue in blister packs','Module 1: pens, pencils, erasers, sharpeners','Module 2: files, folders, chart paper','Module 3: art & craft, colours, tapes, office items','Shutters below: bulk boxes; loft: overstock']],
+['Counters, machines, table',['Counter E glass: premium pens, calculators, mobile accessories','Spinner on E: key chains, sticky notes (impulse buys)','Counter D front: photo paper and sheet packs','Overhead C: toner, ink, A3 and legal paper','Table F shelves: A4 reams; G: all rolls standing up']]];
+document.getElementById('place').innerHTML=place.map(([h,l])=>`<div class="card"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const st=[['Clear-out day','Sell or move the old copier. Remove cloth piles. Sort all stock into 6 groups: stationery, paper, notebooks, cosmetics, toys, seasonal.'],
+['Electrician first','Right-wall sockets, MCBs and trunking, LAN cable, LED supply points. Do this before any furniture goes up.'],
+['Carpenter: walls','Back-wall cabinets and loft, left-wall shutters and loft, right-wall overhead cabinets. About 4–6 working days.'],
+['Move the machines','Plotter to the back of the right wall, then B/W copier, then colour copier next to the counter. Fix each on its own socket.'],
+['Counter and table','Modify billing counter (desk, tray, Epson pull-out), fit the flap, bring in the finishing table and roll store.'],
+['Stock and labels','Fill shelves by the "What goes where" plan, fit LED strips, label every shelf. Keep one shelf empty for new items.']];
+document.getElementById('stepl').innerHTML=st.map(([h,t])=>`<li><b>${h}</b><br>${t}</li>`).join('');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const host=document.getElementById('v3'),msg=document.getElementById('v3msg');
+if(!window.THREE||!THREE.OrbitControls){msg.textContent='3D view could not load. The 2D drawings below have every size.'}else{
+msg.remove();
+const C={st:0xd9bf94,dp:0xffd84d,mc:0x9fc3ef,sf:0x9fd9b2,wk:0xf2a98c,jk:0xd6d3cd,wall:0xc9cfda,floor:0xf4f1ea,glass:0x8fd3ff};
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xeef1f5);
+const cam=new THREE.PerspectiveCamera(50,1,.1,200);
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(r.domElement);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2-.02;ctl.minDistance=3;ctl.maxDistance=45;
+sc.add(new THREE.HemisphereLight(0xffffff,0x8a8a99,.85));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(8,20,22);sc.add(dl);
+// plan x 0..12 (left to right), y 0..13 (back to front); world: X=x-6, Z=y-6.5, Y=up
+function b(x,y,w,d,z0,h,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:C[c]||c,transparent:!!o,opacity:o||1}));m.position.set(x+w/2-6,z0+h/2,y+d/2-6.5);sc.add(m);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x1b2230,transparent:true,opacity:.45}));e.position.copy(m.position);sc.add(e);return m}
+function tag(t,x,y,z){const cv=document.createElement('canvas'),g=cv.getContext('2d');g.font='600 40px Barlow, sans-serif';const w=g.measureText(t).width+28;cv.width=w;cv.height=60;g.font='600 40px Barlow, sans-serif';g.fillStyle='rgba(27,34,48,.88)';g.fillRect(0,0,w,60);g.fillStyle='#fff';g.textBaseline='middle';g.fillText(t,14,32);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,sizeAttenuation:false}));sp.scale.set(w/60*.045,.045,1);sp.position.set(x-6,z,y-6.5);sp.renderOrder=9;sc.add(sp)}
+b(0,0,12,13,-.1,.1,'floor');b(-.3,0,.3,13,0,9,'wall',.28);b(-.3,-.3,12.6,.3,0,9,'wall');b(12,0,.3,13,0,9,'wall',.28);
+const gh=new THREE.GridHelper(13,13,0xb9b4a8,0xd9d4c8);gh.position.set(0,.01,0);sc.add(gh);
+b(0,0,1.25,11,0,2.75,'st');b(0,0,1.25,11,7,2,'st');b(0,0,.2,11,2.75,4.25,'dp');for(let k=0;k<=4;k++)b(0,0,1.25,.05+0,2.75+k,.05,'st');
+for(let m=0;m<=4;m++)b(0,m*2.75-(m==4?.05:0),1.25,.05,2.75,4,'st');
+b(1.25,0,8.25,1.5,0,2.75,'st');b(1.25,0,10.75,.12,2.75,4.5,'dp');b(1.25,0,9,1.25,7.25,1.75,'st');b(10.4,0,1.45,.8,6.9,1.9,'wk');
+[3.5,4.25,5,5.75,6.5].forEach(z=>b(1.25,0,z<4?8.25:(z>=6.5?9:10.75),1,z,.06,'glass',.7));
+b(9.5,0,2.5,1.5,0,3.6,'st');
+b(9.5,1.7,2.5,4.5,0,3.6,'mc');b(9.5,6.4,2.5,2,0,3.6,'mc');b(9.5,8.6,2.5,2.3,0,3.9,'mc');b(10.75,1.7,1.25,9.2,6.5,2,'st');
+b(3.5,4,3,2,0,3,'wk');b(1.5,12,4.5,1,0,3.25,'sf');b(1.5,11,4.5,1,0,2.5,'sf');b(3.2,11.6,1.4,.1,2.6,.9,0x222222);
+b(8,11,4,2,0,3.25,'dp');b(8,11,4,2,3.25,.05,'glass',.6);b(0,11.15,1.4,1.85,0,3,'jk');
+const ch=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,1.6,24),new THREE.MeshLambertMaterial({color:C.sf}));ch.position.set(3.6-6,.8,9.7-6.5);sc.add(ch);
+[['A · Stationery wall',.6,6,7.6],['B · Display wall',5.4,.3,8.6],['Plotter',10.7,4,4.2],['B/W copier',10.7,7.4,4.2],['Colour copier',10.7,9.75,4.5],['C · Overhead cabinets',11.4,6,8.9],['F · Finishing table',5,5,3.6],['D · Billing + PC',3.7,12,3.9],['E · Glass counter',10,12,3.9],['G · Rolls',10.7,.7,4.2],['Mandir',11.1,.4,9.2]].forEach(a=>tag(...a));
+const V={road:[[0,6.5,17],[0,3,1]],top:[[0,24,.5],[0,0,0]],staff:[[-2.4,4.6,3.6],[3,3,-5]],corner:[[-11,11,12],[0,2,-1]]};
+const btns=[...document.querySelectorAll('.vbtn button')];
+function go(k){const[p,t]=V[k];cam.position.set(...p);ctl.target.set(...t);ctl.update();btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===k))}
+btns.forEach(x=>x.addEventListener('click',()=>go(x.dataset.v)));go('road');
+const fit=()=>{const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};const ro3=new ResizeObserver(fit);ro3.observe(host);fit();
+r.setAnimationLoop(()=>{ctl.update();r.render(sc,cam)});
+}}
+</script>
+</body>
+</html>
