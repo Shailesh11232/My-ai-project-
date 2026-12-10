@@ -124,6 +124,13 @@ def check() -> dict:
             log(f"  Insights OK: latest post has {(v[0].get('values') or [{}])[0].get('value') if v else '?'} views")
     except InstagramError as e:
         log(f"  Insights NOT available: {str(e)[:300]}")
+        if _host() == "graph.facebook.com":   # show what the token really holds
+            try:
+                perms = _get("me/permissions").get("data", [])
+                log("  Token permissions: granted = " + ", ".join(p["permission"] for p in perms if p.get("status") == "granted")
+                    + " | declined = " + (", ".join(p["permission"] for p in perms if p.get("status") != "granted") or "none"))
+            except InstagramError as e2:
+                log(f"  (Could not list the token's permissions: {str(e2)[:200]})")
     if str(info.get("id")) != uid:
         log(f"  Note: the API reports id {info.get('id')}, but IG_USER_ID is {uid}. "
             f"If posting fails, set IG_USER_ID to {info.get('id')}.")
