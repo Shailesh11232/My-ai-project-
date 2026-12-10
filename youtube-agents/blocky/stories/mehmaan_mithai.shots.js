@@ -67,6 +67,7 @@ window.makeShots = (T) => {
   const hold = (c, prop, off, rot = [0, 0, 0], arm = "armR") => { c[arm].add(prop); prop.position.set(...off); prop.rotation.set(...rot); prop.visible = true; };
   const drop = (prop, x, y, z, ry = 0) => { scene.add(prop); prop.position.set(x, y, z); prop.rotation.set(0, ry, 0); prop.visible = true; };
   const kitchen = () => env("night", K.clone());
+  const lampK = scene.children.find((o) => o.isPointLight && o.color.getHex() === 0xffe0bd); // kitchen ceiling lamp
   const street = () => { env("night", V(D.doorX, 0, D.doorZ)); nightLamp.position.set(D.doorX + 3, 8, -3); nightLamp.intensity = 30; };
   const gatePost = () => { drop(post, D.doorX + 2.2, 0, -11.5); };
   const shockPose = (c) => { c.armL.rotation.x = c.armR.rotation.x = -0.9; c.armL.rotation.z = -0.5; c.armR.rotation.z = 0.5; };
@@ -87,14 +88,14 @@ window.makeShots = (T) => {
     // 1. HOOK: mom holds up the empty plate, mom + kid in shock (medium two-shot, push-in)
     empty_plate(lt, d, S) {
       kitchen();
-      const mx = KX - 0.9, mz = KZ - 3.4;
+      const mx = KX - 0.6, mz = KZ - 3.4;
       place(mom, mx, 0, mz, mx + 0.5, KZ + 20); idle(mom, lt); mom.face("shock");
       mom.armL.rotation.x = mom.armR.rotation.x = -1.2; mom.armL.rotation.z = 0.15; mom.armR.rotation.z = -0.15;
       const shake = lt < 0.5 ? 0.06 * Math.sin(lt * 40) : 0.015 * Math.sin(lt * 9);
       plate.scale.setScalar(1.0); plate.position.set(mx + shake, 3.55, mz + 2.15); plate.rotation.set(1.15, 0, 0);
-      place(kid, KX + 2.0, 0, KZ - 3.0, KX + 1, KZ + 20); idle(kid, lt, 1); kid.face("shock"); shockPose(kid);
+      place(kid, KX + 1.8, 0, KZ - 3.0, KX + 1, KZ + 20); idle(kid, lt, 1); kid.face("shock"); shockPose(kid); kid.armL.rotation.z = -0.3; kid.armR.rotation.z = 0.08;
       kid.body.position.y = lt < 0.35 ? 0.25 * Math.sin(lt * 9) : 0;
-      cam(lt, d, [KX + 0.3, 6.2, KZ + 13], [KX + 0.3, 5.8, KZ + 10.8], [KX + 0.3, 4.1, KZ - 3], [KX + 0.3, 4.2, KZ - 3]);
+      cam(lt, d, [KX + 0.6, 6.6, KZ + 17.8], [KX + 0.6, 6.3, KZ + 16.2], [KX + 0.6, 4.1, KZ - 3], [KX + 0.6, 4.2, KZ - 3]);
     },
 
     // 2. mom glares at little Golu, syrup on his face
@@ -193,11 +194,11 @@ window.makeShots = (T) => {
 
     // 8. sting: relief on mom + guests, then reveal grandpa who already opened the lid
     dadaji_sting(lt, d, S) {
-      kitchen();
+      kitchen(); if (lampK) lampK.intensity = 110; // env() resets it to 260 every frame; dimmer so grandpa's face is not washed out
       const r = W(S, /^ढक्कन/, d, 0.6), rev = r - 0.6;
-      drop(dabba, KX + 2.8, 2.85, KZ - 0.9, 0);
+      drop(dabba, KX + 3.0, 2.85, KZ - 1.6, 0);
       lid.rotation.x = -2.9; inside.visible = true;
-      place(grandpa, KX + 3.0, 0, KZ - 4.0, KX + 2.6, KZ + 20); crumb.visible = true; grandpa.root.scale.setScalar(1.1 * pop(lt, rev + 0.4));
+      place(grandpa, KX + 3.2, 0, KZ - 4.6, KX + 2.8, KZ + 20); crumb.visible = true; grandpa.root.scale.setScalar(1.1 * pop(lt, rev + 0.4));
       laugh(grandpa, lt); grandpa.armR.rotation.x = -1.6 - 0.15 * Math.abs(Math.sin(lt * 4)); grandpa.armR.rotation.z = -0.2;
       hold(grandpa, barfi, [0.2, -2.15, 0.3], [0, 0, 0]);
       place(mom, KX - 2.0, 0, KZ + 3.0, KX - 2, KZ + 14); idle(mom, lt, 1);
@@ -208,9 +209,9 @@ window.makeShots = (T) => {
       else {
         mom.face("shock"); shockPose(mom); tf1.face("shock"); tf2.face("shock"); kid.face("laugh"); kid.body.position.y = Math.abs(Math.sin(lt * 9)) * 0.14;
       }
-      sparkle(V(KX + 2.8, 4.6, KZ - 0.9), lt - rev, 12);
+      sparkle(V(KX + 3.0, 4.6, KZ - 1.6), lt - rev, 12);
       if (lt < rev) cam(lt, rev, [KX - 4.3, 5.6, KZ + 24], [KX - 4.2, 5.4, KZ + 22.5], [KX - 4.3, 4.2, KZ + 2.4], [KX - 4.2, 4.2, KZ + 2.4]);
-      else cam(lt - rev, d - rev, [KX + 2.9, 6.4, KZ + 10.2], [KX + 2.9, 6.3, KZ + 8.4], [KX + 2.9, 3.9, KZ - 2], [KX + 2.9, 3.8, KZ - 2]);
+      else cam(lt - rev, d - rev, [KX + 3.1, 6.6, KZ + 9.6], [KX + 3.1, 6.5, KZ + 8.0], [KX + 3.1, 4.3, KZ - 3], [KX + 3.1, 4.2, KZ - 3]);
     },
   };
 };

@@ -39,3 +39,7 @@ Fixes: pulled every camera back (a 9:16 frame is only about 0.39x the distance w
 - guests_box: OK. Night gate: sweating, shocked mom with the guests and the sweets box; sparkle on "डिब्बा".
 - box_label: OK. Close shot of the box label "दादाजी से छुपाना!" in the upper middle of the frame, shocked mom behind it, sparkle on "लिखावट".
 - dadaji_sting: OK with a small flaw. Relieved group, then a hard cut to grandpa laughing behind the open box with barfi in hand. The end card overlaps the box top, not his face. His face looks a little washed out because he is close to the kitchen lamp.
+
+## Follow-up fix (coordinator request)
+- empty_plate: mom 0.3 further right, kid's arms narrower, push-in now from z+17.8 to z+16.2. Mom (with the plate) and the kid stay fully in frame at 0.6 s, 2.36 s and 4.6 s, with faces in the upper-middle. OK.
+- dadaji_sting: the kitchen lamp is dimmed to 110 for this shot only (env() resets it every frame), and grandpa now stands at z-4.6 with the open box at z-1.6. His skin tone is normal and the laughing face reads clearly; the end card sits below his face. OK.
