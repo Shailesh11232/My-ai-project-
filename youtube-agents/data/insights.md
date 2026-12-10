@@ -1,8 +1,13 @@
-Updated 2026-12-07
+Updated 2026-12-10
 
-- **Stick to the core trope:** "Is shehar mein..." (In this town...) is the primary hook that drives curiosity.
-- **Lead with moral themes of Honesty & Sharing:** Stories about telling the truth and sharing toys/food consistently outperform other moral lessons.
-- **Incorporate visual magic elements:** Ensure stories feature immediate, colorful consequences (e.g., glowing bodies, magical sparkles, stars appearing).
-- **Keep script pacing tight:** Aim for scripts that translate to ~50 seconds of audio narration; avoid scripts exceeding 70 seconds.
-- **Craft high-stakes early hooks:** Research simple, exciting opening lines tailored to kids aged 6–12 to stop the scroll immediately.
-- **Treat low-count view data with caution:** Rely on engagement signals (likes/shares) over raw view counts while channel data remains thin.
+* Focus research on "In this town..." magic-rule moral premises (e.g., truth-telling, sharing food, helping elders).
+* Prioritize visual physical transformations (glowing, changing color, shrinking/growing) in story concepts.
+* Avoid pure science, history, or trivia topics—stick strictly to blocky 3D kids' moral stories.
+* Research relatable kid-centric settings (school, cricket matches, mom/dad family moments, lunchboxes).
+* Frame story research around positive moral outcomes rather than scary or negative punishments.
+* Treat Instagram Reels likes as a leading indicator for concept testing while YouTube reach warms up.
+* Keep story prompts focused on simple, high-emotion conflicts easily understood by 6–12-year-olds.
+
+## Loop experiments
+Loop experiments: not enough data to change anything yet (need 3+ Reels for at least 3 variants).
+- no story Reel with a loop experiment has numbers yet

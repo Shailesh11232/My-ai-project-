@@ -11,9 +11,9 @@
       "viewCount": 6,
       "likeCount": 0,
       "commentCount": 0,
-      "views": 2,
-      "averageViewDuration": 21,
-      "averageViewPercentage": 31.59,
+      "views": 6,
+      "averageViewDuration": 16,
+      "averageViewPercentage": 24.49,
       "subscribersGained": 0
     },
     "youtube_status": "public"
@@ -170,7 +170,12 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 1,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 7,
+      "averageViewPercentage": 17.5,
+      "subscribersGained": 0
     }
   },
   {
@@ -185,7 +190,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -199,7 +205,8 @@
     "publish_at": "2026-12-08T15:00:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -214,7 +221,8 @@
     "publish_at": "2026-12-08T17:30:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -230,7 +238,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -245,7 +254,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 1,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -259,7 +269,8 @@
     "publish_at": "2026-12-09T15:00:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -274,7 +285,9 @@
     "publish_at": "2026-12-10T06:00:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
-    }
+      "likeCount": 0,
+      "commentCount": 0
+    },
+    "youtube_status": "public"
   }
 ]
