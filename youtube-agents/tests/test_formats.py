@@ -101,5 +101,14 @@ class LoopReviewTests(unittest.TestCase):
             self.assertEqual(formats.loop_scores()["cascade"]["median_views"], 4 * formats.LIKES_TO_VIEWS)
 
 
+
+class SpokenNamesTests(unittest.TestCase):
+    def test_cast_ids_never_reach_the_narration(self):
+        from agents.blocky import spoken_names
+        self.assertEqual(spoken_names("डर के मारे बी1 ने झूठ बोला"), "डर के मारे मोंटी ने झूठ बोला")
+        self.assertEqual(spoken_names("B1 ran, tf2 laughed"), "मोंटी ran, सोनू laughed")
+        self.assertEqual(spoken_names("बी12 और ab1 वैसे ही"), "बी12 और ab1 वैसे ही")
+
+
 if __name__ == "__main__":
     unittest.main()

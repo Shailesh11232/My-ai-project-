@@ -228,8 +228,12 @@ Compare Instagram with YouTube if both are given (which platform gets the views,
 each). If videos show a "private" visibility, say that nobody can watch them, so their views say nothing about the
 content. A video that is "scheduled" is private until its time, so count its views only after that. If a video says
 "STILL private although it was due", put that first in the Summary: it means the upload is locked.
-Be honest: with only a few videos or few views, say the data is too thin to draw firm conclusions."""
+Be honest: with only a few videos or few views, say the data is too thin to draw firm conclusions.
+The owner's standing decisions (do not argue against them in the lessons): every story must feel new (a different format,
+setting and emotion each time), never "good deed -> something glows", and every story follows the Dopamine Loop
+(stakes + question in line 1, head fakes, a rehook after every reveal). Lessons should say HOW to do these better."""
     report = ask_text(cfg, prompt)
+    lessons = report.split("## Lessons for the research agent")[-1].strip() if "## Lessons" in report else report
     try:
         report += "\n\n## Loop experiments\n" + formats.review_loops(lambda p, schema: ask_structured(cfg, p, schema))
     except Exception as e:
@@ -239,7 +243,6 @@ Be honest: with only a few videos or few views, say the data is too thin to draw
     path = REPORTS / f"{date.today().isoformat()}.md"
     path.write_text(f"# Channel report — {date.today().isoformat()}\n\n{report}\n", encoding="utf-8")
 
-    lessons = report.split("## Lessons for the research agent")[-1].strip() if "## Lessons" in report else report
     INSIGHTS_FILE.write_text(f"Updated {date.today().isoformat()}\n\n{lessons}\n", encoding="utf-8")
     log(f"Report written to {path}")
     return report

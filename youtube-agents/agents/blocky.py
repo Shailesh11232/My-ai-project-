@@ -93,6 +93,18 @@ Use effects (glow, sparkle, gray, poof, flash) only on a shot where something ma
 many formats need none, and never use glow/sparkle just to show that someone was good."""
 
 
+# Cast ids that leaked into narration -> names a viewer understands.
+_ID_NAMES = {"b1": "मोंटी", "b2": "चिंटू", "b3": "गोलू", "tf1": "पिंकी", "tf2": "सोनू", "tf3": "मीना",
+             "बी1": "मोंटी", "बी2": "चिंटू", "बी3": "गोलू", "टीएफ1": "पिंकी", "टीएफ2": "सोनू", "टीएफ3": "मीना"}
+_ID_RE = re.compile(r"(?<![\w\u0900-\u097F])(" + "|".join(sorted(map(re.escape, _ID_NAMES), key=len, reverse=True))
+                    + r")(?![\w\u0900-\u097F])", re.IGNORECASE)
+
+
+def spoken_names(text: str) -> str:
+    """Replace cast ids (b1, बी1, tf2…) in a narration line with real names."""
+    return _ID_RE.sub(lambda m: _ID_NAMES[m.group(1).lower()], text)
+
+
 def _done() -> dict:
     return read_json(DONE_FILE, {})
 
@@ -148,6 +160,8 @@ Do NOT repeat these stories:
 {MOVES}
 
 Rules for the lines:
+- In the narration call people by real names or relations (रोहन, पिंकी, मोंटी, मम्मी, दादाजी), NEVER by the cast ids
+  (kid, leo, mom, b1, tf1, बी1…): the ids are only for the cast field.
 - 7-8 lines and at most {retention.max_words(cfg)} spoken words in TOTAL (30-45 seconds). Each line is one narrator sentence of 6-12 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
 - Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
@@ -162,6 +176,8 @@ Example of the line style (a different story, for tone only):
     story: BlockyStory = retention.ask_within_budget(cfg, prompt, BlockyStory, lambda st: [ln.text for ln in st.lines])
     if len(story.lines) < 5:
         raise RuntimeError("Gemini wrote a story that is too short.")
+    for ln in story.lines:   # safety net: a cast id spoken aloud ("बी1") breaks the story for viewers
+        ln.text = spoken_names(ln.text)
 
     name = f"{_slug(story.slug)}_{date.today().strftime('%m%d')}"
     while (STORIES / f"{name}.mjs").exists():
