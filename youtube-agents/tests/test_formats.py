@@ -93,6 +93,13 @@ class LoopReviewTests(unittest.TestCase):
         self.assertIn("The narrator lies.", new_block)
         self.assertIn("LOOP EXPERIMENT FOR THIS VIDEO (promise)", retired_block)   # older videos' keys still resolve
 
+    def test_likes_stand_in_for_views_without_the_insights_permission(self):
+        q = Path(tempfile.mkdtemp()) / "queue"
+        (q / "a").mkdir(parents=True)
+        formats.write_json(q / "a" / "meta.json", {"loop": "cascade", "instagram_stats": {"likes": 4, "comments": 0}})
+        with mock.patch.object(formats, "QUEUE", q):
+            self.assertEqual(formats.loop_scores()["cascade"]["median_views"], 4 * formats.LIKES_TO_VIEWS)
+
 
 if __name__ == "__main__":
     unittest.main()

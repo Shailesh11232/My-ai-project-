@@ -16,6 +16,7 @@ STATE_FILE = DATA / "story_formats.json"
 VARIANTS_FILE = DATA / "loop_variants.json"   # written by review_loops(); overrides LOOP_VARIANTS when present
 MIN_REELS = 3          # a variant is judged only after this many Reels with numbers
 MIN_VIEWS = 30         # Reels with fewer views are too new to count
+LIKES_TO_VIEWS = 30    # rough views per like, used only when Instagram gives no views (no insights permission)
 
 FORMATS = [
     {"key": "magic_rule", "name": "Magic-rule town",
@@ -211,7 +212,9 @@ def loop_scores() -> dict[str, dict]:
     for f in QUEUE.glob("*/meta.json"):
         m = read_json(f, {})
         st = m.get("instagram_stats") or {}
-        views = st.get("views") or 0
+        # Without the Instagram insights permission only likes and comments come back: estimate views from likes
+        # (our Reels with both got about 1 like per 30 views) so the weekly review still works, roughly.
+        views = st.get("views") or (st.get("likes") or 0) * LIKES_TO_VIEWS
         if not m.get("loop") or views < MIN_VIEWS:
             continue
         watch = (st.get("avg_watch_s") or 0) / m["duration_seconds"] if m.get("duration_seconds") else None
