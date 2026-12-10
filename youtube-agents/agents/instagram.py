@@ -569,7 +569,7 @@ def refresh_stats() -> list[dict]:
                 if "permission" in str(e):   # no insights permission: don't ask again for every metric and Reel
                     insights_allowed = False
                     log("  Instagram views/reach/saves need the instagram_business_manage_insights permission: "
-                        "generate a new token with it (README, 'Instagram Reels').")
+                        f"generate a new token with it (README, 'Instagram Reels'). Instagram said: {str(e)[:300]}")
                     break
                 continue
             for item in items:
