@@ -39,12 +39,13 @@
   "instagram_stats": {
     "likes": 0,
     "comments": 0,
-    "views": 136,
-    "reach": 117,
+    "views": 137,
+    "reach": 118,
     "saves": 0,
     "shares": 0,
-    "avg_watch_s": 7.4,
+    "avg_watch_s": 7.3,
     "skip_rate": 34.7,
-    "source": "metricool 2026-12-10"
+    "source": "metricool 2026-12-10",
+    "interactions": 0
   }
 }

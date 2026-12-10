@@ -44,6 +44,7 @@
     "shares": 0,
     "avg_watch_s": 9.5,
     "skip_rate": 41.4,
-    "source": "metricool 2026-12-10"
+    "source": "metricool 2026-12-10",
+    "interactions": 2
   }
 }
