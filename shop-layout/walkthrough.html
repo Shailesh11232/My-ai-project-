@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop 3D Walkthrough</title>
+<meta name="claude:search" content="A 3D walkthrough of a 12 by 13 foot stationery and photocopy shop. You can turn the room, jump to set views or walk inside it with arrow buttons, and switch the machines between real photos and plain coloured boxes. Cyan floor patches show the side space kept open for loading paper, and an orange line shows the work route.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, for a shop owner and a carpenter: calm, exact, plain words
+   IDEA the same drafting set as the floor plan, now as a room you can walk into
+   PICTURE the 3D shop, large, with real machine photos, cyan "keep open" floor patches and the orange work route
+   COLOUR white paper, ink; machine graphite; cyan #0098d8 for open space; orange #e4572e for the route
+   TYPE Barlow Condensed headings + Barlow text
+   LAYOUT title row with view buttons, then the 3D view full width; below, machine cards in a grid; phone: title, view, buttons, cards */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#10141b);--ink:light-dark(#1b2230,#e6e9ef);--mut:light-dark(#5b6474,#9aa3b2);--line:light-dark(#d8d5cc,#2a313d);--panel:light-dark(#ffffff,#171c25);--acc:#e4572e;--open:#0098d8;--sign:#f2b705}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .35em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:22px}
+p{max-width:70ch;margin:.3em 0 .9em}.mut{color:var(--mut)}.sm{font-size:14px}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:3px solid var(--ink);background:linear-gradient(90deg,var(--sign) 0 10px,transparent 10px);padding-bottom:18px}
+.head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.head p{margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button,.views button,.pad button{font:600 15px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:0;padding:9px 14px;min-height:44px;cursor:pointer}
+.seg button+button{border-inline-start:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.views{display:flex;flex-wrap:wrap;gap:6px}
+.views button{border:1px solid var(--line);border-radius:8px}
+.views button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+button:focus-visible{outline:3px solid var(--open);outline-offset:2px}
+.stage{position:relative;height:min(72svh,720px);min-height:380px;background:#e9edf2;border-bottom:3px solid var(--ink)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#1b2230;font-weight:600;padding:16px;text-align:center}
+.key{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:#1b2230;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.35}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.pad{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}
+.pad button{border:2px solid #1b2230;border-radius:10px;background:rgba(255,255,255,.94);color:#1b2230;font-size:20px;padding:0;min-height:48px;user-select:none;-webkit-user-select:none}
+.pad[hidden]{display:none}
+.hint{position:absolute;left:12px;bottom:12px;background:rgba(27,34,48,.86);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;max-width:calc(100% - 200px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.card img{width:100%;height:170px;object-fit:cover;display:block;background:var(--line)}
+.card .ph{height:170px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 12px);font:700 44px "Barlow Condensed",sans-serif;color:var(--mut)}
+.card div.t{padding:12px 14px 14px}
+.card h3{margin-bottom:2px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0;font-size:15px}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.open{color:var(--open);font-weight:600}
+.nw{white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul{margin:.3em 0 1em;padding-left:1.2em}li{margin:.25em 0}
+a{color:inherit}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.stage{height:68svh}.key{font-size:13px}.hint{display:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+ <div class="head">
+  <div><h1>Shop 3D walkthrough</h1>
+  <p class="mut">12'0" wide × 13'0" deep × 9'0" high. Your 4 big machines are at their real sizes, with open space beside each one for loading paper.</p></div>
+ </div>
+ <div class="bar">
+  <div class="seg" role="group" aria-label="Machine look">
+   <button id="mPhoto" aria-pressed="true">Real photos</button><button id="mPlain" aria-pressed="false">Plain boxes</button>
+  </div>
+  <div class="views" role="group" aria-label="Views">
+   <button data-v="road">From the road</button><button data-v="top">Top view</button><button data-v="plot">Plotter</button><button data-v="row">Copier row</button><button data-v="seat">Billing seat</button><button data-v="walk">Walk inside</button>
+  </div>
+ </div>
+</div></header>
+
+<div class="stage" id="stage">
+ <div id="msg">Loading 3D view…</div>
+ <div class="key" aria-hidden="true"><i style="background:#0098d8"></i>Keep open (paper loading)<br><i style="background:#e4572e"></i>Work route<br><i style="background:transparent;border:2px dashed #1b2230"></i>Small printers, details needed</div>
+ <div class="hint" id="hint">Drag to turn. Pinch or scroll to zoom.</div>
+ <div class="pad" id="pad" hidden>
+  <span></span><button data-k="f" aria-label="Walk forward">▲</button><span></span>
+  <button data-k="l" aria-label="Turn left">⟲</button><button data-k="b" aria-label="Walk back">▼</button><button data-k="r" aria-label="Turn right">⟳</button>
+ </div>
+</div>
+
+<section class="band"><div class="wrap">
+ <h2>Where each machine stands, and why</h2>
+ <p>Machines face into the room. "Left side" means your left hand when you stand at the machine's front. Sizes are from Canon and Konica Minolta spec sheets. Measure on site before moving anything.</p>
+ <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap two">
+ <div>
+  <h2>What changed from the last plan</h2>
+  <ul>
+   <li><b>The plotter stays at the back</b>, but now in the back-right corner against the wall, not in front of the glass shelves. Its left side has a 1'3" open strip.</li>
+   <li><b>The old Canon iR 6000 stays</b> on the right wall, with a 1'3" open strip on its left side.</li>
+   <li><b>The black-and-white 4545i and the colour C368</b> follow on the same wall. A 10" gap is left so the 4545i side tray can open.</li>
+   <li><b>The roll store (G)</b> moves next to the plotter's open strip, so rolls are one step away.</li>
+   <li>The display cabinets on the back wall get shorter (3'9") to make room for this.</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Still needed from you</h2>
+  <ul>
+   <li><b>The 4 printers not in the photos:</b> please send the name or a photo of each. For now they are dashed boxes under the billing desk.</li>
+   <li><b>Is the iR 6000 the jumbo Xerox?</b> I have taken it to be.</li>
+   <li><b>C368 side tray:</b> it opens towards the glass counter (E). If you use it, the back end of E must be lower than the tray.</li>
+   <li>Each big machine needs its own 16 A socket. The iR 6000 weighs about 210 kg, so move it with its wheels on a flat floor.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line);padding-bottom:48px"><div class="wrap sm mut">
+ Sizes from: <a href="https://in.canon/en/business/imageprograf-tm-5340/specification">Canon TM-5340</a>, <a href="https://www.usa.canon.com/support/p/imagerunner-advance-4545i">Canon iR-ADV 4545i</a>, <a href="https://www.konicaminolta.com.au/products/discontinued-products/bizhub-c368">Konica Minolta bizhub C368</a>, <a href="https://www.manualslib.com/manual/1108872/Canon-Ir5000.html?page=22">Canon iR 5000/6000 manual</a>. The C368 height includes its paper cabinet and feeder (about).
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+// plan feet: x 0..12 left→right from the road, y 0 = back wall .. 13 = road. World: X=x-6, Z=y-6.5, Y up.
+const M=[
+ {id:'tm',name:'Canon imagePROGRAF TM-5340',role:'Large plotter, 36" rolls',img:'photos/tm-5340.jpg',size:'4\'3" wide × 2\'6" deep × 3\'6" high on stand',where:'Back-right corner, against the back wall, facing the road.',open:'Left side: 1\'3" strip kept open. Front: basket opens 1\' forward.',x:7.75,y:.25,w:4.25,d:2.5,h:3.5,col:0x3a3d42,face:'s'},
+ {id:'ir6000',name:'Canon iR 6000 (jumbo Xerox)',role:'Old heavy B/W copier, about 210 kg',img:'photos/canon-ir6000.jpg',size:'2\'1" wide × 2\'5" deep × 3\'9" high',where:'Right wall, first machine after the plotter.',open:'Left side: 1\'3" strip kept open for paper and toner.',x:9.55,y:4,w:2.45,d:2.1,h:3.75,col:0xe3dcc8,face:'w'},
+ {id:'ir4545',name:'Canon iR-ADV 4545i',role:'B/W copier, A3 and A4',img:'photos/ir-adv-4545i.jpg',size:'1\'11" wide × 2\'6" deep × 3\'11" high',where:'Right wall, middle.',open:'Right side: 10" gap for the side tray. Paper drawers open at the front.',x:9.54,y:6.15,w:2.46,d:1.93,h:3.91,col:0xeceae4,face:'w'},
+ {id:'c368',name:'Konica Minolta bizhub C368',role:'Colour copier (used most)',img:'photos/bizhub-c368.jpg',size:'2\'0" wide × 2\'3" deep × 3\'10" high',where:'Right wall, closest to the billing counter.',open:'Paper drawers open at the front. Side tray faces the glass counter.',x:9.75,y:8.95,w:2.25,d:2.02,h:3.8,col:0x4a4d52,face:'w'}
+];
+const cards=document.getElementById('cards');
+cards.innerHTML=M.map(m=>`<article class="card"><img src="${m.img}" alt="Photo of ${m.name}" loading="lazy" onerror="this.outerHTML='<div class=ph>${m.name.split(' ').pop()}</div>'"><div class="t"><h3>${m.name}</h3><div class="mut sm">${m.role}</div><dl><dt>Size</dt><dd>${m.size}</dd><dt>Place</dt><dd>${m.where}</dd><dt>Access</dt><dd class="open">${m.open}</dd></dl></div></article>`).join('')+
+`<article class="card"><div class="ph">4 × ?</div><div class="t"><h3>4 small printers</h3><div class="mut sm">Not in the photos yet</div><dl><dt>Place</dt><dd>Under the billing desk (D), two stacks of two, shown dashed.</dd><dt>Need</dt><dd class="open">Name or photo of each, so I can size them.</dd></dl></div></article>`;
+
+const stage=document.getElementById('stage'),msg=document.getElementById('msg'),hint=document.getElementById('hint'),pad=document.getElementById('pad');
+if(!window.THREE||!THREE.OrbitControls){msg.textContent='The 3D view could not load. Please open this page again with internet on.'}else{
+msg.remove();
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xe9edf2);
+const cam=new THREE.PerspectiveCamera(55,1,.1,200);
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(R.domElement);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2-.02;ctl.minDistance=1;ctl.maxDistance=40;
+sc.add(new THREE.HemisphereLight(0xffffff,0x9a9aa8,.9));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(6,20,16);sc.add(dl);
+const W=(x,y)=>[x-6,y-6.5];
+const mat=(c,o)=>new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o??1});
+function box(x,y,w,d,z0,h,c,o,edge=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),Array.isArray(c)?c:mat(c,o));const[X,Z]=W(x+w/2,y+d/2);m.position.set(X,z0+h/2,Z);sc.add(m);
+ if(edge){const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x1b2230,transparent:true,opacity:.4}));e.position.copy(m.position);sc.add(e)}return m}
+function tag(t,x,y,z,bg){const cv=document.createElement('canvas'),g=cv.getContext('2d');g.font='600 38px Barlow, sans-serif';const w=Math.ceil(g.measureText(t).width)+26;cv.width=w;cv.height=56;g.font='600 38px Barlow, sans-serif';g.fillStyle=bg||'rgba(27,34,48,.9)';g.fillRect(0,0,w,56);g.fillStyle='#fff';g.textBaseline='middle';g.fillText(t,13,30);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,sizeAttenuation:false}));sp.scale.set(w/56*.04,.04,1);const[X,Z]=W(x,y);sp.position.set(X,z,Z);sp.renderOrder=9;sc.add(sp);return sp}
+// room: floor, walls drawn one-sided (inside faces) so you can see in from outside
+box(0,0,12,13,-.1,.1,0xf1ede4,1,false);
+const gh=new THREE.GridHelper(13,13,0xc2bcae,0xdcd7cb);gh.position.set(0,.01,0);sc.add(gh);
+function wall(px,pz,ry,len){const m=new THREE.Mesh(new THREE.PlaneGeometry(len,9),new THREE.MeshLambertMaterial({color:0xcfd5df,side:THREE.FrontSide}));m.position.set(px,4.5,pz);m.rotation.y=ry;sc.add(m)}
+wall(0,-6.5,0,12);wall(-6,0,Math.PI/2,13);wall(6,0,-Math.PI/2,13);
+// A stationery wall (left)
+box(0,0,1.25,11,0,2.75,0xd9bf94);box(0,0,1.25,11,7,2,0xd9bf94);box(0,0,.2,11,2.75,4.25,0xf5e3a6);
+for(let k=0;k<=4;k++)box(0,0,1.25,11,2.75+k,.05,0xc4a776,1,false);
+// B display wall (shorter), glass shelves only up to the plotter's open strip, loft over all
+box(1.25,0,3.75,1.5,0,2.75,0xd9bf94);box(1.25,0,5.25,.12,2.75,4.5,0xffe48a);
+[3.5,4.25,5,5.75,6.5].forEach(z=>box(1.25,0,5.25,1,z,.06,0x8fd3ff,.7));
+box(1.25,0,10.75,1.25,7.25,1.75,0xd9bf94);box(10.4,0,1.45,.8,6.9,.35,0xf2a98c);box(10.6,0,1.05,.6,7.25,1.1,0xf6c26b);
+// G roll store next to plotter strip
+box(5,0,1.5,1.5,0,3.5,0xc9a66b);for(let i=0;i<6;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,3.9,16),mat([0xffffff,0xf4a3c0,0xa8e0d0,0xffffff,0xd8e8ff,0xffffff][i]));const[X,Z]=W(5.3+(i%3)*.45,.4+Math.floor(i/3)*.6);c.position.set(X,1.95,Z);sc.add(c)}
+// keep-open floor zones
+const zones=[[6.5,0,1.25,3.1,'Plotter left side'],[9.55,2.75,2.45,1.25,'iR 6000 left side'],[9.54,8.08,2.46,.87,'4545i side tray']];
+zones.forEach(([x,y,w,d])=>{box(x,y,w,d,.02,.03,0x0098d8,.55,false);box(x,y,w,d,.02,1.6,0x0098d8,.08,false)});
+// machines
+const loader=new THREE.TextureLoader();
+const FACE={s:4,w:1};
+const machines=M.map(m=>{
+ const base=mat(m.col),mats=[0,1,2,3,4,5].map(()=>base);
+ let mesh;
+ if(m.id==='tm'){
+  // stand + body + right end cover (photo goes on the cover, like the real one)
+  [[.25,.3],[4,.3]].forEach(([dx])=>{box(m.x+dx-.1,m.y+.4,.2,1.7,0,1.9,0x2b2d31,1,false)});
+  box(m.x,m.y+.3,m.w,.08,.3,.08,0x2b2d31,1,false);
+  box(m.x+.2,m.y+2.5,m.w-1.4,.9,.9,.05,0x6c7078,.5,false);
+  box(m.x,m.y+.2,m.w-1,2.1,1.9,1.4,0x3a3d42);
+  box(m.x+.7,m.y+.6,1.8,1,3.3,.7,0xf2f2f0);
+  const cm=[0,1,2,3,4,5].map(()=>mat(m.col));mesh=box(m.x+m.w-1,m.y+.1,1,2.4,1.9,1.6,cm);m.mats=cm;
+ }else{
+  const cm=[0,1,2,3,4,5].map(()=>mat(m.col));mesh=box(m.x,m.y,m.w,m.d,0,m.h,cm);m.mats=cm;
+  box(m.x+.3,m.y+.15,m.w-.5,m.d-.3,m.h,.35,m.col===0x4a4d52?0x55585e:0xe6e2d8);
+ }
+ m.fi=FACE[m.face];m.plain=m.mats[m.fi];m.photo=null;
+ loader.load(m.img,t=>{t.encoding=THREE.sRGBEncoding;m.photo=new THREE.MeshBasicMaterial({map:t});apply()},undefined,()=>{});
+ return m});
+let photos=!/plain/.test(location.hash);
+function apply(){machines.forEach(m=>{m.mats[m.fi]=photos&&m.photo?m.photo:m.plain});
+ document.getElementById('mPhoto').setAttribute('aria-pressed',photos);document.getElementById('mPlain').setAttribute('aria-pressed',!photos)}
+document.getElementById('mPhoto').onclick=()=>{photos=true;apply()};document.getElementById('mPlain').onclick=()=>{photos=false;apply()};apply();
+// C overhead cabinets (right wall, above copiers)
+box(10.75,4,1.25,7,6.5,2,0xd9bf94);
+// F finishing table on wheels
+box(3.5,4,3,2,2.8,.2,0xf2a98c);box(3.6,4.1,2.8,1.8,.4,.1,0xf2a98c);[[3.6,4.1],[6.3,4.1],[3.6,5.8],[6.3,5.8]].forEach(([x,y])=>box(x,y,.1,.1,.2,2.6,0x7a7f88,1,false));
+// D billing: staff desk (inside), customer counter (road side), PC, chair
+box(1.5,12,4.5,1,0,3.25,0x9fd9b2);box(1.5,11,4.5,1,2.4,.1,0x9fd9b2);box(1.5,11,.1,1,0,2.4,0x9fd9b2);box(5.9,11,.1,1,0,2.4,0x9fd9b2);
+box(3.2,11.7,1.4,.08,2.6,.9,0x222222);box(3.3,11.2,1.2,.4,2.5,.04,0x333333);
+const ch=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,1.6,24),mat(0x6fa883));const[chX,chZ]=W(3.6,10.2);ch.position.set(chX,.8,chZ);sc.add(ch);
+// 4 small printers, unknown: dashed ghosts under the staff desk
+[[1.65,.05],[1.65,1.2],[4.45,.05],[4.45,1.2]].forEach(([x,z])=>{const g=box(x,11.05,1.35,.9,z,1,0xffffff,.25);});
+// E glass counter, flap, cooler
+box(8,11,4,2,0,3.25,0xffd84d);box(8,11,4,2,3.25,.05,0x8fd3ff,.6);box(0,11.15,1.4,1.85,0,3,0xd6d3cd);
+box(6,12.9,2,.1,0,3.25,0xe4572e,.25,false);
+// work route: billing → colour copier → finishing table → flap
+const pts=[[4.2,10.6],[8.9,9.95],[7.6,7.2],[6.8,6.2],[7,10.3],[7,12.6]].map(([x,y])=>{const[X,Z]=W(x,y);return new THREE.Vector3(X,.06,Z)});
+const curve=new THREE.CatmullRomCurve3(pts);sc.add(new THREE.Mesh(new THREE.TubeGeometry(curve,80,.07,8),new THREE.MeshBasicMaterial({color:0xe4572e})));
+// labels
+[['A · Stationery wall',.6,6,7.6],['B · Display',3,.3,8.6],['G · Rolls',5.75,.75,4.4],['TM-5340 plotter',9.9,1.5,4.6],['iR 6000 (jumbo)',10.8,5,4.6],['iR-ADV 4545i',10.8,7.1,4.8],['bizhub C368 colour',10.8,9.9,4.7],['C · Cabinets',11.4,6.5,8.9],['F · Finishing table',5,5,3.5],['D · Billing',3.2,12.4,3.9],['E · Glass counter',10,12,3.9],['Mandir',11.1,.4,9.1],['4 printers?',3,11.5,1.4]].forEach(a=>tag(...a));
+[['Keep open',7.1,1.6,.5],['Keep open',10.8,3.4,.5],['Tray gap',10.8,8.5,.5]].forEach(a=>tag(...a,'rgba(0,140,200,.95)'));
+// views
+const V={road:[[0,9,16.5],[0,2.5,-.5]],top:[[0,23,.6],[0,0,0]],plot:[[.6,5.3,.4],[4.2,2.4,-5.3]],row:[[-1.2,5.3,1.5],[5.5,2.4,.9]],seat:[[-2.4,4.1,3.6],[4,2.8,-1.5]],walk:[[1,5.25,5.6],[1,5.25,0]]};
+const vb=[...document.querySelectorAll('.views button')];
+let walking=false,yaw=Math.PI,pitch=0,tw=null;
+function go(k){vb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));walking=k==='walk';pad.hidden=!walking;ctl.enabled=!walking;
+ hint.textContent=walking?'Drag to look around. Use the arrows or W A S D keys to walk.':'Drag to turn. Pinch or scroll to zoom.';
+ const[p,t]=V[k];const from=cam.position.clone(),ft=ctl.target.clone(),to=new THREE.Vector3(...p),tt=new THREE.Vector3(...t);
+ if(walking){yaw=Math.atan2(tt.x-to.x,tt.z-to.z);pitch=0}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;tw={t0:performance.now(),dur:reduce?1:700,from,ft,to,tt}}
+vb.forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+// walk controls
+const keys={};const map={w:'f',arrowup:'f',s:'b',arrowdown:'b',a:'l',arrowleft:'l',d:'r',arrowright:'r'};
+addEventListener('keydown',e=>{const k=map[e.key.toLowerCase()];if(walking&&k){keys[k]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{const k=map[e.key.toLowerCase()];if(k)keys[k]=0});
+pad.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=0))});
+let drag=null;R.domElement.addEventListener('pointerdown',e=>{if(walking)drag={x:e.clientX,y:e.clientY}});
+addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch-(e.clientY-drag.y)*.005));drag={x:e.clientX,y:e.clientY}});
+addEventListener('pointerup',()=>drag=null);
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(tw){const u=Math.min(1,(now-tw.t0)/tw.dur),s=u*u*(3-2*u);cam.position.lerpVectors(tw.from,tw.to,s);ctl.target.lerpVectors(tw.ft,tw.tt,s);if(!walking)cam.lookAt(ctl.target);if(u>=1)tw=null}
+ if(walking&&!tw){yaw+=((keys.l?1:0)-(keys.r?1:0))*1.8*dt;const sp=((keys.f?1:0)-(keys.b?1:0))*4*dt;
+  cam.position.x=Math.max(-5.6,Math.min(5.6,cam.position.x+Math.sin(yaw)*sp));cam.position.z=Math.max(-6.1,Math.min(9,cam.position.z+Math.cos(yaw)*sp));cam.position.y=5.25;
+  cam.lookAt(cam.position.x+Math.sin(yaw)*Math.cos(pitch),5.25+Math.sin(pitch),cam.position.z+Math.cos(yaw)*Math.cos(pitch))}
+ else if(!tw)ctl.update();
+ if(walking&&tw)cam.lookAt(tw.tt);
+ R.render(sc,cam)}
+const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(fit);ro.observe(stage);fit();
+cam.position.set(0,9,16.5);ctl.target.set(0,2.5,-.5);go('road');
+R.setAnimationLoop(frame);
+}}
+</script>
+</body>
+</html>
