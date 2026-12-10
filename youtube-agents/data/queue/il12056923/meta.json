@@ -35,6 +35,13 @@
   "instagram_posted_at": "2026-12-05T17:31:18+00:00",
   "instagram_stats": {
     "likes": 1,
-    "comments": 0
+    "comments": 0,
+    "views": 136,
+    "reach": 108,
+    "saves": 0,
+    "shares": 0,
+    "avg_watch_s": 7.9,
+    "skip_rate": 47.0,
+    "source": "metricool 2026-12-10"
   }
 }

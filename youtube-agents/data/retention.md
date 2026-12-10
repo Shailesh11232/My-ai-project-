@@ -33,3 +33,7 @@ Instagram Reels analytics, 8 Reels (Dec 2-5, 2026), from Metricool:
 - FIRST 3 SECONDS (Dec 7): the 7 Reels where under a third swiped away averaged 1,255 views, the 5 where more did averaged 335.
 - POSTING (Dec 7): views follow posting. Daily account views were 4,531 / 1,697 / 740 / 2,872 on the days with 3 / 2 / 2 / 5
   Reels and 532 on the day with none. Post every day.
+- COLLAPSE (Dec 10, Metricool): the 7 Reels posted Dec 8-9 (mystery, sacrifice, magic rule x2, underdog, karma, a fact Reel) got
+  only 60-183 views each, 35-47% swiped away in the first 3 s and viewers watched just 7-11 s of 32-40 s videos, with 0-3 likes.
+  The Dec 7 comedy "मम्मी को पता चल गया 😂" (27 s, the shortest) got 1,378. People leave in the first third, before any twist:
+  line 1 must open a loop (stakes + a question) and every line must raise, twist or rehook (the Dopamine Loop in formats.py).
