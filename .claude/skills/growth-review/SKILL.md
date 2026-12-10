@@ -47,6 +47,16 @@ Everything below was learned from our own data on 2026-12-07; check it still hol
 5. YouTube: compare views per video with Instagram's; check traffic split (channel page / external / Shorts feed) and stayed-to-watch.
 6. Policy: re-uploaded or copyrighted content (anime edits, game clips) hurts a new channel; off-niche uploads blur what the channel is.
 
+7. **Loop experiments** (the self-improvement step): every story video records a `loop` in its meta.json (`cascade`, `cold_open`,
+   `false_ending`, `promise`, `open_end`; see `LOOP_VARIANTS` in `youtube-agents/agents/formats.py`) and the analytics rows show
+   it as `· loop:<key>`. Per variant compare skip rate (did the first line open a loop?), average watch time as a share of
+   duration (did the rehooks hold?), and sends + saves + comments per 1,000 views (did the ending land?). With at least 3 Reels
+   per variant: delete the clear loser from `LOOP_VARIANTS` and add ONE new, riskier variant in its place (ideas: two-timeline
+   cross-cut, narrator lies and we catch it, viewer-as-detective clue in line 2, start with the answer and hide the question,
+   reverse-chronology). Always keep 4-6 variants running, never only the safe winner: the winner's lesson goes into
+   `LOOP_RULES` instead. Note in the report what was retired, what was added and why. Fewer than 3 Reels per variant = say so
+   and change nothing.
+
 ## 4. Write it down
 - Save the report as `youtube-agents/data/reports/growth-<date>.md`: what the numbers say, the 3 biggest causes, what changed since last time.
 - Update `youtube-agents/data/retention.md`: add or replace short, verified lessons (it is injected into every story prompt, so keep it under

@@ -194,6 +194,7 @@ export const STORY = {{
     write_json(RUNS / name / "upload.json", {"title": story.title, "description": story.description, "tags": story.tags,
                                              "hook_text": story.hook_text.strip(), "end_card": story.end_card.strip(),
                                              "category": fmt["name"] if fmt else "kids story", "format": fmt["key"] if fmt else "kids",
+                                             "loop": fmt.get("loop") if fmt else None,
                                              "madeForKids": bool(cfg["upload"].get("made_for_kids")), "made_by": "gemini"})
     log(f"Story written: {name} - {story.title} ({len(lines)} shots)")
     return name
@@ -269,7 +270,8 @@ def create(cfg: dict, post_notes) -> dict:
             "made_by": meta_in.get("made_by", "hand-made"), "end_card": meta_in.get("end_card", "")}
     if for_all:  # story time for everyone: general audience, its own search keywords
         meta.update(audience="general", made_for_kids=False, style="story",
-                    category=meta_in.get("category", "story time"), format=meta_in.get("format"))
+                    category=meta_in.get("category", "story time"), format=meta_in.get("format"),
+                    loop=meta_in.get("loop"))
         meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **cfg.get("story_time", {}).get("seo", {})}})
     else:
         meta = seo.polish(meta, cfg)

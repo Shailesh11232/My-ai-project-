@@ -478,7 +478,7 @@ def create(cfg: dict, post_notes, duration) -> dict:
     meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": story.title[:100],
             "description": story.description, "tags": story.tags, "duration_seconds": round(duration(video), 1),
             "has_thumbnail": False, "style": "illustrated", "art_style": style, "audience": "general",
-            "made_for_kids": False, "category": fmt["name"], "format": fmt["key"]}
+            "made_for_kids": False, "category": fmt["name"], "format": fmt["key"], "loop": fmt.get("loop")}
     meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **(cfg.get("story_time") or {}).get("seo", {})}})
     write_json(folder / "meta.json", meta)
     notes = folder / "post.md"

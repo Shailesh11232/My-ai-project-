@@ -16,7 +16,11 @@ description: Write or rewrite a YouTube video script with a strong hook, tight p
 ## Steps
 1. Read the channel settings and the idea (from `data/ideas.json`, or the user's topic).
 2. Pick a hook formula that fits: statistic, contrarian flip, mistake, reveal, question, before/after, challenge, "you won't believe", countdown.
-3. Write the script in scenes: hook (0-3 s), setup (3-10 s), 3-5 value beats with a mini twist every 5-8 s, payoff, call to action (subscribe; for kids: "aur aise facts ke liye subscribe karo").
+3. Story scripts: build them as cascaded Dopamine Loops (Stakes -> Big Question -> Head Fake -> Rehook, 2-3 loops, the
+   rehook of one is the stakes of the next; full rules and the bolder `LOOP_VARIANTS` to experiment with are in
+   `youtube-agents/agents/formats.py`). Pick a variant that hasn't run recently rather than the safe straight line.
+   Fact scripts: same loop, the "head fake" is the fact that contradicts what viewers assume.
+   Then write the script in scenes: hook (0-3 s), setup (3-10 s), 3-5 value beats with a mini twist every 5-8 s, payoff, call to action (subscribe; for kids: "aur aise facts ke liye subscribe karo").
 4. Keep sentences short and spoken. Shorts: 120-150 words. Long: about 150 words per minute.
 5. For the motion style, give each scene: title (2-4 words), pill (2-5 words), visual type, spoken (Devanagari for Hinglish voice), caption (Roman Hinglish, same words), highlight words. Match `MotionScene` in `agents/motion.py`.
 6. Offer 2 alternative hooks. Save to `data/queue/<id>/script.json` only if the user asks.

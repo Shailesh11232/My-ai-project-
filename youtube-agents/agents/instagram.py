@@ -581,7 +581,10 @@ def refresh_stats() -> list[dict]:
         if stats:
             meta["instagram_stats"] = stats
             write_json(meta_file, meta)
-        out.append({"title": meta["title"], "category": meta.get("category") or ("kids story" if meta.get("style") == "blocky" else "other"),
+        category = meta.get("category") or ("kids story" if meta.get("style") == "blocky" else "other")
+        if meta.get("loop"):
+            category += f" · loop:{meta['loop']}"
+        out.append({"title": meta["title"], "category": category,
                     "views": stats.get("views", 0), "reach": stats.get("reach", 0), "likes": stats.get("likes", 0),
                     "comments": stats.get("comments", 0), "shares": stats.get("shares", 0), "saves": stats.get("saves", 0),
                     "avg_watch_s": stats.get("avg_watch_s"), "duration_seconds": meta.get("duration_seconds"),

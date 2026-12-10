@@ -325,7 +325,7 @@ def create(cfg: dict, post_notes, duration, story: StickStory | None = None) -> 
     meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": story.title[:100],
             "description": story.description, "tags": story.tags, "duration_seconds": round(duration(video), 1),
             "has_thumbnail": long and (folder / "thumbnail.jpg").exists(), "style": "stickman",
-            "audience": "general", "made_for_kids": False, "category": fmt["name"], "format": fmt["key"]}
+            "audience": "general", "made_for_kids": False, "category": fmt["name"], "format": fmt["key"], "loop": fmt.get("loop")}
     if long:
         meta["platform"] = "youtube"   # horizontal video is not for Reels
     meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **(cfg.get("story_time") or {}).get("seo", {})}})

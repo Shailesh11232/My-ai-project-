@@ -49,6 +49,15 @@ Rules:
 - Narrated by the kid in first person ("my mom", "मेरा दोस्त"). Structure, compressed to fit: the rule -> 1 funny/visual
   example -> the misunderstood person -> the kid pulls away -> the twist (they were good all along) -> the kid
   stands up for them -> the magic works for them -> the closing question. Cut every line that only describes.
+- DOPAMINE LOOP (mandatory, see `LOOP_RULES` in `../agents/formats.py`): build the 7-9 lines as 2-3 CASCADED loops of
+  Stakes -> Big Question -> Head Fake (they assume A, you reveal B) -> Rehook (the next question arrives in the same
+  line the last one is answered). No line may only describe; each one raises, twists or rehooks. The LAST line is a
+  rehook too (a final sting, an open question), never a calm summary.
+- LOOP EXPERIMENT: pick the variant from `LOOP_VARIANTS` in `../agents/formats.py` that appears least in
+  `../data/story_formats.json` `loop_history` (and in recent `../data/queue/*/meta.json` "loop") and follow its rule
+  boldly. Don't fall back to the safe straight-line story. Write its key into upload.json as "loop".
+- Before you finish, write next to each line (in your head, not in the file) S / Q / F / R for the loop step it does;
+  if a line has none, cut or rewrite it.
 - Make it worth SENDING: a moment every Indian family knows, or a twist that makes people say "इसे उसे भेजना है".
   Instagram shows a Reel to new people when it is sent and saved, and our 12 Reels (10,460 views) got 5 saves, 3 shares and 0 comments in total.
 - Every `shot` id is a short unique snake_case id; each line must be something the director can stage with
@@ -73,7 +82,8 @@ node --input-type=module -e "const {STORY}=await import('./stories/<name>.mjs');
   "tags": ["<5 specific tags about THIS story, Hindi and Hinglish; the first two become its Instagram hashtags>"],
   "hook_text": "<3-6 words shown huge in the first 2.5 s, one *starred* word, at most one emoji>",
   "end_card": "<the same 3-5 word closing question as endCard>",
-  "hashtags": ["#shorts", "#<at most 5 hashtags, story language + English>"]
+  "hashtags": ["#shorts", "#<at most 5 hashtags, story language + English>"],
+  "loop": "<the LOOP_VARIANTS key this story tests: cascade | cold_open | false_ending | promise | open_end>"
 }
 ```
 UTF-8, Devanagari allowed. No brand names. Use the title/hashtag styles that the research brief's YouTube data

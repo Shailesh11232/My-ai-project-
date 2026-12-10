@@ -92,8 +92,8 @@ YOUR LAST DRAFT WAS TOO LONG: {words} spoken words (about {words * SECONDS_PER_W
 {limit} words in TOTAL. This was its narration:
 {draft}
 
-Write the whole story again, shorter. Keep the hook as the first line, the turn in the middle, the twist and the
-closing question. Delete every line that only describes, explains or repeats, and tighten the rest. Stay under
+Write the whole story again, shorter. Keep the hook as the first line, every head fake and rehook (the loops are
+what keep people watching: cut description, never a twist), the final twist and the closing question. Delete every line that only describes, explains or repeats, and tighten the rest. Stay under
 {limit} words in total and still follow every other rule above."""
     try:
         shorter = ask_structured(cfg, retry, schema, **kwargs)

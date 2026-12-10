@@ -86,14 +86,67 @@ ROTATION = ["magic_rule", "comedy", "sacrifice", "magic_rule", "mystery", "under
             "magic_rule", "clever", "riddle", "magic_rule", "what_if", "dilemma", "magic_rule", "plot_twist"]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# The Dopamine Loop: every story is built from loops of Stakes -> Big Question -> Head Fake -> Rehook, and a good
+# story CASCADES them (the rehook of one loop is the stakes of the next), so there is never a calm moment to swipe.
+# On top of that base, each video tests ONE bolder structure (a "loop experiment"). The variant rotates on its own
+# schedule (5 variants vs 17 formats, so every format meets every variant), is saved on meta.json as "loop" and
+# shown next to the format in the analytics, so the weekly growth review can keep the winners and replace the
+# losers with new, riskier ideas. Never settle on a safe default: there is always one experiment running.
+# ---------------------------------------------------------------------------------------------------------------
+LOOP_RULES = """THE DOPAMINE LOOP (how every line must earn the next one):
+1. STAKES: a character the viewer feels for, something they can lose, and a clock or an audience. In line 1.
+2. BIG QUESTION: a juicy, specific question pops into the viewer's head ("will mom find out?", "who ate it?").
+   Never answer it in the same line that raises it.
+3. HEAD FAKE: lead them to assume A, then reveal B. B must be surprising but fair: in hindsight the clues were there.
+4. REHOOK: the instant a question is answered, deal the next one in the SAME line or the very next ("...but then
+   the doorbell rang."). Never let a line end with everything settled.
+CASCADE IT: a ~8-line story holds 2-3 loops. Rough line map: L1 stakes + question 1 | L2-3 push the wrong
+assumption | L3-4 head fake 1 + rehook (question 2, bigger) | L5-6 head fake 2 | L7 the biggest reveal / payoff |
+L8 the final rehook: a last twist, an open question or a sting that makes people replay, comment or send.
+Ban every line that only describes, explains or recaps. Each line must raise, twist or rehook.
+Use words that open loops: "पर", "तभी", "किसी को नहीं पता था", "असली बात तो ये थी", "और फिर…"."""
+
+LOOP_VARIANTS = [
+    {"key": "cascade",
+     "rule": "Three tight loops, each head fake bigger than the last; the third reveal flips how we see line 1."},
+    {"key": "cold_open",
+     "rule": "Open on the most shocking moment of the story (the climax frozen mid-action), then jump back "
+             "(\"सुबह तक सब ठीक था…\") and race forward. Viewers stay to learn how we got there; the ending must "
+             "add one detail that line 1 hid."},
+    {"key": "false_ending",
+     "rule": "The story seems to resolve at line 5-6 with a satisfying answer. Then one line breaks it "
+             "(\"पर असली कहानी तो अब शुरू हुई…\") and the real, bigger twist lands in the last two lines."},
+    {"key": "promise",
+     "rule": "Line 1 makes an explicit payoff promise the viewer can count down to (\"तीसरी बार जो हुआ, उसने सब बदल "
+             "दिया\", \"आखिरी लाइन सुनकर चौंक जाओगे\"), then delivers beats one, two and a much bigger three."},
+    {"key": "open_end",
+     "rule": "Keep the main question alive until the very last word: the final line reveals it AND opens a new "
+             "question that is not answered (a cliffhanger or a 'part 2?' sting), so people replay and comment."},
+]
+LOOP_BY_KEY = {v["key"]: v for v in LOOP_VARIANTS}
+
+
 def next_format() -> dict:
-    """The next story format in the rotation (shared by every story video so neighbours differ)."""
+    """The next story format in the rotation (shared by every story video so neighbours differ), with this video's
+    loop experiment attached as fmt["loop"]."""
     state = read_json(STATE_FILE, {"next": 0, "history": []})
-    fmt = BY_KEY[ROTATION[state["next"] % len(ROTATION)]]
+    fmt = dict(BY_KEY[ROTATION[state["next"] % len(ROTATION)]])
     state["next"] = (state["next"] + 1) % len(ROTATION)
+    li = state.get("loop_next", 0)
+    fmt["loop"] = LOOP_VARIANTS[li % len(LOOP_VARIANTS)]["key"]
+    state["loop_next"] = (li + 1) % len(LOOP_VARIANTS)
     state["history"] = (state.get("history", []) + [fmt["key"]])[-30:]
+    state["loop_history"] = (state.get("loop_history", []) + [fmt["loop"]])[-30:]
     write_json(STATE_FILE, state)
     return fmt
+
+
+def loop_block(loop_key: str | None) -> str:
+    """The Dopamine Loop rules plus this video's loop experiment (if any)."""
+    v = LOOP_BY_KEY.get(loop_key or "")
+    return LOOP_RULES + (f"\n\nLOOP EXPERIMENT FOR THIS VIDEO ({v['key']}), take the risk, do not play it safe:\n{v['rule']}"
+                         if v else "")
 
 
 def recent_stories(n: int = 12) -> list[str]:
@@ -101,7 +154,8 @@ def recent_stories(n: int = 12) -> list[str]:
     metas = [read_json(f, {}) for f in QUEUE.glob("*/meta.json")]
     metas = [m for m in metas if m.get("style") in ("blocky", "story", "illustrated", "handmade")]
     metas.sort(key=lambda m: m.get("created_at", ""))
-    return [f"{m.get('title', '').split('|')[0].strip()} [{m.get('category', '?')}]" for m in metas[-n:]]
+    return [f"{m.get('title', '').split('|')[0].strip()} [{m.get('category', '?')}"
+            + (f" · loop:{m['loop']}" if m.get("loop") else "") + "]" for m in metas[-n:]]
 
 
 def prompt_block(fmt: dict) -> str:
@@ -114,6 +168,8 @@ def prompt_block(fmt: dict) -> str:
 {fmt['brief']}
 {magic}
 Hook-title ideas in this format's spirit (write your own, don't copy): {' | '.join(fmt['hooks'])}
+
+{loop_block(fmt.get('loop'))}
 
 VARIETY: our last story videos are below. Do NOT reuse their idea, moral, magic, setting or title pattern, and
 only start the title with "इस शहर में" if the format is the magic-rule town. Avoid the words चमक / जादू unless the

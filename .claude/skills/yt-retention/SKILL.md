@@ -16,6 +16,10 @@ description: Improve audience retention: find where viewers drop off and fix hoo
 ## Steps
 1. Get data: `python run.py analyze` (with the YouTube login it includes average view percentage per video), or the user's YouTube Studio retention screenshot.
 2. Compare top and bottom videos: first 3 seconds, length, number of scenes, topic, title promise.
-3. For a specific video, read its `script.json` and mark weak spots: slow start, repeated info, no twist for 8+ s, late payoff.
-4. Give concrete rewrites: a stronger first line, cut lines, an open loop ("number 3 will surprise you"), a faster ending.
+3. For a specific video, read its script and run a **Dopamine Loop audit**: tag every line S (stakes), Q (big question),
+   F (head fake: they assume A, you reveal B), R (rehook: the next question in the same breath). Mark weak spots: a line
+   with no tag, a question answered in the line that raises it, a head fake nobody could have predicted wrong, a reveal
+   followed by a calm line (the swipe point), a last line that settles everything. Check its `loop` variant in meta.json.
+4. Give concrete rewrites that cascade 2-3 loops (rules: `LOOP_RULES` in `youtube-agents/agents/formats.py`): a first line
+   with stakes + question, cut every describe-only line, a rehook straight after each reveal, a final sting.
 5. Write the lessons into `data/insights.md` so the research and script agents use them.
