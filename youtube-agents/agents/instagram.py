@@ -115,7 +115,15 @@ def check() -> dict:
         raise InstagramError(NOT_CONNECTED_MSG)
     uid = os.environ["IG_USER_ID"].strip()
     info = _get(uid, fields="id,username")
-    log(f"Instagram connected: @{info.get('username', '?')} (id {info.get('id')}) via {_host()}")
+    log(f"Instagram connected: @{info.get('username', '?')} (id {info.get('id')}) via {_host()}, "
+        f"token starts with {_token()[:4]}… ({len(_token())} characters)")
+    try:   # can we read Reel numbers (views, watch time)?
+        media = _get(f"{uid}/media", fields="id", limit=1).get("data", [])
+        if media:
+            v = _get(f"{media[0]['id']}/insights", metric="views").get("data", [])
+            log(f"  Insights OK: latest post has {(v[0].get('values') or [{}])[0].get('value') if v else '?'} views")
+    except InstagramError as e:
+        log(f"  Insights NOT available: {str(e)[:300]}")
     if str(info.get("id")) != uid:
         log(f"  Note: the API reports id {info.get('id')}, but IG_USER_ID is {uid}. "
             f"If posting fails, set IG_USER_ID to {info.get('id')}.")
