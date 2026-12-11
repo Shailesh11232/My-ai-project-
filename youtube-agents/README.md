@@ -194,7 +194,7 @@ Every job uses the same settings:
 
 The token is a GitHub fine-grained token for this repo with **Actions: Read and write**.
 
-GitHub's own timer stays on as a backup. Each job runs once a day (see `data/slots_done.json`), so you never get duplicate posts. A late backup run is **not** skipped any more: it makes the video as long as it is at most `daily.max_late_hours` (14) late, and a timer that fires after midnight makes up the day before. Backup runs more than that late are skipped. If you change a time in cron-job.org, also change `daily.times` in `config/channel.yaml`.
+GitHub's own timer stays on as a backup. Each job runs once a day (see `data/slots_done.json`), so you never get duplicate posts. A late backup run is **not** skipped any more: it makes the video as long as it is at most `daily.max_late_hours` (24, so in practice never skipped) late, and a timer that fires after midnight makes up the day before. (With 14, the 15-17 h delays of Dec 10-11 skipped every job and nothing was posted for two days.) If you change a time in cron-job.org, also change `daily.times` in `config/channel.yaml`.
 
 You can see whether cron-job.org works: in GitHub → Actions, its runs show as "Run workflow" (event `workflow_dispatch`) at the minute you set. Runs that only say `schedule` are GitHub's own late timer.
 

@@ -113,7 +113,9 @@ daily:
   # therefore only skipped when they are more than this many hours late, and a timer that fires after midnight makes up
   # the day before. (With the old limit of 6 hours every late timer was skipped and no video was made on Dec 6.)
   # The real fix is the on-time cron-job.org trigger: see "On-time posting with cron-job.org" in the README.
-  max_late_hours: 14
+  # Dec 10-11: GitHub's delay grew to 15-17 h, every backup run was over the old 14 h limit and nothing was posted for
+  # two days. 24 means a late backup run is never skipped for lateness; each job still runs only once a day.
+  max_late_hours: 24
 
 # Illustrated stories: an AI draws every scene. Image services are tried in order:
 #   gemini       = best (keeps characters identical) but usually needs billing on the Gemini key

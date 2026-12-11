@@ -71,6 +71,13 @@ class ScheduleTests(unittest.TestCase):
         with mock.patch.object(schedule, "load_config", return_value={"daily": {**CFG["daily"], "max_late_hours": 6}}):
             self.assertFalse(self.should_run("slot0", 6, 19, 29))
 
+    def test_dec_10_11_timer_starts_run_with_the_24_h_limit(self):
+        # GitHub started these 15-17 h late; with max_late_hours 14 all were skipped and nothing was posted
+        with mock.patch.object(schedule, "load_config", return_value={"daily": {**CFG["daily"], "max_late_hours": 24}}):
+            for key, day, hour, minute in [("research", 10, 23, 33), ("slot0", 11, 1, 46), ("slot3", 11, 5, 33),
+                                           ("slot1", 11, 8, 3), ("slot4", 10, 11, 45), ("slot2", 10, 10, 4)]:
+                self.assertTrue(self.should_run(key, day, hour, minute), key)
+
     def test_timer_a_few_minutes_early_is_fine(self):
         self.assertTrue(self.should_run("slot0", 6, 9, 50))
 
