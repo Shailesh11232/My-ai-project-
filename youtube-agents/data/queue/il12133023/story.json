@@ -1,0 +1,125 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "arrogant-lala-instant-karma",
+  "title": "लाला ने केतली फेंकी तो खुद रो पड़ा 😱",
+  "description": "1994 की कड़ाके की सर्दी में घमंडी लाला ने दादाजी का अपमान किया, पर अगले ही पल पासा ऐसा पलटा कि लाला के होश उड़ गए। क्या लाला को अपनी करनी का सही सबक मिला?",
+  "tags": [
+    "kahani",
+    "moralstory",
+    "instantkarma",
+    "90svillage",
+    "hindistories"
+  ],
+  "hook_text": "घमंडी लाला का *घमंड* टूटा 😱",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70 year old thin Indian grandfather, kind wrinkled face, white moustache, round spectacles, wearing white cotton kurta-dhoti, holding curved wooden walking stick"
+    },
+    {
+      "name": "गोलू",
+      "look": "9 year old chubby Indian boy, messy black hair, round innocent face, wearing red t-shirt and khaki shorts"
+    },
+    {
+      "name": "लाला",
+      "look": "50 year old obese Indian shopkeeper, arrogant expression, twirled curly black moustache, wearing white khadi kurta with a gold chain"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "भरी ठंड में घमंडी लाला दादाजी के पैरों में क्यों गिर पड़ा?",
+      "highlight_words": [
+        "घमंडी लाला",
+        "पैरों में"
+      ],
+      "image_prompt": "Extreme close-up of arrogant Lala with teary eyes and folded hands kneeling in the dust, looking up in desperate pleading at Dadaji standing tall, 1990s rural Indian street in winter morning, warm hand-painted 2D animated film still, expressive faces, soft golden winter light, vertical 9:16 framing, empty bottom third.",
+      "characters": [
+        "लाला",
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "दो घंटे पहले, लाला ने दूध मांग रहे दादाजी को धक्का दे दिया था!",
+      "highlight_words": [
+        "धक्का दे दिया"
+      ],
+      "image_prompt": "Medium shot outside a 1994 Indian village dairy shop, obese Lala angrily pushing gentle elderly Dadaji back onto the cobblestone path, morning mist and cold breath, vintage wooden shop counter, warm hand-painted 2D animated film still, vertical 9:16 framing, empty bottom third.",
+      "characters": [
+        "लाला",
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "लाला हंसा, \"मुफ्त नहीं मिलेगा!\" और उनकी पीतल की केतली नाली में फेंक दी।",
+      "highlight_words": [
+        "मुफ्त नहीं",
+        "केतली नाली में"
+      ],
+      "image_prompt": "Close-up of Lala laughing cruelly while kicking an old shiny brass milk kettle into a stone roadside gutter, Dadaji looking shocked and hurt in the background, warm hand-painted 2D animated film still, 1990s village morning, vertical 9:16 framing, empty bottom third.",
+      "characters": [
+        "लाला",
+        "दादाजी"
+      ],
+      "camera": "pan_right",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पर तभी लाला की तिजोरी की चाबी उसी गहरी नाली में जा गिरी!",
+      "highlight_words": [
+        "तिजोरी की चाबी",
+        "नाली में"
+      ],
+      "image_prompt": "Dramatic shot from ground angle, an ornate heavy iron safe key slipping out of Lala's pocket and falling through an iron drainage grate into a dark stone sewer opening, Lala's face gasping in sudden horror, warm hand-painted 2D animated film still, vertical 9:16 framing, empty bottom third.",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "लाला का मोटा हाथ जाली में फंसा, चाबी गंदे पानी में धंसने लगी!",
+      "highlight_words": [
+        "मोटा हाथ",
+        "धंसने लगी"
+      ],
+      "image_prompt": "Medium shot of panicking Lala on his knees, his chubby arm hopelessly stuck between iron drain bars as he tries to reach the submerged key, village onlookers gathering around whispering, warm hand-painted 2D animated film still, vertical 9:16 framing, empty bottom third.",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "pan_left",
+      "particles": "dust"
+    },
+    {
+      "spoken": "तभी दादाजी ने अपनी मुड़ी छड़ी से चाबी झटपट बाहर निकाल ली!",
+      "highlight_words": [
+        "मुड़ी छड़ी",
+        "बाहर निकाल ली"
+      ],
+      "image_prompt": "Close-up of Dadaji's curved wooden walking stick cleverly hooking the iron key ring through the narrow drain gap and lifting it up smoothly, calm and dignified Dadaji, warm hand-painted 2D animated film still, vertical 9:16 framing, empty bottom third.",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "घमंडी लाला शर्म से पैरों में गिर पड़ा, और खुद गर्म दूध लेकर गोलू के घर भागा!",
+      "highlight_words": [
+        "शर्म से",
+        "गर्म दूध"
+      ],
+      "image_prompt": "Wide shot inside a cosy 1990s village brick house, humbled Lala personally pouring steaming fresh milk from a large brass pot into young sick Golu's glass while Dadaji smiles softly in doorway, warm hand-painted 2D animated film still, warm golden lantern light, vertical 9:16 framing, empty bottom third.",
+      "characters": [
+        "लाला",
+        "गोलू",
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    }
+  ]
+}
