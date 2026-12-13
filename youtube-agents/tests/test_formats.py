@@ -15,13 +15,15 @@ from agents import formats  # noqa: E402
 
 
 class RotationTests(unittest.TestCase):
-    def test_every_format_is_in_the_rotation_and_every_entry_exists(self):
-        self.assertEqual(set(formats.ROTATION), set(formats.BY_KEY))
+    def test_every_rotation_entry_exists(self):
+        self.assertTrue(set(formats.ROTATION) <= set(formats.BY_KEY))
 
-    def test_magic_rule_is_every_third_story_and_never_back_to_back(self):
+    def test_rotation_follows_the_dec_13_research_and_never_repeats_back_to_back(self):
+        # magic-rule stories fell below 150 views; the winners are mystery, spooky, clever, comedy, family emotion
         rot = formats.ROTATION
-        self.assertEqual(Counter(rot)["magic_rule"], 6)
-        self.assertEqual([i for i, k in enumerate(rot) if k == "magic_rule"], [0, 3, 6, 9, 12, 15])
+        self.assertEqual(Counter(rot)["magic_rule"], 0)
+        for key in ("mystery", "spooky", "clever", "comedy"):
+            self.assertGreaterEqual(Counter(rot)[key], 2, key)
         wrapped = rot + rot[:1]
         self.assertFalse(any(a == b for a, b in zip(wrapped, wrapped[1:])))
 
@@ -49,8 +51,8 @@ class LoopTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(formats, "STATE_FILE", Path(tmp) / "state.json"):
             picks = [formats.next_format() for _ in range(len(formats.ROTATION) * len(formats.LOOP_VARIANTS))]
         self.assertEqual([p["loop"] for p in picks[:len(formats.LOOP_VARIANTS)]], [v["key"] for v in formats.LOOP_VARIANTS])
-        pairs = {(p["key"], p["loop"]) for p in picks if p["key"] != "magic_rule"}
-        self.assertEqual(len(pairs), (len(formats.BY_KEY) - 1) * len(formats.LOOP_VARIANTS))
+        pairs = {(p["key"], p["loop"]) for p in picks}
+        self.assertEqual(len(pairs), len(set(formats.ROTATION)) * len(formats.LOOP_VARIANTS))
         self.assertNotIn("loop", formats.BY_KEY["comedy"])   # the shared format dicts are not modified
         self.assertGreaterEqual(len(formats.LOOP_VARIANTS), 4)
 

@@ -87,8 +87,21 @@ def pick_style(cfg: dict) -> str:
 
 
 BRIEF = """Write ONE original "story time" Short (30-45 seconds) told by a narrator, for EVERYONE: adults, parents,
-teens and kids. It is shown as a fast sequence of illustrated pictures with camera moves. Indian everyday settings
-(gali, chai stall, village, railway station, school, home, market, bus).
+teens and kids. It is shown as a fast sequence of illustrated pictures with camera moves.
+WHAT GETS VIEWS (research of the top Hindi story Shorts, Dec 13: data/reports/niche-research-2026-12-13.md):
+pick ONE of these four and set it in a 1990s Indian village or small town with a real year, season or object
+(1994 की सर्दी, प्रोजेक्टर पर रामायण, चाय की टपरी, दूधवाले की घंटी, नानी का घर, पहला TV/PCO, भुनी शकरकंद):
+  1. a 90s village memory with a twist, 2. a light bhoot / spooky night with a funny or warm reveal,
+  3. family suspicion: the wrong person is blamed, then the real culprit is revealed,
+  4. kids save papa's or the family's problem with a clever idea.
+OUR RECURRING FAMILY (use them in every story, same names and looks, so viewers recognise them):
+  दादाजी (70, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick),
+  दादी (66, grey bun, maroon cotton saree, big round bindi),
+  पापा (38, moustache, blue checked half-sleeve shirt, brown trousers),
+  मम्मी (35, long braid, green cotton saree, red bindi, glass bangles),
+  गोलू (9, chubby, messy black hair, red t-shirt, khaki shorts), पिंकी (12, two braids with red ribbons, yellow frock).
+  Use their exact looks in `characters`. Add at most one new side character (neighbour, doodhwala, teacher).
+The last line may tease the next episode ("कल रात फिर वही आवाज़ आई…") so people follow for part 2.
 Structure: open on the most dramatic, funny or mysterious moment (in the middle of the action), then quickly the
 problem, a turn in the middle, a twist, and a final line that ties back to the opening, so people want to rewatch,
 share or comment. Never preachy.

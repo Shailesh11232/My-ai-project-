@@ -101,14 +101,16 @@ instagram:
 daily:
   # 5 videos a day (YouTube's free upload quota allows about 6 a day, so 5 is the safe maximum).
   # In time order: 10:11 story, 12:41 illustrated, 14:41 trend, 19:11 illustrated, 21:41 story.
-  slots: [story, motion, illustrated, illustrated, story]
+  # Dec 13 research: painted 90s-village stories win, blocky does not -> 4 illustrated, 1 facts (motion), 1 blocky story
+  # (kept to compare). Slots 5 and 6 are extra Instagram-only Reels (owner asked for more videos).
+  slots: [illustrated, motion, illustrated, illustrated, story, illustrated, illustrated]
   # Times (India) of the research and the 3 slots, as set in cron-job.org. They're used to skip GitHub's backup
   # timer when it starts a job more than max_late_hours late. Each job only ever runs once a day.
   research_time: "08:47"
-  times: ["10:11", "14:41", "19:11", "12:41", "21:41"]   # slot 0, 1, 2, 3, 4 (India time)
+  times: ["10:11", "14:41", "19:11", "12:41", "21:41", "17:11", "08:41"]   # slot 0-6 (India time)
   # YouTube's free API quota is 10,000 units a day (an upload costs 1,600) and resets at 1:30 PM India time.
   # 5 uploads + research would hit the limit, so these slots post to Instagram only: YouTube gets 4 a day.
-  instagram_only_slots: [3]
+  instagram_only_slots: [3, 5, 6]
   # GitHub's own timer starts jobs 6-9 hours late on this repo (Dec 6: every job started 6.6-9.3 h late). Backup runs are
   # therefore only skipped when they are more than this many hours late, and a timer that fires after midnight makes up
   # the day before. (With the old limit of 6 hours every late timer was skipped and no video was made on Dec 6.)
@@ -137,7 +139,7 @@ story_time:
   seo:
     keyword: "Hindi Story"
     keyword_variants: ["story", "kahani", "कहानी", "animated story"]
-    description_intro: "इस शहर में एक नई कहानी ✨ हर उम्र के लिए Hindi Story, 3D animation में।"
+    description_intro: "शर्मा परिवार की एक नई कहानी ✨ 90s के गाँव की यादें, हर उम्र के लिए Hindi Story।"
     hashtags: ["#shorts", "#HindiStory", "#StoryTime", "#HindiKahani", "#3DAnimation"]
     tags: ["hindi story", "story time hindi", "hindi kahani", "कहानी", "3d animation story", "moral story hindi",
            "karma story", "emotional story hindi", "twist story", "इस शहर में"]

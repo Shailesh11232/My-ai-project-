@@ -8,6 +8,8 @@ on:
     - cron: "41 13 * * *"   # Daily slot 2: 19:11 India time
     - cron: "11 7 * * *"    # Daily slot 3: 12:41 India time
     - cron: "11 16 * * *"   # Daily slot 4: 21:41 India time
+    - cron: "41 11 * * *"   # Daily slot 5: 17:11 India time (Instagram only)
+    - cron: "11 3 * * *"    # Daily slot 6: 08:41 India time (Instagram only)
     - cron: "23 7 * * 0"    # Analyst agent: Sundays 07:23 UTC
     - cron: "37 5 * * 0,3"  # Study agent: Sun + Wed, Gemini watches the top Hindi story Shorts -> data/playbook.md
   push:   # run requests: change youtube-agents/run-request.txt on main to start the tasks listed in it
@@ -40,7 +42,7 @@ on:
         required: false
         default: "1"
       slot:
-        description: "Daily slot for the daily task (0-4; see daily.slots)"
+        description: "Daily slot for the daily task (0-6; see daily.slots)"
         required: false
         default: "0"
       scheduled:
@@ -100,6 +102,8 @@ jobs:
             "41 13 * * *") TASK=daily; SLOT=2; FLAGS="--once --backup" ;;
             "11 7 * * *") TASK=daily; SLOT=3; FLAGS="--once --backup" ;;
             "11 16 * * *") TASK=daily; SLOT=4; FLAGS="--once --backup" ;;
+            "41 11 * * *") TASK=daily; SLOT=5; FLAGS="--once --backup" ;;
+            "11 3 * * *") TASK=daily; SLOT=6; FLAGS="--once --backup" ;;
             "23 7 * * 0") TASK=analyze;  COUNT="" ;;
             "37 5 * * 0,3") TASK=study;  COUNT="" ;;
             *)            TASK="${{ inputs.task }}"; COUNT="${{ inputs.count }}"

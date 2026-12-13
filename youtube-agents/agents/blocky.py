@@ -69,6 +69,10 @@ STORY_TIME_BRIEF = """Write ONE original "story time" Short (30-45 seconds) told
 parents and kids watching together. Animated with blocky 3D toy characters, but the story must hook grown-ups too.
 Indian everyday settings. Hook in the FIRST line, build tension, a twist, then a payoff adults feel too, never
 preachy. End on a line that makes people comment or share.
+Topic (Dec 13 research of the top Hindi story Shorts): pick ONE of: family suspicion -> the wrong person is blamed ->
+real culprit revealed; a light bhoot / spooky night with a funny or warm reveal; kids save papa's or the family's
+problem with a clever idea; a 90s-style family memory with a twist. Real, specific home life (मिठाई, चाय, TV, बिजली
+गई, मेहमान, शादी). Our recurring family: गोलू (kid), मम्मी (mom), दादाजी (grandpa). No "इस शहर में ..." magic rules.
 Clean and family-friendly: no gore, no romance beyond family love, no politics or religion, no real people or brands,
 no real game characters or game names."""
 

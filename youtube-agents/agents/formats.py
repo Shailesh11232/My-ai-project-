@@ -90,8 +90,11 @@ BY_KEY = {f["key"]: f for f in FORMATS}
 # (first three) to 409 (the three on Dec 5), so the rule must be NEW each time. The magic-rule format (written as a new
 # rule with a side effect, never "be good -> glow") therefore comes every third story, and the other formats fill the
 # gaps, so no two neighbours feel alike.
-ROTATION = ["magic_rule", "comedy", "sacrifice", "magic_rule", "mystery", "underdog", "magic_rule", "spooky", "karma",
-            "magic_rule", "clever", "riddle", "magic_rule", "what_if", "dilemma", "magic_rule", "plot_twist"]
+# Dec 13 update: magic-rule stories then fell below 150 views, and research of the top Hindi story Shorts
+# (data/reports/niche-research-2026-12-13.md) found the winners are family suspicion / whodunit, light bhoot nights,
+# kids' clever ideas, family comedy and emotional family stories. Magic-rule is out of the rotation.
+ROTATION = ["mystery", "spooky", "clever", "comedy", "sacrifice", "mystery", "underdog", "spooky", "plot_twist",
+            "comedy", "clever", "karma"]
 
 
 # ---------------------------------------------------------------------------------------------------------------
