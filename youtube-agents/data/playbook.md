@@ -1,0 +1,15 @@
+PLAYBOOK from watching the top 8 Hindi story Shorts (2026-12-13; details: data/reports/study-2026-12-13.md)
+- **Topics**: Choose everyday Indian family conflicts, rural nostalgia, or simple cultural routines (e.g., सास-बहु बहस, सुबह की दिनचर्या, गाँव का पुराना जीवन).
+- **First Line**: Start in the middle of an action or conflict with immediate dialogue, like: "ओए रुको, कोई अंदर नहीं आएगा!" या "बहुत दिन हो गया, अब एक बच्चा ले लो।"
+- **First 3 Seconds**: Show a striking visual hook instantly—a extreme close-up of a character's face, a sudden animal action, or a stern household warning.
+- **Story Turn**: Flip the situation midway through a sharp contrast—such as expectations versus reality, a child's success versus a parent's failure, or initial strictness turning into sudden empathy.
+- **Characters**: Use instantly recognizable, color-coded archetypes (e.g., traditional mother-in-law in a yellow saree, working daughter-in-law, mischievous child, mustachioed father).
+- **Voice and Pace**: Deliver crisp Hindi voice acting with high emotional cadence, authentic idioms, and no dead air or pauses between action beats.
+- **Music and Sound**: Layer rich ASMR/Foley sounds (सब्जी काटना, पानी की आवाज़, बर्तन खनकना) with a gentle flute (बाँसुरी) or acoustic folk background track.
+- **On-Screen Text**: Keep text minimal or absent, using only occasional location stamps (जैसे: "रामदीन काका, बिहार, 1994") or time-skip cards ("MANY MONTHS LATER").
+- **Length**: Keep the total video length tightly under 50 seconds for fast-paced comedy/drama, or extend up to 180 seconds only for cozy, slow-living Ghibli-style village stories.
+- **Ending**: Close on a strong emotional punchline, a comforting resolution, or a philosophical realization (जैसे: "उसमें पूरे गाँव का अपनापन मिला होता था").
+- **Dialect Words**: Sprinkle authentic regional or cultural Hindi vocabulary into dialogue like "मायका", "पियरी मिट्टी", "खुरपी", or "चूल्हा".
+- **Visual Aesthetic**: Opt for either vibrant 3D CGI cartoon animation or Studio Ghibli-inspired 2D hand-drawn rural aesthetics with warm golden lighting.
+- **No Filler**: Eliminate any introductory titles, channel intros, or outro screens; launch straight into the narrative on frame one.
+- **Conflict & Payoff**: Anchor every short around a clear problem-and-resolution loop within the family or village setup.
