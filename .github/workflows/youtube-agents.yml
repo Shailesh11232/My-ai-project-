@@ -9,6 +9,7 @@ on:
     - cron: "11 7 * * *"    # Daily slot 3: 12:41 India time
     - cron: "11 16 * * *"   # Daily slot 4: 21:41 India time
     - cron: "23 7 * * 0"    # Analyst agent: Sundays 07:23 UTC
+    - cron: "37 5 * * 0,3"  # Study agent: Sun + Wed, Gemini watches the top Hindi story Shorts -> data/playbook.md
   push:   # run requests: change youtube-agents/run-request.txt on main to start the tasks listed in it
     branches: [main]
     paths: ["youtube-agents/run-request.txt"]
@@ -33,6 +34,7 @@ on:
           - instagram-check   # test the Instagram secrets without posting
           - instagram-extra   # make one extra Instagram-only Reel now and post it
           - instagram-research   # find new Instagram Reel ideas now
+          - study       # Gemini watches the top Hindi story Shorts and writes the playbook the writers follow
       count:
         description: "How many (for create / research)"
         required: false
@@ -99,6 +101,7 @@ jobs:
             "11 7 * * *") TASK=daily; SLOT=3; FLAGS="--once --backup" ;;
             "11 16 * * *") TASK=daily; SLOT=4; FLAGS="--once --backup" ;;
             "23 7 * * 0") TASK=analyze;  COUNT="" ;;
+            "37 5 * * 0,3") TASK=study;  COUNT="" ;;
             *)            TASK="${{ inputs.task }}"; COUNT="${{ inputs.count }}"
                           if [ "${{ inputs.scheduled }}" = "yes" ]; then FLAGS="--once"; fi ;;
           esac

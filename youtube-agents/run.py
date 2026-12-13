@@ -20,7 +20,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from agents import analyst, daily, inbox, instagram, research, schedule, uploader, video_maker
+from agents import analyst, daily, inbox, instagram, research, schedule, study, uploader, video_maker
 from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, youtube_ready
 
 
@@ -74,6 +74,8 @@ def main() -> int:
     sub.add_parser("stickman", help="make one stickman Short now and post it (does not use up a daily slot)")
     sub.add_parser("stickman-long", help="make one 5-10 minute horizontal stickman video and post it to YouTube")
     sub.add_parser("post-inbox", help="post the hand-made videos in youtube-agents/inbox/")
+    st = sub.add_parser("study", help="Gemini watches the top Hindi story Shorts and writes data/playbook.md")
+    st.add_argument("--ids", nargs="*", help="YouTube video ids to watch instead of searching")
     ir = sub.add_parser("instagram-research", help="find ideas for Instagram-only Reels")
     ir.add_argument("--count", type=int)
     args = p.parse_args()
@@ -97,6 +99,8 @@ def main() -> int:
             schedule.mark_done(key)
         elif args.cmd in ("stickman", "stickman-long"):
             daily.run(None, args.cmd)   # no slot: the daily slots' once-a-day guard is untouched
+        elif args.cmd == "study":
+            print(study.run(args.ids))
         elif args.cmd == "post-inbox":
             done = inbox.run()
             log(f"Posted {len(done)} hand-made video(s).")

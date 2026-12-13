@@ -66,7 +66,10 @@ def lessons() -> str:
 
 def rules() -> str:
     les = lessons()
-    return RULES + (f"\n\nLessons from our own Reels' analytics:\n{les}" if les else "")
+    play = DATA.joinpath("playbook.md")   # written by `run.py study`: what the top videos we watched have in common
+    play_txt = play.read_text(encoding="utf-8").strip() if play.exists() else ""
+    return (RULES + (f"\n\n{play_txt}" if play_txt else "")
+            + (f"\n\nLessons from our own Reels' analytics:\n{les}" if les else ""))
 
 
 def narration_words(texts) -> int:
