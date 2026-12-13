@@ -101,9 +101,10 @@ instagram:
 daily:
   # 5 videos a day (YouTube's free upload quota allows about 6 a day, so 5 is the safe maximum).
   # In time order: 10:11 story, 12:41 illustrated, 14:41 trend, 19:11 illustrated, 21:41 story.
-  # Dec 13 research: painted 90s-village stories win, blocky does not -> 4 illustrated, 1 facts (motion), 1 blocky story
-  # (kept to compare). Slots 5 and 6 are extra Instagram-only Reels (owner asked for more videos).
-  slots: [illustrated, motion, illustrated, illustrated, story, illustrated, illustrated]
+  # Growth review Dec 13: on our own account illustrated Reels never passed 183 views (avg 131, 40-53% skip) while blocky
+  # did 160-2,531 in the same days, so blocky stays the main style. Painted-village illustrated keeps 3 slots as a test of
+  # the YouTube research. Slots 5 and 6 are extra Instagram-only Reels (owner asked for more videos).
+  slots: [story, motion, illustrated, illustrated, story, story, illustrated]
   # Times (India) of the research and the 3 slots, as set in cron-job.org. They're used to skip GitHub's backup
   # timer when it starts a job more than max_late_hours late. Each job only ever runs once a day.
   research_time: "08:47"

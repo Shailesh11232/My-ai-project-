@@ -21,7 +21,7 @@ class RotationTests(unittest.TestCase):
     def test_rotation_follows_the_dec_13_research_and_never_repeats_back_to_back(self):
         # magic-rule stories fell below 150 views; the winners are mystery, spooky, clever, comedy, family emotion
         rot = formats.ROTATION
-        self.assertEqual(Counter(rot)["magic_rule"], 0)
+        self.assertEqual(Counter(rot)["magic_rule"], 1)   # a control, no longer every third story
         for key in ("mystery", "spooky", "clever", "comedy"):
             self.assertGreaterEqual(Counter(rot)[key], 2, key)
         wrapped = rot + rot[:1]

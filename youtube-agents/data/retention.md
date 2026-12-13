@@ -4,8 +4,9 @@ Follow these BEFORE the older notes below:
   doodhwala, nani ka ghar, 1994 winter); (2) a light bhoot / spooky night in the village with a funny or warm reveal;
   (3) family suspicion -> wrong person blamed -> real culprit revealed (saas-bahu, mummy-papa, dadaji);
   (4) kids save papa's / the family's problem with a clever idea.
-- Real, specific Indian life: a year or season, a real object, a real place. NO "इस शहर में ... करते ही जादू" magic
-  rules (they fell from 2.5 K to under 150 views), no school awards, no sports finals.
+- Real, specific Indian life: a year or season, a real object, a real place. A magic rule only if it is NEW and has a
+  bad consequence (वादा तोड़ा तो परछाई भागी: 1,547); never "be good -> something glows" (fell from 1,575 to 161-342).
+  No school awards (155), no sports finals (79).
 - Lead with emotion (nostalgia, fear, family tension) and a question or threat in line 1.
 - Use the same family every time (मम्मी, पापा, दादाजी, गोलू, पिंकी) so viewers recognise them and come back.
 
