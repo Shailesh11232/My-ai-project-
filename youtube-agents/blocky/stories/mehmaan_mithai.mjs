@@ -4,7 +4,7 @@ export const STORY = {
   name: "mehmaan_mithai",
   out: "in_this_town_mehmaan_mithai_hindi.mp4",
   endCard: "घर का मिठाई चोर कौन?",
-  voice: { engine: "edge", name: "hi-IN-SwaraNeural", rate: "+15%", pitch: "+12Hz" },
+  voice: { engine: "edge", name: "hi-IN-SwaraNeural", rate: "+35%", pitch: "+12Hz" },
   sound: (shots) => {
     const at = (id, re) => { const s = shots.find((x) => x.id === id); return s.words.find((w) => re.test(w.w))?.t ?? s.lineStart + 0.5; };
     return {

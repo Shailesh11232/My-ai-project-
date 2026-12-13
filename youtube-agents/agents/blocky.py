@@ -20,7 +20,7 @@ from pydantic import BaseModel
 
 from . import formats, retention, seo
 from .common import (PUBLISHED_FILE, QUEUE, ROOT, ask_structured, channel_brief, channel_feed, log, now_iso,
-                     read_json, store_video, write_json)
+                     load_config, read_json, store_video, write_json)
 
 ENGINE = ROOT / "blocky"
 STORIES = ENGINE / "stories"
@@ -192,7 +192,7 @@ export const STORY = {{
   name: {json.dumps(name)},
   out: {json.dumps(name + ".mp4")},
   endCard: {json.dumps(story.end_card.strip(), ensure_ascii=False)},
-  voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: {json.dumps(cfg["video"].get("voice_rate", "+20%"))}, pitch: "+15Hz" }},
+  voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: {json.dumps(cfg["video"].get("voice_rate", "+35%"))}, pitch: "+15Hz" }},
   music: {{ bar: {float(cfg["video"].get("music_bar", 2.5))} }},
   sound: (shots) => {{
     const at = (id) => (shots.find((s) => s.id === id) || shots[0]).lineStart + 0.6;
@@ -228,7 +228,8 @@ def _chrome() -> str:
 
 def render(name: str) -> Path:
     """Render stories/<name> to blocky/<out>.mp4 with the 3D engine (several minutes)."""
-    env = {**os.environ, "STORY": name, "GPU": os.environ.get("GPU", "0"), "WORKERS": os.environ.get("WORKERS", "4")}
+    env = {**os.environ, "STORY": name, "GPU": os.environ.get("GPU", "0"), "WORKERS": os.environ.get("WORKERS", "4"),
+           "VOICE_RATE": str(load_config()["video"].get("voice_rate", "+35%"))}   # one speed for every video
     chrome = _chrome()
     if chrome:
         env["CHROME"] = chrome

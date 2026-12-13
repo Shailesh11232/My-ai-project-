@@ -35,8 +35,11 @@ const dur = (f) => Number(run("ffprobe", ["-v", "error", "-show_entries", "forma
 // (any language edge-tts supports); otherwise the built-in Windows voice (English).
 // A line may override it: { shot, text, voice: { name: "hi-IN-MadhurNeural", pitch: "+20Hz" } } (merged over STORY.voice),
 // e.g. a different voice per character in dialogue.
+// VOICE_RATE (video.voice_rate in channel.yaml, set by the Python agent) overrides every story's own speed
+const RATE = process.env.VOICE_RATE ? { rate: process.env.VOICE_RATE } : {};
 const lines = STORY.lines.map((ln, i) => {
-  const VOICE = ln.voice ? { ...(STORY.voice || { engine: "edge" }), ...ln.voice } : STORY.voice || null, EDGE = VOICE?.engine === "edge";
+  const VOICE0 = ln.voice ? { ...(STORY.voice || { engine: "edge" }), ...ln.voice } : STORY.voice || null;
+  const VOICE = VOICE0?.engine === "edge" ? { ...VOICE0, ...RATE } : VOICE0, EDGE = VOICE?.engine === "edge";
   const rawWav = join(work, EDGE ? `l${i}_raw.mp3` : `l${i}_raw.wav`), wav = join(work, `l${i}.wav`), txtF = join(work, `l${i}.txt`);
   const key = EDGE ? `${JSON.stringify(VOICE)}\n${ln.text}` : ln.text;
   if (!existsSync(wav) || !existsSync(txtF) || readFileSync(txtF, "utf8") !== key) {

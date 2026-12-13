@@ -171,7 +171,7 @@ def render(cfg: dict, script: MotionScript, work: Path, out: Path, make_voice, d
     for i, sc in enumerate(script.scenes):
         mp3 = work / f"voice{i}.mp3"
         try:
-            bounds = tts_words(sc.spoken, voice, mp3, rate=cfg["video"].get("voice_rate", "+20%"))
+            bounds = tts_words(sc.spoken, voice, mp3, rate=cfg["video"].get("voice_rate", "+35%"))
         except Exception as e:
             log(f"  word-timed voice failed ({type(e).__name__}); using fallback voice")
             make_voice(sc.spoken, mp3, voice)

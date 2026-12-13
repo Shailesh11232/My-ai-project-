@@ -24,7 +24,7 @@ export const STORY = {
   name: "<name>",
   out: "in_this_town_<name>.mp4",            // Hindi: "in_this_town_<name>_hindi.mp4"
   endCard: "<3-5 WORD QUESTION that makes people comment or SEND it, e.g. किसे भेजोगे ये?>",  // first 2 words on line 1, rest on line 2
-  voice: { engine: "edge", name: "hi-IN-SwaraNeural", rate: "+15%", pitch: "+12Hz" }, // Hindi only; omit for English (Windows voice)
+  voice: { engine: "edge", name: "hi-IN-SwaraNeural", rate: "+35%", pitch: "+12Hz" }, // Hindi only; omit for English (Windows voice)
   sound: (shots) => {
     const at = (id, re) => { const s = shots.find((x) => x.id === id); return s.words.find((w) => re.test(w.w))?.t ?? s.lineStart + 0.5; };
     return {

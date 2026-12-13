@@ -215,7 +215,7 @@ def render(cfg: dict, story: StickStory, work: Path, out: Path, duration, landsc
 
     illustrated.MUSIC_BAR = float(cfg["video"].get("music_bar", 2.5))
     voice = cfg["video"].get("story_voice") or cfg["video"]["voice"]
-    rate = _settings(cfg)["voice_rate"] or cfg["video"].get("voice_rate", "+20%")
+    rate = _settings(cfg)["voice_rate"] or cfg["video"].get("voice_rate", "+35%")
     scenes, parts, t = [], [], 0.0
     n = len(story.scenes)
     for i, sc in enumerate(story.scenes):

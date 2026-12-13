@@ -409,7 +409,7 @@ def render(cfg: dict, story: IllustratedStory, images: list[Path], work: Path, o
     scenes, parts, t = [], [], 0.0
     for i, (sc, img) in enumerate(zip(story.scenes, images)):
         mp3 = work / f"voice{i}.mp3"
-        bounds = tts_words(sc.spoken, voice, mp3, rate=_settings(cfg)["voice_rate"] or cfg["video"].get("voice_rate", "+20%"))
+        bounds = tts_words(sc.spoken, voice, mp3, rate=_settings(cfg)["voice_rate"] or cfg["video"].get("voice_rate", "+35%"))
         d = duration(mp3)
         words = time_words(sc.spoken, sc.highlight_words, bounds, d)
         scenes.append({"start": round(t, 3), "end": round(t + d + GAP, 3), "img": _data_uri(img),
