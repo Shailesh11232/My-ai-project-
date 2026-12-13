@@ -121,10 +121,12 @@ jobs:
       - name: Install tools
         run: |
           pip install -q -r requirements.txt
+          sudo apt-get update -qq
+          # every task may post a held Reel to Instagram, which needs ffmpeg (on Dec 8 a Reel failed without it)
+          sudo apt-get install -y -qq ffmpeg
           T="${{ steps.task.outputs.task }}"
           if [ "$T" = "create" ] || [ "$T" = "auto" ] || [ "$T" = "instagram-extra" ] || [ "$T" = "daily" ] || [ "$T" = "batch" ] || [ "$T" = "stickman" ] || [ "$T" = "stickman-long" ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji espeak-ng
+            sudo apt-get install -y -qq fonts-dejavu-core fonts-noto-core fonts-noto-color-emoji espeak-ng
             python -m playwright install --with-deps chromium   # browser that draws the motion-graphics frames
           fi
 

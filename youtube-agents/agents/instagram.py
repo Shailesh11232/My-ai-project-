@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import os
 import re
+import shutil
 import subprocess
 import time
 import zlib
@@ -357,6 +358,9 @@ def instagram_copy(video: Path) -> Path:
     if out.exists() and out.stat().st_mtime >= video.stat().st_mtime:
         return out
     log("Instagram: making an Instagram-ready copy of the video…")
+    if not shutil.which("ffmpeg"):
+        log("  (ffmpeg isn't installed, so the original video is posted as it is)")
+        return video
     r = subprocess.run(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video),
          "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease:in_range=auto:out_range=tv,"
