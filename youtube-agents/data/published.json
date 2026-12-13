@@ -299,7 +299,7 @@
     "privacy": "scheduled",
     "duration_seconds": 35.0,
     "publish_at": "2026-12-13T17:30:00+00:00",
-    "youtube_status": "private",
+    "youtube_status": "public",
     "stats": {
       "viewCount": 0,
       "likeCount": 0
@@ -313,6 +313,7 @@
     "uploaded_at": "2026-12-13T17:13:44+00:00",
     "privacy": "scheduled",
     "duration_seconds": 30.5,
-    "publish_at": "2026-12-14T06:00:00+00:00"
+    "publish_at": "2026-12-14T06:00:00+00:00",
+    "youtube_status": "private"
   }
 ]

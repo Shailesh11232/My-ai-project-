@@ -1,0 +1,145 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-winter-coin-mystery",
+  "title": "1994 की सर्दी और चोरी की पहेली 🔍",
+  "description": "1994 की कड़कड़ाती ठंड में दादी का सोने का सिक्का गायब हो गया! क्या आप असली चोर को पहली नज़र में पकड़ पाए?",
+  "tags": [
+    "HindiAnimatedStory",
+    "90sNostalgia",
+    "WhodunitHindi",
+    "FamilyMystery",
+    "HindiShorts"
+  ],
+  "hook_text": "*कौन* था असली चोर? 🔍",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70 year old thin Indian grandfather, white moustache, round wire glasses, white cotton kurta-dhoti, holding wooden walking stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66 year old Indian grandmother, grey hair bun, maroon cotton saree, big round red bindi on forehead"
+    },
+    {
+      "name": "पापा",
+      "look": "38 year old Indian man, neat black moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "गोलू",
+      "look": "9 year old chubby Indian boy, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12 year old Indian girl, two braids tied with red ribbons, yellow frock"
+    },
+    {
+      "name": "रामदीन दूधवाला",
+      "look": "45 year old Indian milkman, grey scarf around neck, holding brass milk cans"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की कड़कड़ाती सर्दी में दादी का सोने का सिक्का गायब हो गया!",
+      "highlight_words": [
+        "सोने का सिक्का"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village house interior, winter morning. Extreme close-up of दादी (66 year old Indian grandmother, grey hair bun, maroon cotton saree, big round red bindi) looking shocked and holding an empty wooden jewelry box. Soft morning sunlight through wooden window. A small ginger cat sneaks away unnoticed in the blurry background corner.",
+      "characters": [
+        "दादी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पापा कड़क कर बोले, 'गोलू! तेरी जेब में ये लाल धागा कैसा?'",
+      "highlight_words": [
+        "लाल धागा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian courtyard. Medium shot of पापा (38 year old Indian man, moustache, blue checked shirt) pointing sternly at गोलू (9 year old chubby boy, red t-shirt, khaki shorts). Golu looks nervous with a piece of red thread hanging out of his khaki shorts pocket.",
+      "characters": [
+        "पापा",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी दूधवाले की घंटी बजी, उसकी उंगली में वही धागा बंधा था!",
+      "highlight_words": [
+        "दूधवाले"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, village doorway in 1994. Medium shot of रामदीन दूधवाला (45 year old milkman, grey scarf, brass milk cans) standing at the courtyard gate. A distinct red thread is wrapped around his index finger as he smiles nervously.",
+      "characters": [
+        "रामदीन दूधवाला"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "दूधवाला डरकर बोला, 'मुझे तो ये धागा दादाजी ने दिया था!'",
+      "highlight_words": [
+        "दादाजी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, courtyard. Close-up of दादाजी (70 year old thin grandfather, white moustache, round glasses, white kurta-dhoti) leaning on his wooden stick, looking surprised with wide eyes.",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादाजी मुस्कुराए, 'हाँ, सिक्का तो मैंने ही अलमारी में रखा था।'",
+      "highlight_words": [
+        "अलमारी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, cosy village room. दादाजी standing next to a large vintage wooden wardrobe, smiling gently as he points at the heavy steel lock on the door.",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "सबने राहत की साँस ली, पर अलमारी खोलते ही सन्नाटा छा गया!",
+      "highlight_words": [
+        "सन्नाटा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vintage room. Wide shot showing the wooden wardrobe swung open, completely empty inside. Dadi, Papa, and Golu standing around with wide open mouths in utter shock.",
+      "characters": [
+        "दादी",
+        "पापा",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "अलमारी खाली थी! असली सिक्का तो पिंकी की बिल्ली के गले में चमक रहा था!",
+      "highlight_words": [
+        "बिल्ली"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, courtyard floor. Close-up of a cute ginger cat playing with a shiny antique gold coin tied with a red thread around its neck, while पिंकी (12 year old girl, two braids with red ribbons, yellow frock) giggles nearby.",
+      "characters": [
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "क्या आपने पहले ही सीन में बिल्ली के गले का धागा देखा था?",
+      "highlight_words": [
+        "देखा था"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s cozy verandah. Medium shot of the entire family - दादाजी, दादी, पापा, गोलू, and पिंकी with the ginger cat - sitting together on a woven charpoy in morning sunlight, laughing warmly.",
+      "characters": [
+        "दादाजी",
+        "दादी",
+        "पापा",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    }
+  ]
+}
