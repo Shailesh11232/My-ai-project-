@@ -20,7 +20,14 @@ writeFileSync(join(work, "shots.js"), readFileSync(join(here, "stories", storyNa
 // (analytics: people swipe away in the first seconds). A story can override with STORY.timing = { lead, gap, tail }.
 const TIMING = { lead: 0.05, gap: 0.12, tail: 1.3, ...(STORY.timing || {}) };
 const FPS = 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = TIMING.lead, GAP = TIMING.gap, TAIL = TIMING.tail;
-const run = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString();
+const run = (cmd, args) => {
+  try { return execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString(); }
+  catch (e) {   // say which command failed and why, not a dump of the output bytes
+    const why = (e.stderr?.toString() || e.stdout?.toString() || e.message || "").trim().split("\n").slice(-5).join("\n");
+    console.error(`Command failed: ${cmd} ${args.slice(0, 3).join(" ")} ...\n${why}`);
+    process.exit(1);
+  }
+};
 const dur = (f) => Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]));
 
 // ---- 1. voice per line (cached by text) ----

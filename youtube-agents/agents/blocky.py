@@ -234,7 +234,10 @@ def render(name: str) -> Path:
         env["CHROME"] = chrome
     log(f"Rendering blocky story '{name}' (this takes a while)…")
     res = subprocess.run(["node", "build.mjs"], cwd=ENGINE, env=env, capture_output=True, text=True)
-    tail = "\n".join((res.stdout + res.stderr).strip().splitlines()[-6:])
+    out_lines = (res.stdout + res.stderr).strip().splitlines()
+    # the engine's own error line first (a raw Node error ends in byte dumps that say nothing)
+    reason = [ln for ln in out_lines if "failed" in ln.lower() or "error" in ln.lower()][:4]
+    tail = "\n".join(reason + out_lines[-6:])
     if res.returncode != 0:
         raise RuntimeError(f"Blocky render failed:\n{tail}")
     log(tail)
@@ -259,7 +262,9 @@ def next_handmade() -> str | None:
 def create(cfg: dict, post_notes) -> dict:
     """Make one blocky story video and put it in the queue (like video_maker.create)."""
     for_all = cfg.get("story_audience") == "all"
-    name = None if for_all else next_handmade()  # hand-made stories are kids' stories
+    # hand-made stories (/make-short) go first in every blocky/story slot: on Dec 13 the daily slots were all
+    # "story" style, so a kids-only check meant the queued mehmaan_mithai was never used
+    name = next_handmade()
     if name:
         log(f"Using hand-made story '{name}' from handmade_queue.txt")
     else:
