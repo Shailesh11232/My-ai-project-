@@ -128,13 +128,10 @@ illustrated:
   image_fallback_models: [gemini-3-pro-image-preview]
   brand: "TheVideoVault"        # small label at the top-left of the video
   # styles: rotate one per video. Add or remove lines to change the looks.
+  # Dec 13 research: the top Hindi story Shorts (2 Cr+ views) all use ONE warm painted look of a 90s Indian village,
+  # so we use that look every time instead of rotating six (data/reports/niche-research-2026-12-13.md).
   styles:
-    - "2D flat vector cartoon illustration, simple rounded characters, soft gradients, cinematic warm lamp light at night, glowing windows, muted colours, Indian town"
-    - "3D animated family film still, soft global illumination, expressive characters, warm colours, shallow depth of field"
-    - "hand-painted anime film still, detailed painted backgrounds, soft light, gentle colours"
-    - "Indian storybook watercolour illustration, soft paper texture, warm pastel colours"
-    - "layered paper cut-out diorama, handmade craft look, soft shadows, warm light"
-    - "3D clay stop-motion style, handmade clay characters, miniature set, soft studio light"
+    - "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood"
 
 story_time:
   seo:

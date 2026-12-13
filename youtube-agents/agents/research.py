@@ -280,7 +280,7 @@ Propose {count} ideas. Rules:
 - Titles in Hinglish or Hindi with 1 emoji. 5-8 hashtags each, big and niche mixed.
 - score = honest 1-10 estimate of views versus our other ideas. Order best first.
 - viral_examples: 5-10 specific viral videos/formats from the data above and why they worked.
-- kids_story_themes: 3-5 trending themes that could become a kind kids' moral story.
+- kids_story_themes: 3-5 story ideas in the formats that win now: a 90s Indian village memory with a twist, a light village bhoot night with a funny or warm reveal, family suspicion with the real culprit revealed, or kids solving papa's problem with a clever idea. Real Indian life, no magic-rule towns.
 - money_notes: be realistic (YouTube Partner Program thresholds; Instagram doesn't pay per view in India, so brand
   deals, affiliate links and subscriptions), and which categories help most."""
     plan = ask_structured(cfg, prompt, TrendPlan, max_tokens=20000)

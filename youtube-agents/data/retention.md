@@ -1,3 +1,14 @@
+WHAT WINS IN HINDI STORY SHORTS RIGHT NOW (YouTube research, Dec 13; full: data/reports/niche-research-2026-12-13.md)
+Follow these BEFORE the older notes below:
+- Pick one of the four winning topics: (1) 90s Indian village memory with a twist (projector night, chai tapri,
+  doodhwala, nani ka ghar, 1994 winter); (2) a light bhoot / spooky night in the village with a funny or warm reveal;
+  (3) family suspicion -> wrong person blamed -> real culprit revealed (saas-bahu, mummy-papa, dadaji);
+  (4) kids save papa's / the family's problem with a clever idea.
+- Real, specific Indian life: a year or season, a real object, a real place. NO "इस शहर में ... करते ही जादू" magic
+  rules (they fell from 2.5 K to under 150 views), no school awards, no sports finals.
+- Lead with emotion (nostalgia, fear, family tension) and a question or threat in line 1.
+- Use the same family every time (मम्मी, पापा, दादाजी, गोलू, पिंकी) so viewers recognise them and come back.
+
 Instagram Reels analytics, 8 Reels (Dec 2-5, 2026), from Metricool:
 - BEST: "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹": 2,527 views, only 24% swiped away in the first 3 s, 36 s
   average watch, 77 likes. It works because a bizarre magic rule with a visible body transformation is stated
