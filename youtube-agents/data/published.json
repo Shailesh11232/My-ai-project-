@@ -255,7 +255,11 @@
     "stats": {
       "viewCount": 1,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 10,
+      "averageViewPercentage": 32.91,
+      "subscribersGained": 0
     }
   },
   {
@@ -302,7 +306,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -314,6 +319,11 @@
     "privacy": "scheduled",
     "duration_seconds": 30.5,
     "publish_at": "2026-12-14T06:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "private",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0,
+      "commentCount": 0
+    }
   }
 ]

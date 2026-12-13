@@ -1,9 +1,8 @@
-Updated 2026-12-10 (retention audit, live Instagram insights; full notes in data/reports/retention-2026-12-10.md)
+Updated 2026-12-13
 
-* **Viewers leave at ~7 s (line 2-3) on every weak Reel.** Line 2 must push a wrong assumption or raise the stakes, never describe or list clues.
-* **The winner (Wi-Fi comedy, 1,378 views, 43% watched) was one clean loop:** a problem every family knows in line 1, a wrong guess (network), a reveal (mom did it), and a rehook right after (tea for the password).
-* **Plant the head fake:** a mystery must make viewers suspect the wrong person first; a reveal they could not have guessed wrong is not a twist.
-* **Put a person at stake in line 1:** "आखिरी गेंद, छह रन चाहिए, और मेरा बल्ला टूटा था" beats "मेरे पास टूटा बल्ला था".
-* **Never end calmly or with a moral:** the last line is a sting (the rule hits papa next, the password is in the kitchen).
-* **Shorter wins:** the 27 s Reel was watched most; aim for 7 lines and cut every line that only describes.
-* **Everyday Indian-family moments (Wi-Fi, chai, mom) get shared;** school-award and sports-final setups did not.
+- **Hook with Instant Stakes:** Start line 1 with immediate physical jeopardy or relatable domestic panic (e.g., *"Gussa karte hi height adhi ho gayi!"* or *"Mummy ne hidden test paper dekh liya!"*).
+- **Physical Consequences over Glowing Magic:** Replace generic "glowing" good deeds with visual, blocky physical actions (e.g., shoes getting stuck, ears wiggling, items multiplying).
+- **Mid-Script Rehook (Dopamine Loop):** Insert a sharp mid-story obstacle at second 15 (e.g., *"Lekin tabhi ek aur badi gadbad ho gayi..."*) to maintain >50% watch retention.
+- **Root Stories in Everyday Indian Contexts:** Set narratives around relatable kids' situations—cricket ground rivalries, hiding sweets, school tiffin trades, or home chores.
+- **Vary Emotion & Setting Each Episode:** Alternate narrative tones sequentially (e.g., absurd magic town -> high-stakes school mystery -> relatable sibling comedy) so formats never feel repetitive.
+- **Keep Script Word Count Tight:** Limit script drafts to 65–80 Hinglish words max to comfortably fit within a fast-paced 30–35 second voiceover loop.
