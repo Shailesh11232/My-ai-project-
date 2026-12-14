@@ -1,0 +1,138 @@
+{
+  "title": "Train Engine Mein Balu Kyun Hoti Hai? 🚂",
+  "description": "Kya aapko pata hai 5000 ton ki train ko rokne aur chalane ke liye engine ke andar balu (sand) ka use kiya jata hai? Train ke sanders kaise kaam karte hain aur wheel slippage ko kaise rokte hain, janiye is quick explainer video mein. Follow The Video Vault for daily fascinating engineering facts! #shorts #trains #engineering #facts #tech",
+  "tags": [
+    "trains",
+    "indian railways",
+    "engineering facts",
+    "train sander",
+    "tech mysteries",
+    "hinglish facts",
+    "shorts",
+    "railway tech",
+    "science facts",
+    "the video vault"
+  ],
+  "thumbnail_text": "Train Mein Balu Secret",
+  "scenes": [
+    {
+      "title": "5000 Ton Secret",
+      "pill": "ENGINE MYSTERY",
+      "visual": {
+        "type": "big_number",
+        "items": [
+          "Heavy Weight",
+          "Iron Track"
+        ],
+        "number": "5000",
+        "label": "TON TRAIN",
+        "highlight": "5000"
+      },
+      "spoken": "क्या आपको पता है 5000 ton की train को रोकने के लिए engine में बालू भरी जाती है?",
+      "caption": "Kya aapko pata hai 5000 ton ki train ko rokne ke liye engine mein balu bhari jaati hai?",
+      "highlight_words": [
+        "balu"
+      ]
+    },
+    {
+      "title": "Wheel Slippage",
+      "pill": "THE PROBLEM",
+      "visual": {
+        "type": "questions",
+        "items": [
+          "Rainy Track",
+          "Oil Spill",
+          "Wheel Slip"
+        ],
+        "number": "",
+        "label": "Wheel Slippage Issue",
+        "highlight": ""
+      },
+      "spoken": "जब पटरी गीली या oily होती है, तो भारी पहिये slip करने लगते हैं।",
+      "caption": "Jab patri geeli ya oily hoti hai, toh bhaari pahiye slip karne lagte hain.",
+      "highlight_words": [
+        "slip"
+      ]
+    },
+    {
+      "title": "Sand Box Tech",
+      "pill": "ENGINEERING TRICK",
+      "visual": {
+        "type": "checklist",
+        "items": [
+          "Sand Box Active",
+          "Pipe Sprays Sand",
+          "Friction Restored"
+        ],
+        "number": "",
+        "label": "Sand Injection Process",
+        "highlight": ""
+      },
+      "spoken": "ऐसे समय में engine के अंदर लगे sand box से सीधे पटरी पर बालू गिराई जाती है।",
+      "caption": "Aise samay mein engine ke andar lage sand box se seedhe patri par balu girai jaati hai.",
+      "highlight_words": [
+        "sand box"
+      ]
+    },
+    {
+      "title": "Instant Friction",
+      "pill": "SCIENCE AT WORK",
+      "visual": {
+        "type": "bars",
+        "items": [
+          "Normal Track",
+          "Wet Track",
+          "With Sand"
+        ],
+        "number": "",
+        "label": "Track Friction Level",
+        "highlight": "3X GRIP"
+      },
+      "spoken": "इससे पहिये और पटरी के बीच friction तुरंत बढ़ जाता है और train को grip मिलती है।",
+      "caption": "Isse pahiye aur patri ke beech friction turant badh jaata hai aur train ko grip milti hai.",
+      "highlight_words": [
+        "friction"
+      ]
+    },
+    {
+      "title": "Life Saving Trick",
+      "pill": "CRITICAL USES",
+      "visual": {
+        "type": "card_grid",
+        "items": [
+          "Emergency Brake",
+          "Steep Slope",
+          "Heavy Load",
+          "Rainy Season"
+        ],
+        "number": "",
+        "label": "When Sand Is Used",
+        "highlight": "Emergency Brake"
+      },
+      "spoken": "यह trick emergency braking और चढ़ाई पर ट्रेन को खींचने में मदद करती है।",
+      "caption": "Yeh trick emergency braking aur chadhai par train ko kheenchne mein madad karti hai.",
+      "highlight_words": [
+        "emergency braking"
+      ]
+    },
+    {
+      "title": "Follow For More",
+      "pill": "JOIN THE VAULT",
+      "visual": {
+        "type": "profile_cta",
+        "items": [
+          "Follow for daily facts",
+          "Share with friends"
+        ],
+        "number": "",
+        "label": "@thevideovaultai",
+        "highlight": "TRAIN"
+      },
+      "spoken": "ऐसे ही mind-blowing tech facts के लिए follow करें और comment में लिखें TRAIN!",
+      "caption": "Aise hi mind-blowing tech facts ke liye follow karein aur comment mein likhein TRAIN!",
+      "highlight_words": [
+        "TRAIN"
+      ]
+    }
+  ]
+}
