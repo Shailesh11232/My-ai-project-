@@ -1,0 +1,135 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "haunted-house-sweet-potato-twist",
+  "title": "1994 की रात और हवेली का रहस्य 😨",
+  "description": "1994 की सर्दी में रात 12 बजे जब पुरानी हवेली से आवाज़ आई तो गोलू अकेला अंदर गया... पर वहाँ क्या मिला? क्या आपके घर में भी ऐसा कोई पेटू सदस्य है?",
+  "tags": [
+    "hindi stories",
+    "90s nostalgia",
+    "spooky twist",
+    "family comedy",
+    "storytime"
+  ],
+  "hook_text": "रात *12* बजे की आवाज़ 😨",
+  "characters": [
+    {
+      "name": "गोलू",
+      "look": "9 year old Indian boy, chubby cheeks, messy short black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "दादाजी",
+      "look": "70 year old thin Indian grandfather, white hair and moustache, round spectacles, white kurta-dhoti, holding wooden stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66 year old Indian grandmother, grey bun hair, maroon cotton saree, big round bindi"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "तीसरी बार जब हवेली से आवाज़ आई, गोलू थर-थर काँप उठा!",
+      "highlight_words": [
+        "तीसरी बार",
+        "काँप"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village night, extreme close-up of 9-year-old chubby Indian boy Golu with terrified eyes holding a steel flashlight in winter clothes, dark spooky background, vertical 9:16 framed center, warm backlight, bottom third clear",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "सब कहते थे वहाँ भूत है, पर गोलू का क्रिकेट बैट अंदर था।",
+      "highlight_words": [
+        "भूत",
+        "बैट"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1994 winter night, wide view of an old creaky wooden door of a dark deserted ancestral village house, Golu looking scared from behind a pillar, moonlight through leaves, vertical 9:16 framed center, bottom third clear",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "still",
+      "particles": "leaves"
+    },
+    {
+      "spoken": "रात बारह बजे वो दबे पाँव हवेली के अंदर घुसा।",
+      "highlight_words": [
+        "रात बारह",
+        "अंदर"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, inside a dark old Indian corridor, Golu tiptoeing holding a yellow beam flashlight casting long shadows on brick walls, mysterious atmosphere, vertical 9:16 framed center, bottom third clear",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "अंधेरे कोने में बड़ी परछाईं हिल रही थी और भारी साँसें आ रही थीं!",
+      "highlight_words": [
+        "परछाईं",
+        "साँसें"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, medium shot of a large mysterious shadowy figure sitting in a dark corner near an old wooden chest, steam mist rising, blue shadows and orange dim glow, vertical 9:16 framed center, bottom third clear",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "fireflies"
+    },
+    {
+      "spoken": "गोलू ने काँपते हाथों से टॉर्च की रोशनी सीधे चेहरे पर मारी!",
+      "highlight_words": [
+        "टॉर्च",
+        "रोशनी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, close-up reaction shot of Golu shutting his eyes tight while pointing a bright torch light directly forward, dramatic suspense, vertical 9:16 framed center, bottom third clear",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "सामने भूत नहीं, दादाजी छुपकर गर्म भुनी शकरकंद खा रहे थे!",
+      "highlight_words": [
+        "दादाजी",
+        "शकरकंद"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, comedy reveal shot, 70-year-old thin Dadaji with round glasses wrapped in a woollen shawl sitting on a low wooden stool, caught red-handed eating steaming roasted sweet potato (bhuni shakarkand), funny guilty expression, vertical 9:16 framed center, soft warm light, bottom third clear",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "'दादी मीठा बंद करा देती हैं!' दादाजी ने गोलू को भी एक दी।",
+      "highlight_words": [
+        "दादी",
+        "गोलू"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, cosy scene inside the room, Dadaji winking and offering half of a smoking hot roasted sweet potato to a happy smiling Golu, soft golden lighting, 1990s cozy mood, vertical 9:16 framed center, bottom third clear",
+      "characters": [
+        "दादाजी",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "क्या आपके घर में भी ऐसा भूत है? अपनी फैमिली को भेजो!",
+      "highlight_words": [
+        "फैमिली",
+        "भेजो"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, funny family moment, 66-year-old Dadi with grey bun in maroon saree standing at the doorway with hands on waist looking stern, while Dadaji and Golu freeze chewing sweet potatoes with shocked funny faces, vertical 9:16 framed center, bottom third clear",
+      "characters": [
+        "दादाजी",
+        "गोलू",
+        "दादी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    }
+  ]
+}

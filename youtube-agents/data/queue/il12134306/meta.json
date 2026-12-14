@@ -30,5 +30,6 @@
   "category": "Whodunit mystery",
   "format": "mystery",
   "loop": "false_ending",
-  "platform": "instagram"
+  "platform": "instagram",
+  "instagram_error": "Instagram couldn't take the video. url: Instagram API error 500 (code 2): An unexpected error has occurred. Please retry your request later. | resumable: Instagram API error 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
 }
