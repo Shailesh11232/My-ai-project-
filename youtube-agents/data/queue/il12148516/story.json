@@ -1,0 +1,123 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "clever-golu-lala-trick",
+  "title": "लालची दुकानदार की हेकड़ी निकल गई 😂",
+  "description": "1994 की सर्दी में जब लाला ने गोलू से बेईमानी की, तो दादाजी ने एक ऐसी चाल चली कि पूरा गाँव हँस पड़ा! क्या लाला अब बदला लेगा?",
+  "tags": [
+    "hindi stories",
+    "animated stories",
+    "clever trick",
+    "90s nostalgia",
+    "storytime"
+  ],
+  "hook_text": "लालची लाला *फँस* गया 😂",
+  "characters": [
+    {
+      "name": "गोलू",
+      "look": "9 years old chubby Indian boy, messy black hair, wearing a bright red t-shirt and khaki shorts, expressive wide eyes"
+    },
+    {
+      "name": "दादाजी",
+      "look": "70 years old thin Indian grandfather, white moustache, round wire-rimmed glasses, wearing a white kurta-dhoti, carrying a wooden walking stick"
+    },
+    {
+      "name": "लालाजी",
+      "look": "45 years old stout Indian shopkeeper, handlebar moustache, wearing a faded yellow woolen sweater over a white kurta, greedy expression"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की सर्दी में लालची लाला ने मासूम गोलू के पैसे छीन लिए!",
+      "highlight_words": [
+        "लालची लाला",
+        "पैसे छीन"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village market in winter. Close-up of 9-year-old chubby Golu crying outside an old wooden grocery shop, while 45-year-old stout shopkeeper Lalaji with handlebar moustache smirks greedily holding coins. Vertical 9:16, soft morning sunlight, misty background, room at bottom for text.",
+      "characters": [
+        "गोलू",
+        "लालाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "गोलू रोता हुआ पहुँचा, पर दादाजी ने मुस्कुराकर एक खाली केतली थमा दी।",
+      "highlight_words": [
+        "दादाजी",
+        "केतली"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian courtyard. Medium shot of 70-year-old Dadaji with white moustache and round glasses, smiling clever expression as he hands a old brass kettle to teary-eyed chubby Golu. Vertical 9:16, cosy nostalgic home background, warm lighting, space at bottom for text.",
+      "characters": [
+        "दादाजी",
+        "गोलू"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "बोले, 'लाला से कहो, इसमें बस दो बूँद मलाई डाल दे!'",
+      "highlight_words": [
+        "मलाई"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s village shop. Close-up of Golu holding out the brass kettle to Lalaji at his wooden counter, looking innocent while repeating Dadaji's instruction. Vertical 9:16, detailed rustic shop setting with glass jars of sweets in background, golden glow.",
+      "characters": [
+        "गोलू",
+        "लालाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "लाला मुस्कुराया और चालाकी में पूरी केतली दूध से भर दी!",
+      "highlight_words": [
+        "चालाकी",
+        "दूध"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian grocery tapri. Medium shot of Lalaji laughing cunningly as he pours rich warm milk from a large vessel into Golu's kettle to hide his greed. Vertical 9:16, steam rising from milk, vintage wooden shelves background.",
+      "characters": [
+        "लालाजी",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी गोलू बोला, 'काका! मलाई तो मुफ़्त होती है न?'",
+      "highlight_words": [
+        "मुफ़्त"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s village street. Close-up of chubby Golu pointing to the full kettle with a mischievous smile, while Lalaji's smile freezes in shock. Vertical 9:16, dramatic tension, warm afternoon sunlight, space at bottom for text.",
+      "characters": [
+        "गोलू",
+        "लालाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "लाला के होश उड़ गए, उसे मुफ़्त में पूरा दूध देना पड़ा!",
+      "highlight_words": [
+        "होश उड़ गए"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian market. Wide shot of Lalaji slapping his forehead in utter defeat while Golu walks away happily carrying the kettle, onlookers laughing in background. Vertical 9:16, atmospheric 90s village crowd, golden warm tone.",
+      "characters": [
+        "लालाजी",
+        "गोलू"
+      ],
+      "camera": "zoom_out",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "पूरा गाँव हँस पड़ा, पर तभी लाला ने तिजोरी की दूसरी चाबी निकाली...",
+      "highlight_words": [
+        "दूसरी चाबी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, dusk in 1990s Indian village shop. Close-up of Lalaji's angry face in shadow, pulling out a strange rusty silver key from his pocket with a revengeful grin. Vertical 9:16, moody dramatic evening light, mysterious atmosphere, bottom empty for captions.",
+      "characters": [
+        "लालाजी"
+      ],
+      "camera": "pan_left",
+      "particles": "dust"
+    }
+  ]
+}
