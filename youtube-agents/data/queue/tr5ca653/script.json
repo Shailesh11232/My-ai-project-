@@ -1,0 +1,154 @@
+{
+  "title": "Electric Plug Mein Ye Cut Kyun Hota Hai? 🔌",
+  "description": "Have you ever wondered why brass electrical plugs have a small slit or cut in their pins? It looks like a minor design choice, but it plays a crucial role in preventing household fires and socket damage.\n\nIn this video, we break down the thermal physics behind brass expansion, how current creates heat, and why split pins prevent short circuits in modern appliances.\n\nFollow @thevideovaultai for everyday tech secrets and engineering facts explained simply! #shorts #everydaytech #engineeringfacts #desijugaad #sciencefacts",
+  "tags": [
+    "shorts",
+    "electric plug cut",
+    "brass pin plug",
+    "why plug has cut",
+    "tech secrets hindi",
+    "engineering facts",
+    "everyday physics",
+    "short circuit prevention",
+    "video vault"
+  ],
+  "thumbnail_text": "PLUG CUT SECRET EXPOSED 🔌",
+  "scenes": [
+    {
+      "title": "Plug Pin Secret",
+      "pill": "HIDDEN DESIGN REASON",
+      "visual": {
+        "type": "text_punch",
+        "items": [],
+        "number": "",
+        "label": "SECRET DESIGN FEATURE",
+        "highlight": "Design Mistake"
+      },
+      "spoken": "क्या आपने Plug की Brass Pins पर यह Cut देखा है? यह Design Mistake नहीं है!",
+      "caption": "Kya aapne Plug ki Brass Pins par yeh Cut dekha hai? Yeh Design Mistake nahi hai!",
+      "highlight_words": [
+        "Design Mistake"
+      ]
+    },
+    {
+      "title": "Brass & Electricity",
+      "pill": "MATERIAL PHYSICS",
+      "visual": {
+        "type": "bars",
+        "items": [
+          "Normal Temp",
+          "High Current Heat"
+        ],
+        "number": "",
+        "label": "BRASS TEMPERATURE RISE",
+        "highlight": "HEAT RISE"
+      },
+      "spoken": "Brass Electricity का बेहतरीन Conductor है, पर High Current से यह Heat होता है.",
+      "caption": "Brass Electricity ka behtareen Conductor hai, par High Current se yeh Heat hota hai.",
+      "highlight_words": [
+        "Heat hota"
+      ]
+    },
+    {
+      "title": "Thermal Expansion",
+      "pill": "DANGER IN SOCKET",
+      "visual": {
+        "type": "questions",
+        "items": [
+          "Metal Expands?",
+          "Socket Jam?",
+          "Melting Risk?"
+        ],
+        "number": "",
+        "label": "PHYSICS DANGER",
+        "highlight": ""
+      },
+      "spoken": "Heat की वजह से Metal Expand होता है और Socket के अंदर अटक सकता है.",
+      "caption": "Heat ki wajah se Metal Expand hota hai aur Socket ke andar atak sakta hai.",
+      "highlight_words": [
+        "Expand hota"
+      ]
+    },
+    {
+      "title": "How Cut Works",
+      "pill": "THE ENGINEERING TRICK",
+      "visual": {
+        "type": "app_flow",
+        "items": [
+          "Solid Pin",
+          "Split Pin",
+          "Flexibility",
+          "Safe Expansion"
+        ],
+        "number": "",
+        "label": "PIN DESIGN FLOW",
+        "highlight": ""
+      },
+      "spoken": "यह Cut Pin को दो पार्ट्स में बांटता है, जिससे Metal अंदर Expand होता है.",
+      "caption": "Yeh Cut Pin ko do parts mein baanta hai, jisse Metal andar Expand hota hai.",
+      "highlight_words": [
+        "do parts"
+      ]
+    },
+    {
+      "title": "Silver Vs Brass",
+      "pill": "MATERIAL DIFFERENCE",
+      "visual": {
+        "type": "card_grid",
+        "items": [
+          "Brass Pins",
+          "Cut Required",
+          "Silver Pins",
+          "Steel Core"
+        ],
+        "number": "",
+        "label": "PLUG TYPES",
+        "highlight": "Cut Required"
+      },
+      "spoken": "Silver Pins में Cut नहीं होता क्योंकि वो Aluminum या Nickel Steel की होती हैं.",
+      "caption": "Silver Pins mein Cut nahi hota kyunki wo Aluminum ya Nickel Steel ki hoti hain.",
+      "highlight_words": [
+        "Cut nahi"
+      ]
+    },
+    {
+      "title": "Fire Protection",
+      "pill": "SAFETY FIRST",
+      "visual": {
+        "type": "checklist",
+        "items": [
+          "Prevents Socket Melting",
+          "Stops Short Circuits",
+          "Protects Appliances"
+        ],
+        "number": "",
+        "label": "",
+        "highlight": ""
+      },
+      "spoken": "यह छोटा Design Change Sockets को पिघलने और Short Circuit से बचाता है.",
+      "caption": "Yeh chhota Design Change Sockets ko pighalne aur Short Circuit se bachata hai.",
+      "highlight_words": [
+        "Short Circuit"
+      ]
+    },
+    {
+      "title": "Follow Video Vault",
+      "pill": "DAILY TECH SECRETS",
+      "visual": {
+        "type": "profile_cta",
+        "items": [
+          "Comment PLUG for daily engineering secrets!",
+          "Follow @thevideovaultai"
+        ],
+        "number": "",
+        "label": "@thevideovaultai",
+        "highlight": "PLUG"
+      },
+      "spoken": "ऐसे Mind-Blowing Secrets के लिए Like शेयर करें और Follow बटन दबाएं!",
+      "caption": "Aise Mind-Blowing Secrets ke liye Like share karein aur Follow button dabaein!",
+      "highlight_words": [
+        "Follow button"
+      ]
+    }
+  ]
+}
