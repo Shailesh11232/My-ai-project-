@@ -1,0 +1,145 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "magic-town-credit-stealing-donkey-ears",
+  "title": "इस शहर में क्रेडिट चुराया तो कान गधे जैसे हो गए 😱",
+  "description": "1994 की सर्दी में गोलू ने पिंकी का खिलौना अपना बता दिया, फिर जो हुआ सब चौंक गए!\nआपके घर में सबसे ज़्यादा क्रेडिट कौन चुराता है?",
+  "tags": [
+    "hindi stories",
+    "animated story",
+    "funny hindi shorts",
+    "90s nostalgia",
+    "family twist"
+  ],
+  "hook_text": "*कान* गधे जैसे बन गए 😱",
+  "characters": [
+    {
+      "name": "गोलू",
+      "look": "9 years old, chubby boy, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "दादी",
+      "look": "66 years old woman, grey bun, maroon cotton saree, big round bindi"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12 years old girl, two braids with red ribbons, yellow frock"
+    },
+    {
+      "name": "पापा",
+      "look": "38 years old man, moustache, blue checked half-sleeve shirt, brown trousers"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "गोलू के दोनों कान गधे जैसे लंबे हो गए और दादी चिल्ला उठीं!",
+      "highlight_words": [
+        "कान",
+        "गधे",
+        "चिल्ला"
+      ],
+      "image_prompt": "Extreme close-up of 9-year-old Indian boy Golu with hilarious long cartoonish donkey ears sticking out from his messy hair, looking panicked. In the background, 66-year-old Dadi in maroon cotton saree holds cheeks in shock. Cozy 1990s Indian living room with warm sunlight. Vertical 9:16 portrait orientation, clear space at bottom.",
+      "characters": [
+        "गोलू",
+        "दादी"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "1994 की सर्दी में, इस शहर में दूसरों की मेहनत चुराते ही कान लंबे होते थे!",
+      "highlight_words": [
+        "1994 की सर्दी",
+        "मेहनत चुराते"
+      ],
+      "image_prompt": "Medium wide shot of a misty 1990s Indian small town street in winter morning, vintage brick houses, tea stall with steam rising, retro bicycles. Warm golden sunlight piercing through winter mist. Vertical 9:16 portrait orientation.",
+      "characters": [],
+      "camera": "pan_right",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पिंकी ने रातभर जागकर स्कूल का सुंदर खिलौना बनाया था।",
+      "highlight_words": [
+        "रातभर जागकर",
+        "सुंदर खिलौना"
+      ],
+      "image_prompt": "Medium close-up shot of 12-year-old Pinky with two braids and red ribbons wearing yellow frock, proudly showing a painted clay peacock toy on a wooden desk inside a cozy night room under lamp light. Vertical 9:16 portrait orientation.",
+      "characters": [
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू ने चुपके से उस पर अपना नाम लिखा, \"पापा, ये मैंने बनाया!\"",
+      "highlight_words": [
+        "अपना नाम",
+        "मैंने बनाया"
+      ],
+      "image_prompt": "Medium shot of chubby 9-year-old Golu in red t-shirt holding the clay peacock toy and showing it proudly to 38-year-old Papa in blue checked shirt. Papa looks amazed while Golu smirks cheekily inside 1990s living room. Vertical 9:16 portrait orientation.",
+      "characters": [
+        "गोलू",
+        "पापा"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी 'पॉप' की आवाज़ आई और गोलू के कान लंबे हो गए!",
+      "highlight_words": [
+        "पॉप",
+        "कान लंबे"
+      ],
+      "image_prompt": "Close-up reaction shot of Golu clutching his head as pair of grey long donkey ears sprout instantly from his head, wide shocked eyes, comical exaggerated facial expression. Dramatic interior lighting. Vertical 9:16 portrait orientation.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "पिंकी रो पड़ी, तो गोलू चिल्लाया, \"सॉरी पिंकी, ये तेरा ही खिलौना है!\"",
+      "highlight_words": [
+        "रो पड़ी",
+        "सॉरी"
+      ],
+      "image_prompt": "Medium shot of Pinky weeping tears, while Golu with long donkey ears nervously hands back the clay peacock toy to her, bowing in sincere apology. Papa looking stunned nearby. Vertical 9:16 portrait orientation.",
+      "characters": [
+        "गोलू",
+        "पिंकी",
+        "पापा"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "कान ठीक तो हुए, पर तभी पापा के कान अचानक लंबे हो गए!",
+      "highlight_words": [
+        "पापा के कान",
+        "लंबे"
+      ],
+      "image_prompt": "Medium close-up of Papa standing in the hallway, Golu's ears normal again, but now Papa's ears suddenly stretch super long like donkey ears! Papa touches his new ears in utter amazement and panic. Vertical 9:16 portrait orientation.",
+      "characters": [
+        "पापा",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "क्योंकि वो खिलौना असल में रात को दादी ने बनाया था!",
+      "highlight_words": [
+        "असल में",
+        "दादी ने बनाया"
+      ],
+      "image_prompt": "Wide cozy scene in living room: 66-year-old Dadi wearing maroon cotton saree holding clay paintbrushes smiling triumphantly, while Papa stands embarrassed with huge donkey ears, and Golu and Pinky laugh together. Warm light, 1990s aesthetic. Vertical 9:16 portrait orientation.",
+      "characters": [
+        "दादी",
+        "पापा",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    }
+  ]
+}
