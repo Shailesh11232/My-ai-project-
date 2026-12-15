@@ -1,0 +1,12 @@
+# Core (needed)
+pyyaml>=6.0
+requests>=2.32.0
+piper-tts>=1.3.0        # offline voice
+# Chat
+pytchat>=0.5.5          # YouTube live chat (no API key)
+# Online voice, same as your videos (optional)
+edge-tts>=7.0.0
+# Microphone co-host mode (optional, only if ears.mic is true)
+# faster-whisper>=1.1.0
+# sounddevice>=0.5.0
+# numpy>=1.26

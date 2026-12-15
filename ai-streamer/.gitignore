@@ -1,0 +1,4 @@
+.venv/
+audio_cache/
+voices/
+__pycache__/

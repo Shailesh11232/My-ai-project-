@@ -40,3 +40,9 @@ Everything is stored in your browser's local storage. Nothing is sent anywhere, 
 ## YouTube Agents
 
 The `youtube-agents/` folder holds an automated system that researches, makes, uploads and analyses YouTube videos using GitHub Actions. See [youtube-agents/README.md](youtube-agents/README.md).
+
+---
+
+## Bittu Live (AI live streamer)
+
+An offline AI character that streams with you: answers chat, tells Hindi stories and paheliyan, with lip-synced voice in OBS. See [`ai-streamer/README.md`](ai-streamer/README.md).

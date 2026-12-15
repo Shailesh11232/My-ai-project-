@@ -1,0 +1,87 @@
+# ------------------------------------------------------------------
+# Bittu Live: settings for the AI live streamer of Video Vault.
+# Change anything here, save, and restart start.bat / start.sh.
+# ------------------------------------------------------------------
+
+character:
+  name: "Bittu"
+  # Who the character is. The AI reads this before every answer.
+  personality: >
+    Bittu is a cheerful blocky 3D boy from a small Indian town, about 10 years old.
+    He loves stories, paheliyan (riddles), animals, cricket and mithai.
+    He talks like a friendly big brother: excited, kind and funny, never rude.
+    Every story he tells has a small, clear moral.
+  # hindi    = Hindi in Devanagari (best for the Piper or Madhur Hindi voice)
+  # hinglish = Hindi words written in English letters
+  # english  = simple English
+  language: hindi
+
+brain:
+  # ollama = a free AI model running on your own PC (offline). Install from ollama.com,
+  #          then run:  ollama pull gemma3:4b
+  # mock   = no AI, canned lines. Only for testing the setup.
+  engine: ollama
+  ollama_url: "http://localhost:11434"
+  # gemma3:4b  -> any PC with 8 GB graphics memory (or a fast CPU, slower)
+  # gemma3:12b -> better Hindi, needs about 12 GB graphics memory
+  model: "gemma3:4b"
+  temperature: 0.8
+  max_words: 45          # one chat answer; stories may be about twice as long
+  memory_turns: 6        # how many past exchanges Bittu remembers
+
+voice:
+  # piper = free offline voice on your PC (run: python setup_voice.py once)
+  # edge  = Microsoft online voice, the SAME voice as your videos (needs internet)
+  # none  = no sound, subtitles only (for testing)
+  engine: piper
+  piper_model: "voices/hi_IN-pratham-medium.onnx"
+  piper_speed: 1.1       # 1.0 = normal, 1.2 = faster
+  edge_voice: "hi-IN-MadhurNeural"
+  edge_rate: "+20%"
+
+ears:
+  # true = Bittu listens to your microphone so you can talk to him live (co-host mode).
+  mic: false
+  whisper_model: "small"   # tiny | base | small | medium (bigger = better Hindi, slower)
+  language: "hi"
+  loudness: 0.015          # raise if Bittu hears fan or room noise, lower if he misses you
+  your_name: "Shailesh"     # what Bittu calls you
+
+chat:
+  # none    = no viewer chat (story and paheli show)
+  # console = type messages in this window, to test
+  # youtube = read the live chat of your YouTube stream (set youtube_video_id)
+  # twitch  = read a Twitch channel's chat (set twitch_channel)
+  # NOTE: a YouTube stream set as "Made for kids" has NO live chat. See README.
+  source: console
+  youtube_video_id: ""     # the part after watch?v= in your live stream link
+  twitch_channel: ""
+  user_cooldown_seconds: 45   # answer the same viewer at most once in this time
+
+idle:
+  # When nobody is talking, Bittu does one of these by himself.
+  after_seconds: 20
+  activities: [story, paheli, fact, question]
+  # Story ideas in your channel's "In this town..." style. Viewers can also type:  !story <topic>
+  story_topics:
+    - "a greedy shopkeeper who mixes water in milk"
+    - "a lazy boy who wants to win the school race"
+    - "a girl who shares her lunch with a hungry dog"
+    - "a kid who breaks a window and has to decide to tell the truth"
+    - "two brothers fighting over the last laddoo"
+    - "a grandmother's old bicycle that nobody wanted"
+    - "a boy who wastes water during summer"
+    - "a new student in class who cannot speak Hindi well"
+
+overlay:
+  port: 8765
+  # Shown on screen during the stream
+  channel_name: "Video Vault"
+  handle: "@TheVideoVaultAi"
+  accent: "#ffd60a"
+  background: "#160f4a"
+
+safety:
+  # Extra words that make Bittu ignore a chat message. The built-in list already
+  # covers common English and Hindi abuse, links, phone numbers and emails.
+  extra_blocked_words: []
