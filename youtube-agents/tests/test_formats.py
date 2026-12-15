@@ -18,12 +18,12 @@ class RotationTests(unittest.TestCase):
     def test_every_rotation_entry_exists(self):
         self.assertTrue(set(formats.ROTATION) <= set(formats.BY_KEY))
 
-    def test_rotation_follows_the_dec_13_research_and_never_repeats_back_to_back(self):
-        # magic-rule stories fell below 150 views; the winners are mystery, spooky, clever, comedy, family emotion
+    def test_rotation_follows_the_dec_15_review_and_never_repeats_back_to_back(self):
+        # Dec 13 Reels: magic rule with a consequence 1,635 views, family comedy 1,209; others 79-251
         rot = formats.ROTATION
-        self.assertEqual(Counter(rot)["magic_rule"], 1)   # a control, no longer every third story
-        for key in ("mystery", "spooky", "clever", "comedy"):
-            self.assertGreaterEqual(Counter(rot)[key], 2, key)
+        self.assertGreaterEqual(Counter(rot)["magic_rule"] + Counter(rot)["comedy"], len(rot) * 2 // 3)
+        for key in ("mystery", "spooky", "clever", "plot_twist"):   # smaller tests stay in the mix
+            self.assertGreaterEqual(Counter(rot)[key], 1, key)
         wrapped = rot + rot[:1]
         self.assertFalse(any(a == b for a, b in zip(wrapped, wrapped[1:])))
 

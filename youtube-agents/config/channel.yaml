@@ -104,7 +104,10 @@ daily:
   # Growth review Dec 13: on our own account illustrated Reels never passed 183 views (avg 131, 40-53% skip) while blocky
   # did 160-2,531 in the same days, so blocky stays the main style. Painted-village illustrated keeps 3 slots as a test of
   # the YouTube research. Slots 5 and 6 are extra Instagram-only Reels (owner asked for more videos).
-  slots: [story, motion, illustrated, illustrated, story, story, illustrated]
+  # Growth review Dec 15: illustrated has now had 6 Reels and never passed 251 views (skip 50-61%); the facts Reels
+  # (Hinglish/English titles) got 77 and 144 with 50% skip and blur what the channel is about. Blocky stories did
+  # 1,209-1,635 on the same day (Dec 13). Followers come from one clear niche, so every slot is now a blocky story.
+  slots: [story, story, story, story, story, story, story]
   # Times (India) of the research and the 3 slots, as set in cron-job.org. They're used to skip GitHub's backup
   # timer when it starts a job more than max_late_hours late. Each job only ever runs once a day.
   research_time: "08:47"

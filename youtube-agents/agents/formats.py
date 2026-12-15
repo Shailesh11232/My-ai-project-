@@ -94,8 +94,11 @@ BY_KEY = {f["key"]: f for f in FORMATS}
 # (data/reports/niche-research-2026-12-13.md) found the winners are family suspicion / whodunit, light bhoot nights,
 # kids' clever ideas, family comedy and emotional family stories. Growth review the same day: magic-rule was still our
 # best format while the account was healthy (Dec 2-5: ~1,090 views per Reel), so it stays once per round as a control.
-ROTATION = ["mystery", "spooky", "clever", "comedy", "magic_rule", "sacrifice", "mystery", "underdog", "spooky",
-            "plot_twist", "comedy", "clever", "karma"]
+# Growth review Dec 15 (Dec 13 Reels): magic rule with a bad consequence "गुस्सा करते ही कद छोटा हो गया" 1,635 views, 23% skip;
+# family suspicion comedy "मेहमानों की मिठाई किसने खाई?" 1,209 (Wi-Fi comedy Dec 7: 1,378); spooky 195, karma 251,
+# underdog 79, sacrifice 183. So the two winners now get 2 of every 3 slots; the rest stay as smaller tests.
+ROTATION = ["magic_rule", "comedy", "mystery", "magic_rule", "comedy", "clever", "magic_rule", "comedy", "plot_twist",
+            "magic_rule", "comedy", "spooky"]
 
 
 # ---------------------------------------------------------------------------------------------------------------
