@@ -1,0 +1,151 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-chori-ki-paheli",
+  "title": "1994 की सर्दी की चोरी 🔍",
+  "description": "1994 की कड़ाके की सर्दी में दादी की सोने की अँगूठी गायब हो गई! क्या आप असली चोर को पकड़ पाएंगे?",
+  "tags": [
+    "hindi story",
+    "whodunit",
+    "90s nostalgia",
+    "family mystery",
+    "animation hindi"
+  ],
+  "hook_text": "*असली* चोर कौन? 🔍",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70 years old, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66 years old, grey bun hair, maroon cotton saree, big round bindi"
+    },
+    {
+      "name": "पापा",
+      "look": "38 years old, dark moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "मम्मी",
+      "look": "35 years old, long black braid, green cotton saree, red bindi, glass bangles"
+    },
+    {
+      "name": "गोलू",
+      "look": "9 years old, chubby boy, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12 years old, two braids with red ribbons, yellow frock"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "आखिरी सुराग देखकर चौंक जाओगे—1994 की सर्दी में दादी की अँगूठी चोरी हो गई!",
+      "highlight_words": [
+        "आखिरी सुराग",
+        "1994",
+        "अँगूठी चोरी"
+      ],
+      "image_prompt": "Close-up of दादी (66 years old, grey bun hair, maroon cotton saree, big round bindi) staring in shock at her empty palm, dark winter evening in 1990s Indian brick kitchen, vintage mud stove glowing with dying embers, dim warm lantern light, vertical composition.",
+      "characters": [
+        "दादी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "रसोई के पास तीन लोग थे—पापा की हथेली पर काला कोयला लगा था!",
+      "highlight_words": [
+        "तीन लोग",
+        "काला कोयला"
+      ],
+      "image_prompt": "Medium shot of पापा (38 years old, dark moustache, blue checked half-sleeve shirt, brown trousers) standing in a 1990s rustic kitchen, awkwardly looking down at his soot-stained palm, mud stove in background, dim golden oil lamp illumination, vertical framing.",
+      "characters": [
+        "पापा"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू जेब में हाथ डाले खड़ा था, और पिंकी कोने में सहमी हुई थी!",
+      "highlight_words": [
+        "गोलू",
+        "पिंकी",
+        "सहमी"
+      ],
+      "image_prompt": "Medium wide shot showing गोलू (9 years old, chubby boy, messy black hair, red t-shirt, khaki shorts) nervously hiding hands in pockets, beside पिंकी (12 years old, two braids with red ribbons, yellow frock) shrinking back against a whitewashed brick wall, 1990s winter night, vertical 9:16 composition.",
+      "characters": [
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "मम्मी चिल्लाई, 'पापा, क्या आपने चूल्हे के पास अँगूठी गिरा दी?'",
+      "highlight_words": [
+        "मम्मी चिल्लाई",
+        "अँगूठी"
+      ],
+      "image_prompt": "Medium shot of मम्मी (35 years old, long black braid, green cotton saree, red bindi, glass bangles) pointing dramatically at the stove, angry and confused expression, warm kitchen setting, 1990s Indian household, vertical composition.",
+      "characters": [
+        "मम्मी",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा मुकरे, पर तभी कोने की टोकरी में कुछ चमकता दिखा!",
+      "highlight_words": [
+        "कोने की टोकरी",
+        "चमकता"
+      ],
+      "image_prompt": "Close-up low angle shot of a woven bamboo basket in the cozy kitchen corner, a faint gold glint peeking from behind woven straw, atmospheric dim lantern lighting, winter night, vertical shot.",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "वहाँ भूरी बिल्ली अँगूठी को धागे से बाँधकर खेल रही थी!",
+      "highlight_words": [
+        "भूरी बिल्ली",
+        "खेल रही"
+      ],
+      "image_prompt": "Cute medium close-up of a playful fluffy brown cat sitting behind the basket, pawing at a gleaming gold ring tangled in a woolen string on the cow-dung plastered floor, cozy warm mood, 1990s Indian house corner.",
+      "characters": [],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा का कोयला तो चूल्हे की लकड़ी का निशान था!",
+      "highlight_words": [
+        "चूल्हे की लकड़ी",
+        "निशान"
+      ],
+      "image_prompt": "Close-up of Papa's face showing relief and laugh, next to दादाजी (70 years old, thin, white moustache, round glasses, white kurta-dhoti) smiling softly while holding his wooden walking stick in the warm kitchen background.",
+      "characters": [
+        "पापा",
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "क्या आपने दूसरे सीन में टोकरी के पीछे बिल्ली को देखा था?",
+      "highlight_words": [
+        "टोकरी के पीछे",
+        "देखा था"
+      ],
+      "image_prompt": "Wide heartwarming group shot of the family - दादी, मम्मी, पापा, गोलू, पिंकी smiling together in the nostalgic 1990s Indian living room with an old brass lamp, winter evening glow, vertical framing.",
+      "characters": [
+        "दादी",
+        "मम्मी",
+        "पापा",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "still",
+      "particles": "sparkle"
+    }
+  ]
+}

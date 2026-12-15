@@ -380,6 +380,20 @@
     "privacy": "scheduled",
     "duration_seconds": 36.1,
     "publish_at": "2026-12-15T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "il12153317",
+    "youtube_id": "DIj-b_gudDY",
+    "url": "https://youtu.be/DIj-b_gudDY",
+    "title": "1994 की सर्दी की चोरी 🔍 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-15T11:24:30+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 33.3,
+    "publish_at": "2026-12-15T15:00:00+00:00"
   }
 ]
