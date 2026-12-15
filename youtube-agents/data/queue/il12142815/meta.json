@@ -34,5 +34,7 @@
   "url": "https://youtu.be/RaBgt8fJjic",
   "uploaded_at": "2026-12-14T04:42:28+00:00",
   "publish_at": "2026-12-14T15:00:00+00:00",
-  "instagram_error": "Instagram couldn't take the video. url: Instagram API error 500 (code 2): An unexpected error has occurred. Please retry your request later. | resumable: Instagram API error 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  "instagram_id": "17915909283568914",
+  "instagram_url": "https://www.instagram.com/reel/Dg9pxJAzSb9/",
+  "instagram_posted_at": "2026-12-15T08:58:25+00:00"
 }

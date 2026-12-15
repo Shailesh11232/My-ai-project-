@@ -365,7 +365,11 @@
     "privacy": "scheduled",
     "duration_seconds": 32.7,
     "publish_at": "2026-12-15T06:00:00+00:00",
-    "youtube_status": "public"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "tr5ca653",
@@ -375,6 +379,7 @@
     "uploaded_at": "2026-12-15T06:34:49+00:00",
     "privacy": "scheduled",
     "duration_seconds": 36.1,
-    "publish_at": "2026-12-15T10:30:00+00:00"
+    "publish_at": "2026-12-15T10:30:00+00:00",
+    "youtube_status": "private"
   }
 ]
