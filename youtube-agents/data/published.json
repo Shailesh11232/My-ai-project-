@@ -395,7 +395,11 @@
     "privacy": "scheduled",
     "duration_seconds": 33.3,
     "publish_at": "2026-12-15T15:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12152862",
@@ -405,6 +409,11 @@
     "uploaded_at": "2026-12-15T13:19:11+00:00",
     "privacy": "scheduled",
     "duration_seconds": 29.8,
-    "publish_at": "2026-12-15T17:30:00+00:00"
+    "publish_at": "2026-12-15T17:30:00+00:00",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    },
+    "youtube_status": "public"
   }
 ]

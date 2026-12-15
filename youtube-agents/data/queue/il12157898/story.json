@@ -1,0 +1,149 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-winter-roof-mystery",
+  "title": "1994 की रात और छत का साया 😨",
+  "description": "1994 की कड़ाके की सर्दी में रात 12 बजे छत पर खट-खट की आवाज़ आई। जब गोलू और पिंकी ने टॉर्च जलाई, तो सामने देखकर सबके उड़ गए होश! क्या आप होते तो छत पर जाते?",
+  "tags": [
+    "hindi stories",
+    "storytime",
+    "spooky story",
+    "90s nostalgia",
+    "family twist"
+  ],
+  "hook_text": "छत पर *कौन* था? 😨",
+  "characters": [
+    {
+      "name": "दादी",
+      "look": "66 years old, grey bun, maroon cotton saree, big round bindi"
+    },
+    {
+      "name": "पापा",
+      "look": "38 years old, thin moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "गोलू",
+      "look": "9 years old, chubby, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12 years old, two braids with red ribbons, yellow frock"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की सर्दी में रात बारह बजे छत पर भारी पदचाप गूँजी!",
+      "highlight_words": [
+        "1994 की सर्दी",
+        "भारी पदचाप"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village house bedroom, night, soft moonlight through window, close-up of Golu (9, chubby, messy black hair, red t-shirt) sitting up in bed with wide terrified eyes looking towards the ceiling in horror, shadows on wall.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू और पिंकी दबे पाँव गए, तो एक काला साया दिखा!",
+      "highlight_words": [
+        "दबे पाँव",
+        "काला साया"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, dimly lit traditional Indian brick staircase at night, Golu (9, chubby, red t-shirt) and Pinki (12, two braids with red ribbons, yellow frock) tip-toeing up with a small flashlight, medium shot showing a dark mysterious silhouette standing in the corner of the dim terrace.",
+      "characters": [
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "\"चोर है!\" गोलू चिल्लाया, पर टॉर्च जली तो सामने पापा थे!",
+      "highlight_words": [
+        "चोर है",
+        "सामने पापा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, rooftop terrace at night under faint stars, flashlight beam illuminating Papa (38, moustache, blue checked half-sleeve shirt, brown trousers) looking startled and holding a heavy wooden crate, while Golu and Pinki look shocked.",
+      "characters": [
+        "गोलू",
+        "पिंकी",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पापा कंबल में कुछ छुपा रहे थे, तभी दादी आ गईं!",
+      "highlight_words": [
+        "कंबल",
+        "दादी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, dim 1990s terrace corner, Papa (38, moustache, blue checked shirt) trying to hide a wrapped woolen blanket behind his back, while Dadi (66, grey bun, maroon cotton saree, big round bindi) steps into the scene with a strict angry expression holding a lantern.",
+      "characters": [
+        "पापा",
+        "दादी"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "\"सुधीर! इस बक्से में क्या डाका डाला है?\" दादी गरजीं।",
+      "highlight_words": [
+        "सुधीर",
+        "दादी गरजीं"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, night scene, close-up of Dadi (66, grey bun, maroon cotton saree) pointing an accusing finger with a stern face, lantern light casting dramatic orange glow on Papa (38, moustache) who looks nervous and guilty.",
+      "characters": [
+        "दादी",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "टॉर्च की रोशनी पड़ी तो नन्हा पिल्ला दूध पी रहा था!",
+      "highlight_words": [
+        "नन्हा पिल्ला",
+        "दूध"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, close-up of a small cute black-and-white puppy wrapped in a warm shawl inside a basket, drinking milk from a small brass bowl on the terrace floor, cozy warm lantern lighting.",
+      "characters": [
+        "गोलू",
+        "पिंकी",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा रोज़ रात दादी से डरकर उसे दूध पिलाते थे!",
+      "highlight_words": [
+        "रोज़ रात",
+        "दूध पिलाते"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, heartwarming group shot on the terrace at night, Dadi (66, maroon saree) smiling warmly while touching the puppy, Papa (38, checked shirt) smiling sheepishly, Golu and Pinki giggling happily around the basket.",
+      "characters": [
+        "पापा",
+        "दादी",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "\"पर सुनो, आज फिर वही खट-खट शुरू हो गई!\"",
+      "highlight_words": [
+        "आज फिर",
+        "खट-खट"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, night, close-up of Golu (9, chubby, red t-shirt) and Pinki (12, yellow frock) turning their heads towards the dark attic door with surprised, curious expressions as a mysterious shadow falls across the wall again.",
+      "characters": [
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    }
+  ]
+}
