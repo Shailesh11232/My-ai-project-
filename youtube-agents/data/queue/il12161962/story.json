@@ -1,0 +1,153 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "golus-three-excuses-1994",
+  "title": "1994 का रिज़ल्ट और पापा की पोल 😂",
+  "description": "गोलू के रिज़ल्ट वाले दिन जब पापा चप्पल उठाकर चिल्लाने लगे, तभी दादाजी ने 1974 का पुराना लिफ़ाफ़ा खोल दिया! क्या पापा बच पाए?",
+  "tags": [
+    "hindi story",
+    "family comedy",
+    "nostalgia 1994",
+    "kahani",
+    "moral stories"
+  ],
+  "hook_text": "पापा की *पोल* खुल गई 😂",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70 years old, thin build, white moustache, round wire-rimmed glasses, wearing a white kurta-dhoti, holding a wooden walking stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66 years old, grey hair tied in a neat bun, wearing a maroon cotton saree, big red round bindi on forehead"
+    },
+    {
+      "name": "पापा",
+      "look": "38 years old, neat moustache, wearing a blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "मम्मी",
+      "look": "35 years old, long black braid, wearing a green cotton saree, red bindi, glass bangles on wrists"
+    },
+    {
+      "name": "गोलू",
+      "look": "9 years old, chubby cheeks, messy black hair, wearing a red t-shirt, khaki shorts"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12 years old, two braids with red ribbons, wearing a yellow frock"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "गोलू के तीन बहानों में से तीसरे बहाने ने पापा के होश उड़ा दिए!",
+      "highlight_words": [
+        "तीन बहानों",
+        "तीसरे",
+        "पापा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian house. Close-up of Golu, a chubby 9-year-old boy in a red t-shirt, giving a sneaky nervous grin while looking back. In the blurry background, Papa, a 38-year-old man with a moustache in a blue checked shirt, stands furiously holding a rubber slipper. Vertical 9:16 framing, main action in center, warm room light.",
+      "characters": [
+        "गोलू",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पहला बहाना था, \"मम्मी, मास्टर जी ने मेरी कॉपी ही खो दी!\"",
+      "highlight_words": [
+        "पहला बहाना",
+        "कॉपी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian living room. Golu in red t-shirt dramatically raising his hands to defend himself, speaking to Mummy, a 35-year-old Indian woman in a green cotton saree with long braid who stands cross-armed with an unamused face. Soft golden morning light from wooden window. Vertical 9:16 composition.",
+      "characters": [
+        "गोलू",
+        "मम्मी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "मम्मी बोलीं, \"गणित की कॉपी? वो तो तेरी अलमारी में है!\"",
+      "highlight_words": [
+        "गणित की कॉपी",
+        "अलमारी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Close-up on Mummy holding up an old blue notebook with glass bangles shining on her wrist, smiling sternly. Golu stands beside her biting his lip nervously. Vertical 9:16 composition, warm interior background with painted textures.",
+      "characters": [
+        "मम्मी",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू तुरंत पलटा, \"दूसरा बहाना! रिज़ल्ट वाला लिफ़ाफ़ा तो पापा ने छुपाया!\"",
+      "highlight_words": [
+        "दूसरा बहाना",
+        "लिफ़ाफ़ा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of Golu turning rapidly and pointing his finger towards Papa. Papa in a blue checked shirt looks shocked, eyes wide and sweat bead on forehead. 1990s vintage ceiling fan and calendar in background. Vertical 9:16 composition.",
+      "characters": [
+        "गोलू",
+        "पापा"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा घबराए, \"झूठ! देखो, लिफ़ाफ़ा तो अलमारी के पीछे था!\"",
+      "highlight_words": [
+        "झूठ",
+        "अलमारी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Papa reaching behind a traditional teak wood almirah, holding out a dusty faded brown paper envelope sealed with a red mark. He looks flustered and defensive. Vertical 9:16 framing.",
+      "characters": [
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "लिफ़ाफ़ा खुलते ही उसमें से गोलू नहीं, पापा का पुराना फ़ेल रिज़ल्ट निकला!",
+      "highlight_words": [
+        "पुराना फ़ेल",
+        "रिज़ल्ट"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Close-up shot of the paper report card being pulled from the brown envelope, showing large red ink circle marks and failing grades from year 1974. Hands visible holding it. Vertical 9:16 composition, rich nostalgic tones.",
+      "characters": [],
+      "camera": "still",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "गोलू मुस्कुराया, \"तीसरा बहाना! दादाजी ने 1974 की रिपोर्ट कार्ड निकाल दी!\"",
+      "highlight_words": [
+        "तीसरा बहाना",
+        "दादाजी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Dadaji, a thin 70-year-old man with white moustache, round glasses, and white kurta-dhoti, laughing mischievously leaning on his wooden stick while Golu giggles loudly beside him. Pinki in yellow frock laughs in the background. Vertical 9:16 composition.",
+      "characters": [
+        "दादाजी",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादी हँसकर बोलीं, \"अब बताओ, चप्पल किसे पड़ेगी?\" किसे भेजोगे ये?",
+      "highlight_words": [
+        "चप्पल",
+        "किसे भेजोगे"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Dadi, a 66-year-old woman with grey bun and maroon cotton saree, playfully holds up the slipper, looking at Papa with a smirking grin. Papa cringes nervously behind Mummy. Cosy 1990s living room scene with soft afternoon golden light. Vertical 9:16 composition.",
+      "characters": [
+        "दादी",
+        "पापा",
+        "मम्मी"
+      ],
+      "camera": "zoom_out",
+      "particles": "sparkle"
+    }
+  ]
+}
