@@ -425,7 +425,11 @@
     "privacy": "scheduled",
     "duration_seconds": 29.5,
     "publish_at": "2026-12-16T06:00:00+00:00",
-    "youtube_status": "public"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "trb721f8",
@@ -436,7 +440,11 @@
     "privacy": "scheduled",
     "duration_seconds": 38.9,
     "publish_at": "2026-12-16T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "il12164047",
@@ -457,6 +465,7 @@
     "uploaded_at": "2026-12-16T08:25:55+00:00",
     "privacy": "scheduled",
     "duration_seconds": 32.3,
-    "publish_at": "2026-12-16T17:30:00+00:00"
+    "publish_at": "2026-12-16T17:30:00+00:00",
+    "youtube_status": "private"
   }
 ]

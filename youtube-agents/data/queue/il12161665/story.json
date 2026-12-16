@@ -1,0 +1,142 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-haunted-haveli-twist",
+  "title": "1994 की रात और हवेली का साया 😱",
+  "description": "1994 की सर्दी में रात 12 बजे पुरानी हवेली से घुँघरू की आवाज़ आई। जब बच्चों ने दरवाज़ा खोला, तो जो दिखा उसने सबको चौंका दिया। क्या बचपन में आपने भी किसी पुरानी हवेली से डर महसूस किया है?",
+  "tags": [
+    "hindi animated stories",
+    "90s village memory",
+    "family story time",
+    "spooky short story",
+    "hinglish story shorts"
+  ],
+  "hook_text": "हवेली में *कौन* था? 😱",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "पापा",
+      "look": "38, moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "गोलू",
+      "look": "9, chubby, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12, two braids with red ribbons, yellow frock"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "गोलू और पिंकी थर-थर कांप रहे थे, सामने काली हवेली का साया था!",
+      "highlight_words": [
+        "कांप रहे",
+        "साया"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village. Extreme close-up of Golu (9, chubby, messy black hair, red t-shirt) and Pinky (12, two braids with red ribbons, yellow frock) trembling in fright, holding a brass flashlight inside a misty dark old mansion doorway. A tall mysterious dark shadow looms on the dusty corridor wall ahead. Night background, atmospheric dark tones.",
+      "characters": [
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "1994 की सर्दी में, गाँव की पुरानी हवेली से रोज़ रात घुँघरू बजते थे।",
+      "highlight_words": [
+        "1994",
+        "घुँघरू"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village. Wide shot of an abandoned rustic haveli mansion covered in winter fog under a clear midnight starry sky in 1994, moonlight casting soft blue glow on brick walls, cozy nostalgic mood.",
+      "characters": [],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा ने डांटकर कहा, 'वहाँ भूत है, कोई नहीं जाएगा!'",
+      "highlight_words": [
+        "भूत है",
+        "डांटकर"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village. Medium shot of Papa (38, moustache, blue checked half-sleeve shirt, brown trousers) sitting near a small kerosene lamp in a cozy brick house room, scolding Golu and Pinky with a serious raised finger. Soft golden lamplight.",
+      "characters": [
+        "पापा",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "पर पिंकी और गोलू रात बारह बजे टॉर्च लेकर निकल पड़े।",
+      "highlight_words": [
+        "बारह बजे",
+        "टॉर्च"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village. Medium shot of Golu and Pinky quietly sneaking past a wooden courtyard door at midnight, wearing woollen sweaters over their red t-shirt and yellow frock, holding a bright flashlight in the foggy cold night air.",
+      "characters": [
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "pan_left",
+      "particles": "dust"
+    },
+    {
+      "spoken": "खंडहर का दरवाज़ा खोलते ही, अंदर से भारी आवाज़ आई, 'कौन है?'",
+      "highlight_words": [
+        "भारी आवाज़",
+        "कौन है"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village. First-person view entering a rusty wooden door of the old mansion hall, yellow flashlight beam cutting through suspended dust motes in the dark chamber.",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "गोलू की टॉर्च की रोशनी पड़ी, तो सामने दादाजी बैठे थे!",
+      "highlight_words": [
+        "रोशनी पड़ी",
+        "दादाजी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village. Bright flashlight beam illuminating Dadaji (70, thin, white moustache, round glasses, white kurta-dhoti), sitting calmly on a wooden bench inside the room, blinking in the light with a surprised look.",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादाजी वहाँ भूत से नहीं, एक बेघर पिल्ले को दूध पिला रहे थे!",
+      "highlight_words": [
+        "पिल्ले",
+        "दूध"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village. Close-up shot of Dadaji sitting gently feeding warm milk from a brass bowl to a tiny stray brown puppy. Golu and Pinky standing beside him, smiling in warmth and relief under golden flashlight illumination.",
+      "characters": [
+        "दादाजी",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "पर वो घुँघरू पिल्ले के गले की घंटी थे, क्या आपने भी भूत समझा?",
+      "highlight_words": [
+        "गले की घंटी",
+        "भूत"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village. Heartwarming medium shot of Golu holding the cute puppy with a tiny bell on its collar, while Pinky and Dadaji laugh together inside the cozy haveli room. Nostalgic warm lighting.",
+      "characters": [
+        "दादाजी",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "zoom_out",
+      "particles": "sparkle"
+    }
+  ]
+}
