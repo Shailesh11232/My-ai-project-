@@ -1,15 +1,15 @@
-PLAYBOOK from watching the top 8 Hindi story Shorts (2026-12-13; details: data/reports/study-2026-12-13.md)
-- **Topics**: Choose everyday Indian family conflicts, rural nostalgia, or simple cultural routines (e.g., सास-बहु बहस, सुबह की दिनचर्या, गाँव का पुराना जीवन).
-- **First Line**: Start in the middle of an action or conflict with immediate dialogue, like: "ओए रुको, कोई अंदर नहीं आएगा!" या "बहुत दिन हो गया, अब एक बच्चा ले लो।"
-- **First 3 Seconds**: Show a striking visual hook instantly—a extreme close-up of a character's face, a sudden animal action, or a stern household warning.
-- **Story Turn**: Flip the situation midway through a sharp contrast—such as expectations versus reality, a child's success versus a parent's failure, or initial strictness turning into sudden empathy.
-- **Characters**: Use instantly recognizable, color-coded archetypes (e.g., traditional mother-in-law in a yellow saree, working daughter-in-law, mischievous child, mustachioed father).
-- **Voice and Pace**: Deliver crisp Hindi voice acting with high emotional cadence, authentic idioms, and no dead air or pauses between action beats.
-- **Music and Sound**: Layer rich ASMR/Foley sounds (सब्जी काटना, पानी की आवाज़, बर्तन खनकना) with a gentle flute (बाँसुरी) or acoustic folk background track.
-- **On-Screen Text**: Keep text minimal or absent, using only occasional location stamps (जैसे: "रामदीन काका, बिहार, 1994") or time-skip cards ("MANY MONTHS LATER").
-- **Length**: Keep the total video length tightly under 50 seconds for fast-paced comedy/drama, or extend up to 180 seconds only for cozy, slow-living Ghibli-style village stories.
-- **Ending**: Close on a strong emotional punchline, a comforting resolution, or a philosophical realization (जैसे: "उसमें पूरे गाँव का अपनापन मिला होता था").
-- **Dialect Words**: Sprinkle authentic regional or cultural Hindi vocabulary into dialogue like "मायका", "पियरी मिट्टी", "खुरपी", or "चूल्हा".
-- **Visual Aesthetic**: Opt for either vibrant 3D CGI cartoon animation or Studio Ghibli-inspired 2D hand-drawn rural aesthetics with warm golden lighting.
-- **No Filler**: Eliminate any introductory titles, channel intros, or outro screens; launch straight into the narrative on frame one.
-- **Conflict & Payoff**: Anchor every short around a clear problem-and-resolution loop within the family or village setup.
+PLAYBOOK from watching the top 6 Hindi story Shorts (2026-12-16; details: data/reports/study-2026-12-16.md)
+* **Topics to Pick (Nostalgia & Drama):** Choose either nostalgic 90s rural Indian life (collecting yellow clay, village markets) or high-stakes Indian family drama (Sas-Bahu/Jethani sabotage, domestic morning hustle).
+* **Cultural Context:** Ground stories in authentic Indian regional traditions and items (e.g., harvesting 'पियरी मिट्टी', making 'शाही बेसन चिल्ली', or packing steel tiffin boxes).
+* **First 3 Seconds (Visual Hook):** Start *in media res* on frame 1 with immediate action or movement (a boy running, a villain glaring, an alarm ringing)—never use channel intros or titles.
+* **First Line (Audio Hook):** Deliver a dramatic or high-excitement Hindi line within seconds 0–3 (e.g., "अरे काका! जल्दी आइए!" or "जब से यह महारानी पेट से है...").
+* **Story Turns & Pacing:** Change visual scenes every 3 to 15 seconds to prevent drops in viewer retention, using short micro-vignettes or rapid plot developments.
+* **Narrative Arc:** Build stories around a clear struggle-to-reward payoff—turn chaotic morning chores into peaceful relaxation, or turn evil household sabotage into praise.
+* **Characters:** Use distinct, highly recognizable Indian family/village archetypes (affectionate mother, evil Jethani, wise Kaka, shy lover) with exaggerated facial expressions (glaring, tearing up, blushing).
+* **Voice Emotion & Speed:** Deliver voiceovers with fast, expressive emotional pivots—switch sharply between villainous inner monologues, playful banter ("अरे भाग्यवान, 4 बज गए!"), and emotional warmth.
+* **Authentic Hindi Vocabulary:** Integrate ultra-specific regional Hindi words into the script for cultural realism (e.g., 'पोखर', 'देहरी', 'खुरपी', 'चूल्हा', 'ताड़का').
+* **ASMR & Sound Design:** Layer rich Foley ASMR sound effects (sizzling tadka, water splashing, steel tiffin clicks, scissors cutting) over soft acoustic or folk flute melodies.
+* **Emotional Call-to-Action:** Mid-drama, break the 4th wall by turning viewer likes/subscribes into a weapon for the protagonist (e.g., "इस जेठानी का घमंड तोड़ने के लिए वीडियो को लाइक करें").
+* **On-Screen Text:** Keep text minimal—use only short regional setting tags (e.g., 'बिहार, 1994'), crucial plot labels (e.g., 'नमक'), or a subtle corner watermark.
+* **Target Video Length:** Write scripts mapped strictly to either ~180 seconds (3 minutes) for deep narrative slice-of-life/drama, or 15–30 seconds for fast-loop nursery rhymes/jump-scares.
+* **Satisfying Ending:** End on a warm, emotionally comforting visual freeze-frame—a mother savoring her quiet chai/dosa, a defeated villain fuming, or a couple sitting together at sunset.
