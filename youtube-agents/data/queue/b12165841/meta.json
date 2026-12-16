@@ -34,5 +34,15 @@
   "platform": "instagram",
   "instagram_id": "18153791533561801",
   "instagram_url": "https://www.instagram.com/reel/Dg_6_43BuSr/",
-  "instagram_posted_at": "2026-12-16T06:07:39+00:00"
+  "instagram_posted_at": "2026-12-16T06:07:39+00:00",
+  "instagram_stats": {
+    "likes": 1,
+    "comments": 0,
+    "views": 135,
+    "reach": 116,
+    "shares": 0,
+    "saves": 0,
+    "interactions": 1,
+    "avg_watch_s": 9.8
+  }
 }

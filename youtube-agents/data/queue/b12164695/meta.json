@@ -37,5 +37,15 @@
   "publish_at": "2026-12-16T17:30:00+00:00",
   "instagram_id": "18224743306345868",
   "instagram_url": "https://www.instagram.com/reel/DhAM-gNTYNu/",
-  "instagram_posted_at": "2026-12-16T08:44:45+00:00"
+  "instagram_posted_at": "2026-12-16T08:44:45+00:00",
+  "instagram_stats": {
+    "likes": 0,
+    "comments": 0,
+    "views": 128,
+    "reach": 115,
+    "shares": 0,
+    "saves": 0,
+    "interactions": 0,
+    "avg_watch_s": 7.0
+  }
 }
