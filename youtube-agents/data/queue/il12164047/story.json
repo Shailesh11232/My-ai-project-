@@ -1,0 +1,145 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "lala-ki-jalebi-karma-1994",
+  "title": "घमंडी लाला को मिला सबक 😱",
+  "description": "1994 की कड़ाके की सर्दी में लाला ने दादाजी का दूध गिराया तो गोलू ने ऐसा बदला लिया कि लाला देखता रह गया। क्या थी उस लिफाफे की सच्चाई?",
+  "tags": [
+    "hindi stories",
+    "storytime",
+    "instant karma",
+    "1994 nostalgia",
+    "moral story"
+  ],
+  "hook_text": "*घमंड* का हिसाब हो गया 😳",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "गोलू",
+      "look": "9, chubby, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "लाला",
+      "look": "55, stout greedy shopkeeper, thick moustache, wearing yellow kurta, brown woollen shawl, gold rings on fingers"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की सर्दी में लाला ने दादाजी का गर्म दूध गिरा दिया!",
+      "highlight_words": [
+        "लाला",
+        "दूध",
+        "गिरा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village market in winter morning fog. Extreme close-up of Dadaji (70, thin, white moustache, round glasses) looking shocked as his steel milk container spills milk on the dusty ground outside a sweet shop. Soft golden morning light.",
+      "characters": [
+        "दादाजी",
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "\"मेरी दुकान के आगे मुफ़्त में मत बैठो!\" लाला गर्जा।",
+      "highlight_words": [
+        "मुफ़्त",
+        "लाला",
+        "गर्जा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village market. Angry stout sweet shop owner Lala (55, stout, yellow kurta, brown woollen shawl) shouting arrogantly and pointing stick away. Golu (9, chubby, messy hair, red t-shirt) standing nearby in the background, watching silently with narrow eyes.",
+      "characters": [
+        "लाला",
+        "गोलू"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू ने सब देखा और तुरंत लाला के काउंटर पर पहुँचा।",
+      "highlight_words": [
+        "गोलू",
+        "काउंटर"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian sweet shop tapri. Medium shot of young Golu walking up confidently to Lala's wooden sweet counter filled with fresh hot jalebis and smoking kadhai.",
+      "characters": [
+        "गोलू",
+        "लाला"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू ने भारी लिफाफा दिया, \"इसमें पचास रुपये का इनाम है!\"",
+      "highlight_words": [
+        "भारी",
+        "लिफाफा",
+        "इनाम"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Close-up of Golu handing a thick brown paper envelope to Lala over the brass tray of sweet shop. Lala looks surprised and greedy.",
+      "characters": [
+        "गोलू",
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "बदले में गरमा-गरम जलेबी उठाकर गोलू हँसते हुए भाग निकला!",
+      "highlight_words": [
+        "गरमा-गरम",
+        "जलेबी",
+        "भाग"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Golu joyfully running away holding a big newspaper packet of steaming hot orange jalebis, smiling cheekily.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "लाला ने लालच में लिफाफा खोला तो उसके होश उड़ गए!",
+      "highlight_words": [
+        "लालच",
+        "लिफाफा",
+        "होश"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Dramatic close-up of Lala opening the envelope with wide eyes and open mouth, shocked face expression.",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "उसमें उसकी खोई तिजोरी की चाबी और दादाजी की पर्ची थी!",
+      "highlight_words": [
+        "तिजोरी",
+        "चाबी",
+        "पर्ची"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Over-the-shoulder shot of Lala holding an old iron key and a handwritten paper note that says 'Milk bill deducted'. Soft vintage village daylight.",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "पर्ची पढ़ते ही लाला रो पड़ा, पर तिजोरी के अंदर क्या था?",
+      "highlight_words": [
+        "रो",
+        "तिजोरी",
+        "अंदर"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Lala kneeling near his old heavy iron safe inside the shop, key in hand, looking utterly panicked and teary-eyed.",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    }
+  ]
+}
