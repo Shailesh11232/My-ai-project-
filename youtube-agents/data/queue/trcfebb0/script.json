@@ -1,0 +1,163 @@
+{
+  "title": "Vande Bharat 25,000V Spark Mystery Explained ⚡",
+  "description": "Ever wondered why Vande Bharat Express doesn't burst into sparks at 160 km/h under 25,000 Volts overhead electric cables? Here is the hidden railway engineering that makes high-speed train travel safe and seamless in India.\n\nFrom carbon strip self-lubrication to auto-tensioning wire mechanisms and zig-zag staggering wire patterns, Indian Railways uses brilliant physical principles to eliminate friction damage.\n\nSubscribe to Video Vault for more thrilling science and Indian engineering secrets explained simply!\n\n#vandebharat #indianrailways #engineering #techfacts #shorts",
+  "tags": [
+    "vande bharat express",
+    "indian railways",
+    "vande bharat physics",
+    "overhead wire spark",
+    "pantograph mechanism",
+    "railway engineering",
+    "high speed train india",
+    "25000v overhead line",
+    "tech mysteries hindi",
+    "video vault",
+    "engineering facts"
+  ],
+  "thumbnail_text": "25,000V Spark Mystery ⚡",
+  "scenes": [
+    {
+      "title": "25000V Power Secret",
+      "pill": "Vande Bharat Physics",
+      "visual": {
+        "type": "big_number",
+        "items": [
+          "160 km/h speed",
+          "Overhead Wire"
+        ],
+        "number": "25,000V",
+        "label": "HIGH VOLTAGE WIRE",
+        "highlight": "25,000V"
+      },
+      "spoken": "160 km/h ki speed और 25,000 Volts wire, फिर भी Vande Bharat पर आग या spark क्यों नहीं लगती?",
+      "caption": "160 km/h ki speed aur 25,000 Volts wire, phir bhi Vande Bharat par aag ya spark kyun nahi lagti?",
+      "highlight_words": [
+        "25,000",
+        "spark"
+      ]
+    },
+    {
+      "title": "The Friction Mystery",
+      "pill": "High Speed Friction",
+      "visual": {
+        "type": "questions",
+        "items": [
+          "Metal Friction?",
+          "Extreme Heat?",
+          "Spark Explosion?"
+        ],
+        "number": "",
+        "label": "Why no destructive fire?",
+        "highlight": ""
+      },
+      "spoken": "इतने high speed पर continuous metal contact से severe friction और destructive sparks होने चाहिए।",
+      "caption": "Itne high speed par continuous metal contact se severe friction aur destructive sparks hone chahiye.",
+      "highlight_words": [
+        "metal",
+        "sparks"
+      ]
+    },
+    {
+      "title": "Carbon Collector Strip",
+      "pill": "Material Tech",
+      "visual": {
+        "type": "card_grid",
+        "items": [
+          "Soft Graphite Strip",
+          "High Conductivity",
+          "Protects Copper Wire",
+          "Self Lubricating"
+        ],
+        "number": "",
+        "label": "Pantograph Contact Surface",
+        "highlight": "Self Lubricating"
+      },
+      "spoken": "सबसे पहला secret है Pantograph का Carbon Collector Strip जो copper wire को touch करता है।",
+      "caption": "Sabse pehla secret hai Pantograph ka Carbon Collector Strip jo copper wire ko touch karta hai.",
+      "highlight_words": [
+        "Carbon",
+        "Strip"
+      ]
+    },
+    {
+      "title": "Self Lubrication",
+      "pill": "Zero Metal Wear",
+      "visual": {
+        "type": "text_punch",
+        "items": [],
+        "number": "",
+        "label": "Graphite Micro Layer",
+        "highlight": "Self-Lubricating"
+      },
+      "spoken": "Carbon strip friction के वजह से melt नहीं होता, बल्कि एक smooth self-lubricating film बनाता है।",
+      "caption": "Carbon strip friction ke vajah se melt nahi hota, balki ek smooth self-lubricating film banata hai.",
+      "highlight_words": [
+        "self-lubricating",
+        "film"
+      ]
+    },
+    {
+      "title": "Auto Tensioning",
+      "pill": "Constant Contact Force",
+      "visual": {
+        "type": "bars",
+        "items": [
+          "Loose Wire",
+          "Fixed Wire",
+          "Auto Tension Wire"
+        ],
+        "number": "",
+        "label": "Contact Force Stability",
+        "highlight": "100% Stable Contact"
+      },
+      "spoken": "दूसरा secret है Auto Tensioning system जो overhead wire को temperature changes में भी tight रखता है।",
+      "caption": "Dusra secret hai Auto Tensioning system jo overhead wire ko temperature changes me bhi tight rakhta hai.",
+      "highlight_words": [
+        "Auto",
+        "Tensioning"
+      ]
+    },
+    {
+      "title": "Zig-Zag Alignment",
+      "pill": "Smart Engineering",
+      "visual": {
+        "type": "checklist",
+        "items": [
+          "Overhead wire is staggered",
+          "Zig-zag alignment prevents grooves",
+          "Even surface wear on pantograph",
+          "Continuous spark-free power"
+        ],
+        "number": "",
+        "label": "Catenary Staggering",
+        "highlight": ""
+      },
+      "spoken": "तीसरा, overhead wire straight नहीं बल्कि zig-zag चलती है ताकि pantograph एक जगह से घिसे नहीं।",
+      "caption": "Teesra, overhead wire straight nahi balki zig-zag chalti hai taaki pantograph ek jagah se ghise nahi.",
+      "highlight_words": [
+        "zig-zag",
+        "pantograph"
+      ]
+    },
+    {
+      "title": "Join Video Vault",
+      "pill": "Follow For Tech Secrets",
+      "visual": {
+        "type": "profile_cta",
+        "items": [
+          "Follow for Indian Tech Mysteries",
+          "Comment VANDE for part 2"
+        ],
+        "number": "",
+        "label": "@thevideovaultai",
+        "highlight": "VANDE"
+      },
+      "spoken": "ऐसे ही mind-blowing engineering facts के लिए अभी follow करो और नीचे comment में VANDE लिखो!",
+      "caption": "Aise hi mind-blowing engineering facts ke liye abhi follow karo aur niche comment me VANDE likho!",
+      "highlight_words": [
+        "follow",
+        "VANDE"
+      ]
+    }
+  ]
+}
