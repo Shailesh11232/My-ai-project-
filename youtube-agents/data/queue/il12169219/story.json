@@ -1,0 +1,140 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-winter-papas-secret",
+  "title": "पापा हर रात टिफिन छुपाकर कहाँ जाते थे? 🥺",
+  "description": "1994 की कड़ाके की ठंड में गोलू ने पापा का एक छुपा हुआ सच पकड़ लिया। आप होते तो क्या करते?",
+  "tags": [
+    "hindi story",
+    "animation",
+    "nostalgia 90s",
+    "family twist",
+    "emotional story"
+  ],
+  "hook_text": "पापा का *गुप्त* राज़ 🥺",
+  "characters": [
+    {
+      "name": "पापा",
+      "look": "पापा (38, moustache, blue checked half-sleeve shirt, brown trousers)"
+    },
+    {
+      "name": "गोलू",
+      "look": "गोलू (9, chubby, messy black hair, red t-shirt, khaki shorts)"
+    },
+    {
+      "name": "छोटू",
+      "look": "छोटू (10, thin village boy, torn green sweater, barefoot)"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की कड़ाके की ठंड में, पापा हर शाम अपना डिब्बा छुपाकर निकलते!",
+      "highlight_words": [
+        "1994",
+        "ठंड",
+        "छुपाकर"
+      ],
+      "image_prompt": "Close-up of Papa (38, moustache, blue checked half-sleeve shirt, brown trousers) sneaking out of a cosy village house door at dusk, holding a stainless steel tiffin box behind his back, looking nervous. Warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood.",
+      "characters": [
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू को लगा पापा अकेले बाज़ार में भुनी शकरकंद मजे से खाते हैं!",
+      "highlight_words": [
+        "गोलू",
+        "शकरकंद"
+      ],
+      "image_prompt": "Golu (9, chubby, messy black hair, red t-shirt, khaki shorts) spying from behind a brick wall in a misty 1990s Indian village street, watching a sweet potato seller roasting shakarkand on hot coals. Warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "pan_right",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पीछा किया तो देखा, पापा चाय की टपरी के पीछे खड़े थे।",
+      "highlight_words": [
+        "पीछा",
+        "टपरी"
+      ],
+      "image_prompt": "Medium shot of Papa standing silently behind a small rustic tea stall (chai tapri) in the cold foggy evening light of a 1990s Indian village market. Warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood.",
+      "characters": [
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा ने अपना टिफिन एक नंगे पाँव बच्चे को थमा दिया!",
+      "highlight_words": [
+        "टिफिन",
+        "बच्चे"
+      ],
+      "image_prompt": "Papa handing the stainless steel tiffin box to Chotu (10, thin village boy, torn green sweater, barefoot) who is shivering in the cold. Medium shot. Warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood.",
+      "characters": [
+        "पापा",
+        "छोटू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू बोला, 'पापा! आप खुद भूखे रहकर इसे टिफिन क्यों देते हो?'",
+      "highlight_words": [
+        "गोलू",
+        "भूखे"
+      ],
+      "image_prompt": "Golu stepping out from the shadows into the open light, pointing with tears in his eyes at Papa, confrontation moment. Warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood.",
+      "characters": [
+        "गोलू",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा मुस्कुराए, 'ये वही दूधवाला है जो सुबह हमारे घर दूध लाता है।'",
+      "highlight_words": [
+        "दूधवाला",
+        "सुबह"
+      ],
+      "image_prompt": "Papa smiling gently, placing a hand on Golu's shoulder while pointing at Chotu's milk cans sitting nearby on a bicycle. Warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood.",
+      "characters": [
+        "पापा",
+        "गोलू",
+        "छोटू"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "इसके पास गर्म कपड़े नहीं थे, तो अपनी रोटी इसे खिला दी।'",
+      "highlight_words": [
+        "कपड़े",
+        "रोटी"
+      ],
+      "image_prompt": "Close-up of Chotu happily eating warm roti from the open steel tiffin box, smiling warmly through tears in the chilly evening. Warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood.",
+      "characters": [
+        "छोटू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा का ये चुपचाप बलिदान देखकर गोलू रो पड़ा। किसे भेजोगे ये?",
+      "highlight_words": [
+        "बलिदान",
+        "रो पड़ा"
+      ],
+      "image_prompt": "Emotional wide shot of Golu hugging Papa tightly under the warm lantern light outside the chai tapri, emotional father-son moment. Warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood.",
+      "characters": [
+        "गोलू",
+        "पापा"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    }
+  ]
+}
