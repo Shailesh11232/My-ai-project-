@@ -455,7 +455,11 @@
     "privacy": "scheduled",
     "duration_seconds": 31.2,
     "publish_at": "2026-12-16T15:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12164695",
@@ -467,5 +471,15 @@
     "duration_seconds": 32.3,
     "publish_at": "2026-12-16T17:30:00+00:00",
     "youtube_status": "private"
+  },
+  {
+    "id": "b12162811",
+    "youtube_id": "QdhC3x-Uj2U",
+    "url": "https://youtu.be/QdhC3x-Uj2U",
+    "title": "लालची लाला की तिजोरी ऐसे खाली हुई 😂 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-16T16:16:21+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.2,
+    "publish_at": "2026-12-17T06:00:00+00:00"
   }
 ]
