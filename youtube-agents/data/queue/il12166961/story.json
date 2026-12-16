@@ -1,0 +1,155 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-new-tv-lock-comedy",
+  "title": "1994 का नया टीवी और पापा का ताला 😂",
+  "description": "1994 की गर्मी में पापा नया रंगीन टीवी लाए, पर कमरे में ताला क्यों लगा दिया? क्या गोलू ने पापा का राज़ खोल दिया?\n\nआपके घर में ऐसा समोसा-प्रेमी कौन है?",
+  "tags": [
+    "HindiStory",
+    "90sNostalgia",
+    "FamilyComedy",
+    "HindiCartoons",
+    "Storytime"
+  ],
+  "hook_text": "पापा का *ताला* पकड़ा गया! 😂",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66, grey bun, maroon cotton saree, big round bindi"
+    },
+    {
+      "name": "पापा",
+      "look": "38, moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "मम्मी",
+      "look": "35, long braid, green cotton saree, red bindi, glass bangles"
+    },
+    {
+      "name": "गोलू",
+      "look": "9, chubby, messy black hair, red t-shirt, khaki shorts"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 में पापा नया टीवी लाए, पर कमरे को ताला लगा दिया!",
+      "highlight_words": [
+        "नया टीवी",
+        "ताला"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vertical 9:16. Close-up of Papa (38, moustache, blue checked half-sleeve shirt) nervously locking a brass padlock on a wooden bedroom door in a 1990s Indian house, holding a shiny boxed Colour TV nearby. Soft golden light, expressive face.",
+      "characters": [
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "गोलू ने खिड़की से देखा, तो पापा अकेले क्रिकेट मैच देख रहे थे!",
+      "highlight_words": [
+        "खिड़की",
+        "क्रिकेट मैच"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vertical 9:16. Medium shot of Golu (9, chubby, messy black hair, red t-shirt) peeking through a wooden window grille into a room, seeing Papa sitting in front of a glowing small box TV. Nostalgic 90s Indian room interior.",
+      "characters": [
+        "गोलू",
+        "पापा"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "बाहर आकर बोले- टीवी में करंट है, कोई अंदर मत जाना!",
+      "highlight_words": [
+        "करंट है",
+        "मत जाना"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vertical 9:16. Medium shot of Papa in a blue checked shirt standing outside the room with hands raised dramatically, warning Mummy (35, green saree) and Dadi (66, maroon saree). Guilty funny reaction on Papa's face.",
+      "characters": [
+        "पापा",
+        "मम्मी",
+        "दादी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी दादी ने बेलन उठाकर पापा से कमरे की चाबी छीन ली!",
+      "highlight_words": [
+        "दादी",
+        "चाबी छीन ली"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vertical 9:16. Close-up of Dadi (66, grey bun, maroon cotton saree, big round bindi) sternly snatching a brass key from Papa's hand while holding a wooden belan. Papa looks shocked and scared.",
+      "characters": [
+        "दादी",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "दरवाज़ा खुला तो पापा पकड़े गए और पूरा परिवार हँस पड़ा।",
+      "highlight_words": [
+        "पकड़े गए",
+        "हँस पड़ा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vertical 9:16. Wide shot showing the wooden door open; Mummy, Dadi, and Golu laughing warmly at Papa who sits embarrassed next to the colourful glowing TV set. Cosy 90s house verandah.",
+      "characters": [
+        "पापा",
+        "मम्मी",
+        "दादी",
+        "गोलू"
+      ],
+      "camera": "zoom_out",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "पर असली खेल तब हुआ जब दादाजी ने मेन स्विच गिरा दिया!",
+      "highlight_words": [
+        "असली खेल",
+        "मेन स्विच"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vertical 9:16. Medium shot of Dadaji (70, thin, white moustache, round glasses, white kurta-dhoti) slyly pulling down an old main electricity switch on the wall, room suddenly going dark. Mischievous smile on Dadaji.",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादाजी बोले- जब तक मुझे समोसा नहीं मिलेगा, मैच कोई नहीं देखेगा!",
+      "highlight_words": [
+        "समोसा",
+        "मैच"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vertical 9:16. Close-up of Dadaji holding his wooden walking stick with a triumphant wink in the dim cozy room, as Papa and Golu look flabbergasted and amused.",
+      "characters": [
+        "दादाजी",
+        "पापा",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "आपके घर में ऐसा कौन करता है? कमेंट में बताओ!",
+      "highlight_words": [
+        "कौन करता है",
+        "कमेंट"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, vertical 9:16. Group shot of the whole Indian family—Dadaji laughing, Papa begging, Dadi shaking her head with a smile. Expressive nostalgic 1990s family moment.",
+      "characters": [
+        "दादाजी",
+        "दादी",
+        "पापा",
+        "मम्मी",
+        "गोलू"
+      ],
+      "camera": "still",
+      "particles": "none"
+    }
+  ]
+}

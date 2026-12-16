@@ -1,5 +1,5 @@
 {
-  "next": 10,
+  "next": 11,
   "history": [
     "magic_rule",
     "magic_rule",
@@ -25,9 +25,10 @@
     "mystery",
     "underdog",
     "spooky",
-    "plot_twist"
+    "plot_twist",
+    "comedy"
   ],
-  "loop_next": 2,
+  "loop_next": 3,
   "loop_history": [
     "cascade",
     "cold_open",
@@ -40,6 +41,7 @@
     "promise",
     "open_end",
     "cascade",
-    "cold_open"
+    "cold_open",
+    "false_ending"
   ]
 }
