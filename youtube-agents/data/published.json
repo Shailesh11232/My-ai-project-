@@ -515,7 +515,11 @@
     "privacy": "scheduled",
     "duration_seconds": 36.3,
     "publish_at": "2026-12-17T15:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12169028",
@@ -538,5 +542,15 @@
     "duration_seconds": 32.7,
     "publish_at": "2026-12-18T06:00:00+00:00",
     "youtube_status": "private"
+  },
+  {
+    "id": "tr5ac15e",
+    "youtube_id": "vpOaNw5TeYo",
+    "url": "https://youtu.be/vpOaNw5TeYo",
+    "title": "Train Ke Engine Mein 1000 Litre Tel Ek Ghante Mein Khatam? 🚂",
+    "uploaded_at": "2026-12-17T16:10:15+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 38.2,
+    "publish_at": "2026-12-18T10:30:00+00:00"
   }
 ]

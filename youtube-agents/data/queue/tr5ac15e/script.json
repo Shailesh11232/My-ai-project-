@@ -1,0 +1,155 @@
+{
+  "title": "Train Ke Engine Mein 1000 Litre Tel Ek Ghante Mein Khatam? 🚂",
+  "description": "Ever wondered why Indian Railways diesel engines keep running even when standing still on platforms for hours? Turning them off actually wastes more fuel and creates safety hazards! Discover the fascinating engineering reason behind train idling and how new APU technology is saving millions of litres of fuel. Subscribe to @thevideovaultai for mind-blowing Indian Railways & engineering facts!\n\n#shorts #indianrailways #trains #facts #thevideovault",
+  "tags": [
+    "indian railways",
+    "train facts",
+    "diesel locomotive",
+    "why train engines idle",
+    "apu system",
+    "train engineering",
+    "railway facts hindi",
+    "the video vault",
+    "railway secret",
+    "train engine fuel consumption"
+  ],
+  "thumbnail_text": "Engine Band Kyun Nahi Hota?",
+  "scenes": [
+    {
+      "title": "Diesel Engine Secret",
+      "pill": "Train Myth Busted",
+      "visual": {
+        "type": "text_punch",
+        "items": [],
+        "number": "",
+        "label": "Engine Idling Secret",
+        "highlight": "Diesel"
+      },
+      "spoken": "क्या आपको पता है खड़ी ट्रेन का diesel engine बंद करने से उल्टा ज्यादा तेल बर्बाद होता है?",
+      "caption": "Kya aapko pata hai khadi train ka diesel engine band karne se ulta zyada tel barbaad hota hai?",
+      "highlight_words": [
+        "zyada",
+        "barbaad"
+      ]
+    },
+    {
+      "title": "Fuel Saving Myth",
+      "pill": "Why Engines Idle",
+      "visual": {
+        "type": "big_number",
+        "items": [
+          "Idling Myth",
+          "Reality Check"
+        ],
+        "number": "1000L",
+        "label": "DIESEL PER HOUR?",
+        "highlight": ""
+      },
+      "spoken": "लोग सोचते हैं engine बंद करने से diesel बचेगा, पर सच बिल्कुल अलग है।",
+      "caption": "Log sochte hain engine band karne se diesel bachega, par sach bilkul alag hai.",
+      "highlight_words": [
+        "diesel",
+        "bachega"
+      ]
+    },
+    {
+      "title": "Brake System Air",
+      "pill": "Air Pressure Safety",
+      "visual": {
+        "type": "app_flow",
+        "items": [
+          "Diesel Engine",
+          "Air Compressor",
+          "Brake System Ready",
+          "Train Safe"
+        ],
+        "number": "",
+        "label": "Brake Mechanism",
+        "highlight": ""
+      },
+      "spoken": "Locomotive में air brake system होता है, जो engine चलने पर ही pressure बनाए रखता है।",
+      "caption": "Locomotive mein air brake system hota hai, jo engine chalne par hi pressure banaye rakhta hai.",
+      "highlight_words": [
+        "air",
+        "brake"
+      ]
+    },
+    {
+      "title": "Pressure Drop Risk",
+      "pill": "30 Mins Delay",
+      "visual": {
+        "type": "countdown",
+        "items": [
+          "Pressure Loss",
+          "Compressor Stop",
+          "Train Delayed"
+        ],
+        "number": "30",
+        "label": "MINUTES TO RESET",
+        "highlight": ""
+      },
+      "spoken": "Engine बंद हुआ तो air pressure drop हो जाएगा, और reset करने में आधा घंटा लगेगा।",
+      "caption": "Engine band hua to air pressure drop ho jayega, aur reset karne mein aadha ghanta lagega.",
+      "highlight_words": [
+        "air",
+        "pressure"
+      ]
+    },
+    {
+      "title": "Cold Start Cost",
+      "pill": "Double Fuel Consumption",
+      "visual": {
+        "type": "bars",
+        "items": [
+          "Idling Mode",
+          "Cold Restart"
+        ],
+        "number": "",
+        "label": "Fuel Consumption",
+        "highlight": "2X DIESEL BURN"
+      },
+      "spoken": "फिर cold engine start करने में idle रखने से दोगुना diesel जलता है!",
+      "caption": "Phir cold engine start karne mein idle rakhne se doguna diesel jalta hai!",
+      "highlight_words": [
+        "doguna",
+        "diesel"
+      ]
+    },
+    {
+      "title": "Smart APU Tech",
+      "pill": "Modern Solution",
+      "visual": {
+        "type": "line_chart",
+        "items": [],
+        "number": "",
+        "label": "Fuel Saved With APU",
+        "highlight": "80% Fuel Saved"
+      },
+      "spoken": "अब Indian Railways APU यानी Auxiliary Power Unit use कर रही है, जो 80% fuel बचाती है!",
+      "caption": "Ab Indian Railways APU yani Auxiliary Power Unit use kar rahi hai, jo 80% fuel bachati hai!",
+      "highlight_words": [
+        "80%",
+        "fuel"
+      ]
+    },
+    {
+      "title": "Follow For More",
+      "pill": "Join The Vault",
+      "visual": {
+        "type": "profile_cta",
+        "items": [
+          "Comment ENGINE for facts"
+        ],
+        "number": "",
+        "label": "@thevideovaultai",
+        "highlight": "ENGINE"
+      },
+      "spoken": "ऐसे ही mind blowing facts के लिए page follow करें और comment में लिखें ENGINE!",
+      "caption": "Aise hi mind blowing facts ke liye page follow karein aur comment mein likhein ENGINE!",
+      "highlight_words": [
+        "follow",
+        "ENGINE"
+      ]
+    }
+  ]
+}
