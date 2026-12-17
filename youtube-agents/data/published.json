@@ -500,7 +500,11 @@
     "privacy": "scheduled",
     "duration_seconds": 43.2,
     "publish_at": "2026-12-17T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "il12169219",
@@ -523,5 +527,15 @@
     "duration_seconds": 36.1,
     "publish_at": "2026-12-17T17:30:00+00:00",
     "youtube_status": "private"
+  },
+  {
+    "id": "b12177422",
+    "youtube_id": "tjHh71oB0uk",
+    "url": "https://youtu.be/tjHh71oB0uk",
+    "title": "रात 12 बजे की खटपट 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-17T12:01:02+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.7,
+    "publish_at": "2026-12-18T06:00:00+00:00"
   }
 ]
