@@ -14,12 +14,15 @@ const storyName = process.env.STORY || "gray_promises";
 const { STORY } = await import(pathToFileURL(join(here, "stories", storyName + ".mjs")).href);
 const work = join(here, "work", STORY.name);
 mkdirSync(work, { recursive: true });
-// shots.js + cues.js live in work/<name>/ so builds of different stories can run at the same time
-writeFileSync(join(work, "shots.js"), readFileSync(join(here, "stories", storyName + ".shots.js"), "utf8"));
+// shots.js + cues.js live in work/<name>/ so builds of different stories can run at the same time.
+// STORY.shotsFile = "<other story>" reuses another story's choreography (e.g. a Short cut from a long video).
+writeFileSync(join(work, "shots.js"), readFileSync(join(here, "stories", (STORY.shotsFile || storyName) + ".shots.js"), "utf8"));
+// STORY.format = "landscape": 1920x1080 for long YouTube videos (default: vertical 1080x1920 Short)
+const LAND = STORY.format === "landscape", WIN = LAND ? "1920,1080" : "1080,1920";
 // Timing: the voice starts almost at once, short pauses between lines and a short end card keep viewers watching
 // (analytics: people swipe away in the first seconds). A story can override with STORY.timing = { lead, gap, tail }.
 const TIMING = { lead: 0.05, gap: 0.12, tail: 1.3, ...(STORY.timing || {}) };
-const FPS = 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = TIMING.lead, GAP = TIMING.gap, TAIL = TIMING.tail;
+const FPS = STORY.fps || 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = TIMING.lead, GAP = TIMING.gap, TAIL = TIMING.tail;
 const run = (cmd, args) => {
   try { return execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString(); }
   catch (e) {   // say which command failed and why, not a dump of the output bytes
@@ -41,11 +44,13 @@ const lines = STORY.lines.map((ln, i) => {
   const VOICE0 = ln.voice ? { ...(STORY.voice || { engine: "edge" }), ...ln.voice } : STORY.voice || null;
   const VOICE = VOICE0?.engine === "edge" ? { ...VOICE0, ...RATE } : VOICE0, EDGE = VOICE?.engine === "edge";
   const rawWav = join(work, EDGE ? `l${i}_raw.mp3` : `l${i}_raw.wav`), wav = join(work, `l${i}.wav`), txtF = join(work, `l${i}.txt`);
-  const key = EDGE ? `${JSON.stringify(VOICE)}\n${ln.text}` : ln.text;
+  const key = (EDGE ? `${JSON.stringify(VOICE)}\n${ln.text}` : ln.text) + (ln.fx ? `\nfx:${ln.fx}` : "");
+  // ln.fx = "radio": a radio / loudspeaker announcement (thin, band-limited voice)
+  const FX = ln.fx === "radio" ? "highpass=f=380,lowpass=f=3200,acrusher=bits=10:mix=0.25,volume=1.4," : "";
   if (!existsSync(wav) || !existsSync(txtF) || readFileSync(txtF, "utf8") !== key) {
     if (EDGE) {
       run(process.platform === "win32" ? "py" : "python3", [join(here, "voice_edge.py"), ln.text, rawWav, VOICE.name, VOICE.rate || "+0%", VOICE.pitch || "+0Hz"]);
-      run("ffmpeg", ["-v", "error", "-y", "-i", rawWav, "-af", "aresample=48000,highpass=f=90,acompressor=threshold=0.12:ratio=3,loudnorm=I=-16", "-ar", "48000", wav]);
+      run("ffmpeg", ["-v", "error", "-y", "-i", rawWav, "-af", `aresample=48000,${FX}highpass=f=90,acompressor=threshold=0.12:ratio=3,loudnorm=I=-16`, "-ar", "48000", wav]);
     } else {
       run("powershell", ["-NoProfile", "-File", join(here, "voice.ps1"), "-Text", ln.text, "-Out", rawWav, "-Rate", "0"]);
       run("ffmpeg", ["-v", "error", "-y", "-i", rawWav, "-af", `asetrate=44100*${PITCH},aresample=48000,highpass=f=110,acompressor=threshold=0.12:ratio=3,loudnorm=I=-16`, "-ar", "48000", wav]);
@@ -63,41 +68,50 @@ const lines = STORY.lines.map((ln, i) => {
 
 // ---- 2. timeline ----
 let t = LEAD;
-for (const ln of lines) { ln.start = t; t += ln.d + GAP; }
+for (const ln of lines) { t += ln.pause || 0; ln.start = t; t += ln.d + GAP; }   // ln.pause = extra silence before a line (drama)
 const TOTAL = +(t - GAP + TAIL).toFixed(2);
 const shots = lines.map((ln, k) => ({
   id: ln.shot, line: k, start: k === 0 ? 0 : ln.start - 0.25, end: k === lines.length - 1 ? TOTAL : lines[k + 1].start - 0.25,
   lineStart: ln.start, lineEnd: ln.start + ln.d,
   words: ln.words.map((w) => ({ w: w.w, t: +(ln.start + w.t).toFixed(3) })),
 }));
-// captions: chunks of <=3 words, break after punctuation
+// captions: chunks of <=3 words, break after punctuation. A line's `who` (speaker) is shown above its captions.
 const chunks = [];
 for (const s of shots) {
   let cur = [];
-  const flush = (end) => { if (cur.length) chunks.push({ words: cur, start: cur[0].t, end }); cur = []; };
+  const who = lines[s.line].who || null;
+  const flush = (end) => { if (cur.length) chunks.push({ words: cur, start: cur[0].t, end, ...(who ? { who } : {}) }); cur = []; };
   s.words.forEach((w, k) => {
     cur.push(w);
     const next = s.words[k + 1];
     if (cur.length === 3 || /[,.!?।]$/.test(w.w) || !next) flush(next ? next.t : s.lineEnd + 0.35);
   });
 }
-const { poofs = [], sparkles = [], hopefulAt = TOTAL } = STORY.sound(shots);
+const SND = STORY.sound(shots), { poofs = [], sparkles = [], hopefulAt = TOTAL } = SND;
 const sparkleAt = sparkles[0] ?? null;
-writeFileSync(join(work, "cues.js"), `window.CUES=${JSON.stringify({ total: TOTAL, shots, chunks, poofs, sparkleAt, endCard: STORY.endCard })};`);
+writeFileSync(join(work, "cues.js"), `window.CUES=${JSON.stringify({ total: TOTAL, shots, chunks, poofs, sparkleAt, endCard: STORY.endCard, landscape: LAND, cast: STORY.cast || null })};`);
 console.log(`timeline: ${TOTAL}s, ${shots.length} shots, ${chunks.length} caption chunks`);
 
 // ---- 3. browser(s) ----
 // GPU=0 forces CPU (SwiftShader); WORKERS=n runs n headless browsers in parallel.
+// THREE_DIR = folder of the npm package three@0.160.0 (e.g. node_modules/three) loads three.js from disk instead of the CDN.
+const THREE_Q = process.env.THREE_DIR ? "&three=" + encodeURIComponent(pathToFileURL(process.env.THREE_DIR).href.replace(/\/?$/, "/")) : "";
 const GPU = process.env.GPU !== "0", WORKERS = Number(process.env.WORKERS || (GPU ? 3 : 6));
 const BROWSERS = [process.env.CHROME || "", "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe"];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function launch() {
-  const port = 9300 + Math.floor(Math.random() * 600);
+  // port 0: Chrome picks a free port and writes it to DevToolsActivePort (random ports could collide between
+  // parallel workers or builds, and then two builds would drive the same page)
+  const profile = mkdtempSync(join(tmpdir(), "town-")), portFile = join(profile, "DevToolsActivePort");
   const gl = GPU ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--enable-webgl"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
-  const proc = spawn(BROWSERS.find(existsSync), ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "town-"))}`,
-    "--no-first-run", ...(process.platform === "win32" ? [] : ["--no-sandbox"]), ...gl, "--allow-file-access-from-files", "--window-size=1080,1920", pathToFileURL(join(here, "scene.html")).href + "?run=" + encodeURIComponent(`work/${STORY.name}`)], { stdio: "ignore" });
+  const proc = spawn(BROWSERS.find(existsSync), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+    "--no-first-run", ...(process.platform === "win32" ? [] : ["--no-sandbox"]), ...gl, "--allow-file-access-from-files", `--window-size=${WIN}`, pathToFileURL(join(here, "scene.html")).href + "?run=" + encodeURIComponent(`work/${STORY.name}`) + THREE_Q], { stdio: "ignore" });
   let target;
-  for (let i = 0; i < 60 && !target; i++) { await sleep(300); try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === "page"); } catch {} }
+  for (let i = 0; i < 60 && !target; i++) {
+    await sleep(300);
+    try { const port = readFileSync(portFile, "utf8").split("\n")[0].trim(); target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === "page"); } catch {}
+  }
+  if (!target) { console.error("browser did not start"); proc.kill(); process.exit(1); }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener("open", r));
   let id = 0; const pending = new Map();
@@ -131,7 +145,7 @@ if (args[0] === "--stills" || args[0] === "--shots" || args[0] === "--bench" || 
 
 // ---- 4. audio mix ----
 const music = join(work, "music.wav");
-makeSoundtrack(music, TOTAL, { hopefulAt, poofs, sparkles, bar: STORY.music?.bar ?? 2.5 });
+makeSoundtrack(music, TOTAL, { ...SND, hopefulAt, poofs, sparkles, bar: STORY.music?.bar ?? 2.5, sections: STORY.music?.sections || SND.sections });
 const vin = lines.flatMap((ln) => ["-i", ln.wav]);
 const vf = lines.map((ln, k) => `[${k + 1}]adelay=${Math.round(ln.start * 1000)}|${Math.round(ln.start * 1000)}[v${k}]`).join(";");
 const mix = join(work, "mix.wav");

@@ -1,12 +1,11 @@
 <!doctype html>
 <meta charset="utf-8">
 <style>html,body{margin:0;background:#000}canvas{display:block}</style>
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-} }
-</script>
+<script>{ // three.js from the CDN, or from a local copy: scene.html?three=<url of the npm package folder> (build.mjs: THREE_DIR)
+  const base = new URLSearchParams(location.search).get("three") || "https://cdn.jsdelivr.net/npm/three@0.160.0/";
+  const map = { imports: { three: base + "build/three.module.js", "three/addons/": base + "examples/jsm/" } };
+  document.write(`<script type="importmap">${JSON.stringify(map)}<\/script>`);
+}</script>
 <script>window.addEventListener("error", (e) => (window.loadError = String(e.message)));</script>
 <script>{ // per-story data: scene.html?run=work/<name> (default: work/)
   const run = new URLSearchParams(location.search).get("run") || "work";
@@ -17,7 +16,9 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-const W = 1080, H = 1920, CUES = window.CUES;
+// STORY.format = "landscape" renders 1920x1080 (long YouTube videos); default is a vertical 1080x1920 Short
+const CUES = window.CUES, LAND = !!CUES.landscape, W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920;
+document.getElementById("out").width = W; document.getElementById("out").height = H;
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H, false); renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -52,6 +53,9 @@ const v3 = (a) => new THREE.Vector3(...a);
 // =============== environment ===============
 const daySky = canvasTex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#3f8ee8"); gr.addColorStop(0.55, "#8cc4f5"); gr.addColorStop(0.85, "#ffd9a8"); gr.addColorStop(1, "#ffc38a"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
 const nightSky = canvasTex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#070b1c"); gr.addColorStop(1, "#1a2246"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+// doomsday skies: "doom" = burning red-orange dusk, "doomnight" = dark red night (meteor stories)
+const doomSky = canvasTex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#2a0a12"); gr.addColorStop(0.35, "#7a1a16"); gr.addColorStop(0.7, "#e0571e"); gr.addColorStop(1, "#ffb347"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const doomNightSky = canvasTex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#0b0306"); gr.addColorStop(0.5, "#2b0a10"); gr.addColorStop(1, "#6b1c12"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
 const hemi = new THREE.HemisphereLight(0xbfdcff, 0x6b8f4a, 1.1); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0d6, 3.2);
 sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 4;
@@ -60,11 +64,23 @@ scene.add(sun, sun.target);
 scene.fog = new THREE.Fog(0xcfe3f5, 45, 160);
 const lamp = new THREE.PointLight(0xffe0bd, 0, 0, 1.6); scene.add(lamp);
 const fill = new THREE.DirectionalLight(0xffe6c8, 0); scene.add(fill, fill.target);
+const bunkerLamp = new THREE.PointLight(0xffd9a0, 0, 0, 1.6); scene.add(bunkerLamp);
 function env(kind, focus) {
+  bunkerLamp.intensity = 0;
+  if (kind === "doom" || kind === "doomnight") {
+    const dark = kind === "doomnight", indoor = focus.z > 200;
+    scene.background = dark ? doomNightSky : doomSky; scene.fog.color.set(dark ? 0x2a0c10 : 0x9a3a22); scene.fog.near = dark ? 70 : 50; scene.fog.far = dark ? 260 : 190;
+    hemi.color.set(dark ? 0xc46a5a : 0xffb08a); hemi.groundColor.set(dark ? 0x2a1010 : 0x5a2a1a); hemi.intensity = dark ? 0.75 : 1.0;
+    sun.color.set(dark ? 0xff7a4a : 0xffa060); sun.intensity = dark ? 1.0 : 2.4; lamp.intensity = indoor && focus.z < 500 ? 260 : 0; fill.intensity = dark ? 0.35 : 0.2;
+    renderer.toneMappingExposure = dark ? 1.15 : 1.05;
+    if (focus.z > 500) { bunkerLamp.intensity = 320; fill.intensity = 0.8; hemi.intensity = 0.55; sun.intensity = 0.15; }
+    sun.position.set(focus.x - 25, focus.y + 30, focus.z + 20); sun.target.position.copy(focus); return;
+  }
   if (kind === "night") {
     scene.background = nightSky; scene.fog.color.set(0x10162e); scene.fog.near = 200; scene.fog.far = 400;
     hemi.color.set(0x5d6fa8); hemi.groundColor.set(0x2a2018); hemi.intensity = 0.45;
     sun.color.set(0x9fb4ff); sun.intensity = 0.35; lamp.intensity = 260; const indoor = focus.z > 200; fill.intensity = indoor ? 0.9 : 0.25; hemi.intensity = indoor ? 0.45 : 0.3; renderer.toneMappingExposure = indoor ? 1.15 : 1.0;
+    if (focus.z > 500) { lamp.intensity = 0; bunkerLamp.intensity = 320; sun.intensity = 0.1; }
     sun.position.set(focus.x - 12, focus.y + 34, focus.z + 10);
   } else {
     scene.background = daySky; scene.fog.color.set(0xcfe3f5); scene.fog.near = 45; scene.fog.far = 160;
@@ -214,6 +230,66 @@ const plate = new THREE.Group();
   at(pic, K.x - 16.65, 8, K.z - 3); pic.rotation.y = Math.PI / 2; scene.add(pic);
 }
 
+// --- bunker interior (z=600, used by doomsday stories) ---
+const B = new THREE.Vector3(0, 0, 600);
+{
+  const conc = mat(0x8d918a, { map: noiseTex("#ffffff", 0.22, [5, 3]) });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(38, 48), mat(0x6f716b, { map: noiseTex("#ffffff", 0.2, [6, 10]) }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(B.x, 0.01, B.z + 10); floor.receiveShadow = true; scene.add(floor);
+  const back = box(38, 16, 0.8, conc, 0); back.castShadow = false; scene.add(at(back, B.x, 8, B.z - 12));
+  const ceil = box(38.6, 0.6, 49, mat(0x6d706a, { map: noiseTex("#ffffff", 0.2, [5, 7]) }), 0); ceil.castShadow = false; scene.add(at(ceil, B.x, 16.2, B.z + 12.5));
+  for (const sx of [-1, 1]) { const w = box(0.8, 16, 48, conc, 0); w.castShadow = false; scene.add(at(w, B.x + sx * 19, 8, B.z + 12)); }
+  for (let k = 0; k < 3; k++) { const br = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 2.8, 20), mat(0x2f6fb5, { roughness: 0.5 })); at(br, B.x + 16.6 - (k % 2) * 2.3, 1.4, B.z + 11 + k * 1.6); br.castShadow = true; scene.add(br); }
+  const stripe = canvasTex(256, 32, (g, w, h) => { g.fillStyle = "#f2c230"; g.fillRect(0, 0, w, h); g.fillStyle = "#1b1b1b"; for (let x = -32; x < w; x += 48) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 24, 0); g.lineTo(x + 48, 0); g.lineTo(x + 24, h); g.fill(); } }, [6, 1]);
+  scene.add(at(new THREE.Mesh(new THREE.PlaneGeometry(37, 1.2), new THREE.MeshStandardMaterial({ map: stripe, roughness: 0.7 })), B.x, 1.2, B.z - 11.55));
+  const pipe = mat(0x4d6b5a, { metalness: 0.5, roughness: 0.4 });
+  for (const [y, z] of [[14.4, -11.2], [13.4, -11.2]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 37, 16), pipe); p.rotation.z = Math.PI / 2; at(p, B.x, y, B.z + z); scene.add(p); }
+  // ladder up to the hatch, centre of the back wall
+  const steel = mat(0x9aa3ad, { metalness: 0.7, roughness: 0.35 });
+  for (const lx of [-1.1, 1.1]) scene.add(at(box(0.25, 16, 0.25, steel, 0.04), B.x + lx, 8, B.z - 11.2));
+  for (let y = 1; y < 16; y += 1.4) scene.add(at(box(2.2, 0.18, 0.18, steel, 0.03), B.x, y, B.z - 11.2));
+  // bunk beds (left) and shelves with cans (right)
+  const frame = mat(0x5b6670, { metalness: 0.5, roughness: 0.4 }), mattress = mat(0x3d6fb5), blanket = mat(0xc0392b);
+  for (const bz of [-7, 1]) {
+    for (const [px, pz] of [[-17.5, -2], [-11.5, -2], [-17.5, 2], [-11.5, 2]]) scene.add(at(box(0.3, 8, 0.3, frame, 0.04), B.x + px, 4, B.z + bz + pz));
+    for (const y of [1.6, 5.4]) { scene.add(at(box(6.4, 0.3, 4.2, frame, 0.04), B.x - 14.5, y, B.z + bz)); scene.add(at(box(6, 0.6, 3.8, mattress, 0.2), B.x - 14.5, y + 0.45, B.z + bz)); scene.add(at(box(2.6, 0.2, 3.9, blanket, 0.08), B.x - 12.6, y + 0.8, B.z + bz)); }
+  }
+  const shelf = mat(0x7a5232), canCols = [0xd94848, 0x2f7bf5, 0xf2c230, 0x3aa35a, 0xeeeeee];
+  for (const sy of [2, 4.6, 7.2]) {
+    scene.add(at(box(0.4, 0.25, 12, shelf, 0.04), B.x + 18.3, sy, B.z - 4));
+    for (let k = 0; k < 9; k++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.1, 14), mat(canCols[(k + sy * 3) % 5 | 0], { roughness: 0.4, metalness: 0.3 })); at(c, B.x + 18.1, sy + 0.7, B.z - 9 + k * 1.25); c.castShadow = true; scene.add(c); }
+  }
+  for (let k = 0; k < 4; k++) scene.add(at(box(2, 1.6, 1.6, mat(0xc49a6c, { roughness: 0.9 }), 0.06), B.x + 15.5 - (k % 2) * 2.2, 0.8 + Math.floor(k / 2) * 1.6, B.z + 6));
+  // hanging lamp
+  scene.add(at(box(0.08, 4, 0.08, mat(0x222222), 0), B.x, 14, B.z - 1));
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(1.4, 1.1, 24, 1, true), mat(0x3b4a3f, { side: THREE.DoubleSide })); at(shade, B.x, 11.6, B.z - 1); scene.add(shade);
+  scene.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 12), mat(0xfff1c9, { emissive: 0xffd08a, emissiveIntensity: 2 })), B.x, 11.1, B.z - 1));
+  bunkerLamp.position.set(B.x, 10.6, B.z - 1);
+  // long table with a lantern in the middle of the room
+  const tm = mat(0x8a5a3b, { map: noiseTex("#ffffff", 0.12, [2, 1]) });
+  scene.add(at(box(10, 0.45, 3.6, tm, 0.08), B.x + 3, 2.6, B.z + 1));
+  for (const [lx, lz] of [[-4.5, -1.4], [4.5, -1.4], [-4.5, 1.4], [4.5, 1.4]]) scene.add(at(box(0.4, 2.4, 0.4, tm, 0.04), B.x + 3 + lx, 1.2, B.z + 1 + lz));
+}
+// --- meteor (sky object for doomsday stories): place it with meteorAt(), it is hidden every frame ---
+const meteor = new THREE.Group();
+{
+  const rockTex = canvasTex(128, 128, (g, w, h) => { g.fillStyle = "#3a2a22"; g.fillRect(0, 0, w, h); g.strokeStyle = "#ff8a2a"; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); let x = rnd() * w, y = rnd() * h; g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (rnd() - 0.5) * 40; y += (rnd() - 0.5) * 40; g.lineTo(x, y); } g.stroke(); } });
+  const rock = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ map: rockTex, emissive: 0xff5a1a, emissiveMap: rockTex, emissiveIntensity: 1.4, flatShading: true, roughness: 0.9, fog: false }));
+  meteor.add(rock); meteor.userData.rock = rock;
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(1.7, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff7a2a, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  meteor.add(glow);
+  const trailTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(255,240,180,0.95)"); gr.addColorStop(0.25, "rgba(255,150,40,0.8)"); gr.addColorStop(1, "rgba(160,30,10,0)"); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const trail = new THREE.Mesh(new THREE.ConeGeometry(1.5, 14, 24, 1, true), new THREE.MeshBasicMaterial({ map: trailTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  trail.rotation.x = -Math.PI / 2; trail.position.z = -7; meteor.add(trail);   // cone tip forward (+z), tail behind (-z)
+  const ml = new THREE.PointLight(0xff7a3a, 0, 400, 1.2); meteor.add(ml); meteor.userData.light = ml;
+  meteor.visible = false; scene.add(meteor);
+}
+// pos = where it is, toward = a point it flies to (the tail points away from it), s = size, t = time (spin)
+function meteorAt(pos, toward, s, t, light = 0) {
+  meteor.visible = true; meteor.position.copy(pos); meteor.lookAt(toward); meteor.scale.setScalar(s);
+  meteor.userData.rock.rotation.set(t * 1.3, t * 0.7, 0); meteor.userData.light.intensity = light;
+}
+
 // =============== characters ===============
 const faceCache = new Map();
 function faceTexture(expr, talk) {
@@ -325,6 +401,19 @@ function sparkle(pos, age, n = 24) {
   }
 }
 
+// fiery sparks flying out from pos (meteor bursting in the sky, fireworks); age in seconds
+const fMat = new THREE.MeshStandardMaterial({ color: 0xffb347, emissive: 0xff6a00, emissiveIntensity: 2.2, transparent: true, opacity: 0.95, fog: false });
+function embers(pos, age, n = 40, size = 1, life = 2.2) {
+  if (age < 0 || age > life) return;
+  for (let k = 0; k < n; k++) {
+    const m = parts[pi++]; if (!m) return; const a = k * 2.399, el = ((k * 53) % 17) / 17 * 2 - 0.6, sp = (0.7 + ((k * 31) % 7) / 7) * size;
+    const r = sp * 9 * (1 - Math.exp(-age * 2.2));
+    m.material = fMat; m.visible = true;
+    m.position.set(pos.x + Math.cos(a) * r * Math.cos(el * 0.6), pos.y + Math.sin(el) * r - age * age * 1.4 * size, pos.z + Math.sin(a) * r * Math.cos(el * 0.6));
+    m.scale.setScalar(0.45 * size * (1 - age / life)); m.rotation.set(age * 5 + k, age * 3, k);
+  }
+}
+
 // =============== camera + timing helpers ===============
 function cam(lt, d, p0, p1, l0, l1) { const k = ease(lt / d); camera.position.lerpVectors(v3(p0), v3(p1), k); camera.lookAt(v3(l0).lerp(v3(l1), k)); }
 const wordT = (S, re, n = 0) => { const m = S.words.filter((w) => re.test(w.w)); return m[n] ? m[n].t - S.start : 1e9; };
@@ -341,19 +430,42 @@ const props = {};
   props.toolbox = new THREE.Group(); props.toolbox.add(at(box(1.6, 0.8, 0.8, mat(0xc0392b, { roughness: 0.4, metalness: 0.2 }), 0.08), 0, 0.4, 0)); props.toolbox.add(at(box(0.9, 0.12, 0.12, mat(0x222222), 0.03), 0, 0.95, 0));
   props.hammer = new THREE.Group(); props.hammer.add(at(box(0.16, 1.3, 0.16, mat(0x8a5a3b), 0.04), 0, 0, 0)); props.hammer.add(at(box(0.6, 0.25, 0.25, mat(0x777777, { metalness: 0.7, roughness: 0.3 }), 0.05), 0, 0.65, 0));
   props.plank = new THREE.Group(); props.plank.add(at(box(0.35, 1.6, 0.2, mat(0xfafafa), 0.06), 0, 0.8, 0));
+  // doomsday props. hatch / goldHatch: a round door in the ground; open it with props.hatch.userData.lid.rotation.x = -k * 1.9
+  const hatch = (ringC, lidC, r) => { const g = new THREE.Group(), ring = mat(ringC, { metalness: 0.7, roughness: 0.35 });
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.35, r + 0.45, 0.5, 32), ring); rim.position.y = 0.25; rim.castShadow = rim.receiveShadow = true; g.add(rim);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 32), mat(0x0d0d0d)); hole.position.y = 0.52; g.add(hole);
+    const pivot = new THREE.Group(); pivot.position.set(0, 0.55, -r); g.add(pivot);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.3, 32), mat(lidC, { metalness: 0.75, roughness: 0.3 })); lid.position.set(0, 0.15, r); lid.castShadow = true; pivot.add(lid);
+    const wheel = new THREE.Mesh(new THREE.TorusGeometry(r * 0.45, 0.09, 8, 24), mat(0x222222, { metalness: 0.6 })); wheel.rotation.x = Math.PI / 2; wheel.position.set(0, 0.36, r); pivot.add(wheel);
+    g.userData.lid = pivot; return g; };
+  props.hatch = hatch(0x6b7178, 0x8a939c, 1.6);
+  props.goldHatch = hatch(0xb8860b, 0xf1c84b, 2.0);
+  props.goldHatch.add(at(box(0.9, 1.6, 0.5, mat(0x2b2b2b, { metalness: 0.5 }), 0.08), 3.2, 0.8, 0));   // key pad
+  props.goldHatch.add(at(box(0.5, 0.35, 0.1, mat(0xff3b30, { emissive: 0xff2a1a, emissiveIntensity: 1.5 }), 0.03), 3.2, 1.25, 0.27));
+  props.sack = new THREE.Group(); props.sack.add(at(box(1.2, 1.3, 1.0, mat(0xc9a25a, { roughness: 0.95 }), 0.45), 0, 0.65, 0)); props.sack.add(at(box(0.5, 0.3, 0.5, mat(0xb08a48), 0.12), 0, 1.4, 0));
+  props.sack.add(at(new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshStandardMaterial({ map: textTex("₹", 128, 128, "#c9a25a", "#2d6a2d", "900 100px sans-serif"), transparent: false })), 0, 0.7, 0.51));
+  props.shovel = new THREE.Group(); props.shovel.add(at(box(0.14, 2.6, 0.14, mat(0x8a5a3b), 0.04), 0, 1.3, 0)); props.shovel.add(at(box(0.7, 0.9, 0.08, mat(0x8a939c, { metalness: 0.7, roughness: 0.35 }), 0.05), 0, -0.2, 0));
+  props.ticket = new THREE.Group(); props.ticket.add(at(box(1.1, 0.65, 0.05, mat(0xf1c84b, { metalness: 0.6, roughness: 0.25, emissive: 0x7a5a00, emissiveIntensity: 0.4 }), 0.04), 0, 0, 0));
+  props.radio = new THREE.Group(); props.radio.add(at(box(1.8, 1.1, 0.8, mat(0x6b4a2b), 0.12), 0, 0.55, 0)); props.radio.add(at(box(0.8, 0.7, 0.05, mat(0x222222), 0.05), -0.35, 0.6, 0.41)); props.radio.add(at(box(0.06, 1.6, 0.06, mat(0x999999, { metalness: 0.8 }), 0.02), 0.6, 1.8, 0));
+  props.dirt = new THREE.Group(); for (let k = 0; k < 7; k++) props.dirt.add(at(box(1.6 - k * 0.12, 0.9 - k * 0.06, 1.4, mat(0x6b4a2e, { map: noiseTex("#ffffff", 0.25, [1, 1]) }), 0.3), (k % 3) * 0.7 - 0.7, 0.35 + Math.floor(k / 3) * 0.5, (k % 2) * 0.6));
   for (const p of Object.values(props)) { p.visible = false; scene.add(p); }
 }
 const nightLamp = new THREE.PointLight(0xffc98a, 0, 40, 1.7); scene.add(nightLamp);
-const fx = { flash: 0 };
+// fx (reset every frame): flash 0..1 white; shake (camera shake strength); tint [r,g,b,a] full-screen colour;
+// hud {label, time, alarm 0..1} game-style countdown at the top; title {text, sub, a} chapter card; tags [{c,text,color}]
+const fx = { flash: 0, shake: 0, tint: null, hud: null, title: null, tags: [] };
+const tag = (c, text, color = "#ffffff") => fx.tags.push({ c, text, color });
 let SHOTS = null;
 
 // =============== 2D composite ===============
 const out = document.getElementById("out"), o2 = out.getContext("2d");
+const FONT = `"Arial Black", Impact, "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif`;
+const CAP = LAND ? { y: 940, size: 80, maxW: 1560, end1: 240, end2: 360, endSize: 104 } : { y: 1440, size: 104, maxW: 960, end1: 820, end2: 950, endSize: 110 };
 function drawWords(words, t, y0, sizeMax) {
   o2.textBaseline = "middle"; o2.lineJoin = "round";
   const GAP = 36; let size = sizeMax; const txt = words.map((w) => w.w.replace(/[,.!?।]+$/, "").toUpperCase());
-  const measure = () => { o2.font = `900 ${size}px "Arial Black", Impact, "Nirmala UI", "Mangal", sans-serif`; const ws = txt.map((s) => o2.measureText(s).width); return [ws, ws.reduce((a, b) => a + b, 0) + GAP * (txt.length - 1)]; };
-  let [widths, total] = measure(); while (total > 960 && size > 50) { size -= 4; [widths, total] = measure(); }
+  const measure = () => { o2.font = `900 ${size}px ${FONT}`; const ws = txt.map((s) => o2.measureText(s).width); return [ws, ws.reduce((a, b) => a + b, 0) + GAP * (txt.length - 1)]; };
+  let [widths, total] = measure(); while (total > CAP.maxW && size > 50) { size -= 4; [widths, total] = measure(); }
   let x = (W - total) / 2;
   txt.forEach((s, i) => {
     const w = words[i], age = t - w.t;
@@ -366,14 +478,64 @@ function drawWords(words, t, y0, sizeMax) {
     }
     x += widths[i] + GAP;
   });
+  return size;
+}
+const pill = (x, y, w, h, r, fill, stroke, lw = 0) => { o2.beginPath(); o2.roundRect(x, y, w, h, r); o2.fillStyle = fill; o2.fill(); if (stroke) { o2.lineWidth = lw; o2.strokeStyle = stroke; o2.stroke(); } };
+// game-style name tags over characters' heads
+function drawTags() {
+  for (const { c, text, color } of fx.tags) {
+    if (!c.root.visible) continue;
+    const p = c.root.position.clone().add(new THREE.Vector3(0, 6.5 * c.root.scale.y, 0)), dist = p.distanceTo(camera.position);
+    p.project(camera); if (p.z > 1 || Math.abs(p.x) > 1.1 || p.y > 1.05) continue;
+    const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H, size = clamp(46 * 14 / dist, 22, 46) * (LAND ? 0.85 : 1);
+    o2.font = `800 ${size}px ${FONT}`; o2.textBaseline = "middle"; const tw = o2.measureText(text).width;
+    if (y < size) continue;
+    if (fx.hud) { const hy = LAND ? 34 : 150, hw = LAND ? 520 : 600, hh = LAND ? 128 : 150; if (Math.abs(x - W / 2) < hw / 2 + tw / 2 + size && y < hy + hh + size) continue; }
+    pill(x - tw / 2 - size * 0.45, y - size * 0.72, tw + size * 0.9, size * 1.44, size * 0.4, "rgba(10,10,14,.62)");
+    o2.fillStyle = color; o2.textAlign = "center"; o2.fillText(text, x, y + 2); o2.textAlign = "left";
+  }
+}
+// countdown panel at the top (looks like a survival game's timer, our own design)
+function drawHud(t) {
+  const h = fx.hud, pulse = 0.5 + 0.5 * Math.sin(t * 9), a = h.alarm || 0;
+  const cx = W / 2, y = LAND ? 34 : 150, pw = LAND ? 520 : 600, ph = LAND ? 128 : 150;
+  pill(cx - pw / 2, y, pw, ph, 26, `rgba(18,4,6,${0.72 + 0.1 * a})`, `rgba(255,${Math.round(80 - 60 * a * pulse)},${Math.round(60 - 40 * a * pulse)},${0.75 + 0.25 * a * pulse})`, 6);
+  o2.textAlign = "center"; o2.textBaseline = "middle";
+  o2.font = `900 ${LAND ? 30 : 36}px ${FONT}`; o2.fillStyle = a > 0 ? `rgb(255,${Math.round(120 - 80 * pulse * a)},${Math.round(100 - 80 * pulse * a)})` : "#ff8a6a";
+  o2.fillText(h.label || "DOOMSDAY", cx, y + (LAND ? 30 : 36));
+  o2.font = `900 ${LAND ? 70 : 80}px "DejaVu Sans Mono", "Liberation Mono", monospace`; o2.lineWidth = 10; o2.strokeStyle = "#000";
+  o2.strokeText(h.time, cx, y + (LAND ? 84 : 98)); o2.fillStyle = "#ffffff"; o2.fillText(h.time, cx, y + (LAND ? 84 : 98)); o2.textAlign = "left";
+}
+// chapter / title card
+function drawTitle() {
+  const { text, sub, a = 1 } = fx.title; if (a <= 0) return;
+  o2.globalAlpha = clamp(a); const y = LAND ? H * 0.24 : H * 0.36;
+  o2.fillStyle = "rgba(0,0,0,.55)"; o2.fillRect(0, y - (LAND ? 120 : 150), W, sub ? (LAND ? 250 : 300) : (LAND ? 190 : 230));
+  o2.textAlign = "center"; o2.textBaseline = "middle"; o2.lineJoin = "round";
+  let size = LAND ? 110 : 120; o2.font = `900 ${size}px ${FONT}`; while (o2.measureText(text).width > W * 0.9 && size > 40) { size -= 4; o2.font = `900 ${size}px ${FONT}`; }
+  o2.lineWidth = size * 0.16; o2.strokeStyle = "#000"; o2.strokeText(text, W / 2, y - 20); o2.fillStyle = "#ffd23f"; o2.fillText(text, W / 2, y - 20);
+  if (sub) { o2.font = `800 ${LAND ? 52 : 58}px ${FONT}`; o2.fillStyle = "#ffffff"; o2.fillText(sub, W / 2, y + (LAND ? 78 : 92)); }
+  o2.textAlign = "left"; o2.globalAlpha = 1;
 }
 function overlay(t) {
-  const vg = o2.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.78);
+  const vg = o2.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.3 * (LAND ? 1.6 : 1), W / 2, H * 0.5, Math.max(W, H) * 0.78);
   vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.35)"); o2.fillStyle = vg; o2.fillRect(0, 0, W, H);
+  if (fx.tint) { const [r, g, b, a] = fx.tint; o2.fillStyle = `rgba(${r},${g},${b},${a})`; o2.fillRect(0, 0, W, H); }
+  drawTags();
+  if (fx.hud) drawHud(t);
+  if (fx.title) drawTitle();
   const ch = CUES.chunks.find((c) => t >= c.start - 0.02 && t < c.end);
-  if (ch) drawWords(ch.words, t, 1440, 104);
+  if (ch) {
+    const size = drawWords(ch.words, t, CAP.y, CAP.size);
+    if (ch.who) {   // who is speaking (roleplay dialogue): a coloured name label above the caption
+      const col = (CUES.cast && CUES.cast[ch.who]) || "#ffffff", fs = Math.round(size * 0.46);
+      o2.font = `900 ${fs}px ${FONT}`; o2.textBaseline = "middle"; const tw = o2.measureText(ch.who).width, y = CAP.y - size * 1.05;
+      pill(W / 2 - tw / 2 - fs * 0.6, y - fs * 0.75, tw + fs * 1.2, fs * 1.5, fs * 0.5, col);
+      o2.fillStyle = "#111"; o2.textAlign = "center"; o2.fillText(ch.who, W / 2, y + 2); o2.textAlign = "left";
+    }
+  }
   const last = CUES.shots[CUES.shots.length - 1], endT = last.lineEnd + 0.6;
-  if (t > endT) { o2.globalAlpha = clamp((t - endT) / 0.4); const ws = CUES.endCard.split(" "); drawWords(ws.slice(0, 2).map((w) => ({ w, t: endT })), t, 820, 110); drawWords(ws.slice(2).map((w) => ({ w, t: endT })), t, 950, 110); o2.globalAlpha = 1; }
+  if (t > endT) { o2.globalAlpha = clamp((t - endT) / 0.4); const ws = CUES.endCard.split(" "); drawWords(ws.slice(0, 2).map((w) => ({ w, t: endT })), t, CAP.end1, CAP.endSize); drawWords(ws.slice(2).map((w) => ({ w, t: endT })), t, CAP.end2, CAP.endSize); o2.globalAlpha = 1; }
   if (fx.flash > 0) { o2.fillStyle = `rgba(255,255,255,${fx.flash})`; o2.fillRect(0, 0, W, H); }
   const f = Math.max(clamp(1 - t / 0.4), clamp((t - (CUES.total - 0.6)) / 0.6));
   if (f > 0) { o2.fillStyle = `rgba(0,0,0,${f})`; o2.fillRect(0, 0, W, H); }
@@ -383,11 +545,13 @@ window.renderFrame = (t) => {
   pi = 0; parts.forEach((m) => (m.visible = false));
   for (const c of chars) reset(c);
   for (const p of Object.values(props)) p.visible = false;
-  nightLamp.intensity = 0; fx.flash = 0;
+  nightLamp.intensity = 0; fx.flash = 0; fx.shake = 0; fx.tint = null; fx.hud = null; fx.title = null; fx.tags.length = 0;
+  meteor.visible = false; props.hatch.userData.lid.rotation.set(0, 0, 0); props.goldHatch.userData.lid.rotation.set(0, 0, 0);
   plate.position.set(K.x - 2.4, 2.88, K.z);
   if (SHOTS._before) SHOTS._before(t);
   const S = CUES.shots.find((s) => t >= s.start && t < s.end) || CUES.shots[CUES.shots.length - 1];
   SHOTS[S.id](t - S.start, S.end - S.start, S);
+  if (fx.shake > 0) { const k = fx.shake; camera.position.x += Math.sin(t * 61) * 0.14 * k; camera.position.y += Math.sin(t * 47 + 1) * 0.11 * k; camera.rotation.z += Math.sin(t * 37 + 2) * 0.012 * k; }
   fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(sun.target.position);
   clouds.forEach((c) => (c.g.position.x = c.x + t * 0.8));
   renderer.render(scene, camera);
@@ -396,6 +560,7 @@ window.renderFrame = (t) => {
   return out.toDataURL("image/jpeg", 0.92);
 };
 SHOTS = window.makeShots({ THREE, env, place, walk, idle, reset, cam, wordT, poof, sparkle, up, ease, clamp, lerp, v3, camera, K, SCHOOL, STAGE, doors, plate, SW, BULLIES, talkOn, props, nightLamp, fx, at, box, mat,
+  B, meteor, meteorAt, embers, tag, textTex, LAND, W, H,
   chars: { kid, mom, leo, mayor, tf1, tf2, tf3, b1, b2, b3, grandpa } });
 window.ready = true;
 </script>
