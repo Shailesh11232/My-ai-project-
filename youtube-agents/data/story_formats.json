@@ -1,7 +1,6 @@
 {
-  "next": 12,
+  "next": 0,
   "history": [
-    "spooky",
     "karma",
     "magic_rule",
     "clever",
@@ -30,9 +29,10 @@
     "spooky",
     "plot_twist",
     "comedy",
-    "clever"
+    "clever",
+    "karma"
   ],
-  "loop_next": 2,
+  "loop_next": 3,
   "loop_history": [
     "cascade",
     "cold_open",
@@ -60,6 +60,7 @@
     "promise",
     "open_end",
     "cascade",
-    "cold_open"
+    "cold_open",
+    "false_ending"
   ]
 }
