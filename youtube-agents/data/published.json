@@ -551,6 +551,7 @@
     "uploaded_at": "2026-12-17T16:10:15+00:00",
     "privacy": "scheduled",
     "duration_seconds": 38.2,
-    "publish_at": "2026-12-18T10:30:00+00:00"
+    "publish_at": "2026-12-18T10:30:00+00:00",
+    "youtube_status": "private"
   }
 ]
