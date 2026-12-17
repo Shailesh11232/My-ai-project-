@@ -530,7 +530,11 @@
     "privacy": "scheduled",
     "duration_seconds": 36.1,
     "publish_at": "2026-12-17T17:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12177422",
@@ -553,5 +557,15 @@
     "duration_seconds": 38.2,
     "publish_at": "2026-12-18T10:30:00+00:00",
     "youtube_status": "private"
+  },
+  {
+    "id": "il12173552",
+    "youtube_id": "ijo8VO_RdZE",
+    "url": "https://youtu.be/ijo8VO_RdZE",
+    "title": "लालची लाला की तिजोरी में फँसा दाँव 🤣 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-17T18:45:58+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.4,
+    "publish_at": "2026-12-18T15:00:00+00:00"
   }
 ]
