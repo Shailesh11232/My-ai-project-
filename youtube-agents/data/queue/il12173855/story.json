@@ -1,0 +1,162 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-winter-stolen-salary-twist",
+  "title": "1994 में पापा की जेब कटी तो हड़कंप मच गया 😱",
+  "description": "1994 की सर्द रात में पापा का पूरा वेतन गायब हो गया और शक दूधवाले पर गया। आखिर वो लाल रुमाल में क्या वापस लाया?",
+  "tags": [
+    "hindi stories",
+    "storytime hindi",
+    "90s nostalgia",
+    "family drama",
+    "plot twist"
+  ],
+  "hook_text": "*वेतन* चोरी हुआ? 😱",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70 years old, thin build, white moustache, round glasses, white kurta-dhoti, holding wooden walking stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66 years old, grey hair bun, maroon cotton saree, big round red bindi"
+    },
+    {
+      "name": "पापा",
+      "look": "38 years old, dark moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "मम्मी",
+      "look": "35 years old, long black braid, green cotton saree, red bindi, glass bangles"
+    },
+    {
+      "name": "गोलू",
+      "look": "9 years old boy, chubby face, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "दूधवाला",
+      "look": "40 years old man, lean build, yellow turban, white kurta-pyjama, holding metal milk container"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की सर्दी में पापा हाँफते घुसे— 'मेरा वेतन चोरी हो गया!'",
+      "highlight_words": [
+        "1994",
+        "वेतन",
+        "चोरी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village house interior. Close-up of Papa, a 38-year-old Indian man with moustache in a blue checked shirt, bursting through the wooden front door, looking pale and sweating in fear during a foggy winter evening. Soft golden lantern light inside, lower third empty for text.",
+      "characters": [
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "मम्मी चिल्लाईं, 'ज़रूर उस नए दूधवाले ने जेब काटी है!'",
+      "highlight_words": [
+        "मम्मी",
+        "दूधवाले",
+        "जेब"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village room. Medium shot of Mummy, a 35-year-old woman in a green cotton saree with long braid, pointing accusingly toward the doorway with a shocked facial expression. Papa stands stressed beside her. Lower third empty for text.",
+      "characters": [
+        "मम्मी",
+        "पापा"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादाजी की छड़ी खटकी, 'पुलिस बुलाओ, वो भागा नहीं होगा!'",
+      "highlight_words": [
+        "दादाजी",
+        "छड़ी",
+        "पुलिस"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village courtyard indoors. Medium shot of Dadaji, a 70-year-old thin man with white moustache and round glasses in white kurta-dhoti, angrily tapping his wooden walking stick on the brick floor. Cosy lighting, lower third empty for text.",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू ने चुपचाप देखा, पापा के स्वेटर में छेद था।",
+      "highlight_words": [
+        "गोलू",
+        "स्वेटर",
+        "छेद"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Extreme close-up of Golu, a chubby 9-year-old boy with messy hair in a red t-shirt, inspecting a large torn pocket hole on Papa's blue winter sweater. Curiously examining eyes, detailed stitching texture, lower third empty for text.",
+      "characters": [
+        "गोलू",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी दरवाज़े पर दस्तक हुई, सामने वही दूधवाला खड़ा था!",
+      "highlight_words": [
+        "दरवाज़े",
+        "दस्तक",
+        "दूधवाला"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, winter night in a 1990s Indian village. Medium shot of the open wooden doorway showing Doodhwala, a 40-year-old man in a yellow turban and white kurta carrying a steel milk container, standing in misty winter fog backlit by door lantern light. Lower third empty for text.",
+      "characters": [
+        "दूधवाला"
+      ],
+      "camera": "still",
+      "particles": "dust"
+    },
+    {
+      "spoken": "सब झपटे, पर उसने मुस्कुराकर पापा का लाल रुमाल निकाला!",
+      "highlight_words": [
+        "मुस्कुराकर",
+        "लाल",
+        "रुमाल"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Close-up of Doodhwala smiling gently and holding out a folded red cloth handkerchief towards Papa. Surprised background shadows of the family, soft glowing lamp light, lower third empty for text.",
+      "characters": [
+        "दूधवाला",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "‘साहब, आपके पैसे रास्ते में गिरे थे, संभालकर रखिए!’",
+      "highlight_words": [
+        "पैसे",
+        "रास्ते",
+        "संभालकर"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of Papa tearfully accepting the red handkerchief, with Dadi and Mummy gasping in relief and shame in the background. Nostalgic 1990s living room with clay walls, lower third empty for text.",
+      "characters": [
+        "पापा",
+        "दूधवाला",
+        "दादी",
+        "मम्मी"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "और तभी दादी ने लिफ़ाफ़ा खोला, तो अंदर पैसे नहीं... गुप्त ख़त था!",
+      "highlight_words": [
+        "दादी",
+        "लिफ़ाफ़ा",
+        "गुप्त ख़त"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Close-up of Dadi, a 66-year-old woman with grey hair bun, unfolding an old yellowed handwritten letter from the handkerchief instead of currency notes, her eyes wide with deep shock. Family leaning in behind her with suspenseful faces, mystery mood, lower third empty for text.",
+      "characters": [
+        "दादी",
+        "पापा",
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    }
+  ]
+}
