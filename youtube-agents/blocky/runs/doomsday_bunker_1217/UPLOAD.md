@@ -78,6 +78,6 @@ viewers can jump to the full story.
 ---
 
 ## Before you publish
-- "Made for kids": the channel's other uploads are set to **No** and these files follow that. If you choose
-  differently for this channel, set it the same way on both videos.
+- "Made for kids": choose **Yes**. Your channel's agents mark every upload as made for kids (`upload.made_for_kids: true`
+  in `config/channel.yaml`), and these are cartoon stories for children. Set it the same way on both videos.
 - Pin a comment with the question "आप किसे बचाते? 👇" to start the replies.

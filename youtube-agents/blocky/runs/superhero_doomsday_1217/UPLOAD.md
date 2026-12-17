@@ -81,6 +81,6 @@ After both are live, link the Short to the long video (YouTube Studio → the Sh
 ---
 
 ## Before you publish
-- "Made for kids": these files say **No**, like the channel's other uploads. Choose what fits your channel, and set it
-  the same way on both videos.
+- "Made for kids": choose **Yes**. Your channel's agents mark every upload as made for kids (`upload.made_for_kids: true`
+  in `config/channel.yaml`), and these are cartoon stories for children. Set it the same way on both videos.
 - Pin a comment with the question "आपकी सुपरपावर क्या होती? 👇" to start the replies.

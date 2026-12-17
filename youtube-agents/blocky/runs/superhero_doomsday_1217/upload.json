@@ -25,6 +25,6 @@
   "format": "long_16x9",
   "file": "superhero_doomsday_1217_long.mp4",
   "voice_speed": "1.6x (narrator +60%)",
-  "madeForKids": false,
+  "madeForKids": true,
   "made_by": "claude"
 }
