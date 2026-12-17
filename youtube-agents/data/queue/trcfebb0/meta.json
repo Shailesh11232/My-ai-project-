@@ -33,5 +33,18 @@
   "youtube_id": "2jx25xRqjdw",
   "url": "https://youtu.be/2jx25xRqjdw",
   "uploaded_at": "2026-12-16T19:30:15+00:00",
-  "publish_at": "2026-12-17T10:30:00+00:00"
+  "publish_at": "2026-12-17T10:30:00+00:00",
+  "instagram_id": "18659015854038754",
+  "instagram_url": "https://www.instagram.com/reel/DhC-dROSvQy/",
+  "instagram_posted_at": "2026-12-17T10:35:30+00:00",
+  "instagram_stats": {
+    "likes": 0,
+    "comments": 0,
+    "views": 0,
+    "reach": 0,
+    "shares": 0,
+    "saves": 0,
+    "interactions": 0,
+    "avg_watch_s": 0.0
+  }
 }

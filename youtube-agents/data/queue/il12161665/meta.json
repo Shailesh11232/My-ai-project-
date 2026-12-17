@@ -35,13 +35,13 @@
   "instagram_url": "https://www.instagram.com/reel/DhAzbBxhLE3/",
   "instagram_posted_at": "2026-12-16T14:20:55+00:00",
   "instagram_stats": {
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
-    "views": 0,
-    "reach": 0,
+    "views": 129,
+    "reach": 102,
     "shares": 0,
     "saves": 0,
-    "interactions": 0,
-    "avg_watch_s": 0.0
+    "interactions": 1,
+    "avg_watch_s": 6.8
   }
 }
