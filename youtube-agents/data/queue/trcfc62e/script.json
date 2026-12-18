@@ -1,0 +1,158 @@
+{
+  "title": "Kolkata Underwater Metro Mein Paani Kyun Nahi Aata? 🚆",
+  "description": "Kolkata Underwater Metro under the Hooghly river is an engineering marvel! Discover how giant Shield TBMs and 4-layer waterproofing keep the tunnel 100% dry under extreme water pressure.\n\nLearn the secret behind hydrophilic elastomeric gaskets and micro-silica concrete used in India's first underwater metro tunnel.\n\n#shorts #kolkatametro #underwatermetro #engineering #indianinfrastructure",
+  "tags": [
+    "kolkata metro",
+    "underwater metro",
+    "hooghly river",
+    "indian engineering",
+    "infrastructure",
+    "metro rail",
+    "tbm machine",
+    "waterproofing",
+    "the video vault",
+    "tech facts",
+    "kolkata news",
+    "shorts"
+  ],
+  "thumbnail_text": "UNDERWATER METRO SECRET 🚆",
+  "scenes": [
+    {
+      "title": "UNDERWATER METRO",
+      "pill": "13 METERS DEEP",
+      "visual": {
+        "type": "big_number",
+        "items": [
+          "Hooghly River",
+          "Zero Leakage"
+        ],
+        "number": "13m",
+        "label": "BELOW RIVERBED",
+        "highlight": ""
+      },
+      "spoken": "Hooghly नदी के 13 meter नीचे metro दौड़ रही है, पर पानी की एक बूंद भी अंदर क्यों नहीं आती?",
+      "caption": "Hooghly nadi ke 13 meter niche metro daud rahi hai, par paani ki ek boond bhi andar kyun nahi aati?",
+      "highlight_words": [
+        "boond",
+        "andar"
+      ]
+    },
+    {
+      "title": "EXTREME PRESSURE",
+      "pill": "WATER THREAT",
+      "visual": {
+        "type": "text_punch",
+        "items": [],
+        "number": "",
+        "label": "HIGH WATER PRESSURE",
+        "highlight": "PRESSURE"
+      },
+      "spoken": "नदी के नीचे extreme water pressure होता है, जो normal concrete को तुरंत फोड़ सकता है।",
+      "caption": "Nadi ke niche extreme water pressure hota hai, jo normal concrete ko turant phod sakta hai.",
+      "highlight_words": [
+        "water",
+        "pressure"
+      ]
+    },
+    {
+      "title": "THE SHIELD TBM",
+      "pill": "ENGINEERING MARVEL",
+      "visual": {
+        "type": "checklist",
+        "items": [
+          "TBM Excavation",
+          "4-Layer Waterproofing",
+          "Segmental Rings"
+        ],
+        "number": "",
+        "label": "",
+        "highlight": ""
+      },
+      "spoken": "इसे मुमकिन बनाया giant Tunnel Boring Machines ने, 4-layer waterproofing secret के साथ।",
+      "caption": "Ise mumkin banaya giant Tunnel Boring Machines ne, 4-layer waterproofing secret ke saath.",
+      "highlight_words": [
+        "4-layer",
+        "waterproofing"
+      ]
+    },
+    {
+      "title": "HYDROPHILIC GASKETS",
+      "pill": "SECRET SEAL",
+      "visual": {
+        "type": "card_grid",
+        "items": [
+          "Concrete Blocks",
+          "Hydrophilic Gaskets",
+          "Rubber Seal"
+        ],
+        "number": "",
+        "label": "Key Component",
+        "highlight": "Hydrophilic Gaskets"
+      },
+      "spoken": "Concrete blocks के बीच special hydrophilic gaskets लगाए गए हैं।",
+      "caption": "Concrete blocks ke beech special hydrophilic gaskets lagaye gaye hain.",
+      "highlight_words": [
+        "hydrophilic",
+        "gaskets"
+      ]
+    },
+    {
+      "title": "AUTO-EXPANSION",
+      "pill": "SMART TECH",
+      "visual": {
+        "type": "bars",
+        "items": [],
+        "number": "",
+        "label": "Gasket Expansion Rate",
+        "highlight": "100% SEALED"
+      },
+      "spoken": "यह gaskets पानी टच होते ही swell होकर expand होते हैं और leak हमेशा के लिए बंद कर देते हैं।",
+      "caption": "Yeh gaskets paani touch hote hi swell hokar expand hote hain aur leak hamesha ke liye band kar dete hain.",
+      "highlight_words": [
+        "expand",
+        "leak"
+      ]
+    },
+    {
+      "title": "MICRO SILICA",
+      "pill": "DOUBLE SECURITY",
+      "visual": {
+        "type": "app_flow",
+        "items": [
+          "Micro-silica",
+          "Dense Shield",
+          "Zero Seepage",
+          "100 Year Life"
+        ],
+        "number": "",
+        "label": "Concrete Tech",
+        "highlight": ""
+      },
+      "spoken": "इसके अलावा high-grade micro-silica concrete पानी को अंदर आने ही नहीं देता।",
+      "caption": "Iske alawa high-grade micro-silica concrete paani ko andar aane hi nahi deta.",
+      "highlight_words": [
+        "micro-silica",
+        "concrete"
+      ]
+    },
+    {
+      "title": "FOLLOW FOR MORE",
+      "pill": "JOIN THE VAULT",
+      "visual": {
+        "type": "profile_cta",
+        "items": [
+          "Comment METRO for full breakdown"
+        ],
+        "number": "",
+        "label": "@thevideovaultai",
+        "highlight": "METRO"
+      },
+      "spoken": "ऐसे ही mind-blowing Indian engineering facts के लिए follow करें और comment में लिखें METRO!",
+      "caption": "Aise hi mind-blowing Indian engineering facts ke liye follow karein aur comment mein likhein METRO!",
+      "highlight_words": [
+        "follow",
+        "METRO!"
+      ]
+    }
+  ]
+}

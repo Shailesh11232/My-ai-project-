@@ -575,7 +575,11 @@
     "privacy": "scheduled",
     "duration_seconds": 32.4,
     "publish_at": "2026-12-18T15:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12171148",
@@ -598,5 +602,15 @@
     "duration_seconds": 32.2,
     "publish_at": "2026-12-19T06:00:00+00:00",
     "youtube_status": "private"
+  },
+  {
+    "id": "trcfc62e",
+    "youtube_id": "Mud3zP02eTM",
+    "url": "https://youtu.be/Mud3zP02eTM",
+    "title": "Kolkata Underwater Metro Mein Paani Kyun Nahi Aata? 🚆",
+    "uploaded_at": "2026-12-18T15:46:18+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 38.3,
+    "publish_at": "2026-12-19T10:30:00+00:00"
   }
 ]
