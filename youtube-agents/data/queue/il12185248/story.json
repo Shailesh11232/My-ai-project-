@@ -1,0 +1,146 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-winter-note-mystery",
+  "title": "दादी का कड़क नोट गायब हुआ तो हड़कंप मच गया 😱",
+  "description": "1994 की सर्दी में दादी के बक्से से लाल स्याही का निशान लगा नोट गायब हो गया। क्या आप असली चोर को पहले पकड़ पाए?",
+  "tags": [
+    "hindi story",
+    "kahani",
+    "whodunit",
+    "90s nostalgia",
+    "family drama"
+  ],
+  "hook_text": "*कौन* था चोर? 🔍",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66, grey bun, maroon cotton saree, big round bindi"
+    },
+    {
+      "name": "पापा",
+      "look": "38, moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "मम्मी",
+      "look": "35, long braid, green cotton saree, red bindi, glass bangles"
+    },
+    {
+      "name": "गोलू",
+      "look": "9, chubby, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12, two braids with red ribbons, yellow frock"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की सर्दी में दादी का नोट गायब हुआ, पर तीसरा सुराग चौंका देगा!",
+      "highlight_words": [
+        "दादी",
+        "नोट",
+        "चौंका"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, 1990s Indian village room in winter. Close-up of दादी (66, grey bun, maroon saree, big round bindi) looking shocked beside an open wooden trunk box, soft sunlight.",
+      "characters": [
+        "दादी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "दादी बोलीं, \"नोट पर लाल स्याही थी!\" गोलू डर गया, पर उसके हाथ साफ़ थे।",
+      "highlight_words": [
+        "लाल स्याही",
+        "गोलू",
+        "साफ़"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of गोलू (9, chubby, messy hair, red t-shirt) showing clean empty open hands with a scared expression, as दादी points at him accusingly.",
+      "characters": [
+        "दादी",
+        "गोलू"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी पिंकी की जेब से लाल रंग दिखा! पर वो तो सिर्फ लाल पेन निकला।",
+      "highlight_words": [
+        "पिंकी",
+        "लाल रंग",
+        "पेन"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of पिंकी (12, two braids with red ribbons, yellow frock) holding up a innocent red drawing pen from her pocket with confused eyes.",
+      "characters": [
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा हँसे, पर तभी दादाजी की कुर्ते की जेब पर लाल दाग दिखा!",
+      "highlight_words": [
+        "दादाजी",
+        "कुर्ते",
+        "लाल दाग"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Close-up of दादाजी (70, thin, white moustache, round glasses, white kurta-dhoti) sitting in armchair, a distinct red ink smudge visible right near his white kurta pocket.",
+      "characters": [
+        "दादाजी",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "सब चौंके! दादाजी की छड़ी के नीचे वही 50 का कड़क नोट दबा था।",
+      "highlight_words": [
+        "छड़ी",
+        "नोट"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Low angle close-up of a wooden walking stick tip resting on the floor, pinning down a folded Indian currency note with red ink stain.",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादाजी मुस्कुराए, \"अरे, मैंने ही तो दवाई के लिए निकाला था!\"",
+      "highlight_words": [
+        "मुस्कुराए",
+        "दवाई"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of दादाजी (70, white moustache, round glasses) smiling sheepishly and touching his head, while दादी and मम्मी laugh in background.",
+      "characters": [
+        "दादाजी",
+        "दादी",
+        "मम्मी"
+      ],
+      "camera": "pan_left",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "चोर दादाजी ही निकले! क्या आपने पहली सीन में दादाजी की जेब देखी थी?",
+      "highlight_words": [
+        "दादाजी",
+        "जेब"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Cosy family scene in 1990s winter living room, entire family (दादाजी, दादी, पापा, मम्मी, गोलू, पिंकी) laughing together around a small electric room heater.",
+      "characters": [
+        "दादाजी",
+        "दादी",
+        "पापा",
+        "मम्मी",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    }
+  ]
+}
