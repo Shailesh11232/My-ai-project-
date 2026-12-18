@@ -1,0 +1,138 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "golu-clever-milk-trick",
+  "title": "1994 में लालची दुकानदार की हेकड़ी निकल गई 🤣",
+  "description": "गोलू दूध लेने गया पर दुकानदार ने उसके पैसे छीन लिए! फिर गोलू ने ऐसी चाल चली कि सब हैरान रह गए। अगर आप होते तो उस दुकानदार को क्या सजा देते?",
+  "tags": [
+    "Hindi Stories",
+    "90s Nostalgia",
+    "Hindi Animation",
+    "Golu Story",
+    "Moral Twist"
+  ],
+  "hook_text": "गोलू का *मास्टरमाइंड* प्लान 🤣",
+  "characters": [
+    {
+      "name": "गोलू",
+      "look": "9 years old, chubby boy, messy short black hair, wearing a bright red t-shirt and khaki shorts"
+    },
+    {
+      "name": "दादाजी",
+      "look": "70 years old, thin build, white moustache, round spectacles, wearing a white kurta-dhoti and holding a wooden walking stick"
+    },
+    {
+      "name": "मक्खन काका",
+      "look": "50 years old, fat greedy shopkeeper, balding grey hair, thick black moustache, wearing a white cotton banyan and yellow dhoti"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 में लालची मक्खन काका ने गोलू से दूध के दुगुने पैसे छीन लिए!",
+      "highlight_words": [
+        "लालची मक्खन काका",
+        "दुगुने पैसे"
+      ],
+      "image_prompt": "Close-up frame in a 1990s Indian village milk shop. A fat greedy shopkeeper named मक्खन काका with balding grey hair and thick moustache angrily snatching money from chubby 9-year-old boy Golu in a red t-shirt. Golu looks shocked. Daytime outdoor tapri under soft golden sunlight, 2D hand-painted animation style.",
+      "characters": [
+        "मक्खन काका",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "काका हँसे, 'कम पैसे में सिर्फ़ खाली बाल्टी ही मिलेगी!'",
+      "highlight_words": [
+        "काका हँसे",
+        "खाली बाल्टी"
+      ],
+      "image_prompt": "Medium shot inside the rustic 1990s village shop. मक्खन काका laughing arrogantly, pointing his finger at an empty brass bucket on the wooden counter while Golu stands pulling his empty khaki shorts pockets out.",
+      "characters": [
+        "मक्खन काका",
+        "गोलू"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "पर तभी गोलू रोया नहीं, खाली बाल्टी तराज़ू पर चढ़ा दी!",
+      "highlight_words": [
+        "गोलू रोया नहीं",
+        "तराज़ू"
+      ],
+      "image_prompt": "Medium shot. Golu smirking cleverly as he lifts the heavy metal brass bucket and places it firmly onto the traditional hanging brass weighing scale. मक्खन काका looks utterly confused.",
+      "characters": [
+        "गोलू",
+        "मक्खन काका"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "बोला, 'काका, कम से कम बाल्टी का वज़न तो पूरा दो!'",
+      "highlight_words": [
+        "बाल्टी का वज़न"
+      ],
+      "image_prompt": "Close-up of Golu pointing at the weighing balance with a mischievous wide grin, speaking fearlessly to मक्खन काका who looks annoyed and bewildered.",
+      "characters": [
+        "गोलू",
+        "मक्खन काका"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "काका ने जैसे ही भारी पलड़ा दबाया, बाल्टी का चोर-पेंदा खुल गया!",
+      "highlight_words": [
+        "भारी पलड़ा",
+        "चोर-पेंदा"
+      ],
+      "image_prompt": "Dynamic action wide shot. मक्खन काका pressing down hard on the heavy iron weight of the scale, causing the hidden bottom of the brass bucket to pop open with a snap.",
+      "characters": [
+        "मक्खन काका",
+        "गोलू"
+      ],
+      "camera": "zoom_out",
+      "particles": "dust"
+    },
+    {
+      "spoken": "अंदर से काका का छुपाया दादाजी का बटुआ बाहर आ गिरा!",
+      "highlight_words": [
+        "दादाजी का बटुआ"
+      ],
+      "image_prompt": "Medium shot close to the wooden shop counter. A brown leather wallet belonging to Dadaji falling out from the secret compartment of the bucket onto the wooden counter alongside stolen coins. मक्खन काका looks terrified with wide eyes.",
+      "characters": [
+        "मक्खन काका",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "गोलू हँसकर बोला, 'काका, हवा के नहीं, चोरी के पैसे मिले!'",
+      "highlight_words": [
+        "चोरी के पैसे"
+      ],
+      "image_prompt": "Medium shot. Golu triumphantly holding Dadaji's brown leather wallet while thin elderly Dadaji with round glasses and wooden stick walks into the shop frame smiling warmly. मक्खन काका hides his face in shame.",
+      "characters": [
+        "गोलू",
+        "दादाजी",
+        "मक्खन काका"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "अगर आप होते तो उस लालची काका को क्या सजा देते?",
+      "highlight_words": [
+        "क्या सजा देते"
+      ],
+      "image_prompt": "Close-up of Golu looking directly at the camera with a playful smile, holding up Dadaji's wallet against a warm nostalgic 1990s village street background during cozy golden hour.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "still",
+      "particles": "none"
+    }
+  ]
+}
