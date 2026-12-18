@@ -590,7 +590,11 @@
     "privacy": "scheduled",
     "duration_seconds": 31.3,
     "publish_at": "2026-12-18T17:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12187859",
@@ -613,5 +617,15 @@
     "duration_seconds": 38.3,
     "publish_at": "2026-12-19T10:30:00+00:00",
     "youtube_status": "private"
+  },
+  {
+    "id": "il12182497",
+    "youtube_id": "X2TSvNgZZyU",
+    "url": "https://youtu.be/X2TSvNgZZyU",
+    "title": "बहाना बनाया तो कान खरगोश बन गए 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-18T18:30:24+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 30.6,
+    "publish_at": "2026-12-19T15:00:00+00:00"
   }
 ]

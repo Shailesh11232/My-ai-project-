@@ -1,0 +1,148 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "bahana-banaya-to-kaan-lambe-ho-gaye",
+  "title": "बहाना बनाया तो कान खरगोश बन गए 😱",
+  "description": "इस शहर का अनोखा नियम गोलू को भारी पड़ गया! पर क्या घर में सच सिर्फ गोलू ही छिपा रहा था? आप होते तो क्या करते?",
+  "tags": [
+    "HindiStories",
+    "StoryTime",
+    "AnimatedShorts",
+    "MoralStories",
+    "FamilyDrama"
+  ],
+  "hook_text": "बहाना बनाया तो *कान* लंबे 😱",
+  "characters": [
+    {
+      "name": "गोलू",
+      "look": "9 years old, chubby face, messy black hair, wearing red t-shirt and khaki shorts"
+    },
+    {
+      "name": "मम्मी",
+      "look": "35 years old, long hair braid, wearing green cotton saree, red bindi, glass bangles"
+    },
+    {
+      "name": "दादी",
+      "look": "66 years old, grey hair bun, wearing maroon cotton saree, big round bindi"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "इस शहर में बहाना बनाते ही कान खरगोश जैसे लंबे हो जाते हैं!",
+      "highlight_words": [
+        "बहाना",
+        "कान",
+        "खरगोश"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, close-up shot of 9-year-old Indian boy Golu with exaggerated giant rabbit ears sprouting from his head, looking terrified into camera, 1990s Indian living room background, expressive features, cozy light.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "गोलू का होमवर्क अधूरा था, पर उसने बोला, 'मेरी कॉपी चोरी हो गई!'",
+      "highlight_words": [
+        "गोलू",
+        "होमवर्क",
+        "चोरी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, chubby Golu in red t-shirt standing nervously in front of Mummy in green saree, pointing at an empty study desk in a 1990s Indian veranda, sunny afternoon.",
+      "characters": [
+        "गोलू",
+        "मम्मी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "बोलते ही गोलू के कान दो फुट लंबे खड़े हो गए!",
+      "highlight_words": [
+        "दो फुट",
+        "लंबे",
+        "खड़े"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, side profile of Golu gasping in extreme shock as his ears instantly stretch two feet high like rabbit ears, Mummy covering her mouth in shock in the background, warm light.",
+      "characters": [
+        "गोलू",
+        "मम्मी"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "घबराकर गोलू रोया, 'मम्मी सच कहूँगा, मैंने पढ़ाई नहीं की!'",
+      "highlight_words": [
+        "घबराकर",
+        "सच",
+        "पढ़ाई"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, medium shot of Golu joining his hands truthfully, crying funny tears in front of Mummy, emotional expression, warm 1990s courtyard light.",
+      "characters": [
+        "गोलू",
+        "मम्मी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "सच बोलते ही कान तुरंत अपने आप छोटे हो गए!",
+      "highlight_words": [
+        "सच",
+        "छोटे"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, close-up of Golu smiling happily as his ears shrink back to normal human size, relief on his face, magical subtle glowing air around his ears.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_out",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "गोलू बच गया, पर असली बवंडर तो शाम को उठा!",
+      "highlight_words": [
+        "असली",
+        "बवंडर",
+        "शाम"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, wide shot of 1990s Indian living room in warm evening light, Dadi sitting on a wooden charpai looking sternly at Mummy near an empty sweet jar.",
+      "characters": [
+        "दादी",
+        "मम्मी"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "मम्मी ने दादी से कहा, 'मैंने आपकी बेसन बर्फी नहीं खाई!'",
+      "highlight_words": [
+        "मम्मी",
+        "दादी",
+        "बेसन बर्फी"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, medium close-up of Mummy in green saree acting completely innocent with hands behind her back, speaking to suspicious Dadi sitting nearby.",
+      "characters": [
+        "मम्मी",
+        "दादी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "और अगले ही पल मम्मी के कान दो फुट लंबे हो गए!",
+      "highlight_words": [
+        "अगले ही पल",
+        "दो फुट",
+        "लंबे"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still, funny final twist shot of Mummy standing frozen in utter shock as giant two-foot rabbit ears pop out of her hair, Dadi laughing and pointing at her, Golu giggling in corner, 1990s home setting.",
+      "characters": [
+        "मम्मी",
+        "दादी",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    }
+  ]
+}
