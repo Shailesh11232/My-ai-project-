@@ -94,8 +94,12 @@ BY_KEY = {f["key"]: f for f in FORMATS}
 # (data/reports/niche-research-2026-12-13.md) found the winners are family suspicion / whodunit, light bhoot nights,
 # kids' clever ideas, family comedy and emotional family stories. Growth review the same day: magic-rule was still our
 # best format while the account was healthy (Dec 2-5: ~1,090 views per Reel), so it stays once per round as a control.
-ROTATION = ["mystery", "spooky", "clever", "comedy", "magic_rule", "sacrifice", "mystery", "underdog", "spooky",
-            "plot_twist", "comedy", "clever", "karma"]
+# Dec 19 growth review (37 Reels, Dec 13-18, data/reports/growth-2026-12-19.md): only two formats passed 1,000 views,
+# magic-rule with a bad consequence (1,639 / 1,574 / 148, avg 1,120) and family comedy (1,401 / 1,219 / 471 / 288 / 146 /
+# 127, avg 609). Whodunit averaged 119, spooky 91, clever trick 126, karma 171, underdog / plot twist / sacrifice ~90.
+# The owner asked to stop making the formats that get no views, so the rotation now alternates the two winners. Variety
+# comes from inside them: every rule and every family situation must be new (recent_stories() shows the last 12).
+ROTATION = ["magic_rule", "comedy"]
 
 
 # ---------------------------------------------------------------------------------------------------------------
