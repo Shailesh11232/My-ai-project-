@@ -635,7 +635,7 @@
     "privacy": "scheduled",
     "duration_seconds": 30.6,
     "publish_at": "2026-12-19T15:00:00+00:00",
-    "youtube_status": "private",
+    "youtube_status": "public",
     "stats": {
       "viewCount": 0,
       "likeCount": 0
@@ -650,7 +650,11 @@
     "privacy": "scheduled",
     "duration_seconds": 31.0,
     "publish_at": "2026-12-19T17:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12191538",
@@ -671,6 +675,17 @@
     "uploaded_at": "2026-12-19T15:25:00+00:00",
     "privacy": "scheduled",
     "duration_seconds": 28.6,
-    "publish_at": "2026-12-20T10:30:00+00:00"
+    "publish_at": "2026-12-20T10:30:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "b12192178",
+    "youtube_id": "2C3FJWaGDBE",
+    "url": "https://youtu.be/2C3FJWaGDBE",
+    "title": "आटे में गिरी क्रिकेट की गेंद 🤣 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-19T18:42:56+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 33.6,
+    "publish_at": "2026-12-20T15:00:00+00:00"
   }
 ]
