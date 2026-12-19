@@ -6,7 +6,9 @@ data/story_formats.json and on each video's meta.json (category) so the analytic
 """
 from __future__ import annotations
 
+from datetime import datetime
 from statistics import mean, median
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel
 
@@ -139,6 +141,66 @@ LOOP_VARIANTS = [
 LOOP_BY_KEY = {v["key"]: v for v in LOOP_VARIANTS}
 
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# Structural variation axes (Dec 20 audit vs YouTube inauthentic-content guidance): format + loop rotation alone
+# still leaves every video with the same narrator stance, opening shape and moral payoff, which is exactly what
+# "templated / mass-produced" reviews look at. Three more axes rotate on coprime-ish steps so neighbours differ
+# in HOW the story is told, not only what it is about. The magical-rule format itself is unchanged.
+VOICES = [
+    "third-person narrator, warm and quick (our usual voice)",
+    "मम्मी tells it herself in first person, as if it happened in her house",
+    "दादाजी narrates it as an old memory, with one detail only he would remember",
+    "mostly dialogue between two characters; the narrator only bridges the jumps",
+    "the hero narrates in first person and admits the mistake early",
+    "told as the family's dinner-table retelling, with interruptions and corrections",
+]
+OPENINGS = [
+    "open on the consequence already happening, explain the cause after",
+    "open on a line of dialogue mid-argument, no introduction",
+    "open on a small everyday object that turns out to matter (a tiffin, a key, a kite string)",
+    "open with a countdown or deadline the hero cannot miss",
+    "open on the wrong person being blamed, then rewind one day",
+    "open on a sound or announcement everyone in the gali hears",
+    "open in the middle of a celebration that is about to go wrong",
+]
+PAYOFFS = [
+    "the payoff is a clever workaround, not a moral speech",
+    "the payoff is someone quietly forgiving, shown not said",
+    "the payoff flips who was right all along",
+    "the payoff is a small sacrifice nobody notices except the viewer",
+    "the payoff is comic: the rule backfires on the person who exploited it",
+    "the payoff leaves one warm unanswered question for the comments",
+    "the payoff repeats line 1 with its meaning changed",
+]
+
+# Uttarayan batch (queued Dec 20): one magical-rule Sharma-family story on the first story slot of each date in
+# the run-up to 14 Jan 2027, inside the existing 4-a-day slots (no extra volume). Each angle is used once;
+# state["seasonal_used"] remembers which dates already ran so retries do not repeat a festival story.
+UTTARAYAN_2027 = {
+    "2027-01-08": "इस शहर में उत्तरायण से पहले छत पर झूठ बोलो तो तुम्हारी पतंग खुद कट जाती है — गोलू पड़ोसी से "
+                  "झूठ बोलकर सबसे ऊँची पतंग उड़ाना चाहता है, और हर झूठ पर मांझा ढीला पड़ता जाता है।",
+    "2027-01-09": "इस शहर में उंधियू छुपाकर खाने वाले के पेट से ढोल बजने लगता है — पापा रसोई से छुपकर खाते हैं "
+                  "और पूरी छत को पता चल जाता है; शर्मा परिवार को मेहमानों के सामने सच संभालना पड़ता है।",
+    "2027-01-10": "इस शहर में गुस्सा करने पर जलेबी सीधी हो जाती है और मिठास चली जाती है — मम्मी की जलेबियाँ "
+                  "पड़ोस की छत तक जाती हैं, इसलिए पूरे परिवार को एक दिन गुस्सा रोके रखना पड़ता है।",
+    "2027-01-11": "इस शहर में किसी की पतंग काटकर हँसने वाले की अपनी पतंग उसी आवाज़ में जवाब देती है — मोंटी की "
+                  "हँसी पूरी वडोदरा की छतों पर गूँजती है और गोलू को उसे बचाना पड़ता है।",
+    "2027-01-12": "इस शहर में दादाजी की पुरानी पतंग सिर्फ़ वादा निभाने वाले के हाथ में उड़ती है — गोलू ने छोटी "
+                  "बहन से वादा किया था; पतंग तब तक नहीं उठती जब तक वह वादा पूरा नहीं करता।",
+    "2027-01-13": "उत्तरायण की पूर्व-संध्या पर इस शहर में जो कल का वादा आज तोड़ता है, उसका मांझा खुद उलझ जाता "
+                  "है — शर्मा परिवार की छत, तिल के लड्डू और कल की तैयारी के बीच एक वादा सबको जोड़ देता है।",
+}
+
+
+def _seasonal_today(state: dict) -> tuple[str, str] | None:
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    angle = UTTARAYAN_2027.get(today)
+    if angle and today not in state.get("seasonal_used", []):
+        return today, angle
+    return None
+
+
 def active_variants() -> list[dict]:
     """The loop experiments now running: the self-reviewed list in data/loop_variants.json, else the built-in one."""
     data = read_json(VARIANTS_FILE, {})
@@ -157,12 +219,31 @@ def next_format() -> dict:
     """The next story format in the rotation (shared by every story video so neighbours differ), with this video's
     loop experiment attached as fmt["loop"]."""
     state = read_json(STATE_FILE, {"next": 0, "history": []})
-    fmt = dict(BY_KEY[ROTATION[state["next"] % len(ROTATION)]])
-    state["next"] = (state["next"] + 1) % len(ROTATION)
+    seasonal = _seasonal_today(state)
+    if seasonal:
+        day, angle = seasonal
+        fmt = dict(BY_KEY["magic_rule"])
+        fmt["brief"] = ("UTTARAYAN SEASONAL STORY (festival is 14 January; this posts in the run-up). "
+                        "Sharma family, Vadodara rooftop setting, Hindi, magical-rule format. "
+                        f"Use exactly this premise, in your own words: {angle} "
+                        "Kites, undhiyu, jalebi or til laddoo must be part of the action, not decoration.")
+        fmt["seasonal"] = day
+        state["seasonal_used"] = (state.get("seasonal_used", []) + [day])[-10:]
+    else:
+        fmt = dict(BY_KEY[ROTATION[state["next"] % len(ROTATION)]])
+        state["next"] = (state["next"] + 1) % len(ROTATION)
     variants = active_variants()
     li = state.get("loop_next", 0)
     fmt["loop"] = variants[li % len(variants)]["key"]
     state["loop_next"] = (li + 1) % len(variants)
+    # Structural axes step by different amounts so the same combination rarely repeats.
+    vi = state.get("voice_next", 0); oi = state.get("opening_next", 0); pi = state.get("payoff_next", 0)
+    fmt["voice"] = VOICES[vi % len(VOICES)]
+    fmt["opening"] = OPENINGS[oi % len(OPENINGS)]
+    fmt["payoff"] = PAYOFFS[pi % len(PAYOFFS)]
+    state["voice_next"] = (vi + 1) % len(VOICES)
+    state["opening_next"] = (oi + 2) % len(OPENINGS)
+    state["payoff_next"] = (pi + 3) % len(PAYOFFS)
     state["history"] = (state.get("history", []) + [fmt["key"]])[-30:]
     state["loop_history"] = (state.get("loop_history", []) + [fmt["loop"]])[-30:]
     write_json(STATE_FILE, state)
@@ -195,6 +276,13 @@ def prompt_block(fmt: dict) -> str:
 {fmt['brief']}
 {magic}
 Hook-title ideas in this format's spirit (write your own, don't copy): {' | '.join(fmt['hooks'])}
+
+STRUCTURE FOR THIS VIDEO (must follow, this is what keeps stories from feeling templated):
+- Voice: {fmt.get('voice', VOICES[0])}
+- Opening: {fmt.get('opening', OPENINGS[0])}
+- Payoff: {fmt.get('payoff', PAYOFFS[0])}
+Do not fall back to the default shape (rule announced -> hero breaks it -> moral line) unless this structure
+genuinely needs it; the same premise told the same way twice is a failed video even if the topic is new.
 
 {loop_block(fmt.get('loop'))}
 

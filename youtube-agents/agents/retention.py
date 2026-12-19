@@ -56,7 +56,14 @@ RULES = f"""WATCH-TIME RULES (most important: our analytics show viewers decide 
    the action and what happened ("वादा तोड़ा तो परछाई भागी 😱" got 1,527 views, while another grandmother-and-shadow
    story titled "दादी की जादुई परछाई 🥹" got 136).
    description = 1-2 short teaser lines that do NOT reveal the twist, then ONE question ending with "?" that
-   viewers will answer in the comments. No hashtags (they are added automatically)."""
+   viewers will answer in the comments. The question must name THIS story's character or rule and be answerable
+   in one word or a short phrase (e.g. "रोहन की जगह होते तो सच बोलते या छुपाते?"), never a generic
+   "आपको कहानी कैसी लगी?". No hashtags (they are added automatically).
+11. CONVERT VIEWERS INTO FOLLOWERS: almost all our viewers are non-followers, so the ending must give them a
+   reason to follow. The final spoken line or end card pairs (a) the story-specific comment question above with
+   (b) a follow hook that teases TOMORROW's new rule or the next Sharma-family trouble, tied to this story
+   (e.g. "कल इस शहर में झूठ बोलने पर नाक लंबी होगी… Follow कर लो!"). Vary the wording every video; never use
+   identical boilerplate, and never end with only "like and subscribe"."""
 
 
 def lessons() -> str:

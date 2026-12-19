@@ -199,13 +199,17 @@ CTA = {
                      "🔖 Save कर लो, बाद में फिर देखना",
                      "👨‍👩‍👧 इसे अपने परिवार को भेजो",
                      "💬 किसे भेजोगे ये? उसे Tag करो"],
-           "follow": "➕ रोज़ एक नया वीडियो देखने के लिए Follow करो @{account}"},
+           "follow": ["➕ कल इस शहर का नया जादुई नियम देखने के लिए Follow करो @{account}",
+                      "➕ शर्मा परिवार की कल की मुसीबत मिस मत करना — Follow करो @{account}",
+                      "➕ रोज़ 4 नई कहानियाँ, कल का नियम सबसे अजीब होगा — Follow करो @{account}"]},
     "en": {"ask": "👇 ",
            "share": ["📩 Send this to someone who needs to see it",
                      "🔖 Save this, you will watch it again",
                      "👨‍👩‍👧 Share it with your family",
                      "💬 Who will you send this to? Tag them"],
-           "follow": "➕ Follow @{account} for a new video every day"},
+           "follow": ["➕ Follow @{account} for tomorrow's new magical rule",
+                      "➕ Don't miss the Sharma family's trouble tomorrow — follow @{account}",
+                      "➕ 4 new stories daily; tomorrow's rule is the strangest yet — follow @{account}"]},
 }
 ANY_HASHTAG = re.compile(r"#[^\s#]*")
 DEVANAGARI_WORD = r"[\wऀ-ॿ]"
@@ -259,6 +263,12 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
         question = next((s for s in reversed(sentences) if "?" in s), "")
         if not question and str(meta.get("end_card", "")).strip().endswith("?"):
             question = meta["end_card"].strip()
+        if not question and hook:
+            # Story-specific fallback (never identical boilerplate): tie the prompt to this video's hook
+            # so viewers can answer in one word, which is what gets first comments from non-followers.
+            question = (f"‘{hook}’ — आपके घर में ऐसा होता तो आप क्या करते? एक शब्द में Comment करो"
+                        if lang == "hi" else
+                        f"‘{hook}’ — what would you do? Answer in one word in the comments")
         teaser = ""
         for sent in (s for s in sentences if s != question):
             if len(teaser) + len(sent) > 220 and teaser:
@@ -269,7 +279,7 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
 
         key = str(meta.get("id") or hook)
         lines = [hook, "", teaser, "" if teaser else None, cta["ask"] + question if question else None,
-                 _pick(cta["share"], key), cta["follow"].format(account=st["account"])]
+                 _pick(cta["share"], key), _pick(cta["follow"], key + ":follow").format(account=st["account"])]
         text = "\n".join(ln for ln in lines if ln is not None)
 
         # hashtags: the video's own (trend videos), configured extras, 2 topic tags, then the core ones
