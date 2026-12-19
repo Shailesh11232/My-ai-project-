@@ -124,19 +124,44 @@ window.makeShots = (T) => {
   const cup = new THREE.Group(); cup.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.34, 12), mat(0xfff4e0, { roughness: 0.2 })), 0, 0.17, 0)); cup.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.02, 12), mat(0x8a4a1a)), 0, 0.3, 0)); scene.add(cup);
   const phone = new THREE.Group(); phone.add(at(box(0.5, 0.95, 0.08, mat(0x111111), 0.05), 0, 0, 0)); phone.add(at(new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.82), glowMat(0x9fd8ff, 1.4)), 0, 0, -0.045)); phone.children[1].rotation.y = Math.PI;
   phone.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), glowMat(0xff2020, 3)), 0.15, 0.38, 0.05)); scene.add(phone);
-  // the rift: a jagged purple crack in the sky with a soft glow behind it
+  // the rift: a tear in the sky (bright lilac rim, dark violet void inside), a soft glow behind it, crackles at the tips,
+  // and, for cliffhangers, a monster's red eyes opening inside it. Two can be on screen at once.
   const glowTex = canvasTex(256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 4, 128, 128, 128); gr.addColorStop(0, "rgba(230,190,255,1)"); gr.addColorStop(0.35, "rgba(150,70,255,.6)"); gr.addColorStop(1, "rgba(80,20,160,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
-  const riftGlow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide })); scene.add(riftGlow);
+  const crackTex = canvasTex(512, 1024, (g, w, h) => {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const pts = []; for (let y = 0; y <= h; y += 22) { const k = Math.sin(Math.PI * y / h) ** 0.8; pts.push({ y, cx: w / 2 + Math.sin(y * 0.012) * 34 + (rnd() - 0.5) * 30, hw: 125 * k * (0.7 + rnd() * 0.6) }); }
+    const poly = (grow) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo : g.moveTo).call(g, p.cx - Math.max(0, p.hw + grow), p.y)); for (let i = pts.length - 1; i >= 0; i--) g.lineTo(pts[i].cx + Math.max(0, pts[i].hw + grow), pts[i].y); g.closePath(); };
+    g.shadowColor = "#b46bff"; g.shadowBlur = 60; g.fillStyle = "#f4e8ff"; poly(10); g.fill(); g.fill();
+    g.shadowBlur = 0; const gr = g.createLinearGradient(w / 2 - 150, 0, w / 2 + 150, 0); gr.addColorStop(0, "#5a1aa8"); gr.addColorStop(0.5, "#0d0018"); gr.addColorStop(1, "#5a1aa8"); g.fillStyle = gr; poly(-12); g.fill();
+    g.strokeStyle = "rgba(190,120,255,.5)"; g.lineWidth = 4; for (let k = 0; k < 9; k++) { const p = pts[3 + Math.floor(rnd() * (pts.length - 6))]; g.beginPath(); g.moveTo(p.cx + (rnd() - 0.5) * p.hw, p.y); g.lineTo(p.cx + (rnd() - 0.5) * p.hw, p.y + 60 + rnd() * 90); g.stroke(); }
+    g.shadowColor = "#c58bff"; g.shadowBlur = 18; g.strokeStyle = "#efdcff"; g.lineCap = "round";
+    for (let k = 0; k < 10; k++) { const p = pts[2 + Math.floor(rnd() * (pts.length - 4))], side = rnd() < 0.5 ? -1 : 1; let x = p.cx + side * (p.hw + 8), y = p.y; g.lineWidth = 6; g.beginPath(); g.moveTo(x, y);
+      for (let j = 0; j < 3; j++) { x += side * (10 + rnd() * 14); y += (rnd() - 0.5) * 44; g.lineTo(x, y); } g.stroke(); }
+  });
+  const crackMat = new THREE.MeshBasicMaterial({ map: crackTex, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide });
+  const glowM = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide });
+  const eyeM = new THREE.MeshBasicMaterial({ color: 0xff2a2a, fog: false, toneMapped: false });
+  const rifts = [0, 1].map(() => {
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), glowM), crack = new THREE.Mesh(new THREE.PlaneGeometry(1, 2), crackMat), eyes = new THREE.Group();
+    for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.36), eyeM); e.position.x = sx * 0.75; e.rotation.z = sx * 0.22; eyes.add(e); }
+    const eg = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 2.2), new THREE.MeshBasicMaterial({ map: glowTex, color: 0xff3030, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false })); eg.position.z = -0.05; eyes.add(eg);
+    for (const m of [glow, crack, eyes]) { m.visible = false; scene.add(m); }
+    return { glow, crack, eyes };
+  });
+  let riftN = 0;
   const RIFT = V(-8, 44, -48);
-  const rift = (c, size, t, k = 1) => {
-    if (k <= 0) return; const s = size * k;
-    riftGlow.visible = true; riftGlow.position.copy(c); riftGlow.scale.set(s * 1.6, s * 2.4, 1); riftGlow.lookAt(V(c.x * 0.3, c.y * 0.25, c.z + 70));
+  // c centre, size (half height), t clock, k how far it has torn open (0..1), from = where it faces (the camera), eyes 0..1
+  const rift = (c, size, t, k = 1, from = null, eyes = 0) => {
+    if (k <= 0) return; const R = rifts[riftN++ % rifts.length], to = from ? from.clone() : V(c.x * 0.3, c.y * 0.25, c.z + 70);
+    const grow = clamp(k * 1.6), open = 0.06 + 0.94 * k, pulse = 1 + 0.03 * Math.sin(t * 9);
+    R.crack.visible = R.glow.visible = true; R.crack.position.copy(c); R.crack.lookAt(to); R.crack.scale.set(size * 0.9 * open * pulse, size * grow, 1);
+    R.glow.position.copy(c).add(to.clone().sub(c).setLength(-1)); R.glow.lookAt(to); R.glow.scale.set(size * (1.2 + 1.2 * k), size * 2.6 * grow, 1);
     const flick = Math.floor(t * 12);
-    bolt(V(c.x - s * 0.1, c.y + s * 0.9, c.z), V(c.x + s * 0.1, c.y - s * 0.9, c.z), 0xc58bff, 7, 0.9 * k + 0.25, 9, s * 0.18);
-    bolt(V(c.x, c.y + s * 0.2, c.z), V(c.x - s * 0.6, c.y + s * 0.7, c.z), 0xc58bff, 21 + (flick % 2), 0.4 * k + 0.1, 6, s * 0.1);
-    bolt(V(c.x, c.y - s * 0.3, c.z), V(c.x + s * 0.55, c.y - s * 0.75, c.z), 0xc58bff, 33 + (flick % 3), 0.4 * k + 0.1, 6, s * 0.1);
+    bolt(V(c.x, c.y + size * grow * 0.95, c.z), V(c.x + size * 0.25, c.y + size * grow * 1.25, c.z), 0xd9b8ff, 21 + (flick % 3), 0.25, 5, size * 0.06);
+    bolt(V(c.x, c.y - size * grow * 0.95, c.z), V(c.x - size * 0.2, c.y - size * grow * 1.3, c.z), 0xd9b8ff, 33 + (flick % 2), 0.25, 5, size * 0.06);
+    // the eyes sit up the tear, in its own plane (a world-up offset would put them behind the tilted crack)
+    if (eyes > 0) { R.eyes.visible = true; R.eyes.position.copy(c).add(to.clone().sub(c).setLength(0.6)).add(V(0, size * grow * 0.38, 0).applyQuaternion(R.crack.quaternion)); R.eyes.lookAt(to); const e = size * 0.11; R.eyes.scale.set(e, e * ease(clamp(eyes)), 1); }
   };
-
   // ---------- helpers ----------
   const P = (c, x, z, fx_, fz, y = 0) => place(c, x, y, z, fx_, fz);
   const speaking = (S, lt) => { const t = S.start + lt; return t >= S.lineStart - 0.05 && t <= S.lineEnd; };
@@ -155,20 +180,25 @@ window.makeShots = (T) => {
   };
   const inPod = (c, lt) => { P(c, POD.x, POD.z, POD.x, POD.z + 10, POD.y + 0.5); idle(c, lt); podRing.position.y = 3.8 + Math.sin(lt * 3) * 2.8; };
   const slow = (lt) => lt * 0.35;
+  const lens = (fov) => { camera.fov = fov; camera.updateProjectionMatrix(); };   // wide lens for POV / sky shots (reset every frame)
+  const slowAfter = (lt, t0, f = 0.3) => (lt < t0 ? lt : t0 + (lt - t0) * f);   // the animation clock slows down after t0
+  const slowmo = (lt, t0, col) => { fx.bars = clamp((lt - t0) / 0.25); if (col && lt > t0 && lt - t0 < 0.9) fx.lines = { a: clamp(1 - (lt - t0 - 0.5) / 0.4), col }; };
   const nightFill = (k = 1) => { lights.hemi.intensity = 0.6 * k; lights.fill.intensity = 0.45 * k; };
   const onBench = (c, x) => { P(c, x, BENCH.z, x, BENCH.z - 10); sit(c); c.body.position.y = -0.95; };   // slow-motion clock for dramatic moments
 
   const SH = {
     _before() {
       screenMat.map = SCR.idle; boardMat.map = BOARD_IDLE; boardMat.needsUpdate = true; wings.visible = false; wings.scale.setScalar(1);
-      shawl.visible = true; crest.visible = false; cup.visible = false; phone.visible = false; riftGlow.visible = false;
+      shawl.visible = true; crest.visible = false; cup.visible = false; phone.visible = false; riftN = 0; for (const R of rifts) R.crack.visible = R.glow.visible = R.eyes.visible = false;
       dTop.position.set(0, 5.0, 0); dTop.rotation.set(0, 0, 0); podRing.position.y = 3.8;
+      if (camera.fov !== 38) { camera.fov = 38; camera.updateProjectionMatrix(); }
     },
 
     // ===== every part: the hook =====
     hook_eyes(lt, d, S) {
       env("night", V(TS.x, 3, TS.z - 5)); nightFill(0.8);
-      P(arjun, TS.x, TS.z - 5.6, TS.x, TS.z - 20); shadowOn(arjun, lt); arjun.headG.rotation.x = 0.05;
+      P(arjun, TS.x, TS.z - 5.6, TS.x, TS.z - 20); arjun.face("shadow"); arjun.headG.rotation.x = 0.05;
+      swirl(V(TS.x, 0, TS.z - 3.0), lt, 26, 2.4, 7, 0.45, PURPLE);   // the aura stays behind him so it never crosses his eyes
       NL(TS.x + 1.5, 8, TS.z - 9, 18, 0xa8b8ff);
       if (lt < 1.8) fx.title = { text: "GENE AWAKENING", sub: `PART ${PART}`, a: clamp(lt / 0.2) * clamp((1.8 - lt) / 0.3) };
       fx.tint = [20, 0, 40, 0.12];
@@ -176,64 +206,78 @@ window.makeShots = (T) => {
     },
 
     // ===== Part 1 =====
-    p1_world(lt, d, S) {
-      env("doomnight", V(-6, 3, 4));
-      rift(RIFT, 18, lt, 1); rift(V(-46, 50, -80), 10, lt + 3, 1);
-      P(monster, -40 + lt * 0.8, -70, 0, 0); walk(monster, lt, 4, 0.5); monster.root.scale.setScalar(2.1);
-      cam(lt, d, [-3, 5, 10], [-4, 5.5, 9], [-8, 34, -48], [-8, 38, -48]);
+    p1_world(lt, d, S) {   // low street-level angle: the sky over the town is torn open and a giant beast rises behind the roofs
+      env("doomnight", V(-6, 3, 4)); nightFill(0.7); NL(-6, 16, -10, 40, PURPLE);
+      cam(lt, d, [-3, 7.6, 14], [-3.4, 8.2, 12.6], [-6.4, 20, -44], [-6.8, 22.5, -44]);   // just above the roofline
+      rift(V(-8, 34, -60), 18, lt, ease(clamp(0.3 + lt / 2.5)), camera.position, clamp((lt - 2.2) / 0.6));
+      rift(V(18, 42, -90), 9, lt + 3, 1, camera.position);
+      P(monster, -10.5 + lt * 0.4, -46, -4, 20); walk(monster, lt, 3, 0.4); monster.root.scale.setScalar(4); monster.face("neutral");
+      fx.tint = [40, 0, 60, 0.12];
     },
-    p1_test(lt, d, S) {
+    p1_test(lt, d, S) {   // crane down over the crowd onto the gene pod
       env("day", V(STG.x, 3, STG.z + 4));
       screenMat.map = SCR.scan; crowdAt(lt, "neutral");
       inPod(studs[0], lt); studs[0].face("shock"); ring(V(POD.x, POD.y + 0.6, POD.z), (lt % 1.4), 0x4fd8ff, 3, 1.4);
       P(teacher, STG.x + 4.5, STG.z + 1.5, STG.x, STG.z + 12, 1.2); teacher.face("neutral"); teacher.armR.rotation.x = -1.0;
-      cam(lt, d, [130, 9.6, 15.4], [129, 9.2, 14.8], [127.5, 5, 2], [127, 5, 2]);
+      cam(lt, d, [130.4, 15, 15.5], [129, 9, 14.6], [127.5, 2, 2], [127, 5, 2]);
     },
-    p1_vikram_test(lt, d, S) {
+    p1_vikram_test(lt, d, S) {   // SLOW MOTION on the reveal: low angle, tiger aura, claws out, orange speed lines, letterbox
       env("day", V(POD.x, 3, POD.z));
-      const tr = wt(S, /^रैंक/, 0.7); screenMat.map = lt > tr - 0.2 ? SCR.vikram : SCR.scan;
-      crowdAt(lt, lt > tr ? "laugh" : "shock", (c, t, i) => { if (t > tr) { c.armL.rotation.x = c.armR.rotation.x = -2.6 + Math.sin(t * 9 + i) * 0.25; } });
-      inPod(vikram, lt); vikram.face(lt > tr - 0.6 ? "determined" : "neutral");
-      if (lt > tr - 0.6) { vikram.setGlow(0.5, 0xff8a1e); swirl(V(POD.x, POD.y + 0.5, POD.z), lt, 30, 2.2, 6.5, 0.45, 0xff8a1e); vikram.armL.rotation.z = -0.5; vikram.armR.rotation.z = 0.5; }
-      if (lt > tr - 0.6 && lt < tr + 0.4) for (let k = 0; k < 3; k++) beam(V(POD.x - 2 + k * 0.6, POD.y + 7, POD.z + 2), V(POD.x - 0.5 + k * 0.6, POD.y + 1, POD.z + 2), 0xff8a1e, 0.35, 1);
-      cam(lt, d, [127.2, 7, 9.6], [127, 7.1, 8.8], [126, 7.2, 3], [126, 7.3, 3]);
+      const tr = wt(S, /^रैंक/, 0.7), t0 = tr - 0.6, st = slowAfter(lt, t0); screenMat.map = lt > tr - 0.2 ? SCR.vikram : SCR.scan;
+      crowdAt(st, lt > tr ? "shock" : "neutral");
+      inPod(vikram, st); vikram.face(lt > t0 ? "roar" : "neutral");
+      if (lt < t0) { cam(lt, t0, [127.4, 7, 11], [127.2, 7, 9.6], [126, 7.2, 3], [126, 7.3, 3]); return; }
+      slowmo(lt, t0, "255,150,40"); fx.roll = -0.08; fx.tint = [255, 120, 20, 0.08];
+      const a = ease(clamp((lt - t0) / 1.4));
+      vikram.setGlow(0.6, 0xff8a1e); swirl(V(POD.x, POD.y + 0.5, POD.z), st, 34, 2.4, 7, 0.5, 0xff8a1e);
+      vikram.armL.rotation.z = -0.9 * a; vikram.armR.rotation.z = 0.9 * a; vikram.armL.rotation.x = vikram.armR.rotation.x = -0.7 * a; vikram.headG.rotation.x = -0.15 * a;
+      if (lt - t0 < 0.5) for (let k = 0; k < 3; k++) beam(V(POD.x - 2 + k * 0.6, POD.y + 7, POD.z + 2), V(POD.x - 0.5 + k * 0.6, POD.y + 1, POD.z + 2), 0xff8a1e, 0.35, 1);
+      cam(lt - t0, d - t0, [126.9, 3.0, 9.6], [126.7, 3.2, 8.9], [126, 6.9, 3], [126, 7.1, 3]);
     },
-    p1_kavya_test(lt, d, S) {
+    p1_kavya_test(lt, d, S) {   // SLOW MOTION: the eagle wings unfold in gold, low angle from her left
       env("day", V(POD.x, 3, POD.z));
-      const tr = wt(S, /^रैंक/, 0.7); screenMat.map = lt > tr - 0.2 ? SCR.kavya : SCR.scan;
-      crowdAt(lt, lt > tr ? "shock" : "neutral");
-      inPod(kavya, lt); kavya.face(lt > tr - 0.6 ? "happy" : "neutral");
-      if (lt > tr - 0.6) { const k = ease(clamp((lt - tr + 0.6) / 0.5)); wings.visible = true; wings.scale.setScalar(0.2 + 0.8 * k); kavya.setGlow(0.4, 0xffd36b); swirl(V(POD.x, POD.y + 0.5, POD.z), lt, 26, 2.2, 6.5, 0.4, 0xffd36b); }
-      if (lt > tr - 0.4) sparkle(V(POD.x, POD.y + 5, POD.z), lt - tr + 0.4, 24);
-      cam(lt, d, [124.8, 6.8, 9.8], [125.1, 6.9, 9], [126, 6.9, 3], [126, 7, 3]);
+      const tr = wt(S, /^रैंक/, 0.7), t0 = tr - 0.6, st = slowAfter(lt, t0); screenMat.map = lt > tr - 0.2 ? SCR.kavya : SCR.scan;
+      crowdAt(st, lt > tr ? "shock" : "neutral");
+      inPod(kavya, st); kavya.face(lt > t0 ? "determined" : "neutral");
+      if (lt < t0) { cam(lt, t0, [124.8, 6.8, 10.4], [125.1, 6.9, 9.2], [126, 6.9, 3], [126, 7, 3]); return; }
+      slowmo(lt, t0, "255,225,120"); fx.roll = 0.07; fx.tint = [255, 220, 120, 0.06];
+      const k = ease(clamp((lt - t0) / 1.6)); wings.visible = true; wings.scale.setScalar(0.15 + 0.85 * k); kavya.setGlow(0.45, 0xffd36b);
+      swirl(V(POD.x, POD.y + 0.5, POD.z), st, 28, 2.3, 7, 0.42, 0xffd36b); sparkle(V(POD.x, POD.y + 5, POD.z), (lt - t0) * 0.5, 30);
+      kavya.armL.rotation.z = -0.5 * k; kavya.armR.rotation.z = 0.5 * k; kavya.headG.rotation.x = -0.12 * k;
+      cam(lt - t0, d - t0, [124.6, 3.2, 9.8], [124.9, 3.3, 9.2], [126, 6.9, 3], [126, 7.1, 3]);
     },
-    p1_arjun_pod(lt, d, S) {
+    p1_arjun_pod(lt, d, S) {   // heartbeat: a slow push-in that tilts more with every beat
       env("day", V(POD.x, 3, POD.z));
       screenMat.map = SCR.scan; inPod(arjun, lt); arjun.face(lt > d * 0.4 ? "shock" : "neutral");
-      const beat = Math.max(0, Math.sin(lt * 7.5)) ** 8; fx.shake = 0.25 * beat; fx.tint = [0, 0, 0, 0.12 * beat];
+      const beat = Math.max(0, Math.sin(lt * 7.5)) ** 8; fx.shake = 0.25 * beat; fx.tint = [60, 0, 0, 0.14 * beat]; fx.roll = 0.11 * clamp(lt / d);
       ring(V(POD.x, POD.y + 0.6, POD.z), (lt % 1.2), 0x4fd8ff, 3, 1.2);
-      cam(lt, d, [126.2, 7, 9.2], [126.1, 7, 7.8], [126, 7, 3], [126, 7.05, 3]);
+      cam(lt, d, [126.2, 7, 9.6], [126.1, 7, 7.8], [126, 7, 3], [126, 7.05, 3]);
     },
-    p1_zero(lt, d, S) {
+    p1_zero(lt, d, S) {   // wide on the stage... ZERO slams onto the screen: crash zoom, dutch angle, red speed lines, slow motion
       env("day", V(STG.x, 4, STG.z));
-      const tz = wt(S, /^ज़ीरो/, 0.8); screenMat.map = lt > tz - 0.15 ? SCR.zero : SCR.scan;
-      P(arjun, POD.x + 2.4, POD.z + 1.2, POD.x + 2.4, POD.z + 10, 1.2); arjun.face(lt > tz ? "sad" : "shock"); idle(arjun, lt);
-      crowdAt(lt, lt > tz ? "shock" : "neutral");
-      if (lt > tz - 0.15) { fx.flash = 0.35 * clamp(1 - (lt - tz + 0.15) / 0.4); fx.tint = [255, 0, 0, 0.12]; fx.shake = 0.5 * clamp(1 - (lt - tz) / 0.6); }
-      cam(lt, d, [129.6, 9, 15.4], [129.4, 8.2, 12.6], [128.8, 6.2, -2], [128.8, 6.4, -2]);
+      const tz = wt(S, /^ज़ीरो/, 0.8), a = lt - tz + 0.12; screenMat.map = a > -0.03 ? SCR.zero : SCR.scan;
+      P(arjun, POD.x + 2.4, POD.z + 1.2, POD.x + 2.4, POD.z + 10, 1.2); idle(arjun, slowAfter(lt, tz, 0.25));
+      crowdAt(slowAfter(lt, tz, 0.25), a > 0.2 ? "shock" : "neutral");
+      if (a < 0) { arjun.face("shock"); cam(lt, tz, [129.6, 9.5, 15.4], [129.4, 8.6, 13.6], [128.8, 6.2, -2], [128.8, 6.4, -2]); return; }
+      arjun.face(a > 0.5 ? "sad" : "shock");
+      fx.flash = 0.3 * clamp(1 - a / 0.3); fx.tint = [255, 0, 0, 0.14]; fx.shake = 0.6 * clamp(1 - a / 0.6); fx.roll = 0.16; fx.bars = clamp(a / 0.25);
+      if (a < 0.8) fx.lines = { a: clamp(1 - (a - 0.4) / 0.4), col: "255,70,70", r: 0.36 };
+      const zk = clamp(a / 0.22); camera.position.set(128.4, 6.9, lerp(13.5, 9.8, zk * zk) - 0.25 * (a - 0.22) * (a > 0.22)); camera.lookAt(128.4, 6.5, 4.2);
     },
-    p1_laugh(lt, d, S) {
-      env("day", V(128, 3, 9)); lights.fill.intensity = 0.7;
-      screenMat.map = SCR.zero; crowdAt(lt, "laugh", (c, t, i) => { c.body.rotation.x = Math.sin(t * 10 + i) * 0.05; c.armL.rotation.x = -0.4; });
-      P(vikram, 129, 8.6, POD.x + 2.4, POD.z + 1.2); talk(vikram, S, lt, "laugh"); point(vikram, 0.25); vikram.body.rotation.z = Math.sin(lt * 12) * 0.04;
-      cam(lt, d, [128.6, 6, 2.4], [128.7, 6, 2.8], [129.2, 5.4, 10], [129.2, 5.5, 10]);
+    p1_laugh(lt, d, S) {   // low angle on Vikram from the stage, the whole crowd laughing and pointing behind him
+      env("day", V(130, 3, 8)); lights.fill.intensity = 0.7;
+      screenMat.map = SCR.zero; crowdAt(lt, "laugh", (c, t, i) => { c.body.rotation.x = Math.sin(t * 10 + i) * 0.06; if (i % 2) point(c, 0.35); else c.armL.rotation.x = -0.4; });
+      P(vikram, 131.1, 7.6, 128.4, 4.2); talk(vikram, S, lt, "laugh"); point(vikram, 0.3); vikram.body.rotation.z = Math.sin(lt * 12) * 0.04;
+      fx.roll = -0.06;
+      lens(50); cam(lt, d, [130.4, 4.3, -0.6], [130.3, 4.4, 0.4], [130.0, 5.3, 9], [130.0, 5.4, 9]);
     },
-    p1_shame(lt, d, S) {
-      env("day", V(POD.x + 2.4, 3, POD.z));
-      screenMat.map = SCR.zero; crowdAt(lt, "laugh");
-      P(arjun, POD.x + 2.4, POD.z + 1.2, POD.x + 2.4, POD.z + 10, 1.2); arjun.face("sad"); arjun.headG.rotation.x = 0.3; idle(arjun, slow(lt));
-      fx.tint = [10, 10, 40, 0.18];
-      cam(lt, d, [128.4, 9, 15], [128.4, 7.8, 11.6], [128.4, 5.4, 4.2], [128.4, 5.6, 4.2]);
+    p1_shame(lt, d, S) {   // SLOW MOTION: over Arjun's shoulder at the laughing school, then a high angle that leaves him small and alone
+      env("day", V(POD.x + 2.4, 3, POD.z + 3)); const st = lt * 0.3, cut = d * 0.45;
+      screenMat.map = SCR.zero; crowdAt(st, "laugh", (c, t, i) => { c.body.rotation.x = Math.sin(t * 10 + i) * 0.06; if (i % 3 === 0) point(c, 0.45); });
+      P(arjun, POD.x + 2.4, POD.z + 1.2, POD.x + 2.4, POD.z + 10, 1.2); arjun.face("sad"); arjun.headG.rotation.x = 0.35; idle(arjun, st);
+      fx.bars = 1; fx.tint = [20, 25, 50, 0.26];
+      if (lt < cut) { arjun.root.visible = false; lens(62); fx.roll = 0.05 * Math.sin(lt * 1.5); cam(lt, cut, [128.4, 6.9, 4.6], [128.4, 6.8, 5.0], [128.4, 5.0, 12], [128.4, 5.0, 12]); }
+      else { NL(POD.x + 2.4, 12, POD.z + 3, 30, 0xffffff); cam(lt - cut, d - cut, [128.4, 11.5, 15.2], [128.4, 15, 15.5], [128.4, 4.6, 3], [128.4, 4.2, 3]); }
     },
     p1_stall(lt, d, S) {
       env("night", V(BENCH.x, 3, BENCH.z)); nightFill(0.8); NL(BENCH.x, 7, BENCH.z - 5, 30);
@@ -247,17 +291,25 @@ window.makeShots = (T) => {
       onBench(anaya, BENCH.x + 1.5); talk(anaya, S, lt, "happy"); anaya.root.rotation.y -= 0.3; anaya.headG.rotation.x = -0.25;
       cam(lt, d, [BENCH.x + 1.7, 2.8, BENCH.z - 5], [BENCH.x + 1.7, 2.8, BENCH.z - 4.6], [BENCH.x + 1.5, 2.8, BENCH.z], [BENCH.x + 1.5, 2.8, BENCH.z]);
     },
-    p1_crack(lt, d, S) {
-      env("night", V(BENCH.x, 3, BENCH.z - 3)); nightFill(0.7);
-      const tc = wt(S, /^फट/, 0.6), k = ease(clamp((lt - tc + 0.3) / 0.5));
-      if (lt < tc - 0.35) {   // their faces turn up to the sky...
-        P(arjun, BENCH.x - 1.3, BENCH.z - 1.4, -8, -48); arjun.face("shock"); arjun.headG.rotation.x = -0.5;
-        P(anaya, BENCH.x + 1.5, BENCH.z - 1.6, -8, -48); anaya.face("shock"); anaya.headG.rotation.x = -0.55; NL(BENCH.x, 6, BENCH.z - 6, 26, 0xc58bff);
-        cam(lt, d, [BENCH.x, 3.2, BENCH.z - 6.6], [BENCH.x, 3.1, BENCH.z - 6.2], [BENCH.x, 4.2, BENCH.z - 1.4], [BENCH.x, 4.3, BENCH.z - 1.4]);
-      } else {   // ...and the sky tears open
-        rift(RIFT, 22, lt, Math.max(0.2, k)); fx.flash = 0.6 * clamp(1 - (lt - tc + 0.3) / 0.5); fx.shake = 1.4 * clamp(1 - (lt - tc) / 1.5); fx.tint = [60, 0, 120, 0.2];
-        cam(lt, d, [BENCH.x + 1.5, 3.4, BENCH.z - 1.2], [BENCH.x + 1.5, 3.2, BENCH.z - 1.4], [-8, 30, -42], [-8, 36, -46]);
+    p1_crack(lt, d, S) {   // faces turn up... then, from behind them, the night sky tears open in slow motion and red eyes open inside it
+      env("night", V(-2, 3, 6)); nightFill(0.6);
+      const tc = wt(S, /^फट/, 0.6);
+      if (lt < tc - 0.35) {
+        // two faces stacked for the portrait frame: Anaya in front and lower right, Arjun behind her, both looking up
+        P(arjun, BENCH.x - 0.5, BENCH.z - 1.2, -8, -48); arjun.face("shock"); arjun.headG.rotation.x = -0.4;
+        P(anaya, BENCH.x + 0.3, BENCH.z - 2.6, -8, -48); anaya.face("shock"); anaya.headG.rotation.x = -0.45;
+        NL(BENCH.x, 7, BENCH.z - 6, 30 + 20 * Math.max(0, Math.sin(lt * 23)), 0xc58bff); lens(46);   // purple flicker from the sky on their faces
+        cam(lt, tc - 0.35, [BENCH.x, 2.5, BENCH.z - 6.4], [BENCH.x, 2.4, BENCH.z - 6.0], [BENCH.x - 0.1, 4.3, BENCH.z - 1.8], [BENCH.x - 0.1, 4.4, BENCH.z - 1.8]);
+        return;
       }
+      const a = lt - tc + 0.35, k = ease(clamp(a / 1.8));
+      P(arjun, -3.3, 6.0, -8, -60); arjun.face("shock"); arjun.headG.rotation.x = -0.45; arjun.armR.rotation.x = -0.5; arjun.armR.rotation.z = 0.5;   // arm out in front of his sister
+      P(anaya, -1.0, 5.6, -8, -60); anaya.face("shock"); anaya.headG.rotation.x = -0.5; anaya.armL.rotation.x = -0.8;
+      NL(-4, 14, -6, 40 + 30 * k, 0xb070ff);
+      lens(55); cam(a, d - tc + 0.35, [-2.0, 4.0, 14.6], [-2.1, 3.9, 13.8], [-4.6, 30, -44], [-4.8, 31, -44]);
+      rift(V(-8, 50, -62), 19, lt, 0.06 + 0.94 * k, camera.position, clamp((a - 1.0) / 0.6));
+      fx.bars = clamp(a / 0.3); fx.tint = [60, 0, 120, 0.05 + 0.15 * Math.max(0, 1 - a / 0.5)]; fx.shake = 1.2 * clamp(1 - a / 1.8);
+      if (a < 0.9) fx.lines = { a: clamp(1 - (a - 0.5) / 0.4), col: "210,160,255", r: 0.4 };
     },
 
     // ===== Part 2 =====
