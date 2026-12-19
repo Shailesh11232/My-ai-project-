@@ -635,7 +635,11 @@
     "privacy": "scheduled",
     "duration_seconds": 30.6,
     "publish_at": "2026-12-19T15:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "private",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12189246",
