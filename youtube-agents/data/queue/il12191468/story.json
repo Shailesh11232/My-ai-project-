@@ -1,0 +1,153 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-winter-whodunit-mystery",
+  "title": "1994 की सर्दी में चोरी हो गया सामान 😱",
+  "description": "दादी के गरमा-गरम भुने शकरकंद गायब हुए तो घर में हड़कंप मच गया। क्या आप असली चोर का अंदाज़ा लगा पाए?",
+  "tags": [
+    "hindi stories",
+    "storytime",
+    "whodunit",
+    "90s nostalgia",
+    "family comedy"
+  ],
+  "hook_text": "*असली* चोर कौन है? 🔍",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66, grey bun, maroon cotton saree, big round bindi"
+    },
+    {
+      "name": "पापा",
+      "look": "38, moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "मम्मी",
+      "look": "35, long braid, green cotton saree, red bindi, glass bangles"
+    },
+    {
+      "name": "गोलू",
+      "look": "9, chubby, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12, two braids with red ribbons, yellow frock"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की कड़कड़ाती सर्दी में दादी के शकरकंद गायब होते ही हंगामा हो गया!",
+      "highlight_words": [
+        "शकरकंद",
+        "हंगामा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Close-up of दादी (66, grey bun, maroon cotton saree, big round bindi) looking shocked and pointing dramatically at an empty brass plate beside a clay sigri hearth in a cozy 1990s Indian courtyard at dusk.",
+      "characters": [
+        "दादी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "मम्मी ने गोलू को दबोचा, उसके हाथ में काली राख लगी थी!",
+      "highlight_words": [
+        "दबोचा",
+        "काली राख"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of मम्मी (35, long braid, green cotton saree, red bindi) grabbing the arm of a terrified गोलू (9, chubby, messy black hair, red t-shirt), who holds up his soot-stained black hands in fear.",
+      "characters": [
+        "मम्मी",
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू रोया- 'मम्मी, मैं तो काली पतंग बना रहा था!'",
+      "highlight_words": [
+        "काली पतंग"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of crying गोलू (9, chubby, red t-shirt) showing a black paper kite and spool of thread on the brick courtyard floor while मम्मी looks surprised.",
+      "characters": [
+        "गोलू",
+        "मम्मी"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "तभी पापा मुस्कुराते हुए अखबार के पीछे मुँह छुपाने लगे!",
+      "highlight_words": [
+        "पापा",
+        "मुस्कुराते"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of पापा (38, moustache, blue checked half-sleeve shirt) sitting on a wooden charpoy, slyly peeking and hiding behind a 1990s Hindi newspaper with a guilty smile.",
+      "characters": [
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "मम्मी ने अखबार खींचा, पर वहाँ शकरकंद के छिलके नहीं थे!",
+      "highlight_words": [
+        "अखबार खींचा"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Medium shot of मम्मी (35, green saree) angrily snatching the newspaper away from पापा (38, blue checked shirt), revealing his completely empty hands and innocent expression.",
+      "characters": [
+        "मम्मी",
+        "पापा"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "अचानक पिंकी ने दादाजी की शॉल के नीचे झांका!",
+      "highlight_words": [
+        "पिंकी",
+        "झांका"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Close-up of पिंकी (12, two braids with red ribbons, yellow frock) bending down curiously to lift the edge of दादाजी's heavy woollen shawl as he sits on a chair.",
+      "characters": [
+        "पिंकी",
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादाजी बिल्ली के साथ बैठकर चुपचाप शकरकंद मजे से खा रहे थे!",
+      "highlight_words": [
+        "दादाजी",
+        "शकरकंद"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Low angle reveal shot under the shawl of दादाजी (70, thin, white moustache, round glasses) happily chewing roasted sweet potatoes and sharing a piece with a cute grey stray cat.",
+      "characters": [
+        "दादाजी"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "पर तभी दादी की सोने की अँगूठी भी गायब मिली... चोर कौन था?",
+      "highlight_words": [
+        "सोने की अँगूठी",
+        "चोर कौन"
+      ],
+      "image_prompt": "Warm hand-painted 2D animated film still. Dramatic close-up of दादी (66, grey bun, maroon saree) gasping in shock as she looks at her bare ring finger, while the rest of the family turns around with wide mysterious eyes.",
+      "characters": [
+        "दादी",
+        "दादाजी",
+        "पापा",
+        "मम्मी",
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    }
+  ]
+}
