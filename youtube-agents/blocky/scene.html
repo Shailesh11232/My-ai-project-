@@ -309,6 +309,11 @@ function faceTexture(expr, talk, mask = null) {
       g.fillStyle = mask; g.beginPath(); g.roundRect(30, 80, 196, 62, 30); g.fill();
       for (const sx of [1, -1]) { g.beginPath(); g.moveTo(128 - sx * 98, 96); g.lineTo(128 - sx * 124, 80); g.lineTo(128 - sx * 94, 126); g.fill(); }
     }
+    if (expr === "shadow") {   // glowing purple eyes (Gene Awakening: the Shadow Beast gene)
+      for (const ex of [88, 168]) { const gr = g.createRadialGradient(ex, 108, 2, ex, 108, 46); gr.addColorStop(0, "rgba(255,240,255,1)"); gr.addColorStop(0.3, "rgba(190,90,255,1)"); gr.addColorStop(1, "rgba(120,30,220,0)"); g.fillStyle = gr; g.beginPath(); g.ellipse(ex, 108, 46, 40, 0, 0, 7); g.fill(); g.fillStyle = "#f6e8ff"; g.beginPath(); g.ellipse(ex, 108, 15, 19, 0, 0, 7); g.fill(); }
+      g.lineWidth = 9; g.strokeStyle = Kc; g.beginPath(); g.moveTo(64, 70); g.lineTo(106, 84); g.moveTo(192, 70); g.lineTo(150, 84); g.stroke();
+      g.lineWidth = 10; g.beginPath(); g.moveTo(108, 170); g.lineTo(148, 166); g.stroke(); return;
+    }
     for (const ex of [88, 168]) {
       if (expr === "laugh") { g.lineWidth = 11; g.strokeStyle = mask ? "#ffffff" : Kc; g.beginPath(); g.moveTo(ex - 16, 116); g.lineTo(ex, 100); g.lineTo(ex + 16, 116); g.stroke(); g.strokeStyle = Kc; continue; }
       const big = expr === "shock", mk = mask ? 0.72 : 1;
@@ -362,7 +367,7 @@ function character({ skin, shirt, pants, hair, hairStyle = "short", scale = 1, h
   const c = { root, body, headG, armL, armR, legL, legR, faceMat, mats,
     setGray(k) { for (const { m, base } of mats) { const l = base.r * 0.3 + base.g * 0.59 + base.b * 0.11; m.color.copy(base).lerp(GRAYC.clone().multiplyScalar(0.42 + l * 0.45), k); } },
     mask: null,
-    face(expr, talk = false) { faceMat.map = faceTexture(expr, talk, this.mask); },
+    face(expr, talk = false) { faceMat.map = faceTexture(expr, talk, this.mask); const sh = expr === "shadow"; if (!!faceMat.emissiveMap !== sh) faceMat.needsUpdate = true; faceMat.emissive.setHex(sh ? 0xffffff : 0x000000); faceMat.emissiveMap = sh ? faceMat.map : null; faceMat.emissiveIntensity = sh ? 1.6 : 1; },
     setGlow(k, col = 0xffc94a) { for (const { m } of mats) { m.emissive.setHex(col); m.emissiveIntensity = k * 0.55; } glowLight.color.setHex(col === 0xffc94a ? 0xffd36b : col); glowLight.intensity = k * 45; },
   };
   chars.push(c); return c;
@@ -488,7 +493,10 @@ function ring(pos, age, color = 0xffffff, r = 8, life = 0.9, flat = true) { if (
 const windM = new THREE.MeshStandardMaterial({ color: 0xe8fbff, emissive: 0x9fe8ff, emissiveIntensity: 0.8, transparent: true, opacity: 0.75, roughness: 1 });
 const winds = Array.from({ length: 90 }, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(1, 0.22, 0.22), windM); m.visible = false; scene.add(m); return m; });
 let wdi = 0;
-function swirl(pos, t, n = 36, r = 3, h = 7, size = 0.6) { const q = P3(pos); for (let i = 0; i < n; i++) { const m = winds[wdi++ % winds.length], f = (i / n + t * 0.35) % 1, a = t * 7 + i * 2.399, rr = r * (0.35 + 0.75 * f); m.visible = true; m.position.set(q.x + Math.cos(a) * rr, q.y + f * h, q.z + Math.sin(a) * rr); m.rotation.set(0, -a - Math.PI / 2, 0); m.scale.setScalar(size * (0.7 + 0.5 * f)); } }
+const windMats = new Map();
+const windMat = (col) => { if (!col) return windM; if (!windMats.has(col)) windMats.set(col, new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.4, transparent: true, opacity: 0.8, roughness: 1, fog: false })); return windMats.get(col); };
+// col = colour of the streaks (default pale blue wind); e.g. purple for a dark aura
+function swirl(pos, t, n = 36, r = 3, h = 7, size = 0.6, col = null) { const q = P3(pos), wm = windMat(col); for (let i = 0; i < n; i++) { const m = winds[wdi++ % winds.length], f = (i / n + t * 0.35) % 1, a = t * 7 + i * 2.399, rr = r * (0.35 + 0.75 * f); m.visible = true; m.material = wm; m.position.set(q.x + Math.cos(a) * rr, q.y + f * h, q.z + Math.sin(a) * rr); m.rotation.set(0, -a - Math.PI / 2, 0); m.scale.setScalar(size * (0.7 + 0.5 * f)); } }
 const bubbleM = new THREE.MeshStandardMaterial({ color: 0xffb3e0, emissive: 0xff6fc0, emissiveIntensity: 0.7, transparent: true, opacity: 0.28, roughness: 0.1, depthWrite: false, side: THREE.DoubleSide });
 const bubbleMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 3), bubbleM); bubbleMesh.visible = false; scene.add(bubbleMesh);
 const bubbleWire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.01, 2), new THREE.MeshBasicMaterial({ color: 0xffd6f0, wireframe: true, transparent: true, opacity: 0.35, depthWrite: false })); bubbleMesh.add(bubbleWire);
@@ -668,6 +676,7 @@ window.renderFrame = (t) => {
 SHOTS = window.makeShots({ THREE, env, place, walk, idle, reset, cam, wordT, poof, sparkle, up, ease, clamp, lerp, v3, camera, K, SCHOOL, STAGE, doors, plate, SW, BULLIES, talkOn, props, nightLamp, fx, at, box, mat,
   B, meteor, meteorAt, embers, tag, textTex, LAND, W, H,
   character, suit, emblemTex, glowMat, beam, bolt, iceBox, iceOn, ring, swirl, bubble, disc, discAt, redEyes, hash, canvasTex, FONT, scene,
+  lights: { lamp, hemi, sun, fill }, renderer,
   chars: { kid, mom, leo, mayor, tf1, tf2, tf3, b1, b2, b3, grandpa } });
 window.ready = true;
 </script>

@@ -64,7 +64,11 @@ const lines = STORY.lines.map((ln, i) => {
   const scale = EDGE ? 1 : SAPI_SCALE / PITCH;
   const words = ws.map((w, k) => ({ w: tokens.length === ws.length ? tokens[k] : w.w, t: w.t * scale }));
   if (tokens.length !== ws.length) console.warn(`line ${i}: ${tokens.length} tokens vs ${ws.length} word timings (captions lose punctuation)`);
-  return { ...ln, i, wav, d: dur(wav), words };
+  // ln.cap = the on-screen caption in another script (e.g. Roman Hinglish) while the voice reads ln.text. Its words share
+  // ln.text's word timings (one to one when the word counts match, spread evenly when they don't).
+  const ct = ln.cap ? ln.cap.split(/\s+/) : null;
+  const capWords = ct && words.length ? ct.map((w, k) => ({ w, t: words[Math.min(words.length - 1, Math.floor(k * words.length / ct.length))].t })) : null;
+  return { ...ln, i, wav, d: dur(wav), words, capWords };
 });
 
 // ---- 2. timeline ----
@@ -75,6 +79,7 @@ const shots = lines.map((ln, k) => ({
   id: ln.shot, line: k, start: k === 0 ? 0 : ln.start - 0.25, end: k === lines.length - 1 ? TOTAL : lines[k + 1].start - 0.25,
   lineStart: ln.start, lineEnd: ln.start + ln.d,
   words: ln.words.map((w) => ({ w: w.w, t: +(ln.start + w.t).toFixed(3) })),
+  cap: ln.capWords ? ln.capWords.map((w) => ({ w: w.w, t: +(ln.start + w.t).toFixed(3) })) : null,
 }));
 // captions: chunks of <=3 words, break after punctuation. A line's `who` (speaker) is shown above its captions.
 const chunks = [];
@@ -82,9 +87,10 @@ for (const s of shots) {
   let cur = [];
   const who = lines[s.line].who || null;
   const flush = (end) => { if (cur.length) chunks.push({ words: cur, start: cur[0].t, end, ...(who ? { who } : {}) }); cur = []; };
-  s.words.forEach((w, k) => {
+  const sw = s.cap || s.words;   // captions show ln.cap when a line has one
+  sw.forEach((w, k) => {
     cur.push(w);
-    const next = s.words[k + 1];
+    const next = sw[k + 1];
     if (cur.length === 3 || /[,.!?।]$/.test(w.w) || !next) flush(next ? next.t : s.lineEnd + 0.35);
   });
 }
