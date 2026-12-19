@@ -1,0 +1,142 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "pinki-underdog-kite-twist",
+  "title": "पिंकी का मज़ाक उड़ाया तो होश उड़ गए 😱",
+  "description": "1994 की सर्दी में लड़कों ने पिंकी की पतंग का मज़ाक उड़ाया, पर कटी हुई पतंग हाथ आते ही सबकी आँखें फटी रह गईं। क्या आपके घर में भी कोई ऐसी समझदार बेटी या बहन है?",
+  "tags": [
+    "hindikahani",
+    "moralstoriesinhindi",
+    "90skidsindia",
+    "animationhindi",
+    "familytwist"
+  ],
+  "hook_text": "लड़की का *मज़ाक* उड़ाया 😡",
+  "characters": [
+    {
+      "name": "पिंकी",
+      "look": "12, two braids with red ribbons, yellow frock, sharp expressive eyes"
+    },
+    {
+      "name": "पापा",
+      "look": "38, moustache, blue checked half-sleeve shirt, brown trousers, worried look"
+    },
+    {
+      "name": "दादाजी",
+      "look": "70, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "रमेश",
+      "look": "14, tall mischievous village boy, green sweater, brown muffler, arrogant smirk"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "\"लड़कियाँ क्या पतंग उड़ाएंगी!\" लड़कों ने पिंकी का खूब मज़ाक उड़ाया।",
+      "highlight_words": [
+        "मज़ाक",
+        "उड़ाया"
+      ],
+      "image_prompt": "Close-up of Pinki, a 12-year-old Indian girl with two braids tied with red ribbons wearing a yellow frock, looking determined and hurt, background shows village boys laughing on a 1990s Indian village rooftop, winter morning light, warm hand-painted 2D animated film still, vertical 9:16 composition, empty space at bottom third.",
+      "characters": [
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पेच लड़ते ही पिंकी की चरखी गिरकर टूट गई।",
+      "highlight_words": [
+        "चरखी",
+        "टूट"
+      ],
+      "image_prompt": "Medium shot of Pinki gasping in shock as her wooden kite spool falls onto the brick rooftop and breaks into pieces, tangled thread scattered on the floor, 1990s Indian village rooftop in winter, soft golden daylight, warm hand-painted 2D animated film still, vertical 9:16 composition, empty space at bottom third.",
+      "characters": [
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पिंकी रोई नहीं, उसने हाथ में सिर्फ सूती धागा लपेटा।",
+      "highlight_words": [
+        "सूती",
+        "धागा"
+      ],
+      "image_prompt": "Close-up of Pinki's hands skillfully wrapping simple white cotton thread around her fingers with fierce determination, her face focused, yellow frock collar visible, winter morning sun, nostalgic 1990s Indian terrace, warm hand-painted 2D animated film still, vertical 9:16 composition, empty space at bottom third.",
+      "characters": [
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "हवा का रुख भांपकर पिंकी ने ऐसी सटीक कन्नी काटी…",
+      "highlight_words": [
+        "हवा",
+        "सटीक"
+      ],
+      "image_prompt": "Medium shot of Pinki standing firmly on the village brick terrace, skillfully maneuvering a humble kite string against the cold winter breeze, looking up at the sky with sharp focus, warm hand-painted 2D animated film still, vertical 9:16 composition, empty space at bottom third.",
+      "characters": [
+        "पिंकी"
+      ],
+      "camera": "pan_right",
+      "particles": "leaves"
+    },
+    {
+      "spoken": "…कि बड़े लड़कों की पतंग कटकर ज़मीन पर आ गिरी!",
+      "highlight_words": [
+        "पतंग",
+        "कटकर"
+      ],
+      "image_prompt": "Wide shot of a giant rival kite spiraling downwards as it gets cleanly sliced in the blue winter sky above village rooftops, Ramesh watching in utter disbelief and dropped jaw, warm hand-painted 2D animated film still, vertical 9:16 composition, empty space at bottom third.",
+      "characters": [
+        "पिंकी",
+        "रमेश"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "सब तालियाँ बजाने लगे, पर असली कहानी तो अब शुरू हुई।",
+      "highlight_words": [
+        "असली",
+        "कहानी"
+      ],
+      "image_prompt": "Medium shot of Pinki hurriedly running to catch the fallen kite in the village courtyard, neighbours and children clapping in the background, but Pinki's eyes are wide with urgent tension, warm hand-painted 2D animated film still, vertical 9:16 composition, empty space at bottom third.",
+      "characters": [
+        "पिंकी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "वो पतंग पापा के खोए हुए ज़रूरी कागज़ से बनी थी!",
+      "highlight_words": [
+        "पापा",
+        "कागज़"
+      ],
+      "image_prompt": "Close-up of the captured paper kite in Pinki's hands, revealing handwritten 1990s shop accounts and stamp on the kite paper, Papa with moustache in blue checked shirt looking on with tears of shock and immense relief, warm hand-painted 2D animated film still, vertical 9:16 composition, empty space at bottom third.",
+      "characters": [
+        "पिंकी",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पिंकी खेल नहीं, पापा का सम्मान बचा रही थी; किसे भेजोगे ये?",
+      "highlight_words": [
+        "सम्मान",
+        "किसे"
+      ],
+      "image_prompt": "Warm emotional wide shot of Papa, wearing blue checked shirt and brown trousers, hugging Pinki tightly with proud tears on the 1990s village veranda, Dadaji in white kurta-dhoti smiling warmly with his walking stick, soft golden sunset glow, warm hand-painted 2D animated film still, vertical 9:16 composition, empty space at bottom third.",
+      "characters": [
+        "पिंकी",
+        "पापा",
+        "दादाजी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    }
+  ]
+}

@@ -397,7 +397,7 @@
     "publish_at": "2026-12-15T15:00:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0
     }
   },
@@ -485,7 +485,11 @@
     "privacy": "scheduled",
     "duration_seconds": 32.2,
     "publish_at": "2026-12-17T06:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "trcfebb0",
@@ -496,7 +500,11 @@
     "privacy": "scheduled",
     "duration_seconds": 43.2,
     "publish_at": "2026-12-17T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "il12169219",
@@ -507,7 +515,11 @@
     "privacy": "scheduled",
     "duration_seconds": 36.3,
     "publish_at": "2026-12-17T15:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12169028",
@@ -517,6 +529,163 @@
     "uploaded_at": "2026-12-16T23:32:23+00:00",
     "privacy": "scheduled",
     "duration_seconds": 36.1,
-    "publish_at": "2026-12-17T17:30:00+00:00"
+    "publish_at": "2026-12-17T17:30:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "b12177422",
+    "youtube_id": "tjHh71oB0uk",
+    "url": "https://youtu.be/tjHh71oB0uk",
+    "title": "रात 12 बजे की खटपट 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-17T12:01:02+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.7,
+    "publish_at": "2026-12-18T06:00:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "tr5ac15e",
+    "youtube_id": "vpOaNw5TeYo",
+    "url": "https://youtu.be/vpOaNw5TeYo",
+    "title": "Train Ke Engine Mein 1000 Litre Tel Ek Ghante Mein Khatam? 🚂",
+    "uploaded_at": "2026-12-17T16:10:15+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 38.2,
+    "publish_at": "2026-12-18T10:30:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "il12173552",
+    "youtube_id": "ijo8VO_RdZE",
+    "url": "https://youtu.be/ijo8VO_RdZE",
+    "title": "लालची लाला की तिजोरी में फँसा दाँव 🤣 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-17T18:45:58+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.4,
+    "publish_at": "2026-12-18T15:00:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "b12171148",
+    "youtube_id": "2DSAs_XG6cE",
+    "url": "https://youtu.be/2DSAs_XG6cE",
+    "title": "दादाजी की मिठाई चुराई तो नानी याद आ गई 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-17T21:17:18+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 31.3,
+    "publish_at": "2026-12-18T17:30:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "b12187859",
+    "youtube_id": "QZFmXEDWna8",
+    "url": "https://youtu.be/QZFmXEDWna8",
+    "title": "रात 12 बजे बंद कमरे से आई आवाज़ 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-18T11:31:39+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.2,
+    "publish_at": "2026-12-19T06:00:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "trcfc62e",
+    "youtube_id": "Mud3zP02eTM",
+    "url": "https://youtu.be/Mud3zP02eTM",
+    "title": "Kolkata Underwater Metro Mein Paani Kyun Nahi Aata? 🚆",
+    "uploaded_at": "2026-12-18T15:46:18+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 38.3,
+    "publish_at": "2026-12-19T10:30:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 1,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "il12182497",
+    "youtube_id": "X2TSvNgZZyU",
+    "url": "https://youtu.be/X2TSvNgZZyU",
+    "title": "बहाना बनाया तो कान खरगोश बन गए 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-18T18:30:24+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 30.6,
+    "publish_at": "2026-12-19T15:00:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "b12189246",
+    "youtube_id": "OdO8-Q6NvH0",
+    "url": "https://youtu.be/OdO8-Q6NvH0",
+    "title": "दादाजी के उस झूठ का सच रुला देगा 🥺 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-18T21:07:53+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 31.0,
+    "publish_at": "2026-12-19T17:30:00+00:00",
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
+  },
+  {
+    "id": "b12191538",
+    "youtube_id": "MosLFWhsrK0",
+    "url": "https://youtu.be/MosLFWhsrK0",
+    "title": "टूटी साइकिल से रेस जीत ली 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-19T11:00:57+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 32.2,
+    "publish_at": "2026-12-20T06:00:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "b12196767",
+    "youtube_id": "_lULVZ_bbYE",
+    "url": "https://youtu.be/_lULVZ_bbYE",
+    "title": "मम्मी का पर्स खोया तो सच सामने आया 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-19T15:25:00+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 28.6,
+    "publish_at": "2026-12-20T10:30:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "b12192178",
+    "youtube_id": "2C3FJWaGDBE",
+    "url": "https://youtu.be/2C3FJWaGDBE",
+    "title": "आटे में गिरी क्रिकेट की गेंद 🤣 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-19T18:42:56+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 33.6,
+    "publish_at": "2026-12-20T15:00:00+00:00"
   }
 ]

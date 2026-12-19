@@ -1,0 +1,143 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-spooky-night-twist",
+  "title": "1994 की रात बंद कमरे का भयानक सच 😱",
+  "description": "1994 की सर्दी की आधी रात को जब बंद कमरे से अजीब आवाज़ें आईं, तो पूरा परिवार सहम गया। जानिए उस काली परछाईं का असली सच क्या था? क्या आपके घर में कभी ऐसा भूतिया ड्रामा हुआ है?",
+  "tags": [
+    "Hindi Stories",
+    "Animated Story",
+    "Spooky Twist",
+    "Family Drama",
+    "90s Nostalgia"
+  ],
+  "hook_text": "*रात* 12 बजे की आवाज़ 😱",
+  "characters": [
+    {
+      "name": "दादाजी",
+      "look": "70, thin, white moustache, round glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "दादी",
+      "look": "66, grey bun, maroon cotton saree, big round bindi"
+    },
+    {
+      "name": "पापा",
+      "look": "38, moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "गोलू",
+      "look": "9, chubby, messy black hair, red t-shirt, khaki shorts"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "रात बारह बजे बंद कमरे से काली परछाईं गोलू की तरफ बढ़ी!",
+      "highlight_words": [
+        "काली परछाईं",
+        "गोलू",
+        "बढ़ी"
+      ],
+      "image_prompt": "Close-up of 9-year-old chubby boy Golu with messy black hair wearing a red t-shirt, terrified wide eyes screaming in dim flashlight beam, giant eerie black shadow cast behind him on a wooden wall, midnight, dramatic lighting",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "पर दोपहर तक 1994 की ठंड में सब हँस रहे थे।",
+      "highlight_words": [
+        "1994",
+        "ठंड",
+        "हँस रहे"
+      ],
+      "image_prompt": "Medium shot of Indian family sitting in sunny courtyard of 1990s village home, 1994 winter afternoon, Dadaji in white kurta-dhoti with round glasses, Dadi in maroon cotton saree, Papa in blue checked shirt, Golu laughing warmly",
+      "characters": [
+        "दादाजी",
+        "दादी",
+        "पापा",
+        "गोलू"
+      ],
+      "camera": "pan_left",
+      "particles": "leaves"
+    },
+    {
+      "spoken": "आधी रात को छत से ज़ंजीर खींचने की डरावनी आवाज़ आई!",
+      "highlight_words": [
+        "आधी रात",
+        "ज़ंजीर",
+        "डरावनी"
+      ],
+      "image_prompt": "Wide shot of old dusty wooden staircase leading up to a closed attic door at midnight, cold blue moonlight streaming through a broken window, spooky blue and dark shadows",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "दादी काँपते हुए बोलीं, 'जरूर कोई शैतान आ गया है!'",
+      "highlight_words": [
+        "दादी",
+        "काँपते",
+        "शैतान"
+      ],
+      "image_prompt": "Close-up of Dadi aged 66 with grey bun and maroon cotton saree, covering her mouth in fear, wide frightened eyes, dim yellow lantern light casting dramatic shadows on her face",
+      "characters": [
+        "दादी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा और गोलू टॉर्च लेकर दबे पाँव सीढ़ियाँ चढ़े।",
+      "highlight_words": [
+        "पापा",
+        "टॉर्च",
+        "सीढ़ियाँ"
+      ],
+      "image_prompt": "Medium shot of Papa in blue checked shirt holding a vintage metal flashlight, Golu in red t-shirt holding his shoulder nervously walking up wooden attic stairs, dramatic shadows",
+      "characters": [
+        "पापा",
+        "गोलू"
+      ],
+      "camera": "pan_right",
+      "particles": "dust"
+    },
+    {
+      "spoken": "दरवाज़ा खुलते ही सामने एक नन्हा पिल्ला बैठा था!",
+      "highlight_words": [
+        "नन्हा पिल्ला",
+        "बैठा"
+      ],
+      "image_prompt": "Close-up of a tiny cute brown puppy sitting on dusty wooden floor, illuminated by flashlight beam, looking up with big bright innocent eyes, warm twist moment",
+      "characters": [],
+      "camera": "zoom_in",
+      "particles": "fireflies"
+    },
+    {
+      "spoken": "उसके गले में दादाजी की खोई हुई ज़ंजीर फँसी थी!",
+      "highlight_words": [
+        "गले",
+        "ज़ंजीर",
+        "फँसी"
+      ],
+      "image_prompt": "Close-up of the adorable puppy wagging its tail, an old vintage brass watch chain tangled around its neck collar, bright warm cozy light",
+      "characters": [],
+      "camera": "still",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "गोलू चीखा था क्योंकि पापा का पैर उसके अँगूठे पर पड़ गया था!",
+      "highlight_words": [
+        "गोलू चीखा",
+        "पापा का पैर"
+      ],
+      "image_prompt": "Medium shot of Golu hopping on one foot with funny dramatic pain face, Papa scratching his head sheepishly with an apologetic grin, flashlight pointing down, warm funny outcome",
+      "characters": [
+        "पापा",
+        "गोलू"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    }
+  ]
+}

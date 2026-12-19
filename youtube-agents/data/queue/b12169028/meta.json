@@ -34,5 +34,18 @@
   "youtube_id": "PG8DAI91I9I",
   "url": "https://youtu.be/PG8DAI91I9I",
   "uploaded_at": "2026-12-16T23:32:23+00:00",
-  "publish_at": "2026-12-17T17:30:00+00:00"
+  "publish_at": "2026-12-17T17:30:00+00:00",
+  "instagram_id": "18141838387629242",
+  "instagram_url": "https://www.instagram.com/reel/DhDkca6sNzc/",
+  "instagram_posted_at": "2026-12-17T16:07:32+00:00",
+  "instagram_stats": {
+    "likes": 4,
+    "comments": 0,
+    "views": 156,
+    "reach": 143,
+    "shares": 0,
+    "saves": 0,
+    "interactions": 4,
+    "avg_watch_s": 8.5
+  }
 }

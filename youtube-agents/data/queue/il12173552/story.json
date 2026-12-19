@@ -1,0 +1,142 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "lalaji-ka-khota-sikka-trick",
+  "title": "लालची लाला की तिजोरी में फँसा दाँव 🤣",
+  "description": "1994 में जब लालची लाला ने गोलू को ठगने की कोशिश की, तो गोलू ने ऐसा दिमाग लगाया कि लाला खुद रो पड़ा। आपके घर में ऐसा चतुर दिमाग किसका है?",
+  "tags": [
+    "hindi stories",
+    "kahani",
+    "clever trick",
+    "90s nostalgia",
+    "moral story"
+  ],
+  "hook_text": "लाला का *दिमाग* घूम गया 🤣",
+  "characters": [
+    {
+      "name": "गोलू",
+      "look": "9 years old chubby Indian boy, messy black hair, bright red t-shirt, khaki shorts, sharp expressive eyes"
+    },
+    {
+      "name": "दादाजी",
+      "look": "70 years old thin Indian man, white moustache, round wire glasses, white kurta-dhoti, wooden walking stick"
+    },
+    {
+      "name": "पिंकी",
+      "look": "12 years old Indian girl, two hair braids tied with red ribbons, yellow frock"
+    },
+    {
+      "name": "लाला",
+      "look": "45 years old heavy-set Indian shopkeeper, thin moustache, white vest, white dhoti, gold chain"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "लाला 'चोर-चोर' चिल्लाता रहा, पर गोलू मुस्कुराते हुए खड़ा था!",
+      "highlight_words": [
+        "चोर-चोर",
+        "मुस्कुराते"
+      ],
+      "image_prompt": "1994 Indian village market afternoon, close-up of 9-year-old chubby Indian boy Golu with messy black hair and red t-shirt smiling smugly, in background angry fat shopkeeper Lala shouting outside his grocery shop, warm hand-painted 2D animated film still, soft golden light",
+      "characters": [
+        "गोलू",
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "सुबह इसी लालची लाला ने गोलू से दुगने पैसे ऐंठ लिए थे।",
+      "highlight_words": [
+        "लालची लाला",
+        "ऐंठ"
+      ],
+      "image_prompt": "Morning light inside 1990s small Indian village shop, medium shot of greedy shopkeeper Lala taking extra coins from 9-year-old Golu over a brass-scale wooden counter, warm nostalgic 2D animated illustration",
+      "characters": [
+        "गोलू",
+        "लाला"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "पर शाम को गोलू सिक्कों से भरा मिट्टी का मटका लेकर पहुँचा।",
+      "highlight_words": [
+        "मिट्टी का मटका",
+        "सिक्कों"
+      ],
+      "image_prompt": "Evening golden light at Indian village ration store, Golu holding a small clay pot filled with shiny metal coins across the wooden counter, shopkeeper Lala staring greedily at the pot, 2D hand-painted animated style",
+      "characters": [
+        "गोलू",
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "लाला ने लालच में बिना गिने सारे सिक्के तिजोरी में उंडेल दिए!",
+      "highlight_words": [
+        "बिना गिने",
+        "तिजोरी"
+      ],
+      "image_prompt": "Interior of 1990s Indian grocery shop, wide shot of shopkeeper Lala pouring a heavy pile of coins into his heavy open iron safe vault, greedy expression on his face, hand-painted animated scene",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "still",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "तभी गोलू हँसकर बोला, 'लालाजी, इसमें आधे सिक्के आपके दिए खोटे हैं!'",
+      "highlight_words": [
+        "खोटे",
+        "आधे सिक्के"
+      ],
+      "image_prompt": "Medium close-up of chubby 9-year-old Golu pointing a finger with a witty confident smile inside vintage Indian grocery shop, warm soft light, hand-painted 2D animation style",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "लाला ने तिजोरी देखी, तो असली और नकली सिक्के मिल चुके थे!",
+      "highlight_words": [
+        "तिजोरी",
+        "नकली सिक्के"
+      ],
+      "image_prompt": "Close-up of shopkeeper Lala's shocked sweating face looking down into an iron safe vault filled with thousands of mixed coins, panic in his eyes, soft 2D animated style",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    },
+    {
+      "spoken": "खुद के खोटे सिक्के अलग करते-करते लाला का पसीना छूट गया!",
+      "highlight_words": [
+        "पसीना छूट गया"
+      ],
+      "image_prompt": "Outside village grocery shop, Dadaji in white kurta-dhoti with walking stick laughing with Golu, while inside shopkeeper Lala sits frantically sorting endless coin piles on the floor, hand-painted 2D animation film still",
+      "characters": [
+        "लाला",
+        "गोलू",
+        "दादाजी"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "वैसे, आपके घर में ऐसा चतुर दिमाग किसका है?",
+      "highlight_words": [
+        "चतुर दिमाग"
+      ],
+      "image_prompt": "Cosy 1990s Indian house porch at sunset, Golu sitting next to his sister Pinki in yellow frock, both giggling warmly, soft sunset glow, hand-painted 2D animated style",
+      "characters": [
+        "गोलू",
+        "पिंकी"
+      ],
+      "camera": "still",
+      "particles": "sparkle"
+    }
+  ]
+}
