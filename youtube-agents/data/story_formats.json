@@ -1,7 +1,6 @@
 {
-  "next": 8,
+  "next": 9,
   "history": [
-    "magic_rule",
     "sacrifice",
     "mystery",
     "underdog",
@@ -30,11 +29,11 @@
     "magic_rule",
     "sacrifice",
     "mystery",
-    "underdog"
+    "underdog",
+    "spooky"
   ],
-  "loop_next": 1,
+  "loop_next": 2,
   "loop_history": [
-    "cold_open",
     "false_ending",
     "promise",
     "open_end",
@@ -63,6 +62,7 @@
     "false_ending",
     "promise",
     "open_end",
-    "cascade"
+    "cascade",
+    "cold_open"
   ]
 }

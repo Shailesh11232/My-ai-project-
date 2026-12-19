@@ -620,7 +620,11 @@
     "privacy": "scheduled",
     "duration_seconds": 38.3,
     "publish_at": "2026-12-19T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "il12182497",
@@ -652,6 +656,7 @@
     "uploaded_at": "2026-12-19T11:00:57+00:00",
     "privacy": "scheduled",
     "duration_seconds": 32.2,
-    "publish_at": "2026-12-20T06:00:00+00:00"
+    "publish_at": "2026-12-20T06:00:00+00:00",
+    "youtube_status": "private"
   }
 ]
