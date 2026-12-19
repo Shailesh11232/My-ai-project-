@@ -172,7 +172,10 @@ Rules for the lines:
 - title: a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱"). No hashtags; the keyword is added automatically.
 - description: 1-2 short teaser lines in the same language that do NOT reveal the twist, then ONE question for viewers that ends with "?". No hashtags.
 - tags: 5 specific tags about THIS story's topic (Hindi and Hinglish spellings), e.g. "सच बोलना", "sach bolna", "honesty story".
-- end_card: a 3-5 word question shown at the end (same language) that makes people comment or SEND the Reel to someone, e.g. "किसे भेजोगे ये?" or "आप होते तो क्या करते?".
+- end_card: a short question shown at the end (same language) that makes people comment, naming THIS story's
+  character or magical rule so it could not fit any other video, and answerable in one word or a short phrase,
+  e.g. "रोहन की जगह सच बोलते या छुपाते?" or "आपके घर में ये नियम होता तो?". Never a generic "किसे भेजोगे ये?".
+  Where it fits, add tomorrow's-rule follow tease after the question, e.g. "कल का नियम और भी अजीब है… Follow करो!".
 - hook_text: see the watch-time rules (3-6 words, one *starred* word, at most one emoji).
 
 Example of the line style (a different story, for tone only):
