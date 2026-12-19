@@ -47,7 +47,8 @@ const lines = STORY.lines.map((ln, i) => {
   const key = (EDGE ? `${JSON.stringify(VOICE)}\n${ln.text}` : ln.text) + (ln.fx ? `\nfx:${ln.fx}` : "");
   // ln.fx = "radio": a radio / loudspeaker announcement (thin, band-limited voice); "villain": deep, booming echo
   const FX = ln.fx === "radio" ? "highpass=f=380,lowpass=f=3200,acrusher=bits=10:mix=0.25,volume=1.4,"
-    : ln.fx === "villain" ? "aecho=0.8:0.55:45|95:0.35|0.22,bass=g=6:f=120," : "";
+    : ln.fx === "villain" ? "aecho=0.8:0.55:45|95:0.35|0.22,bass=g=6:f=120,"
+    : ln.fx === "goat" ? "vibrato=f=7:d=0.75," : "";   // "goat": a shaky bleating voice (comedy)
   if (!existsSync(wav) || !existsSync(txtF) || readFileSync(txtF, "utf8") !== key) {
     if (EDGE) {
       run(process.platform === "win32" ? "py" : "python3", [join(here, "voice_edge.py"), ln.text, rawWav, VOICE.name, VOICE.rate || "+0%", VOICE.pitch || "+0Hz"]);
