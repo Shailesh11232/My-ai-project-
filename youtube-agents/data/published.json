@@ -622,7 +622,7 @@
     "publish_at": "2026-12-19T10:30:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0
     }
   },
@@ -658,5 +658,15 @@
     "duration_seconds": 32.2,
     "publish_at": "2026-12-20T06:00:00+00:00",
     "youtube_status": "private"
+  },
+  {
+    "id": "b12196767",
+    "youtube_id": "_lULVZ_bbYE",
+    "url": "https://youtu.be/_lULVZ_bbYE",
+    "title": "मम्मी का पर्स खोया तो सच सामने आया 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-19T15:25:00+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 28.6,
+    "publish_at": "2026-12-20T10:30:00+00:00"
   }
 ]
