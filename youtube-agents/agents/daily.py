@@ -119,6 +119,12 @@ def check_scheduled() -> None:
 def run(slot: int | None = None, style: str | None = None) -> dict:
     """Make the slot's video, upload it to YouTube (auto mode) and post it to Instagram."""
     cfg = load_config()
+    slots = (cfg.get("daily") or {}).get("slots") or []
+    if slot is not None and style is None and slots and slot >= len(slots):
+        # A timer for a slot that no longer exists (e.g. cron-job.org still firing an old slot after
+        # daily.slots was shortened): make nothing instead of wrapping round to another slot's style.
+        log(f"Skipping daily slot {slot}: only {len(slots)} slots are configured (0-{len(slots) - 1}).")
+        return {}
     style = style or slot_style(cfg, slot or 0)
     post_held_reel()
     check_scheduled()

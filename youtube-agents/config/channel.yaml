@@ -93,25 +93,28 @@ instagram:
     account: "thevideovaultai"
     brand: "TheVideoVault: magical stories and mind-blowing facts in Hindi"
 
-# 5 videos a day, each posted to YouTube AND Instagram (cron-job.org starts them; GitHub's timer is the backup).
+# 14-day test from 2026-12-19 evening (owner's choice): 4 videos a day, each posted to YouTube AND Instagram
+# (cron-job.org starts them; GitHub's timer is the backup). Before this: 7 slots a day, all to Instagram.
 #   illustrated = AI-drawn picture story for EVERYONE: emotional life lessons; the art style changes every video
 #   story  = Hindi 3D blocky "story time" for EVERYONE: twists, karma, family, funny life (not "made for kids")
 #   motion = trending-topic video from today's research (facts, money, motivation...), general audience
 #   blocky = Hindi 3D kids-only story, made for kids
 daily:
-  # 5 videos a day (YouTube's free upload quota allows about 6 a day, so 5 is the safe maximum).
-  # In time order: 10:11 story, 12:41 illustrated, 14:41 trend, 19:11 illustrated, 21:41 story.
-  # Growth review Dec 13: on our own account illustrated Reels never passed 183 views (avg 131, 40-53% skip) while blocky
-  # did 160-2,531 in the same days, so blocky stays the main style. Painted-village illustrated keeps 3 slots as a test of
-  # the YouTube research. Slots 5 and 6 are extra Instagram-only Reels (owner asked for more videos).
-  slots: [story, motion, illustrated, illustrated, story, story, illustrated]
-  # Times (India) of the research and the 3 slots, as set in cron-job.org. They're used to skip GitHub's backup
+  # 3 story + 1 illustrated. The motion/facts slot is paused: fact Reels were among the weakest on Instagram
+  # (~60-79 views), and the Dec 13 growth review found illustrated Reels averaged ~131 views (never over 183)
+  # while story/blocky reached 160-2,533, so illustrated keeps only 1 slot as a controlled test.
+  # Slot times (India): slot 0 10:11 story, slot 1 14:41 story, slot 2 19:11 story, slot 3 12:41 illustrated.
+  # Judge after 14 days against 7-13 Dec (4,568 views, 9 Profile Visits, 0 Comments, 10 followers):
+  # keep 4/day if views per Reel and Profile Visits rise; revert only if both fall.
+  slots: [story, story, story, illustrated]
+  # Times (India) of the research and the slots, as set in cron-job.org. They're used to skip GitHub's backup
   # timer when it starts a job more than max_late_hours late. Each job only ever runs once a day.
+  # Old slot 4/5/6 timers (21:41, 17:11, 08:41) are disabled: daily.run skips slots beyond this list,
+  # so a leftover cron-job.org job for them makes nothing. Delete those cron-job.org jobs when convenient.
   research_time: "08:47"
-  times: ["10:11", "14:41", "19:11", "12:41", "21:41", "17:11", "08:41"]   # slot 0-6 (India time)
-  # YouTube's free API quota is 10,000 units a day (an upload costs 1,600) and resets at 1:30 PM India time.
-  # 5 uploads + research would hit the limit, so these slots post to Instagram only: YouTube gets 4 a day.
-  instagram_only_slots: [3, 5, 6]
+  times: ["10:11", "14:41", "19:11", "12:41"]   # slot 0-3 (India time)
+  # All 4 slots go to YouTube too (4 uploads/day is within YouTube's free quota), so none are Instagram-only.
+  instagram_only_slots: []
   # GitHub's own timer starts jobs 6-9 hours late on this repo (Dec 6: every job started 6.6-9.3 h late). Backup runs are
   # therefore only skipped when they are more than this many hours late, and a timer that fires after midnight makes up
   # the day before. (With the old limit of 6 hours every late timer was skipped and no video was made on Dec 6.)
