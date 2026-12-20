@@ -665,7 +665,7 @@
     "privacy": "scheduled",
     "duration_seconds": 32.2,
     "publish_at": "2026-12-20T06:00:00+00:00",
-    "youtube_status": "private",
+    "youtube_status": "public",
     "stats": {
       "viewCount": 0,
       "likeCount": 0
@@ -690,6 +690,17 @@
     "uploaded_at": "2026-12-19T18:42:56+00:00",
     "privacy": "scheduled",
     "duration_seconds": 33.6,
-    "publish_at": "2026-12-20T15:00:00+00:00"
+    "publish_at": "2026-12-20T15:00:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "b12208592",
+    "youtube_id": "KSpQ_ij0mPE",
+    "url": "https://youtu.be/KSpQ_ij0mPE",
+    "title": "गोलू की एक चाल और लाला फँस गया 😂 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-20T11:00:58+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 33.1,
+    "publish_at": "2026-12-20T17:30:00+00:00"
   }
 ]
