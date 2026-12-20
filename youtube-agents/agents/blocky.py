@@ -192,7 +192,8 @@ Example of the line style (a different story, for tone only):
     name = f"{_slug(story.slug)}_{date.today().strftime('%m%d')}"
     while (STORIES / f"{name}.mjs").exists():
         name += "x"
-    voice = cfg["video"].get("story_voice") or ("hi-IN-MadhurNeural" if hindi else cfg["video"]["voice"])
+    voice = ("en-US-GuyNeural" if (fmt and fmt.get("episodic")) else
+             cfg["video"].get("story_voice") or ("hi-IN-MadhurNeural" if hindi else cfg["video"]["voice"]))
     lines = [{"shot": f"s{i + 1:02d}", "text": ln.text.strip()} for i, ln in enumerate(story.lines)]
     sparkles = [ln["shot"] for ln, sl in zip(lines, story.lines) if sl.effect in ("sparkle", "glow")]
     poofs = [ln["shot"] for ln, sl in zip(lines, story.lines) if sl.effect == "poof" or any(c.action == "fall" for c in sl.cast)]
