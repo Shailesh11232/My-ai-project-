@@ -33,5 +33,15 @@
   "platform": "instagram",
   "instagram_id": "18141850072657931",
   "instagram_url": "https://www.instagram.com/reel/DhIak4hz8_g/",
-  "instagram_posted_at": "2026-12-19T13:17:31+00:00"
+  "instagram_posted_at": "2026-12-19T13:17:31+00:00",
+  "instagram_stats": {
+    "likes": 2,
+    "comments": 0,
+    "views": 114,
+    "reach": 108,
+    "shares": 0,
+    "saves": 0,
+    "interactions": 2,
+    "avg_watch_s": 6.2
+  }
 }
