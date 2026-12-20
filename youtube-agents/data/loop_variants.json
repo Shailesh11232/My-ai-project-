@@ -1,0 +1,37 @@
+{
+  "active": [
+    {
+      "key": "cold_open",
+      "rule": "Open on the most shocking moment of the story (the climax frozen mid-action), then jump back (\"सुबह तक सब ठीक था…\") and race forward. Viewers stay to learn how we got there; the ending must add one detail that line 1 hid."
+    },
+    {
+      "key": "false_ending",
+      "rule": "The story seems to resolve at line 5-6 with a satisfying answer. Then one line breaks it (\"पर असली कहानी तो अब शुरू हुई…\") and the real, bigger twist lands in the last two lines."
+    },
+    {
+      "key": "promise",
+      "rule": "Line 1 makes an explicit payoff promise the viewer can count down to (\"तीसरी बार जो हुआ, उसने सब बदल दिया\", \"आखिरी लाइन सुनकर चौंक जाओगे\"), then delivers beats one, two and a much bigger three."
+    },
+    {
+      "key": "open_end",
+      "rule": "Keep the main question alive until the very last word: the final line reveals it AND opens a new question that is not answered (a cliffhanger or a 'part 2?' sting), so people replay and comment."
+    },
+    {
+      "key": "unreliable_narrator",
+      "rule": "Narrate lines 1-4 with absolute confidence from a character who is secretly lying to cover their tracks, embedding a subtle contradiction in line 2. Expose the narrator's lie in line 5 with an undeniable clue, shifting viewer sympathy instantly. Spend lines 6-8 delivering the real truth, ending on a twist that proves the narrator was the actual mastermind all along."
+    }
+  ],
+  "retired": [
+    {
+      "key": "cascade",
+      "rule": "Three tight loops, each head fake bigger than the last; the third reveal flips how we see line 1.",
+      "scores": {
+        "reels": 8,
+        "median_views": 140.0,
+        "watch_share": 0.317,
+        "acts_per_1000": 0.0
+      }
+    }
+  ],
+  "best_so_far": "cold_open"
+}

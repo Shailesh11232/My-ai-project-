@@ -1,8 +1,8 @@
-Updated 2026-12-13
+Updated 2026-12-20
 
-- **Hook with Instant Stakes:** Start line 1 with immediate physical jeopardy or relatable domestic panic (e.g., *"Gussa karte hi height adhi ho gayi!"* or *"Mummy ne hidden test paper dekh liya!"*).
-- **Physical Consequences over Glowing Magic:** Replace generic "glowing" good deeds with visual, blocky physical actions (e.g., shoes getting stuck, ears wiggling, items multiplying).
-- **Mid-Script Rehook (Dopamine Loop):** Insert a sharp mid-story obstacle at second 15 (e.g., *"Lekin tabhi ek aur badi gadbad ho gayi..."*) to maintain >50% watch retention.
-- **Root Stories in Everyday Indian Contexts:** Set narratives around relatable kids' situations—cricket ground rivalries, hiding sweets, school tiffin trades, or home chores.
-- **Vary Emotion & Setting Each Episode:** Alternate narrative tones sequentially (e.g., absurd magic town -> high-stakes school mystery -> relatable sibling comedy) so formats never feel repetitive.
-- **Keep Script Word Count Tight:** Limit script drafts to 65–80 Hinglish words max to comfortably fit within a fast-paced 30–35 second voiceover loop.
+* **Research absurd physical magic rules:** Pitch "In this town..." ideas where actions trigger instant visual transformations (e.g., shrinking height, ears turning into rabbit ears, glowing light bulbs on heads) instead of invisible or generic moral lessons.
+* **Mine universal family comedy triggers:** Focus on high-relatability situations kids face (hiding exam marks, stealing sweets meant for guests, avoiding chores, getting caught by parents).
+* **Eliminate tech and infrastructure topics:** Do not research engineering facts, train mechanics, or science explainers; stick strictly to character-driven stories.
+* **Craft high-stakes Line 1 hooks:** Ensure the opening line states both the core tension and a clear curiosity question immediately (e.g., "इस शहर में जैसे ही गुस्सा करो, कद छोटा हो जाता है!").
+* **Maintain the Dopamine Loop with escalations:** Build head-fakes and surprise re-hooks every 8–10 seconds to keep retention high all the way to the end.
+* **Keep settings and rules fresh:** Ensure every single pitch introduces a completely unique town rule, setting, or comedic twist so no story feels like a rehash.
