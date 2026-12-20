@@ -1,7 +1,6 @@
 {
-  "next": 1,
+  "next": 2,
   "history": [
-    "comedy",
     "clever",
     "karma",
     "mystery",
@@ -30,11 +29,11 @@
     "comedy",
     "clever",
     "karma",
-    "mystery"
+    "mystery",
+    "spooky"
   ],
-  "loop_next": 2,
+  "loop_next": 3,
   "loop_history": [
-    "false_ending",
     "promise",
     "open_end",
     "cascade",
@@ -63,9 +62,10 @@
     "promise",
     "open_end",
     "cascade",
-    "false_ending"
+    "false_ending",
+    "promise"
   ],
-  "voice_next": 3,
-  "opening_next": 6,
-  "payoff_next": 2
+  "voice_next": 4,
+  "opening_next": 1,
+  "payoff_next": 5
 }

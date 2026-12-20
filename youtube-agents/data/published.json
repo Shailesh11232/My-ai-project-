@@ -735,7 +735,7 @@
     "privacy": "scheduled",
     "duration_seconds": 33.1,
     "publish_at": "2026-12-20T17:30:00+00:00",
-    "youtube_status": "private",
+    "youtube_status": "public",
     "stats": {
       "viewCount": 0,
       "likeCount": 0,
@@ -766,6 +766,17 @@
     "uploaded_at": "2026-12-20T15:59:55+00:00",
     "privacy": "scheduled",
     "duration_seconds": 37.0,
-    "publish_at": "2026-12-21T10:30:00+00:00"
+    "publish_at": "2026-12-21T10:30:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "b12203683",
+    "youtube_id": "XaaJK0U3ycU",
+    "url": "https://youtu.be/XaaJK0U3ycU",
+    "title": "बर्थडे की रात अँधेरे में कौन था 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-20T18:24:01+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 35.9,
+    "publish_at": "2026-12-21T15:00:00+00:00"
   }
 ]
