@@ -166,10 +166,10 @@ Do NOT repeat these stories:
 Rules for the lines:
 - In the narration call people by real names or relations (रोहन, पिंकी, मोंटी, मम्मी, दादाजी), NEVER by the cast ids
   (kid, leo, mom, b1, tf1, बी1…): the ids are only for the cast field.
-- 7-8 lines and at most {retention.max_words(cfg)} spoken words in TOTAL (30-45 seconds). Each line is one narrator sentence of 6-12 words, {"simple everyday words anyone understands" if for_all else "simple words kids understand"}.
-- Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
+- {"18-24 lines and at most 320 spoken words in TOTAL (about 2-2.5 minutes, an episode, not a Short). Each line is one narrator sentence of 8-14 words, simple everyday Hindi. Build in three acts: humiliation, secret power, cliffhanger." if (fmt and fmt.get("episodic")) else f"7-8 lines and at most {retention.max_words(cfg)} spoken words in TOTAL (30-45 seconds). Each line is one narrator sentence of 6-12 words, {'simple everyday words anyone understands' if for_all else 'simple words kids understand'}."}
+- Language: {"simple spoken English (episodic test for the English fantasy audience)" if (fmt and fmt.get("episodic")) else ("Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"])}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
-- title: a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱"). No hashtags; the keyword is added automatically.
+- title: {"an English hook under 70 characters with 1 emoji, ending with Episode 1 (like 'I Got the Weakest Power... Then the Haveli Spoke 💀 Episode 1')" if (fmt and fmt.get("episodic")) else 'a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱")'}. No hashtags; the keyword is added automatically.
 - description: 1-2 short teaser lines in the same language that do NOT reveal the twist, then ONE question for viewers that ends with "?". No hashtags.
 - tags: 5 specific tags about THIS story's topic (Hindi and Hinglish spellings), e.g. "सच बोलना", "sach bolna", "honesty story".
 - end_card: a short question shown at the end (same language) that makes people comment, naming THIS story's
@@ -180,7 +180,10 @@ Rules for the lines:
 
 Example of the line style (a different story, for tone only):
 {example}"""
-    story: BlockyStory = retention.ask_within_budget(cfg, prompt, BlockyStory, lambda st: [ln.text for ln in st.lines])
+    budget_cfg = cfg
+    if fmt and fmt.get("episodic"):
+        budget_cfg = {**cfg, "video": {**cfg.get("video", {}), "story_max_seconds": 150}}
+    story: BlockyStory = retention.ask_within_budget(budget_cfg, prompt, BlockyStory, lambda st: [ln.text for ln in st.lines])
     if len(story.lines) < 5:
         raise RuntimeError("Gemini wrote a story that is too short.")
     for ln in story.lines:   # safety net: a cast id spoken aloud ("बी1") breaks the story for viewers
@@ -189,7 +192,8 @@ Example of the line style (a different story, for tone only):
     name = f"{_slug(story.slug)}_{date.today().strftime('%m%d')}"
     while (STORIES / f"{name}.mjs").exists():
         name += "x"
-    voice = cfg["video"].get("story_voice") or ("hi-IN-MadhurNeural" if hindi else cfg["video"]["voice"])
+    voice = ("en-US-GuyNeural" if (fmt and fmt.get("episodic")) else
+             cfg["video"].get("story_voice") or ("hi-IN-MadhurNeural" if hindi else cfg["video"]["voice"]))
     lines = [{"shot": f"s{i + 1:02d}", "text": ln.text.strip()} for i, ln in enumerate(story.lines)]
     sparkles = [ln["shot"] for ln, sl in zip(lines, story.lines) if sl.effect in ("sparkle", "glow")]
     poofs = [ln["shot"] for ln, sl in zip(lines, story.lines) if sl.effect == "poof" or any(c.action == "fall" for c in sl.cast)]

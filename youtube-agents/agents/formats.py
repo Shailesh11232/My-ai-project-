@@ -193,6 +193,20 @@ UTTARAYAN_2027 = {
 }
 
 
+
+# One-off episodic fantasy test (owner approved 20 Dec 2026, inspired by a viral blocky academy story):
+# Hindi, original, first-person, rank/power cards, Episode 1 cliffhanger, longer than a normal Short.
+EPISODE_TEST = {
+    "2026-12-21": "EPISODE 1 of an original ENGLISH fantasy series for Instagram/YouTube (owner chose English for this test). First-person hero Aarav, 18, at a Power Academy "
+                  "where every student receives a rank and power: classmates get S/A-rank fire, shadow and "
+                  "light powers; आरव gets the lowest F-rank power everyone laughs at — he can hear echoes "
+                  "left in old places and objects. That night, sent to clean the academy's locked old haveli, hundreds of echoes call his name, and one voice is his elder brother who vanished "
+                  "10 years ago, saying 'I am not dead'. End exactly on that cliffhanger: no resolution, "
+                  "final line invites Episode 2. Show rank/power as on-screen card moments in the narration "
+                  "(e.g. 'F-RANK: गूँज सुनने की शक्ति'). Original story and names only; no copied characters, "
+                  "no game names. Family warmth: a little sister at home he is doing this for.",
+}
+
 def _seasonal_today(state: dict) -> tuple[str, str] | None:
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
     angle = UTTARAYAN_2027.get(today)
@@ -219,6 +233,24 @@ def next_format() -> dict:
     """The next story format in the rotation (shared by every story video so neighbours differ), with this video's
     loop experiment attached as fmt["loop"]."""
     state = read_json(STATE_FILE, {"next": 0, "history": []})
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    if today in EPISODE_TEST and today not in state.get("episode_test_used", []):
+        fmt = dict(BY_KEY["magic_rule"])
+        fmt["key"] = "episodic_fantasy"
+        fmt["name"] = "Episodic fantasy (test)"
+        fmt["brief"] = EPISODE_TEST[today] + " LANGUAGE OVERRIDE: write title, narration, description and end card in simple English (this test targets the English fantasy audience); ignore Hindi instructions elsewhere. LENGTH OVERRIDE: this episode is 18-24 lines / up to 320 words; ignore any 45-second or 95-word limit elsewhere."
+        fmt["episodic"] = True
+        state["episode_test_used"] = (state.get("episode_test_used", []) + [today])[-5:]
+        variants = active_variants()
+        li = state.get("loop_next", 0)
+        fmt["loop"] = "open_end"
+        state["loop_next"] = (li + 1) % len(variants)
+        fmt["voice"] = "the hero narrates in first person and admits the mistake early"
+        fmt["opening"] = "open on the consequence already happening, explain the cause after"
+        fmt["payoff"] = "the payoff leaves one warm unanswered question for the comments"
+        state["history"] = (state.get("history", []) + [fmt["key"]])[-30:]
+        write_json(STATE_FILE, state)
+        return fmt
     seasonal = _seasonal_today(state)
     if seasonal:
         day, angle = seasonal
