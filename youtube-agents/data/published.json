@@ -680,7 +680,11 @@
     "privacy": "scheduled",
     "duration_seconds": 28.6,
     "publish_at": "2026-12-20T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12192178",
@@ -701,6 +705,17 @@
     "uploaded_at": "2026-12-20T11:00:58+00:00",
     "privacy": "scheduled",
     "duration_seconds": 33.1,
-    "publish_at": "2026-12-20T17:30:00+00:00"
+    "publish_at": "2026-12-20T17:30:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "il12201591",
+    "youtube_id": "hoD16GNLJHs",
+    "url": "https://youtu.be/hoD16GNLJHs",
+    "title": "1994 में लाला का घमंड टूटा 😳 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-20T13:19:16+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 35.9,
+    "publish_at": "2026-12-21T06:00:00+00:00"
   }
 ]

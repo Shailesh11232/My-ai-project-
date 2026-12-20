@@ -1,0 +1,149 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "1994-thermos-karma",
+  "title": "1994 में लाला का घमंड टूटा 😳",
+  "description": "1994 की कड़ाके की सर्दी में लाला ने गोलू को गरम दूध देने से मना कर दिया। पर रात को उसकी तिजोरी में ऐसा क्या हुआ? लाला के साथ जो हुआ, क्या वो सही था?",
+  "tags": [
+    "hindi story",
+    "animation",
+    "storytime",
+    "hinglish",
+    "karma"
+  ],
+  "hook_text": "*लालची* लाला का हिसाब 😳",
+  "characters": [
+    {
+      "name": "मम्मी",
+      "look": "35 years old Indian woman, long black braid, green cotton saree, red bindi on forehead, red glass bangles"
+    },
+    {
+      "name": "पापा",
+      "look": "38 years old Indian man, neat moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "गोलू",
+      "look": "9 years old chubby Indian boy, messy black hair, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "लाला",
+      "look": "50 years old fat balding Indian man, thin white side hair, white kurta-pyjama, gold ring on finger, arrogant sneaky look"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "1994 की कड़ाके की सर्दी में, हमारा गरम दूध का थर्मस गायब हो गया!",
+      "highlight_words": [
+        "1994",
+        "थर्मस",
+        "गायब"
+      ],
+      "image_prompt": "Close-up of Mummy with a shocked expression, looking at an empty wooden table where a red vintage 1990s metal thermos was kept, dim cold winter night indoors, warm hand-painted 2D animated style.",
+      "characters": [
+        "मम्मी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "गोलू रोने लगा, तो पड़ोसी लालाजी अपनी गर्म केतली दिखाकर हँस पड़े।",
+      "highlight_words": [
+        "गोलू",
+        "लालाजी",
+        "हँस"
+      ],
+      "image_prompt": "Medium shot of 9 year old chubby Golu shivering in a sweater, crying softly near the doorway, while fat 50 year old neighbor Lala in white kurta holds a red thermos and laughs mockingly, 1990s small town verandah, hand-painted style.",
+      "characters": [
+        "गोलू",
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा ने गुहार लगाई, पर लाला बोला—\"एक बूँद भी मुफ़्त नहीं मिलेगी!\"",
+      "highlight_words": [
+        "पापा",
+        "गुहार",
+        "मुफ़्त"
+      ],
+      "image_prompt": "Medium shot of Papa in a blue checked shirt folding his hands politely in front of greedy arrogant Lala who turns his face away with a mean smirk, cosy rustic 1990s porch lighting, hand-painted 2D style.",
+      "characters": [
+        "पापा",
+        "लाला"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "पर लाला को नहीं पता था, मम्मी ने ढक्कन ढीला छोड़ा था!",
+      "highlight_words": [
+        "मम्मी",
+        "ढक्कन",
+        "ढीला"
+      ],
+      "image_prompt": "Close-up shot of Mummy secretly twisting the cap of the red vintage metal thermos slightly to loosen it, sly knowing smile on her face, warm kitchen background, hand-painted 2D animated film style.",
+      "characters": [
+        "मम्मी"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "लाला ने उबलता थर्मस अपनी पैसों वाली तिजोरी के ठीक ऊपर रखा।",
+      "highlight_words": [
+        "उबलता",
+        "तिजोरी",
+        "रखा"
+      ],
+      "image_prompt": "Medium shot inside Lala's bedroom at night, sneaky Lala carefully placing the red vintage thermos directly on top of an open heavy iron safe filled with paper accounting ledgers, warm lamp light, hand-painted 2D style.",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "रात को ढक्कन खुला और उसकी सारी जाली बही-खाते दूध में गल गए!",
+      "highlight_words": [
+        "ढक्कन",
+        "बही-खाते",
+        "गल"
+      ],
+      "image_prompt": "Close-up shot in morning light, white milk leaking out from the fallen red thermos, soaking and ruining paper account ledgers inside the iron safe, Lala holding his head with both hands in utter panic and distress, hand-painted 2D style.",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "मम्मी मुस्कुराईं, \"गोलू, आज मलाई हमें ही मिलेगी!\"",
+      "highlight_words": [
+        "मम्मी",
+        "गोलू",
+        "मलाई"
+      ],
+      "image_prompt": "Medium shot in a warm sunny 1990s kitchen, smiling Mummy pouring thick hot milk with cream into a stainless steel glass for happy Golu, red thermos sitting on the table, golden sunlight, warm hand-painted 2D style.",
+      "characters": [
+        "मम्मी",
+        "गोलू"
+      ],
+      "camera": "zoom_out",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "क्या लाला के साथ सही हुआ? कल दादी के कड़े का सच आएगा... Follow कर लो!",
+      "highlight_words": [
+        "लाला",
+        "दादी",
+        "Follow"
+      ],
+      "image_prompt": "Close-up shot of Mummy looking warmly at the camera with an engaging smile, pointing gently towards a glowing teaser graphic of a gold bangle, cosy Indian family living room, hand-painted 2D animated style.",
+      "characters": [
+        "मम्मी"
+      ],
+      "camera": "still",
+      "particles": "none"
+    }
+  ]
+}
