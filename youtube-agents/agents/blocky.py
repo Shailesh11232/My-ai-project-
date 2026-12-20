@@ -167,9 +167,9 @@ Rules for the lines:
 - In the narration call people by real names or relations (रोहन, पिंकी, मोंटी, मम्मी, दादाजी), NEVER by the cast ids
   (kid, leo, mom, b1, tf1, बी1…): the ids are only for the cast field.
 - {"18-24 lines and at most 320 spoken words in TOTAL (about 2-2.5 minutes, an episode, not a Short). Each line is one narrator sentence of 8-14 words, simple everyday Hindi. Build in three acts: humiliation, secret power, cliffhanger." if (fmt and fmt.get("episodic")) else f"7-8 lines and at most {retention.max_words(cfg)} spoken words in TOTAL (30-45 seconds). Each line is one narrator sentence of 6-12 words, {'simple everyday words anyone understands' if for_all else 'simple words kids understand'}."}
-- Language: {"Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]}.
+- Language: {"simple spoken English (episodic test for the English fantasy audience)" if (fmt and fmt.get("episodic")) else ("Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"])}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
-- title: a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱"). No hashtags; the keyword is added automatically.
+- title: {"an English hook under 70 characters with 1 emoji, ending with Episode 1 (like 'I Got the Weakest Power... Then the Haveli Spoke 💀 Episode 1')" if (fmt and fmt.get("episodic")) else 'a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱")'}. No hashtags; the keyword is added automatically.
 - description: 1-2 short teaser lines in the same language that do NOT reveal the twist, then ONE question for viewers that ends with "?". No hashtags.
 - tags: 5 specific tags about THIS story's topic (Hindi and Hinglish spellings), e.g. "सच बोलना", "sach bolna", "honesty story".
 - end_card: a short question shown at the end (same language) that makes people comment, naming THIS story's
