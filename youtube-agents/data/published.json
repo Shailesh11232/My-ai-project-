@@ -782,7 +782,11 @@
     "privacy": "scheduled",
     "duration_seconds": 35.9,
     "publish_at": "2026-12-21T15:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "hm12212556",
@@ -803,6 +807,17 @@
     "uploaded_at": "2026-12-21T13:46:54+00:00",
     "privacy": "scheduled",
     "duration_seconds": 72.3,
-    "publish_at": "2026-12-22T06:00:00+00:00"
+    "publish_at": "2026-12-22T06:00:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "il12214063",
+    "youtube_id": "aKkjMAMurZk",
+    "url": "https://youtu.be/aKkjMAMurZk",
+    "title": "लाला की चोरी पकड़ी गई 😂 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-21T17:01:10+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 34.0,
+    "publish_at": "2026-12-22T10:30:00+00:00"
   }
 ]

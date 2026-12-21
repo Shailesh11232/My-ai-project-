@@ -1,0 +1,142 @@
+{
+  "style": "warm hand-painted 2D animated film still, 1990s Indian village, expressive Indian family characters, soft golden light, detailed painted backgrounds, cosy nostalgic mood",
+  "slug": "golu-chalaak-lala-taraju",
+  "title": "लाला की चोरी पकड़ी गई 😂",
+  "description": "गोलू ने लाला की दुकान पर ऐसा तमाशा किया कि सब दंग रह गए। क्या गोलू की ये चाल सही थी?",
+  "tags": [
+    "hindistories",
+    "desikahani",
+    "clevertricks",
+    "nostalgia90s",
+    "familytwist"
+  ],
+  "hook_text": "लाला की *चोरी* पकड़ी गई 😂",
+  "characters": [
+    {
+      "name": "गोलू",
+      "look": "9 years old, chubby, messy black hair, expressive big eyes, red t-shirt, khaki shorts"
+    },
+    {
+      "name": "पापा",
+      "look": "38 years old, moustache, blue checked half-sleeve shirt, brown trousers"
+    },
+    {
+      "name": "लाला",
+      "look": "50 years old, bald top with wisps of grey hair, thick grey moustache, round belly, white dhoti-kurta, gold chain"
+    }
+  ],
+  "scenes": [
+    {
+      "spoken": "‘लाला, तुमने पापा के पैसे काटे हैं!’ मैं चीख पड़ा।",
+      "highlight_words": [
+        "पैसे",
+        "चीख"
+      ],
+      "image_prompt": "Close-up of 9-year-old Golu with chubby cheeks and messy black hair, shouting angrily mid-argument with furrowed brows, rustic 1990s Indian grocery shop background with grain sacks, warm golden afternoon lighting, hand-painted 2D animation style, 9:16 vertical composition.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "मेरी गलती थी कि मैंने झूठ बोला, जेब में सिक्का पहले से था।",
+      "highlight_words": [
+        "झूठ",
+        "सिक्का"
+      ],
+      "image_prompt": "Medium shot of Golu with a guilty side-eye glance, his hand secretly clutching a heavy iron coin inside his khaki shorts pocket, rustic wooden counter of an old Kirana shop, warm nostalgic tones, hand-painted 2D animation style, 9:16 vertical composition.",
+      "characters": [
+        "गोलू"
+      ],
+      "camera": "still",
+      "particles": "none"
+    },
+    {
+      "spoken": "पापा ने डाँटा, और लाला छाती पीटकर खुद को सच्चा बताने लगा।",
+      "highlight_words": [
+        "डाँटा",
+        "सच्चा"
+      ],
+      "image_prompt": "Medium shot of Papa in blue checked shirt scolding Golu, while chubby grocer Lala in white kurta theatrically places a hand over his chest looking victimized, traditional brass balance scale on counter, hand-painted 2D animation style, 9:16 vertical composition.",
+      "characters": [
+        "पापा",
+        "लाला",
+        "गोलू"
+      ],
+      "camera": "pan_right",
+      "particles": "none"
+    },
+    {
+      "spoken": "मैंने ज़िद की कि लाला का तराजू पूरा बेईमान है।",
+      "highlight_words": [
+        "तराजू",
+        "बेईमान"
+      ],
+      "image_prompt": "Medium shot of Golu boldly pointing a finger toward the old hanging brass scale on the counter, shopkeeper Lala glaring, curious village onlookers peeking in, dramatic warm lighting, hand-painted 2D animation style, 9:16 vertical composition.",
+      "characters": [
+        "गोलू",
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "dust"
+    },
+    {
+      "spoken": "तभी लाला ने मेरी मुट्ठी खोली—और मेरा ही सिक्का बाहर आ गया!",
+      "highlight_words": [
+        "मुट्ठी",
+        "सिक्का"
+      ],
+      "image_prompt": "Close-up of Lala forcibly prying open Golu's small fist, revealing the heavy iron coin lying in his palm, Papa in background looking shocked and disappointed, hand-painted 2D animation style, 9:16 vertical composition.",
+      "characters": [
+        "लाला",
+        "गोलू",
+        "पापा"
+      ],
+      "camera": "zoom_in",
+      "particles": "none"
+    },
+    {
+      "spoken": "सब मुझे झूठा समझे, तभी मैंने वो सिक्का तराजू पर फेंका।",
+      "highlight_words": [
+        "झूठा",
+        "तराजू"
+      ],
+      "image_prompt": "Dynamic medium shot of Golu suddenly flicking the heavy iron coin straight underneath the brass weighing pan, Lala's triumphant grin instantly freezing in panic, hand-painted 2D animation style, 9:16 vertical composition.",
+      "characters": [
+        "गोलू",
+        "लाला"
+      ],
+      "camera": "pan_left",
+      "particles": "none"
+    },
+    {
+      "spoken": "सिक्का नीचे छुपे भारी चुंबक से चिपक गया, लाला पकड़ा गया!",
+      "highlight_words": [
+        "चुंबक",
+        "पकड़ा"
+      ],
+      "image_prompt": "Extreme close-up of the iron coin snapping tightly to a hidden black magnet glued underneath the brass pan, revealing the cheat, Lala sweating with wide panicked eyes in soft background, hand-painted 2D animation style, 9:16 vertical composition.",
+      "characters": [
+        "लाला"
+      ],
+      "camera": "zoom_in",
+      "particles": "sparkle"
+    },
+    {
+      "spoken": "लाला ने माफ़ी माँगी… क्या मेरा झूठ सही था? कल नया किस्सा, Follow करो!",
+      "highlight_words": [
+        "माफ़ी",
+        "Follow"
+      ],
+      "image_prompt": "Wide nostalgic shot inside the 1990s grocery store, Lala folding hands apologetically handing Papa extra jalebi in a leaf bowl, Papa smiling proudly at Golu who winks cheekily at the camera, warm golden evening light, hand-painted 2D animation style, 9:16 vertical composition.",
+      "characters": [
+        "गोलू",
+        "पापा",
+        "लाला"
+      ],
+      "camera": "zoom_out",
+      "particles": "none"
+    }
+  ]
+}
