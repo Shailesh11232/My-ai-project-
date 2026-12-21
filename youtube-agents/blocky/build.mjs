@@ -97,6 +97,8 @@ console.log(`timeline: ${TOTAL}s, ${shots.length} shots, ${chunks.length} captio
 // GPU=0 forces CPU (SwiftShader); WORKERS=n runs n headless browsers in parallel.
 // THREE_DIR = folder of the npm package three@0.160.0 (e.g. node_modules/three) loads three.js from disk instead of the CDN.
 const THREE_Q = process.env.THREE_DIR ? "&three=" + encodeURIComponent(pathToFileURL(process.env.THREE_DIR).href.replace(/\/?$/, "/")) : "";
+// Kenney models (assets/kenney/) are on by default; KENNEY=0 or STORY.kenney = false renders the code-built town only.
+const KIT_Q = process.env.KENNEY === "0" || STORY.kenney === false ? "&kenney=0" : "";
 const GPU = process.env.GPU !== "0", WORKERS = Number(process.env.WORKERS || (GPU ? 3 : 6));
 const BROWSERS = [process.env.CHROME || "", "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe"];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -106,7 +108,7 @@ async function launch() {
   const profile = mkdtempSync(join(tmpdir(), "town-")), portFile = join(profile, "DevToolsActivePort");
   const gl = GPU ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--enable-webgl"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
   const proc = spawn(BROWSERS.find(existsSync), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
-    "--no-first-run", ...(process.platform === "win32" ? [] : ["--no-sandbox"]), ...gl, "--allow-file-access-from-files", `--window-size=${WIN}`, pathToFileURL(join(here, "scene.html")).href + "?run=" + encodeURIComponent(`work/${STORY.name}`) + THREE_Q], { stdio: "ignore" });
+    "--no-first-run", ...(process.platform === "win32" ? [] : ["--no-sandbox"]), ...gl, "--allow-file-access-from-files", `--window-size=${WIN}`, pathToFileURL(join(here, "scene.html")).href + "?run=" + encodeURIComponent(`work/${STORY.name}`) + THREE_Q + KIT_Q], { stdio: "ignore" });
   let target;
   for (let i = 0; i < 60 && !target; i++) {
     await sleep(300);

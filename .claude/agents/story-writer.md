@@ -30,6 +30,7 @@ export const STORY = {
     return {
       sparkles: [at("town", /^<word>/i), ...],  // magic moments (chime sound)
       poofs: [],                                  // puff sounds, same idea
+      sfx: [{ t: at("<shot>", /^<word>/), name: "impactWood_medium" }],  // recorded sounds, see the rule below
       hopefulAt: shots.find((s) => s.id === "<twist shot>").lineStart - 0.3, // music turns hopeful
     };
   },
@@ -67,6 +68,12 @@ Rules:
 - `sound` regexes must match words that really occur in that shot's `text` (tokens are split on spaces,
   punctuation stays attached, so use `^word` prefix regexes). Put a sparkle/poof on every moment where
   the magic rule visibly happens.
+- `sfx` adds recorded sound effects (Kenney impact sounds, CC0) on the moments people would hear: something falls
+  or is put down (`impactWood_medium`, `impactPlank_medium`), a plate or cup (`impactPlate_light`), glass or a toy
+  breaks (`impactGlass_medium`), a soft fall or hug (`impactSoft_heavy`), a punch-like shock (`impactPunch_medium`),
+  metal or a door (`impactMetal_light`), a bell (`impactBell_heavy`), footsteps (`{ t, to, every: 0.42, name:
+  "footstep_wood" }`, also `_concrete`, `_grass`, `_carpet`, `_snow`). Optional `vol` (default 1) and `pan` (-1..1).
+  3-6 per story is plenty; don't put one on every line.
 - No brands, real games, real people, or copyrighted characters.
 
 Validate with:

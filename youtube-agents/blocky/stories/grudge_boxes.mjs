@@ -12,6 +12,15 @@ export const STORY = {
       sparkles: [at("town", /^डिब्बा/), at("makeup", /^गायब/), at("forgive", /^गायब/), ...all("pop", /^पुफ़्फ़/), at("pop", /^हँसने/), at("ending", /^गिरा/)],
       poofs: [at("makeup", /^पुफ़्फ़/), at("forgive", /^पुफ़्फ़/), ...all("pop", /^पुफ़्फ़/), at("ending", /^गिरा/)],
       hopefulAt: shots.find((s) => s.id === "forgive").lineStart - 0.3,
+      // recorded sound effects (Kenney impact sounds, see audio.mjs)
+      sfx: [
+        { t: at("town", /^भारी/), name: "impactWood_heavy", vol: 0.8 },
+        { t: at("leo", /^ढेर/), name: "impactWood_light", vol: 0.7 },
+        { t: shots.find((s) => s.id === "kitchen").lineStart + 0.2, name: "impactPlate_light", vol: 0.6 },
+        { t: shots.find((s) => s.id === "night").lineStart, to: shots.find((s) => s.id === "night").lineStart + 1.8, every: 0.42, name: "footstep_concrete", vol: 0.45 },
+        { t: at("gift", /^तोड़/), name: "impactGlass_medium", vol: 0.7 },
+        ...[0, 0.2, 0.45, 0.7].map((d) => ({ t: at("ending", /^गिरा/) + d, name: "impactWood_medium", vol: 0.7 })),
+      ],
     };
   },
   lines: [

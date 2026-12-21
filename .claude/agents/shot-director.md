@@ -22,6 +22,7 @@ you only write per-shot functions that place characters, animate them, trigger e
 window.makeShots = (T) => {
   const { THREE, env, place, walk, idle, cam, wordT, sparkle, poof, up, ease, clamp, lerp, v3, camera, K, SCHOOL, STAGE,
           doors, plate, SW, BULLIES, talkOn, props, nightLamp, fx, at, box, mat } = T;
+  const { kit, kitProp } = T;   // Kenney 3D props (see Helper API)
   const { kid, mom, leo, mayor, tf1, tf2, tf3, b1, b2, b3, grandpa } = T.chars;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   return {
@@ -46,6 +47,16 @@ so each shot function must place everything it shows, every frame (pure function
 - `props.box / toolbox / hammer / plank`, `plate` (kitchen table plate), `nightLamp` (PointLight to place at night),
   `fx.flash` (0..1 white flash). New props: build with `box(w,h,d, mat(0xrrggbb), bevel)` + `at(obj,x,y,z)`,
   add once to `window.__scene` (see note in leo_letters.shots.js), hide in `_before`, show per shot.
+- Ready-made 3D props (Kenney, CC0, `assets/kenney/`, list in `assets/kenney/index.js`): 380 models in the town's
+  blocky style. Prefer them to box-built props. `const cake = kitProp("cake-birthday")` (make it once, at the top of
+  makeShots) is hidden every frame like `props`; in a shot set `cake.visible = true; cake.position.set(x, y, z)`.
+  Packs: `furniture-kit` (kitchen*, chair*, bed*, loungeSofa, bookcase*, television*, lamp*, bear, books, radio, ...),
+  `food-kit` (cake, cake-birthday, cupcake, donut*, pizza, sandwich, apple, banana, bowl*, plate*, mug, cup-tea,
+  pot-stew, frying-pan, watermelon, ...), `city-kit-suburban` (tree-large/small, planter, fence*, building-type-a..u).
+  Size: default fits the town (food plate ≈ 1.9 wide, furniture at real size next to the characters); or pass
+  `{ h }`, `{ w }`, `{ d }` (scene units) or `{ s }`. `{ colors: { wood: 0x9a6a42 } }` recolours named materials.
+  `kitProp`/`kit` return null when the models are off (`KENNEY=0`, `STORY.kenney = false`): write
+  `if (cake) { ... }` so the shot still renders, or fall back to a box prop.
 - `up(c, y)` = point y above a character's feet.
 
 ## Set geometry
@@ -54,6 +65,12 @@ so each shot function must place everything it shows, every frame (pure function
 - Mayor stage: `STAGE` = {x:-68, z:-15}, platform top y=1.6, podium at z=STAGE.z+1.6, banner behind.
 - School: `SCHOOL` = {x:130, z:-26, gateX:130, gateZ:-10.5}; `BULLIES` = [[b1,x,z],...] spots by the gate.
 - Kitchen (indoor, far away): `K` = (0,0,300); table centre at K (top y≈2.85), `plate` sits on it; back wall z=K.z-12.
+  With the Kenney models on: counter run along the back wall x=K.x-2.2..K.x+12.2 (front at z≈K.z-8, top y 3.74:
+  cabinet, sink, stove with a pot, cabinet with a microwave), wall cabinets above it, fridge at x≈K.x+14.4, a chair
+  behind the table (K.x, K.z-3.4), TV on a cabinet against the right wall (x≈K.x+15.6, z≈K.z+3), plants in the
+  back-left corner and by the TV. Good character spots: table ends (K.x±5.2, K.z), behind the table (K.x±2.3,
+  K.z-3.5), at the counter (K.x+4, K.z-7.2), by the window (K.x-7, K.z-8.5). Street: Kenney trees between the north
+  houses (z=-13), a planter and stone path at each front door, a row of houses further back at z=-58.
 - A character is ~5.3 units tall at scale 1 (face at ~y 4.6).
 
 ## Composition rules (9:16, 1080x1920)

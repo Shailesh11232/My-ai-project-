@@ -295,6 +295,13 @@ Moves in the library:
 - Effects: sparkle, poof, flash, glow, gray.
 - Actions: idle, walk, run, talk, cheer, wave, point, sad, cry, shock, laugh, fall, jump, hug, think, dance.
 
+**Kenney 3D models and sounds** (free, public domain CC0, from kenney.nl, in `blocky/assets/kenney/`):
+- The kitchen has a real counter, sink, stove, fridge, wall cabinets and a TV corner. The street has trees, planters,
+  stone paths and a back row of houses. Every story gets these, the automatic ones too.
+- Hand-made stories can also use 380 ready-made props (furniture, food such as cakes and sweets, trees, fences,
+  houses) and recorded sound effects (things falling, plates, glass breaking, footsteps).
+- `KENNEY=0` (or `kenney: false` in a story) renders the old code-built town. See `blocky/assets/kenney/README.md`.
+
 
 ## Stickman style
 

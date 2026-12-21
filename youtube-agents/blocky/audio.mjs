@@ -1,14 +1,48 @@
 // Code-composed soundtrack: emotional piano (sad -> hopeful), soft strings pad,
 // plus SFX: "poof" for each gray moment and sparkle chimes at the ending.
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 const SR = 48000;
+
+// Recorded sound effects (Kenney, CC0): every assets/kenney/<pack>/audio/*.ogg, named by file name without ".ogg".
+// A name without its take number ("impactWood_medium") uses the takes in turn, so repeats don't sound identical.
+const KENNEY_DIR = join(dirname(fileURLToPath(import.meta.url)), "assets", "kenney");
+let SOUNDS = null;
+export function soundNames() {
+  if (!SOUNDS) {
+    SOUNDS = new Map();
+    if (existsSync(KENNEY_DIR)) for (const p of readdirSync(KENNEY_DIR)) {
+      const d = join(KENNEY_DIR, p, "audio");
+      if (existsSync(d)) for (const f of readdirSync(d).sort()) if (f.endsWith(".ogg")) SOUNDS.set(f.slice(0, -4), join(d, f));
+    }
+  }
+  return [...SOUNDS.keys()];
+}
+function soundFile(name, k) {
+  soundNames();
+  if (SOUNDS.has(name)) return SOUNDS.get(name);
+  const takes = [...SOUNDS.keys()].filter((n) => n.startsWith(name + "_"));
+  return takes.length ? SOUNDS.get(takes[k % takes.length]) : null;
+}
+const decoded = new Map();
+function decode(file) {   // mono float samples at SR
+  if (!decoded.has(file)) {
+    const raw = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-f", "f32le", "-ac", "1", "-ar", String(SR), "-"], { maxBuffer: 64 << 20 });
+    decoded.set(file, new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)));
+  }
+  return decoded.get(file);
+}
 const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
 // sections = [{ at: 0, mood: "tense" }, { at: 40, mood: "sad" }, { at: 200, mood: "hope" }] (moods: tense, sad, calm, hope);
 // without sections the score is sad until hopefulAt, then hopeful. Doomsday SFX: sirens / rumbles = [{ t, d }],
 // booms / whooshes = [t], ticks = [{ from, to, every }] (clock ticking).
+// sfx = recorded sounds: [{ t, name, vol = 1, pan = -1..1 }], or { t, to, every, name } to repeat (footsteps).
+// Names: soundNames(), e.g. impactWood_medium, impactPlate_light, impactGlass_heavy, impactSoft_heavy, footstep_wood.
 export function makeSoundtrack(path, total, { hopefulAt, poofs = [], sparkles = [], bar: barLen = 3.2, sections = null,
-  sirens = [], rumbles = [], booms = [], whooshes = [], ticks = [] }) {
+  sirens = [], rumbles = [], booms = [], whooshes = [], ticks = [], sfx = [] }) {
   const N = Math.ceil(total * SR), L = new Float32Array(N), R = new Float32Array(N);
   let seed = 99; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * 2 - 1;
   const add = (i, l, r) => { if (i >= 0 && i < N) { L[i] += l; R[i] += r; } };
@@ -112,6 +146,15 @@ export function makeSoundtrack(path, total, { hopefulAt, poofs = [], sparkles = 
   for (const { from, to, every = 1 } of ticks) for (let t0 = from; t0 < to; t0 += every) {   // clock tick-tock
     const st = Math.floor(t0 * SR), f = Math.round((t0 - from) / every) % 2 ? 2400 : 3100;
     for (let j = 0; j < 0.05 * SR; j++) { const t = j / SR, v = 0.22 * Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 120); sx(st + j, v, v); }
+  }
+  // recorded sound effects, levels relative to full scale like the SFX above
+  const takeNo = new Map();
+  for (const s of sfx) for (let t0 = s.t; t0 <= (s.every ? s.to ?? s.t : s.t); t0 += s.every || 1) {
+    const k = takeNo.get(s.name) || 0; takeNo.set(s.name, k + 1);
+    const f = soundFile(s.name, k);
+    if (!f) { console.warn(`sfx: no sound "${s.name}" (see soundNames() in audio.mjs)`); break; }
+    const x = decode(f), st = Math.floor(t0 * SR), v = s.vol ?? 1, pan = s.pan ?? 0, l = v * Math.min(1, 1 - pan), r = v * Math.min(1, 1 + pan);
+    for (let j = 0; j < x.length; j++) sx(st + j, x[j] * l, x[j] * r);
   }
   const buf = Buffer.alloc(44 + N * 4);
   buf.write("RIFF", 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write("WAVEfmt ", 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22);
