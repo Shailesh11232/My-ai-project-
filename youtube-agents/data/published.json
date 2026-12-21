@@ -751,7 +751,7 @@
     "privacy": "scheduled",
     "duration_seconds": 35.9,
     "publish_at": "2026-12-21T06:00:00+00:00",
-    "youtube_status": "private",
+    "youtube_status": "public",
     "stats": {
       "viewCount": 0,
       "likeCount": 0,
@@ -767,7 +767,11 @@
     "privacy": "scheduled",
     "duration_seconds": 37.0,
     "publish_at": "2026-12-21T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12203683",
@@ -777,7 +781,8 @@
     "uploaded_at": "2026-12-20T18:24:01+00:00",
     "privacy": "scheduled",
     "duration_seconds": 35.9,
-    "publish_at": "2026-12-21T15:00:00+00:00"
+    "publish_at": "2026-12-21T15:00:00+00:00",
+    "youtube_status": "private"
   },
   {
     "id": "hm12212556",
@@ -787,6 +792,17 @@
     "uploaded_at": "2026-12-21T10:48:37+00:00",
     "privacy": "scheduled",
     "duration_seconds": 50.4,
-    "publish_at": "2026-12-21T17:30:00+00:00"
+    "publish_at": "2026-12-21T17:30:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "b12212114",
+    "youtube_id": "hSwa8CSkJW0",
+    "url": "https://youtu.be/hSwa8CSkJW0",
+    "title": "I Got the Weakest Power... Then the Haveli Spoke 💀 Episode 1 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-21T13:46:54+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 72.3,
+    "publish_at": "2026-12-22T06:00:00+00:00"
   }
 ]

@@ -1,7 +1,6 @@
 {
   "next": 2,
   "history": [
-    "clever",
     "karma",
     "mystery",
     "spooky",
@@ -30,9 +29,10 @@
     "clever",
     "karma",
     "mystery",
-    "spooky"
+    "spooky",
+    "episodic_fantasy"
   ],
-  "loop_next": 3,
+  "loop_next": 4,
   "loop_history": [
     "promise",
     "open_end",
@@ -67,5 +67,8 @@
   ],
   "voice_next": 4,
   "opening_next": 1,
-  "payoff_next": 5
+  "payoff_next": 5,
+  "episode_test_used": [
+    "2026-12-21"
+  ]
 }
