@@ -1,7 +1,6 @@
 {
-  "next": 3,
+  "next": 4,
   "history": [
-    "mystery",
     "spooky",
     "clever",
     "comedy",
@@ -30,11 +29,11 @@
     "mystery",
     "spooky",
     "episodic_fantasy",
-    "clever"
+    "clever",
+    "comedy"
   ],
-  "loop_next": 0,
+  "loop_next": 1,
   "loop_history": [
-    "open_end",
     "cascade",
     "cold_open",
     "false_ending",
@@ -63,11 +62,12 @@
     "cascade",
     "false_ending",
     "promise",
-    "unreliable_narrator"
+    "unreliable_narrator",
+    "cold_open"
   ],
-  "voice_next": 5,
-  "opening_next": 3,
-  "payoff_next": 1,
+  "voice_next": 0,
+  "opening_next": 5,
+  "payoff_next": 4,
   "episode_test_used": [
     "2026-12-21"
   ]

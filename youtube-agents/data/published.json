@@ -797,7 +797,11 @@
     "privacy": "scheduled",
     "duration_seconds": 50.4,
     "publish_at": "2026-12-21T17:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12212114",
@@ -818,6 +822,17 @@
     "uploaded_at": "2026-12-21T17:01:10+00:00",
     "privacy": "scheduled",
     "duration_seconds": 34.0,
-    "publish_at": "2026-12-22T10:30:00+00:00"
+    "publish_at": "2026-12-22T10:30:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "b12214588",
+    "youtube_id": "eZKSSfoHe9Q",
+    "url": "https://youtu.be/eZKSSfoHe9Q",
+    "title": "मम्मी को *पता* चल गया 😂 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-21T19:48:49+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 25.2,
+    "publish_at": "2026-12-22T15:00:00+00:00"
   }
 ]
