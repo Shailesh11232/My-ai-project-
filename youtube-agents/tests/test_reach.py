@@ -75,7 +75,9 @@ class CaptionTests(unittest.TestCase):
     def test_english_channel_gets_english_lines(self):
         text = instagram.caption({**YOUTUBE_META, "title": "The slowest boy won", "description": "A race. Who won?"},
                                  {**CFG, "channel": {"language": "en"}})
-        self.assertIn("Follow @thevideovaultai", text)
+        # the follow line rotates between several English hooks (chosen by the video), always naming the account
+        english_follow = [f.format(account="thevideovaultai") for f in instagram.CTA["en"]["follow"]]
+        self.assertEqual(sum(line in english_follow for line in text.splitlines()), 1)
         self.assertIn("👇 Who won?", text)
 
     def test_no_question_in_the_description_falls_back_to_the_end_card(self):

@@ -13,8 +13,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from agents import formats  # noqa: E402
 
+# Tests must not depend on the calendar or on what the agents last wrote:
+# - next_format() gives some dates a special story (EPISODE_TEST, UTTARAYAN_2027), so the tests run on a plain day;
+# - the weekly loop review rewrites data/loop_variants.json, so the tests start from the built-in LOOP_VARIANTS.
+ORDINARY_DAY = "2026-12-01"
+
+
+def isolate(test: unittest.TestCase, day: str = ORDINARY_DAY) -> None:
+    tmp = tempfile.TemporaryDirectory()
+    test.addCleanup(tmp.cleanup)
+    for patcher in (mock.patch.object(formats, "_today", return_value=day),
+                    mock.patch.object(formats, "VARIANTS_FILE", Path(tmp.name) / "no_variants.json")):
+        patcher.start()
+        test.addCleanup(patcher.stop)
+
 
 class RotationTests(unittest.TestCase):
+    def setUp(self):
+        isolate(self)
+
+    def test_the_test_day_is_an_ordinary_day(self):
+        self.assertNotIn(ORDINARY_DAY, formats.EPISODE_TEST)
+        self.assertNotIn(ORDINARY_DAY, formats.UTTARAYAN_2027)
+
     def test_every_rotation_entry_exists(self):
         self.assertTrue(set(formats.ROTATION) <= set(formats.BY_KEY))
 
@@ -36,7 +57,35 @@ class RotationTests(unittest.TestCase):
         self.assertIn("वादा तोड़ा तो परछाई भागी", formats.BY_KEY["magic_rule"]["brief"])
 
 
+class SpecialDayTests(unittest.TestCase):
+    def _first_two(self, day):
+        isolate(self, day)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(formats, "STATE_FILE", Path(tmp) / "state.json"):
+            return formats.next_format(), formats.next_format()
+
+    def test_the_episode_test_day_runs_once_then_the_rotation_resumes(self):
+        day = next(iter(formats.EPISODE_TEST))
+        first, second = self._first_two(day)
+        self.assertEqual(first["key"], "episodic_fantasy")
+        self.assertTrue(first["episodic"])
+        self.assertEqual(first["loop"], "open_end")
+        self.assertIn(formats.EPISODE_TEST[day], first["brief"])
+        self.assertEqual(second["key"], formats.ROTATION[0])
+        self.assertNotIn("episodic", second)
+
+    def test_an_uttarayan_day_gets_its_seasonal_story_once(self):
+        day = next(iter(formats.UTTARAYAN_2027))
+        first, second = self._first_two(day)
+        self.assertEqual((first["key"], first["seasonal"]), ("magic_rule", day))
+        self.assertIn(formats.UTTARAYAN_2027[day], first["brief"])
+        self.assertEqual(second["key"], formats.ROTATION[0])   # the seasonal story doesn't use up a rotation slot
+        self.assertNotIn("seasonal", second)
+
+
 class LoopTests(unittest.TestCase):
+    def setUp(self):
+        isolate(self)
+
     def test_every_prompt_carries_the_dopamine_loop_and_its_experiment(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(formats, "STATE_FILE", Path(tmp) / "state.json"), \
                 mock.patch.object(formats, "recent_stories", return_value=[]):
@@ -58,6 +107,9 @@ class LoopTests(unittest.TestCase):
 
 
 class LoopReviewTests(unittest.TestCase):
+    def setUp(self):
+        isolate(self)
+
     def _queue(self, tmp, reels):
         q = Path(tmp) / "queue"
         for i, (loop, views, watch, shares) in enumerate(reels):

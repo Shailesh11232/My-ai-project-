@@ -207,8 +207,13 @@ EPISODE_TEST = {
                   "no game names. Family warmth: a little sister at home he is doing this for.",
 }
 
+def _today() -> str:
+    """Today's date in India, YYYY-MM-DD. The only clock next_format() reads, so tests can pin the day."""
+    return datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+
+
 def _seasonal_today(state: dict) -> tuple[str, str] | None:
-    today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    today = _today()
     angle = UTTARAYAN_2027.get(today)
     if angle and today not in state.get("seasonal_used", []):
         return today, angle
@@ -233,7 +238,7 @@ def next_format() -> dict:
     """The next story format in the rotation (shared by every story video so neighbours differ), with this video's
     loop experiment attached as fmt["loop"]."""
     state = read_json(STATE_FILE, {"next": 0, "history": []})
-    today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    today = _today()
     if today in EPISODE_TEST and today not in state.get("episode_test_used", []):
         fmt = dict(BY_KEY["magic_rule"])
         fmt["key"] = "episodic_fantasy"
