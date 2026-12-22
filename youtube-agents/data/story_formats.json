@@ -1,7 +1,6 @@
 {
-  "next": 6,
+  "next": 7,
   "history": [
-    "comedy",
     "magic_rule",
     "sacrifice",
     "mystery",
@@ -30,11 +29,11 @@
     "clever",
     "comedy",
     "magic_rule",
-    "sacrifice"
+    "sacrifice",
+    "mystery"
   ],
-  "loop_next": 3,
+  "loop_next": 4,
   "loop_history": [
-    "false_ending",
     "promise",
     "open_end",
     "cascade",
@@ -63,11 +62,12 @@
     "unreliable_narrator",
     "cold_open",
     "false_ending",
-    "promise"
+    "promise",
+    "open_end"
   ],
-  "voice_next": 2,
-  "opening_next": 2,
-  "payoff_next": 3,
+  "voice_next": 3,
+  "opening_next": 4,
+  "payoff_next": 6,
   "episode_test_used": [
     "2026-12-21"
   ]
