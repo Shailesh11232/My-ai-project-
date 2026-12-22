@@ -49,7 +49,9 @@ def settings(cfg: dict | None = None) -> dict:
             "post_window": window if isinstance(window, (list, tuple)) and len(window) == 2 else None,
             "timezone": ig.get("timezone", "Asia/Kolkata"),
             "min_gap_minutes": int(ig.get("min_gap_minutes", 90)),
-            "max_wait_minutes": int(ig.get("max_wait_minutes", 20))}
+            "max_wait_minutes": int(ig.get("max_wait_minutes", 20)),
+            "publish_targets": ig.get("publish_targets") or [],
+            "publish_wait_max_minutes": int(ig.get("publish_wait_max_minutes", 90))}
 
 
 def active(cfg: dict | None = None) -> bool:
@@ -359,6 +361,28 @@ def wait_for_gap(cfg: dict | None = None) -> None:
         time.sleep(wait)
 
 
+def wait_for_publish_target(cfg: dict | None = None) -> None:
+    """Instagram publishes immediately here (no scheduled publish), so a Reel ready early waits
+    in the job for the next peak target (instagram.publish_targets, e.g. lunch 12:45 / evening
+    19:45 India time). Waits at most publish_wait_max_minutes: a Reel ready just after a target,
+    or hours before the next one (catch-up run), posts at once instead of being held."""
+    st = settings(cfg)
+    if not st["publish_targets"] or not st["publish_wait_max_minutes"]:
+        return
+    now = datetime.now(_tz(cfg))
+    for target in sorted(st["publish_targets"]):
+        hour, minute = map(int, str(target).split(":"))
+        at = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        wait = (at - now).total_seconds()
+        if wait <= 0:
+            continue
+        if wait <= st["publish_wait_max_minutes"] * 60:
+            log(f"Instagram: Reel is ready early; waiting {wait / 60:.0f} min to publish at "
+                f"{at:%H:%M} India time (peak window)…")
+            time.sleep(wait)
+        return
+
+
 # ---------------------------------------------------------------- posting
 
 def instagram_copy(video: Path) -> Path:
@@ -540,6 +564,7 @@ def post_pending(video_id: str | None = None, limit: int = 3, force: bool = Fals
             continue
         try:
             if not force:
+                wait_for_publish_target(cfg)
                 wait_for_gap(cfg)
             res = post(meta, video, cfg)
         except Exception as e:
