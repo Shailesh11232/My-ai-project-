@@ -194,18 +194,131 @@ UTTARAYAN_2027 = {
 
 
 
-# One-off episodic fantasy test (owner approved 20 Dec 2026, inspired by a viral blocky academy story):
-# Hindi, original, first-person, rank/power cards, Episode 1 cliffhanger, longer than a normal Short.
-EPISODE_TEST = {
-    "2026-12-21": "EPISODE 1 of an original ENGLISH fantasy series for Instagram/YouTube (owner chose English for this test). First-person hero Aarav, 18, at a Power Academy "
-                  "where every student receives a rank and power: classmates get S/A-rank fire, shadow and "
-                  "light powers; आरव gets the lowest F-rank power everyone laughs at — he can hear echoes "
-                  "left in old places and objects. That night, sent to clean the academy's locked old haveli, hundreds of echoes call his name, and one voice is his elder brother who vanished "
-                  "10 years ago, saying 'I am not dead'. End exactly on that cliffhanger: no resolution, "
-                  "final line invites Episode 2. Show rank/power as on-screen card moments in the narration "
-                  "(e.g. 'F-RANK: गूँज सुनने की शक्ति'). Original story and names only; no copied characters, "
-                  "no game names. Family warmth: a little sister at home he is doing this for.",
-}
+# Hindi episodic series (owner approved 22 Dec 2026 after the English Episode 1 test: 113 views, 6 s average
+# watch, 53.3% skip, 96.5% India audience; same-day Hindi reels reached 153 views / 10 s / 34% skip).
+# One of the two daily story slots is now a Hindi cliffhanger episode (35-50 s), the other stays a normal
+# rotating Hindi story, so the proven pillars keep running while the series builds a follow-for-Part-2 habit.
+# Continuity without parsing generated scripts: each arc has a fixed bible + 10 part beats below; state
+# remembers the next part number, and the writer gets the bible, the previous beat and this part's beat.
+# Uttarayan seasonal stories (8-13 Jan) take precedence and do not consume an episode part.
+HINDI_SERIES = [
+    {"title": "गूँज सुनने वाला आरव",
+     "bible": "आरव, 18, शक्ति अकादमी का सबसे कमज़ोर छात्र। सबको S/A-रैंक आग, छाया और रोशनी की शक्ति मिली; "
+              "आरव को F-रैंक मिली — पुरानी जगहों और चीज़ों में फँसी गूँज (आवाज़ें) सुनने की शक्ति, जिस पर सब हँसते हैं। "
+              "उसका बड़ा भाई 10 साल पहले गायब हुआ था; घर पर छोटी बहन है जिसके लिए वह यह सब सहता है। "
+              "रैंक/शक्ति कार्ड लाइन में बोलो, जैसे 'F-रैंक: गूँज सुनने की शक्ति'। असली नाम/कहानी ही, कोई गेम नाम नहीं।",
+     "beats": [
+        "रैंक समारोह में आरव की F-रैंक पर पूरी अकादमी हँसती है; रात को बंद पुरानी हवेली साफ़ करने भेजा जाता है, "
+        "सैकड़ों गूँज उसका नाम पुकारती हैं और एक आवाज़ गायब भाई की है: 'मैं मरा नहीं हूँ।' वहीं कट।",
+        "आरव हवेली में भाई की गूँज के पीछे जाता है; गूँज उसे एक छुपा दरवाज़ा दिखाती है, पर दरवाज़े के पीछे से "
+        "किसी के कदमों की आवाज़ आती है — कोई ज़िंदा इंसान अंदर है। वहीं कट।",
+        "छुपे कमरे में भाई की पुरानी वर्दी और एक अधूरा पत्र मिलता है; पत्र की आखिरी लाइन: 'अकादमी के सबसे "
+        "बड़े गुरु पर भरोसा मत करना।' तभी गुरु की आवाज़ पीछे से आती है। वहीं कट।",
+        "गुरु आरव को चेतावनी देकर छोड़ देता है; अगले दिन सार्वजनिक परीक्षा में आरव गूँज सुनकर छुपा ख़तरा "
+        "पहले बता देता है और पहली बार सब चुप हो जाते हैं, पर स्क्रीन पर उसका रैंक खुद बदलने लगता है। वहीं कट।",
+        "रैंक कार्ड F से E होता है; ईर्ष्या में साथी छात्र आरव को पुराने कुएँ के पास फँसाते हैं, कुएँ की गूँज "
+        "10 साल पुरानी उस रात की आवाज़ सुनाती है जब भाई गायब हुआ था — और एक नाम साफ़ सुनाई देता है। वहीं कट।",
+        "वह नाम अकादमी के सबसे सम्मानित छात्र का है; आरव सबके सामने चुनौती देता है, मुकाबले में गूँज उसकी "
+        "हर चाल पहले बता देती है, वह जीतता है — पर हारने वाला फुसफुसाता है: 'तुम्हारा भाई अभी भी नीचे है।' वहीं कट।",
+        "आरव अकादमी के नीचे के तहख़ाने में उतरता है; हर दीवार से अलग-अलग सालों की गूँज आती है और सबसे गहरी "
+        "गूँज आज की है — भाई की साँसों की आवाज़। तभी पीछे दरवाज़ा बंद हो जाता है। वहीं कट।",
+        "बंद तहख़ाने में आरव गूँजों को जोड़कर भाई तक पहुँचता है; भाई ज़िंदा है पर कहता है 'मुझे निकालने से "
+        "पहले सच जान लो' और अकादमी की नींव के नीचे सोई शक्ति की ओर इशारा करता है। वहीं कट।",
+        "भाई बताता है कि अकादमी हर साल सबसे कमज़ोर छात्र की शक्ति उस सोई शक्ति को देती है; इस साल नाम आरव का "
+        "है। ऊपर समारोह की घंटी बजती है — आरव को सबके सामने बुलाया जा रहा है। वहीं कट।",
+        "समारोह में आरव गूँजों को सबके सामने सुनवा देता है, सच बाहर आता है, भाई आज़ाद होता है; पर सोई शक्ति "
+        "जागकर आरव का नाम पुकारती है और उसका रैंक कार्ड काला पड़ जाता है। सीज़न वहीं कट।",
+     ]},
+    {"title": "परछाई बुलाने वाला कबीर",
+     "bible": "कबीर, 16, गाँव की शक्ति-परीक्षा में सबके सामने सबसे बेकार समझी जाने वाली शक्ति चुनता है — "
+              "परछाई बुलाना। सब हँसते हैं, पर उसकी परछाई से एक छोटी लोमड़ी जैसी परछाई निकलती है जो दूसरों की "
+              "छुपी बातें सूँघ लेती है। रैंक/शक्ति कार्ड लाइन में बोलो। असली नाम/कहानी ही, कोई गेम नाम नहीं।",
+     "beats": [
+        "शक्ति चुनने के दिन कबीर परछाई बुलाना चुनता है, पूरा गाँव हँसता है; रात को उसकी परछाई खुद चलकर "
+        "उसे कुएँ के पास ले जाती है जहाँ कोई रो रहा है — पर वहाँ कोई नहीं है। वहीं कट।",
+        "परछाई-लोमड़ी पहली बार दिखती है और सरपंच के घर की छुपी बात सूँघ लाती है; कबीर सच बोलने ही वाला है "
+        "कि सरपंच का बेटा उसे धमकाता है। वहीं कट।",
+        "कबीर सार्वजनिक पंचायत में परछाई से सच उगलवाता है, पहली जीत मिलती है; पर लोमड़ी की आँखें लाल हो "
+        "जाती हैं और वह कबीर की ही परछाई खाने लगती है। वहीं कट।",
+        "कबीर की परछाई छोटी होती जा रही है; बूढ़ी दादी बताती है कि परछाई-शक्ति की कीमत होती है — हर सच के "
+        "बदले एक याद। कबीर को माँ का चेहरा याद आना बंद हो जाता है। वहीं कट।",
+        "गाँव में बच्चे गायब होने लगते हैं; लोमड़ी गंध पकड़ती है और कबीर को जंगल के उस पेड़ तक ले जाती है "
+        "जिस पर बच्चों के नाम खुदे हैं — आखिरी नाम कबीर का है। वहीं कट।",
+        "पेड़ के नीचे छुपा कमरा मिलता है, बच्चे ज़िंदा हैं; उन्हें निकालते ही गाँव वाले कबीर को हीरो मानते हैं, "
+        "पर कमरे की दीवार पर कबीर की तस्वीर पहले से लगी है, बूढ़े कबीर की। वहीं कट।",
+        "बूढ़े कबीर की तस्वीर के नीचे लिखा है 'परछाई कभी झूठ नहीं बोलती, पर कीमत ज़रूर लेती है'; लोमड़ी अब "
+        "कबीर की आवाज़ में बोलने लगती है। वहीं कट।",
+        "लोमड़ी गाँव वालों को कबीर के ख़िलाफ़ भड़काती है; कबीर को अपनी ही परछाई से सार्वजनिक मुकाबला करना "
+        "पड़ता है और वह हारने लगता है। वहीं कट।",
+        "हारते कबीर को समझ आता है कि लोमड़ी उसकी डरी हुई यादों से ताकत लेती है; वह सबसे दर्दनाक याद खुद "
+        "सबके सामने बोल देता है, लोमड़ी छोटी पड़ जाती है — पर आखिरी याद माँ की है। वहीं कट।",
+        "कबीर माँ की याद छोड़ने के बजाय लोमड़ी को दोस्त बना लेता है, परछाई लौट आती है; उसी रात गाँव के "
+        "बाहर सैकड़ों परछाइयाँ खड़ी दिखती हैं, सब कबीर की ओर देख रही हैं। सीज़न वहीं कट।",
+     ]},
+    {"title": "दस सेकंड वाला छोटू",
+     "bible": "छोटू, 14, शर्मा परिवार का सबसे छोटा; स्कूल की शक्ति-परीक्षा में उसे सबसे छोटी शक्ति मिलती है — "
+              "समय को सिर्फ़ 10 सेकंड पीछे करना। सब मज़ाक उड़ाते हैं, पर 10 सेकंड सही जगह पर सब बदल देते हैं। "
+              "रैंक/शक्ति कार्ड लाइन में बोलो। असली नाम/कहानी ही, कोई गेम नाम नहीं।",
+     "beats": [
+        "परीक्षा में छोटू की 10-सेकंड शक्ति पर पूरी क्लास हँसती है; घर लौटते ही वह देखता है कि दादाजी गिरने "
+        "वाले हैं — 10 सेकंड पीछे, दादाजी बच जाते हैं, पर दादाजी कहते हैं 'तूने भी देखा?' वहीं कट।",
+        "दादाजी बताते हैं कि जवानी में उनके पास भी यही शक्ति थी और एक बार उन्होंने गलत 10 सेकंड बदले थे; "
+        "उसी रात घर की घड़ी उल्टी चलने लगती है। वहीं कट।",
+        "स्कूल की दौड़ में छोटू 10 सेकंड से जीतता है, सब हैरान; पर हर इस्तेमाल पर उसकी उम्र का एक दिन घटता "
+        "है — आईने में वह एक दिन छोटा दिखता है। वहीं कट।",
+        "मम्मी का पर्स चोरी होता है; छोटू 10-10 सेकंड जोड़कर चोर तक पहुँचता है, पर्स मिलता है, पर चोर उसका "
+        "नाम पहले से जानता है। वहीं कट।",
+        "चोर बताता है कि शहर में कोई 10-सेकंड वालों को ढूँढ रहा है; उसी शाम छोटू के कमरे में एक नोट मिलता "
+        "है: 'कल 4 बजे, पुरानी घड़ी वाली दुकान। अकेले आना।' वहीं कट।",
+        "दुकान पर बूढ़ा घड़ीसाज़ मिलता है जो छोटू की शक्ति को 1 मिनट तक बढ़ा सकता है, कीमत: एक याद; छोटू "
+        "मानने ही वाला है कि दादाजी की आवाज़ आती है 'रुक जा!' वहीं कट।",
+        "दादाजी और घड़ीसाज़ का पुराना हिसाब सामने आता है; छोटू को चुनना है — दादाजी की छुपी गलती सुधारे या "
+        "अपनी शक्ति बचाए। घड़ी की सुई रुक जाती है। वहीं कट।",
+        "छोटू दादाजी की गलती वाले दिन के 10 सेकंड बदल देता है; वर्तमान में सब ठीक लगता है, पर घर में एक "
+        "नया सदस्य बैठा है जिसे कोई पहचानता नहीं — सिवाय छोटू के। वहीं कट।",
+        "नया सदस्य छोटू का बड़ा भाई है जो पहले था ही नहीं; परिवार खुश है, पर घड़ीसाज़ कहता है 'समय अपना "
+        "हिसाब ज़रूर लेता है' और छोटू की शक्ति 5 सेकंड रह जाती है। वहीं कट।",
+        "शहर की बड़ी घड़ी गिरने वाली है, छोटू के पास सिर्फ़ 5 सेकंड हैं; वह सबको बचाता है, शक्ति चली जाती "
+        "है — पर आखिरी फ्रेम में घड़ी की सुई एक सेकंड पीछे जाती है। सीज़न वहीं कट।",
+     ]},
+]
+
+
+def _hindi_episode(state: dict) -> dict:
+    """Next Hindi cliffhanger episode (alternates with normal stories; see next_format)."""
+    part = int(state.get("hindi_series_part", 1))
+    arc = HINDI_SERIES[((part - 1) // 10) % len(HINDI_SERIES)]
+    beat_i = (part - 1) % 10
+    prev = arc["beats"][beat_i - 1] if beat_i else "यह पहला भाग है; हीरो और उसकी सबसे कमज़ोर शक्ति का परिचय इसी भाग में दो।"
+    fmt = dict(BY_KEY["magic_rule"])
+    fmt["key"] = "hindi_episodic"
+    fmt["name"] = f"Hindi episodic series: {arc['title']} भाग {beat_i + 1}"
+    fmt["hooks"] = ["सबने *मज़ाक* उड़ाया… 😱", "F-रैंक वाला *हीरो*? 🔥"]
+    fmt["brief"] = (
+        f"HINDI EPISODIC CLIFFHANGER — {arc['title']}, भाग {beat_i + 1} (owner approved 22 Dec 2026: English "
+        "episode failed with our India audience, Hindi reels won; same cliffhanger structure, now Hindi and "
+        "short). OVERRIDE the story-time brief above for this video: no Sharma family, magic/power is allowed, "
+        "this is a continuing series. SERIES BIBLE (same hero, same power, every part): " + arc["bible"] +
+        f" PREVIOUS PART ended here (continue from it, do not repeat it): {prev} "
+        f"THIS PART must tell exactly this beat, in your own words: {arc['beats'][beat_i]} "
+        "RULES: Hindi in Devanagari, first-person hero narration. LINE 1 = humiliation or consequence already "
+        "happening in the first 3 seconds (everyone laughing, the rank card, the voice calling) — no intro, no "
+        "scene-setting. One small public payoff or reveal in the middle so viewers feel progress, then end "
+        "EXACTLY on the cliffhanger in the beat: no resolution, no moral. Final spoken line = one short "
+        "comment question about this part's choice/danger + follow tease for the next part, e.g. "
+        f"'आरव अंदर जाए या भागे? भाग {beat_i + 2} के लिए Follow करो!' (vary the wording, name this hero). "
+        "Continuity exception to the variety rule below: same hero/power/setting as previous parts is required; "
+        "only the beat is new."
+    )
+    fmt["episodic"] = True
+    fmt["series_part"] = beat_i + 1
+    fmt["loop"] = "open_end"
+    fmt["voice"] = "the hero narrates in first person and admits the mistake early"
+    fmt["opening"] = "open on the consequence already happening, explain the cause after"
+    fmt["payoff"] = "the payoff leaves one warm unanswered question for the comments"
+    state["hindi_series_part"] = part + 1
+    return fmt
+
 
 def _seasonal_today(state: dict) -> tuple[str, str] | None:
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
@@ -233,25 +346,17 @@ def next_format() -> dict:
     """The next story format in the rotation (shared by every story video so neighbours differ), with this video's
     loop experiment attached as fmt["loop"]."""
     state = read_json(STATE_FILE, {"next": 0, "history": []})
-    today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
-    if today in EPISODE_TEST and today not in state.get("episode_test_used", []):
-        fmt = dict(BY_KEY["magic_rule"])
-        fmt["key"] = "episodic_fantasy"
-        fmt["name"] = "Episodic fantasy (test)"
-        fmt["brief"] = EPISODE_TEST[today] + " LANGUAGE OVERRIDE: write title, narration, description and end card in simple English (this test targets the English fantasy audience); ignore Hindi instructions elsewhere. LENGTH OVERRIDE: this episode is 18-24 lines / up to 320 words; ignore any 45-second or 95-word limit elsewhere."
-        fmt["episodic"] = True
-        state["episode_test_used"] = (state.get("episode_test_used", []) + [today])[-5:]
-        variants = active_variants()
-        li = state.get("loop_next", 0)
-        fmt["loop"] = "open_end"
-        state["loop_next"] = (li + 1) % len(variants)
-        fmt["voice"] = "the hero narrates in first person and admits the mistake early"
-        fmt["opening"] = "open on the consequence already happening, explain the cause after"
-        fmt["payoff"] = "the payoff leaves one warm unanswered question for the comments"
+    seasonal = _seasonal_today(state)
+    if not seasonal and state.get("episodic_next", True):
+        # Hindi episodic slot: alternate episode / normal story across the 2 daily slots. Seasonal
+        # (Uttarayan 8-13 Jan) stories take precedence above and leave this toggle untouched, so the
+        # series pauses for that slot only and resumes with the next part, never skipping one.
+        fmt = _hindi_episode(state)
+        state["episodic_next"] = False
         state["history"] = (state.get("history", []) + [fmt["key"]])[-30:]
+        state["loop_history"] = (state.get("loop_history", []) + [fmt["loop"]])[-30:]
         write_json(STATE_FILE, state)
         return fmt
-    seasonal = _seasonal_today(state)
     if seasonal:
         day, angle = seasonal
         fmt = dict(BY_KEY["magic_rule"])
@@ -264,6 +369,7 @@ def next_format() -> dict:
     else:
         fmt = dict(BY_KEY[ROTATION[state["next"] % len(ROTATION)]])
         state["next"] = (state["next"] + 1) % len(ROTATION)
+        state["episodic_next"] = True
     variants = active_variants()
     li = state.get("loop_next", 0)
     fmt["loop"] = variants[li % len(variants)]["key"]
