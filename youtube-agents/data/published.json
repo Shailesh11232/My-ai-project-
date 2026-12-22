@@ -812,7 +812,7 @@
     "privacy": "scheduled",
     "duration_seconds": 72.3,
     "publish_at": "2026-12-22T06:00:00+00:00",
-    "youtube_status": "private",
+    "youtube_status": "public",
     "stats": {
       "viewCount": 0,
       "likeCount": 0
@@ -827,7 +827,11 @@
     "privacy": "scheduled",
     "duration_seconds": 34.0,
     "publish_at": "2026-12-22T10:30:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "public",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "b12214588",
@@ -848,6 +852,17 @@
     "uploaded_at": "2026-12-21T22:17:13+00:00",
     "privacy": "scheduled",
     "duration_seconds": 31.6,
-    "publish_at": "2026-12-22T17:30:00+00:00"
+    "publish_at": "2026-12-22T17:30:00+00:00",
+    "youtube_status": "private"
+  },
+  {
+    "id": "b12226912",
+    "youtube_id": "r3Rnnx9C-Lo",
+    "url": "https://youtu.be/r3Rnnx9C-Lo",
+    "title": "पापा रात को टिफिन छुपाकर क्यों खाते थे? 🥺 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-22T12:43:20+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 25.5,
+    "publish_at": "2026-12-22T14:00:00+00:00"
   }
 ]
