@@ -54,9 +54,9 @@ upload:
   # whatever is set here; that does not seem to apply to this channel. The analysis checks it: if a scheduled video is
   # still private after its time, the report and the log say so (README: "Why are my YouTube uploads private?").
   privacy: scheduled            # scheduled | public | unlisted | private
-  # India time. Chosen so a video made by a daily job (10:11, 14:41, 19:11, 21:41, each takes about 40 minutes) goes
-  # public about an hour after the job starts: 4 videos a day, the same as the 4 slots that upload to YouTube.
-  publish_times: ["11:30", "16:00", "20:30", "23:00"]
+  # India time. 8 go-live times for 2 videos a day: a late upload always finds a free time the same
+  # day instead of exhausting 4 times and slipping to the next day (YouTube lag fix, 2026-12-22).
+  publish_times: ["09:30", "11:30", "13:30", "15:30", "17:30", "19:30", "21:30", "23:00"]
   publish_min_lead_minutes: 20  # never schedule closer than this to the upload (a time that is too close waits for the next one)
   category_id: 27               # 27 = Education, 24 = Entertainment, 28 = Science & Tech, 22 = People & Blogs
   made_for_kids: true          # required by YouTube (COPPA) when videos are aimed at children
@@ -93,27 +93,30 @@ instagram:
     account: "thevideovaultai"
     brand: "TheVideoVault: magical stories and mind-blowing facts in Hindi"
 
-# 14-day test from 2026-12-19 evening (owner's choice): 4 videos a day, each posted to YouTube AND Instagram
-# (cron-job.org starts them; GitHub's timer is the backup). Before this: 7 slots a day, all to Instagram.
+# Quality over quantity from 2026-12-22 (owner's choice): 2 story videos a day, each posted to YouTube
+# AND Instagram (cron-job.org starts them; GitHub's timer is the backup). Before this: 4/day test from
+# 2026-12-19, and 7 slots a day before that. Illustrated removed: low ceiling (~131 avg views).
 #   illustrated = AI-drawn picture story for EVERYONE: emotional life lessons; the art style changes every video
 #   story  = Hindi 3D blocky "story time" for EVERYONE: twists, karma, family, funny life (not "made for kids")
 #   motion = trending-topic video from today's research (facts, money, motivation...), general audience
 #   blocky = Hindi 3D kids-only story, made for kids
 daily:
-  # 3 story + 1 illustrated. The motion/facts slot is paused: fact Reels were among the weakest on Instagram
-  # (~60-79 views), and the Dec 13 growth review found illustrated Reels averaged ~131 views (never over 183)
-  # while story/blocky reached 160-2,533, so illustrated keeps only 1 slot as a controlled test.
-  # Slot times (India): slot 0 10:11 story, slot 1 14:41 story, slot 2 19:11 story, slot 3 12:41 illustrated.
-  # Judge after 14 days against 7-13 Dec (4,568 views, 9 Profile Visits, 0 Comments, 10 followers):
-  # keep 4/day if views per Reel and Profile Visits rise; revert only if both fall.
-  slots: [story, story, story, illustrated]
+  # 2 story only. Motion/facts paused (weakest, ~60-79 views) and illustrated removed 2026-12-22
+  # (Dec 13 review: ~131 avg, never over 183, while story/blocky reached 160-2,533; under-100 audit
+  # 22 Dec confirmed burst posting cannibalised views). Quality not quantity.
+  # Slot times (India): slot 0 14:41 story, slot 1 19:11 story (afternoon + evening).
+  # NOTE: existing timers fire slot 0 at 10:11 and slot 1 at 14:41, slot 2/3 timers now skip via the
+  # daily.py guard. To actually run at 14:41/19:11, remap cron-job.org jobs to slot 0=14:41, slot 1=19:11.
+  # Judge after 14 days against 7-13 Dec baseline (4,568 views, 9 Profile Visits, 0 Comments,
+  # 10 followers) and the 4/day period: keep 2/day if views per Reel and Profile Visits rise.
+  slots: [story, story]
   # Times (India) of the research and the slots, as set in cron-job.org. They're used to skip GitHub's backup
   # timer when it starts a job more than max_late_hours late. Each job only ever runs once a day.
   # Old slot 4/5/6 timers (21:41, 17:11, 08:41) are disabled: daily.run skips slots beyond this list,
   # so a leftover cron-job.org job for them makes nothing. Delete those cron-job.org jobs when convenient.
   research_time: "08:47"
-  times: ["10:11", "14:41", "19:11", "12:41"]   # slot 0-3 (India time)
-  # All 4 slots go to YouTube too (4 uploads/day is within YouTube's free quota), so none are Instagram-only.
+  times: ["14:41", "19:11"]   # slot 0-1 (India time)
+  # Both slots go to YouTube too, so none are Instagram-only.
   instagram_only_slots: []
   # GitHub's own timer starts jobs 6-9 hours late on this repo (Dec 6: every job started 6.6-9.3 h late). Backup runs are
   # therefore only skipped when they are more than this many hours late, and a timer that fires after midnight makes up
