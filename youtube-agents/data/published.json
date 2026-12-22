@@ -812,7 +812,11 @@
     "privacy": "scheduled",
     "duration_seconds": 72.3,
     "publish_at": "2026-12-22T06:00:00+00:00",
-    "youtube_status": "private"
+    "youtube_status": "private",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   },
   {
     "id": "il12214063",
