@@ -863,6 +863,10 @@
     "uploaded_at": "2026-12-22T12:43:20+00:00",
     "privacy": "scheduled",
     "duration_seconds": 25.5,
-    "publish_at": "2026-12-22T14:00:00+00:00"
+    "publish_at": "2026-12-22T14:00:00+00:00",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    }
   }
 ]
