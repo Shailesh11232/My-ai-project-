@@ -73,7 +73,15 @@ RULES = f"""WATCH-TIME RULES (most important: our analytics show viewers decide 
        or secret power reveal must NOT land before about 70% of the story (roughly line 6 of 8, line 7 of 10).
        Before that point, every line either deepens the mystery or raises the stakes.
    E - END STRONG: last 2 lines deliver the biggest payoff/twist, then the story-specific comment question +
-       follow cliffhanger/tease (rule 11). No moral speech after the payoff; end on the sting."""
+       follow cliffhanger/tease (rule 11). No moral speech after the payoff; end on the sting.
+13. TRAP ADDITIONS (owner approved 23 Dec 2026; tease/answer-late already covered by rule 12, do not repeat):
+   R - RE-HOOK EVERY 15-20 SECONDS: about every 3 lines (roughly line 3-4 and again line 6-7), drop a NEW
+       question, twist or clue that resets curiosity ("पर असली बात तो ये थी…", a new character enters, the
+       rule hits someone unexpected). A re-hook must change what the viewer is waiting for, not just repeat
+       the first question louder. No 15-second stretch may feel settled or predictable.
+   P - PUSH TO NEXT: the instant the payoff lands, push to the NEXT video specifically: end card / final line
+       and caption tease the exact next part or tomorrow's story (its rule, hero or trouble by name), never a
+       generic "follow for more". Episodes name part N+1's danger; normal stories name tomorrow's rule/trouble."""
 
 
 def lessons() -> str:
