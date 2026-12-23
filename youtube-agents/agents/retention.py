@@ -63,7 +63,17 @@ RULES = f"""WATCH-TIME RULES (most important: our analytics show viewers decide 
    reason to follow. The final spoken line or end card pairs (a) the story-specific comment question above with
    (b) a follow hook that teases TOMORROW's new rule or the next Sharma-family trouble, tied to this story
    (e.g. "कल इस शहर में झूठ बोलने पर नाक लंबी होगी… Follow कर लो!"). Vary the wording every video; never use
-   identical boilerplate, and never end with only "like and subscribe"."""
+   identical boilerplate, and never end with only "like and subscribe".
+12. B-O-R-E RETENTION (owner approved 23 Dec 2026, applies to normal stories AND Hindi episodes):
+   B - BUILD CURIOSITY: line 1 raises a specific unanswered question (who/why/what happens next), not just a
+       strange rule stated flatly. The viewer must need the answer.
+   O - OPEN A LOOP: that question stays open. Never answer it in the line that raises it, and never explain the
+       full rule/secret/culprit early. If a small answer lands, a bigger question opens in the same/next line.
+   R - REVEAL SLOWLY: middle lines give clues, wrong guesses and partial reveals only. The full answer, twist
+       or secret power reveal must NOT land before about 70% of the story (roughly line 6 of 8, line 7 of 10).
+       Before that point, every line either deepens the mystery or raises the stakes.
+   E - END STRONG: last 2 lines deliver the biggest payoff/twist, then the story-specific comment question +
+       follow cliffhanger/tease (rule 11). No moral speech after the payoff; end on the sting."""
 
 
 def lessons() -> str:
