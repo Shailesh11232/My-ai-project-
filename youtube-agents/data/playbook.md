@@ -1,15 +1,16 @@
-PLAYBOOK from watching the top 8 Hindi story Shorts (2026-12-20; details: data/reports/study-2026-12-20.md)
-* **Topic Selection:** Choose hyper-relatable Indian themes: Saas-Bahu (सास-बहू) household rivalry, underdog survival/crafting, or nostalgic rural village life.
-* **First 3 Seconds Hook:** Start *in media res* with high-stakes urgency, an animal/child crisis, or direct eye-contact terror—never start with greetings.
-* **First Line Rule:** Deliver a high-drama opening sentence within 2 seconds (e.g., "देवरानी जी जल्दी चलो, मम्मी जी आखरी सांसें ले रही हैं!" or "पापा, मैं स्कूल जा रहा हूँ!").
-* **Character Design:** Pair extreme contrasting archetypes—scheming elder sister-in-law (जेठानी) vs. innocent younger sister-in-law (छोटी बहू), or humble rural artisan vs. arrogant wealthy elite.
-* **Plot Turn (Absurd Escalation):** Turn the story by escalating a minor issue into dramatic or global consequences (e.g., a wrong classroom answer forcing a dad to rename the Burj Khalifa).
-* **Plot Turn (Transformation Arc):** Include a step-by-step DIY crafting or farming montage where raw materials transform into a stunning final result.
-* **Plot Turn (Obstacle & Secret Plan):** Reveal a villain's sabotage (e.g., dumping a jar of salt into food) that forces the protagonist to invent a clever, fast solution.
-* **Voice Speed & Emotion:** Use high-speed, expressive Hindi dubbing with exaggerated tonal swings—shifting rapidly from fake tragedy and panic to witty banter and smug victory.
-* **Mid-Video Audience Hook:** Break the fourth wall during the narrative crisis to ask viewers for support against the antagonist (e.g., "जेठानी का घमंड तोड़ने के लिए एक लाइक और सब्सक्राइब करो!").
-* **Sound Effects (ASMR):** Layer crisp, tactile audio for physical actions (chopping vegetables, slicing seeds, cutting cloth, soil digging, or coins clinking).
-* **Music Structure:** Start with dramatic soap-opera suspense stings, transition into rhythmic acoustic folk during work scenes, and end with a high-energy bass/swag beat or warm flute.
-* **On-Screen Text:** Limit text strictly to crucial context markers like locations/years (e.g., "बिहार, 1994"), physical item labels (e.g., "नमक"), or clear subtitles for punchlines.
-* **Video Length:** Target 90 to 180 seconds to allow enough time for full character conflict, a transformation process, and a satisfying payout.
-* **Ending & Call to Action:** End on the underdog's clear victory while the villain fumes in defeat, immediately followed by a hero-focused plea (e.g., "भैया के लिए एक लाइक करो").
+PLAYBOOK from watching the top 5 Hindi story Shorts (2026-12-23; details: data/reports/study-2026-12-23.md)
+* **विषय का चुनाव (Topics):** कहानी को भारतीय परिवेश—पारिवारिक ड्रामा (सास-बहू), स्कूल और दोस्ती का त्याग, या गाँव में अचानक आए संकट (बाघ या आंधी-तूफान) पर आधारित रखें, जहाँ दांव पर अपनापन या सुरक्षा लगी हो।
+* **पहला दृश्य और पहली लाइन (First 3 Seconds Hook):** पहले 3 सेकंड में ही चीख, चेतावनी या विरोधाभास के साथ शुरुआत करें; दर्शक को सोचने का मौका न दें (उदा. "उठो! उठो! गाँव में शेर आ गया है!" या "देवरानी जी जल्दी चलो, मम्मी जी आखरी साँसे ले रही हैं!").
+* **विरोधाभासी शुरुआत (Paradoxical Opening):** दृश्य में जो दिख रहा हो, वॉइसओवर में ठीक उसका उल्टा बोलकर जिज्ञासा पैदा करें (उदा. कॉपी में शून्य अंक दिखते ही लाइन: "बद्री बुड़बक नहीं था...").
+* **पारंपरिक चरित्र (Archetype Characters):** तुरंत पहचाने जाने वाले भारतीय पात्र बनाएं—सख्त मास्टरजी, देसी माँ-बाप, धोती-कुर्ता या साड़ी में ग्रामीण परिवार, और स्कूल यूनिफॉर्म पहने मासूम बच्चे।
+* **चरित्रों का द्वंद्व (Character Dynamic):** हमेशा दो विपरीत स्वभाव के पात्र आमने-सामने रखें (चालाक बनाम भोली, कमज़ोर दोस्त बनाम मददगार साथी) ताकि सहानुभूति या तनाव तुरंत उभर सके।
+* **कहानी का मोड़ (The Narrative Turn):** कहानी के मध्य में एक ऐसा अप्रत्याशित खुलासा (Plot Twist) लाएं जो पूरी बात बदल दे—जैसे किसी की नाकामी वास्तव में उसकी वफ़ादारी निकले ("बद्री को सब आता है") या बीमारी केवल एक बहाना ("तेरी योजना काम आ गई!").
+* **संकट का चरम (Climactic Tension):** मुख्य मोड़ से ठीक पहले खतरे या मजबूरी को चरम पर ले जाएं (रात का सन्नाटा और खिड़की पर चमकती आँखें, या पिता का रोते हुए मिन्नत करना)।
+* **आवाज की गति (Voice Speed):** संकट और अफ़रातफ़री के दृश्यों में आवाज़ तेज और घबराहट भरी रखें ("जल्दी दरवाज़ा बंद करो!"), और भावनात्मक क्षणों में गति धीमी व गंभीर कर दें।
+* **संवादों में भावना (Vocal Emotion):** वॉइसओवर में बनावटीपन न हो; ठेठ देसी बोलचाल, तड़प, हास्य या राहत की वास्तविक सांस सुनाई देनी चाहिए।
+* **संगीत का चुनाव (Music):** भारतीय पृष्ठभूमि संगीत का प्रयोग करें—तनाव में गहरा सस्पेंस/ड्रम्स और भावनात्मक दृश्यों में बांसुरी या धीमा एकॉस्टिक गिटार, जो क्लाइमेक्स पर तेज़ (swell) हो जाए।
+* **ध्वनि प्रभाव (Foley & SFX):** बैकग्राउंड आवाज़ों को बारीकी से जोड़ें—बाघ की गुर्राहट, कुंडी लगाने की खटखट, तूफानी हवा, या कागज़ पर पेन चलने की स्पष्ट आवाज़।
+* **ऑन-स्क्रीन टेक्स्ट (On-Screen Text):** पूरी स्क्रीन पर सबटाइटल भरने के बजाय केवल सबसे भारी शब्दों या पंचलाइन को बड़े, रंगीन अक्षरों में फ्लैश करें (उदा. 'POORA SCHOOL', 'सब आता है').
+* **अवधि (Length):** कहानी की बनावट के अनुसार समय तय करें—तीखे थ्रिलर व इमोशनल ट्विस्ट को 35 से 55 सेकंड में समेटें, जबकि विस्तृत पारिवारिक ड्रामे को अधिकतम 3 मिनट तक रखें।
+* **सुखद अंत (Relief/Warm Ending):** अंत हमेशा तनावमुक्ति और सकारात्मकता पर करें—सुबह की खिली धूप, पिता का बेटे को गले लगाना, या साज़िश पूरी होने पर ठहाका।
+* **अंतिम पंचलाइन (Closing Punch):** वीडियो समाप्त करते समय एक यादगार लाइन या दृश्य छोड़ें जो चेहरे पर मुस्कान लाए (उदा. साइकिल पर जीत का जश्न या "एकदम लल्लनटॉप" जैसा मुहावरा)।
