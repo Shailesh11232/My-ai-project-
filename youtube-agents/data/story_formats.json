@@ -1,7 +1,6 @@
 {
   "next": 7,
   "history": [
-    "magic_rule",
     "sacrifice",
     "mystery",
     "underdog",
@@ -30,11 +29,11 @@
     "comedy",
     "magic_rule",
     "sacrifice",
-    "mystery"
+    "mystery",
+    "hindi_episodic"
   ],
   "loop_next": 4,
   "loop_history": [
-    "promise",
     "open_end",
     "cascade",
     "cold_open",
@@ -63,6 +62,7 @@
     "cold_open",
     "false_ending",
     "promise",
+    "open_end",
     "open_end"
   ],
   "voice_next": 3,
@@ -70,5 +70,7 @@
   "payoff_next": 6,
   "episode_test_used": [
     "2026-12-21"
-  ]
+  ],
+  "hindi_series_part": 2,
+  "episodic_next": false
 }
