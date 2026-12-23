@@ -118,6 +118,8 @@ LOOP_RULES = """THE DOPAMINE LOOP (how every line must earn the next one):
 CASCADE IT: a ~8-line story holds 2-3 loops. Rough line map: L1 stakes + question 1 | L2-3 push the wrong
 assumption | L3-4 head fake 1 + rehook (question 2, bigger) | L5-6 head fake 2 | L7 the biggest reveal / payoff |
 L8 the final rehook: a last twist, an open question or a sting that makes people replay, comment or send.
+B-O-R-E TIMING: build curiosity in L1, keep the main loop open, reveal slowly with clues/head fakes only -
+the full answer must not land before ~70% (about L6 of 8); end strong with payoff + comment/follow sting.
 Ban every line that only describes, explains or recaps. Each line must raise, twist or rehook.
 Use words that open loops: "पर", "तभी", "किसी को नहीं पता था", "असली बात तो ये थी", "और फिर…"."""
 
