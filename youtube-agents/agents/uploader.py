@@ -14,7 +14,7 @@ class YouTubeQuotaError(RuntimeError):
 
 
 PRIVACY_CHOICES = ("scheduled", "public", "unlisted", "private")
-DEFAULT_PUBLISH_TIMES = ["11:30", "16:00", "20:30", "23:00"]   # India time
+DEFAULT_PUBLISH_TIMES = ["12:45", "19:45"]   # India time: lunch + prime evening peak targets
 
 
 def _clock(text) -> tuple[int, int]:
@@ -29,21 +29,40 @@ def _utc(text: str) -> datetime:
 def next_publish_time(cfg: dict, published: list[dict], now: datetime | None = None) -> datetime:
     """When a video uploaded now goes public (upload.privacy: scheduled), in UTC.
 
-    It is the next of upload.publish_times (India time) that is at least upload.publish_min_lead_minutes away and
-    that no other scheduled video has yet, so a burst of uploads (late timers, catch-up runs) is spread over the day."""
+    It is the next of upload.publish_times (India time, the lunch/evening peak targets) that is at
+    least upload.publish_min_lead_minutes away and that no other scheduled video has yet.
+    Late fallback: if generation finished just after a target (within
+    upload.publish_late_grace_minutes) and the next target is hours away, go public as soon as
+    allowed in the same peak window instead of slipping to the next target or next day — unless
+    another video already goes public near then (a burst stays spread over the targets)."""
     up = cfg.get("upload") or {}
     times = sorted(up.get("publish_times") or DEFAULT_PUBLISH_TIMES, key=_clock)
-    earliest = ((now or datetime.now(timezone.utc)).astimezone(TZ)
-                + timedelta(minutes=float(up.get("publish_min_lead_minutes", 20))))
+    now_tz = (now or datetime.now(timezone.utc)).astimezone(TZ)
+    earliest = now_tz + timedelta(minutes=float(up.get("publish_min_lead_minutes", 20)))
     taken = {_utc(p["publish_at"]) for p in published if p.get("publish_at")}
+    candidate = None
     for days in range(31):
         day = (earliest + timedelta(days=days)).date()
         for t in times:
             hour, minute = _clock(t)
             at = datetime(day.year, day.month, day.day, hour, minute, tzinfo=TZ).astimezone(timezone.utc)
             if at >= earliest and at not in taken:
-                return at
-    return earliest.astimezone(timezone.utc).replace(second=0, microsecond=0)   # every time is taken: as soon as allowed
+                candidate = at
+                break
+        if candidate:
+            break
+    if candidate is None:
+        return earliest.astimezone(timezone.utc).replace(second=0, microsecond=0)
+    grace = timedelta(minutes=float(up.get("publish_late_grace_minutes", 120)))
+    missed = [now_tz.replace(hour=h, minute=m, second=0, microsecond=0)
+              for h, m in (_clock(t) for t in times)]
+    missed = [at for at in missed if at <= now_tz]
+    soon = earliest.astimezone(timezone.utc).replace(second=0, microsecond=0)
+    if (missed and now_tz - max(missed) <= grace
+            and candidate - soon > timedelta(hours=3)
+            and all(abs((soon - at).total_seconds()) > 3 * 3600 for at in taken)):
+        return soon
+    return candidate
 
 
 def api_time(when: datetime) -> str:

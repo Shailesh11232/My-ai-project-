@@ -54,10 +54,15 @@ upload:
   # whatever is set here; that does not seem to apply to this channel. The analysis checks it: if a scheduled video is
   # still private after its time, the report and the log say so (README: "Why are my YouTube uploads private?").
   privacy: scheduled            # scheduled | public | unlisted | private
-  # India time. 8 go-live times for 2 videos a day: a late upload always finds a free time the same
-  # day instead of exhausting 4 times and slipping to the next day (YouTube lag fix, 2026-12-22).
-  publish_times: ["09:30", "11:30", "13:30", "15:30", "17:30", "19:30", "21:30", "23:00"]
-  publish_min_lead_minutes: 20  # never schedule closer than this to the upload (a time that is too close waits for the next one)
+  # India time. Best India windows for our Hindi audience (96.5% India): lunch and prime evening.
+  # Only 2 go-live targets for 2 videos a day, so videos go public at peak time instead of being
+  # spread over off-peak times. Generation starts ~2 h earlier (daily.times below) because making
+  # a video took ~1 h 45 min observed (19:11 slot posted 20:56 on 19 Dec).
+  publish_times: ["12:45", "19:45"]
+  publish_min_lead_minutes: 15  # never schedule closer than this to the upload
+  # If generation finishes just after a target (within this many minutes), go public ~15 min later
+  # the same lunch/evening window instead of waiting for the next target or slipping to next day.
+  publish_late_grace_minutes: 120
   category_id: 27               # 27 = Education, 24 = Entertainment, 28 = Science & Tech, 22 = People & Blogs
   made_for_kids: true          # required by YouTube (COPPA) when videos are aimed at children
   contains_synthetic_media: true  # YouTube asks you to label AI-generated voices/visuals
@@ -79,6 +84,12 @@ instagram:
   # held and the next daily/research run posts it. Use [] to post the moment a video is ready.
   post_window: ["07:00", "23:30"]
   timezone: Asia/Kolkata
+  # Instagram's API here publishes immediately (no scheduled publish), so the job waits for the
+  # next peak target if the Reel is ready early: lunch 12:45 and prime evening 19:45 India time.
+  # It waits at most publish_wait_max_minutes; ready later than a target, or much earlier (catch-up
+  # run), it posts at once rather than holding the Reel for hours. Use [] to post when ready.
+  publish_targets: ["12:45", "19:45"]
+  publish_wait_max_minutes: 90
   # Never post two Reels back to back: if the last one went out less than this long ago, wait (up to max_wait_minutes).
   min_gap_minutes: 90
   max_wait_minutes: 20
@@ -104,9 +115,13 @@ daily:
   # 2 story only. Motion/facts paused (weakest, ~60-79 views) and illustrated removed 2026-12-22
   # (Dec 13 review: ~131 avg, never over 183, while story/blocky reached 160-2,533; under-100 audit
   # 22 Dec confirmed burst posting cannibalised views). Quality not quantity.
-  # Slot times (India): slot 0 14:41 story, slot 1 19:11 story (afternoon + evening).
-  # NOTE: existing timers fire slot 0 at 10:11 and slot 1 at 14:41, slot 2/3 timers now skip via the
-  # daily.py guard. To actually run at 14:41/19:11, remap cron-job.org jobs to slot 0=14:41, slot 1=19:11.
+  # Generation trigger times (India), NOT publish times: making a video takes ~1 h 45 min observed,
+  # so slot 0 starts 10:41 to publish ~12:45 (lunch) and slot 1 starts 17:41 to publish ~19:45
+  # (prime evening). Instagram waits for the target if ready early; YouTube schedules to the target.
+  # TIMER REMAP NEEDED (cron-job.org, owner only): slot 0 job 10:41 IST (05:11 UTC),
+  # slot 1 job 17:41 IST (12:11 UTC). Research stays 08:47 IST (03:17 UTC).
+  # Until remapped, old timers (slot 0 10:11, slot 1 14:41) still work: slot 0 Reel waits to 12:45,
+  # slot 1 YouTube schedules to 19:45, but slot 1 Reel posts when ready (~16:26, off-peak).
   # Judge after 14 days against 7-13 Dec baseline (4,568 views, 9 Profile Visits, 0 Comments,
   # 10 followers) and the 4/day period: keep 2/day if views per Reel and Profile Visits rise.
   slots: [story, story]
@@ -115,7 +130,7 @@ daily:
   # Old slot 4/5/6 timers (21:41, 17:11, 08:41) are disabled: daily.run skips slots beyond this list,
   # so a leftover cron-job.org job for them makes nothing. Delete those cron-job.org jobs when convenient.
   research_time: "08:47"
-  times: ["14:41", "19:11"]   # slot 0-1 (India time)
+  times: ["10:41", "17:41"]   # slot 0-1 generation triggers (India time); publish targets 12:45 / 19:45
   # Both slots go to YouTube too, so none are Instagram-only.
   instagram_only_slots: []
   # GitHub's own timer starts jobs 6-9 hours late on this repo (Dec 6: every job started 6.6-9.3 h late). Backup runs are
