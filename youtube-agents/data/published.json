@@ -859,7 +859,7 @@
     "publish_at": "2026-12-22T17:30:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 1,
+      "viewCount": 0,
       "likeCount": 0
     }
   },
@@ -935,6 +935,17 @@
     "stats": {
       "viewCount": 0,
       "likeCount": 0
-    }
+    },
+    "youtube_status": "public"
+  },
+  {
+    "id": "b12247151",
+    "youtube_id": "rRoAomUiV8E",
+    "url": "https://youtu.be/rRoAomUiV8E",
+    "title": "रात 12 बजे बंद कमरे की आवाज़ 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-24T17:09:20+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 35.9,
+    "publish_at": "2026-12-25T07:15:00+00:00"
   }
 ]
