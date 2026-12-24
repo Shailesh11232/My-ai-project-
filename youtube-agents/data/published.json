@@ -859,7 +859,7 @@
     "publish_at": "2026-12-22T17:30:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0
     }
   },
@@ -888,7 +888,7 @@
     "duration_seconds": 31.3,
     "publish_at": "2026-12-23T04:00:00+00:00",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 3,
       "likeCount": 0
     },
     "youtube_status": "public"
