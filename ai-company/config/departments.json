@@ -1,0 +1,6 @@
+[
+  { "id": "content", "name": "Content", "hi": "कंटेंट", "floor": 0, "lead": "script", "rules": ["Bhasha: bolchaal ki Hindi, Devanagari mein.", "Pehle 2 second mein hook. Bina hook ke kahani pass nahi hogi.", "Awaaz mein jaan honi chahiye: pitch, speed aur pause baar baar badlo.", "Bachchon ke liye surakshit: darawna, ganda ya khatarnak kuch nahi."] },
+  { "id": "dev", "name": "Dev", "hi": "डेवलपमेंट", "floor": 1, "lead": "claude", "rules": ["Chhota badlav, test ke saath.", "Keys aur passwords kabhi code ya log mein nahi."] },
+  { "id": "sales", "name": "Sales", "hi": "सेल्स", "floor": 2, "lead": "sales", "rules": ["Imaandaar aur chhota mail. Pehli line client ke kaam ki ho.", "Client ka naam ya daam pata nahi to {{...}} chhodo.", "Spam nahi: ek client, ek mail, aur mana karne ka aasaan raasta."] },
+  { "id": "admin", "name": "Finance + Admin", "hi": "एडमिन", "floor": 3, "lead": "admin", "rules": ["Sirf padho aur chhaanto. Kuch pay, delete ya reply mat karo.", "OTP aur password wale mail ka content kabhi save mat karo."] }
+]

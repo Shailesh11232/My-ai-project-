@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>AI company office</title>
+<meta name="claude:search" content="A 3D cartoon office tower where AI agents work as employees. Four floors are departments: content, dev, sales and admin. Tap an agent for its role, tasks and logs. Other tabs hold a task board with owner approvals, an activity log, weekly performance and cost, and the company rules. Also known as an agent workspace or virtual office.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2a36">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e23b32'/%3E%3Cpath d='M12 9v14l12-7z' fill='%23fff6e6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<nav class="bar" id="bar" hidden aria-label="Pages">
+  <a href="#office">Office</a><a href="#tasks">Tasks <b id="todo" hidden></b></a><a href="#activity">Activity</a><a href="#reports">Reports</a><a href="#company">Company</a>
+</nav>
+<p class="demo" id="demo" hidden>Demo: sample data, koi mail nahi jaata.</p>
+
+<form class="login" id="login" hidden>
+  <h1>VideoVault AI <span>का ऑफिस</span></h1>
+  <label for="pass">Owner passcode</label>
+  <input id="pass" type="password" autocomplete="current-password" required>
+  <button class="go">Andar jao</button>
+  <p id="loginMsg" role="alert"></p>
+</form>
+<p id="boot">Office khul raha hai…</p>
+
+<section id="v-office" class="view" hidden>
+  <div class="hero" id="hero">
+    <canvas id="scene" role="img" aria-label="Company ka 3D office. Har agent ka kaam neeche aur Tasks page par likha hai."></canvas>
+    <div id="bubbles"></div>
+    <div class="lead" id="lead">
+      <h1 id="coName"></h1>
+      <div class="clock"><b id="clock">--:--</b><span id="date"></span></div>
+      <a class="next" href="#tasks"><b id="apN">0</b><span>approval baaki</span></a>
+    </div>
+    <p id="hint">Ungli se ghumao, kisi par bhi tap karo</p>
+    <div class="tools" id="tools" role="group" aria-label="Office ghoomo">
+      <button type="button" data-look="all" aria-pressed="true">Sab</button>
+      <button type="button" data-look="0" aria-pressed="false" aria-label="Content floor">1</button>
+      <button type="button" data-look="1" aria-pressed="false" aria-label="Dev floor">2</button>
+      <button type="button" data-look="2" aria-pressed="false" aria-label="Sales floor">3</button>
+      <button type="button" data-look="3" aria-pressed="false" aria-label="Owner aur Admin floor">4</button>
+      <button type="button" id="tour" aria-pressed="false">Tour</button>
+      <button type="button" id="motion" aria-label="Animation roko"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 4.5v15l12-7.5z"/></svg></button>
+      <button type="button" id="full" aria-label="Poori screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2.6H6.6V10H4zM14 4h6v6h-2.6V6.6H14zM4 14h2.6v3.4H10V20H4zM17.4 14H20v6h-6v-2.6h3.4z"/></svg></button>
+    </div>
+    <section class="card" id="card" role="dialog" aria-labelledby="cardName" hidden></section>
+  </div>
+  <div class="band cols">
+    <article class="panel"><h2>Aapka faisla chahiye</h2><div id="mine"></div></article>
+    <article class="panel"><h2>Abhi office mein</h2><ol class="feed" id="live"></ol><a class="more" href="#activity">Poori activity</a></article>
+  </div>
+</section>
+
+<section id="v-tasks" class="view band" hidden>
+  <div class="head"><h1>Task board</h1><div class="acts"><button type="button" id="run">Abhi kaam chalao</button><button type="button" class="go" id="add">Naya task</button></div></div>
+  <div class="board" id="board"></div>
+</section>
+<section id="v-activity" class="view band" hidden>
+  <div class="head"><h1>Activity</h1><label class="pick">Kiska kaam <select id="who"></select></label></div>
+  <article class="panel"><ol class="feed" id="feed"></ol><button type="button" id="older">Purani dikhao</button></article>
+</section>
+<section id="v-reports" class="view band" hidden><h1>Reports</h1><div id="reports" class="stack"></div></section>
+<section id="v-company" class="view band" hidden><h1>Company</h1><div id="company" class="stack"></div></section>
+
+<dialog id="task" aria-labelledby="tTitle"></dialog>
+<dialog id="form" aria-labelledby="fTitle"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
