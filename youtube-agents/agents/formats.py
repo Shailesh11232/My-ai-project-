@@ -200,8 +200,8 @@ UTTARAYAN_2027 = {
 
 # Hindi episodic series (owner approved 22 Dec 2026 after the English Episode 1 test: 113 views, 6 s average
 # watch, 53.3% skip, 96.5% India audience; same-day Hindi reels reached 153 views / 10 s / 34% skip).
-# One of the two daily story slots is now a Hindi cliffhanger episode (35-50 s), the other stays a normal
-# rotating Hindi story, so the proven pillars keep running while the series builds a follow-for-Part-2 habit.
+# One of the two daily story slots is a Hindi cliffhanger episode (35-50 s); since 25 Dec 2026 the other is a
+# winner-pattern magical-rule story (old rotating Sharma formats retired at the owner's request).
 # Continuity without parsing generated scripts: each arc has a fixed bible + 10 part beats below; state
 # remembers the next part number, and the writer gets the bible, the previous beat and this part's beat.
 # Uttarayan seasonal stories (8-13 Jan) take precedence and do not consume an episode part.
@@ -371,7 +371,23 @@ def next_format() -> dict:
         fmt["seasonal"] = day
         state["seasonal_used"] = (state.get("seasonal_used", []) + [day])[-10:]
     else:
-        fmt = dict(BY_KEY[ROTATION[state["next"] % len(ROTATION)]])
+        # Second daily slot (owner, 25 Dec 2026): NO old-fashioned rotating Sharma stories.
+        # Both slots are new style now: Hindi episodic cliffhanger alternates with a WINNER-PATTERN
+        # magical-rule story, modelled on our best reels (kind words make you taller 2,533 views,
+        # anger shrinks you 1,639, lying lights a bulb 1,574, broken promise shadow runs 1,547):
+        # "इस शहर में <everyday action> तो <visible magical consequence>" with a bad/funny side
+        # effect, never a plain moral speech. B-O-R-E/TRAP loop rules below still apply.
+        fmt = dict(BY_KEY["magic_rule"])
+        fmt["key"] = "winner_magic_rule"
+        fmt["brief"] = (
+            "WINNER-PATTERN MAGICAL-RULE STORY (owner approved 25 Dec 2026; old rotating Sharma "
+            "formats are retired). Copy the SHAPE of our best reels, never their words: title and "
+            "line 1 name an everyday action AND its visible magical consequence in this town "
+            "(e.g. 'गुस्सा करते ही कद छोटा हो गया', 'झूठ छुपाते ही बत्ती जल जाती है'). The rule "
+            "must be NEW, physical and funny/scary to watch, with a side effect the hero tries to "
+            "hide or exploit; reveal the full rule only after ~70%; end with the biggest payoff, a "
+            "story-specific one-word comment question and a follow tease naming tomorrow's rule. "
+            + fmt.get("brief", ""))
         state["next"] = (state["next"] + 1) % len(ROTATION)
         state["episodic_next"] = True
     variants = active_variants()
