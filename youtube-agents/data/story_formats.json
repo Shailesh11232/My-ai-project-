@@ -1,7 +1,6 @@
 {
   "next": 9,
   "history": [
-    "spooky",
     "plot_twist",
     "comedy",
     "clever",
@@ -30,11 +29,11 @@
     "hindi_episodic",
     "underdog",
     "hindi_episodic",
-    "spooky"
+    "spooky",
+    "hindi_episodic"
   ],
   "loop_next": 1,
   "loop_history": [
-    "false_ending",
     "promise",
     "open_end",
     "cascade",
@@ -63,7 +62,8 @@
     "open_end",
     "unreliable_narrator",
     "open_end",
-    "cold_open"
+    "cold_open",
+    "open_end"
   ],
   "voice_next": 5,
   "opening_next": 1,
@@ -71,6 +71,6 @@
   "episode_test_used": [
     "2026-12-21"
   ],
-  "hindi_series_part": 3,
-  "episodic_next": true
+  "hindi_series_part": 4,
+  "episodic_next": false
 }
