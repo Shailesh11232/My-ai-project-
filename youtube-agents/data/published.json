@@ -947,7 +947,7 @@
     "privacy": "scheduled",
     "duration_seconds": 35.9,
     "publish_at": "2026-12-25T07:15:00+00:00",
-    "youtube_status": "private",
+    "youtube_status": "public",
     "stats": {
       "viewCount": 0,
       "likeCount": 0
@@ -965,6 +965,17 @@
     "stats": {
       "viewCount": 0,
       "likeCount": 0
-    }
+    },
+    "youtube_status": "public"
+  },
+  {
+    "id": "b12253262",
+    "youtube_id": "dlv4UUkZeSQ",
+    "url": "https://youtu.be/dlv4UUkZeSQ",
+    "title": "सब्ज़ी छोड़ते ही थाली चिपक गई 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-25T17:18:13+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 35.4,
+    "publish_at": "2026-12-26T07:15:00+00:00"
   }
 ]
