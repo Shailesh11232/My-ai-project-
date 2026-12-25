@@ -89,7 +89,7 @@ instagram:
   # It waits at most publish_wait_max_minutes; ready later than a target, or much earlier (catch-up
   # run), it posts at once rather than holding the Reel for hours. Use [] to post when ready.
   publish_targets: ["12:45", "19:45"]
-  publish_wait_max_minutes: 90
+  publish_wait_max_minutes: 180  # was 90: generation finishes ~30 min after the 10:41/17:41 trigger, so the Reel was ready ~93 min before the 12:45/19:45 target and posted at once off-peak (24 Dec: episodic at 18:12). 180 holds it to the peak target; a manual run far from a target (>3 h) still posts at once.
   # Never post two Reels back to back: if the last one went out less than this long ago, wait (up to max_wait_minutes).
   min_gap_minutes: 90
   max_wait_minutes: 20
