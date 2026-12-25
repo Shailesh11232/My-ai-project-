@@ -12,6 +12,13 @@ scripts/fetch-data.mjs    Instagram + YouTube se naye numbers lata hai
 tests/                    tests
 ```
 
+## Office mein kya kar sakte ho
+
+- Ungli ya mouse se ghumao, do ungli se zoom karo. `1` se `4` button us floor par le jaate hain, `Sab` poora office dikhata hai.
+- Kisi bhi agent par tap karo: camera paas jaata hai aur uska card khulta hai.
+- Laal publish button, chai machine, boat, sign aur paani par bhi tap karke dekho. Laal button sirf confetti hai, kuch post nahi karta.
+- `Tour` camera ko khud ghumata hai. Pause button sab rok deta hai. Phone mein "Reduce motion" on ho to office ruka hua khulta hai, play dabao.
+
 ## Laptop par chalao
 
 Pehle [Node 22](https://nodejs.org) install karo, phir terminal mein:

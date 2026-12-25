@@ -22,6 +22,17 @@
     <div class="clock"><b id="clock">--:--</b><span id="date">India time</span></div>
     <div class="next"><span id="nextWhat">Next publish</span><b id="countdown">--:--:--</b></div>
   </div>
+  <p id="hint">Ungli se ghumao, kisi par bhi tap karo</p>
+  <div class="tools" id="tools" role="group" aria-label="Office ghoomo">
+    <button type="button" data-look="all" aria-pressed="true">Sab</button>
+    <button type="button" data-look="0" aria-pressed="false" aria-label="Floor 1: Publish aur Analytics">1</button>
+    <button type="button" data-look="1" aria-pressed="false" aria-label="Floor 2: Studio">2</button>
+    <button type="button" data-look="2" aria-pressed="false" aria-label="Floor 3: Research, Script, Code">3</button>
+    <button type="button" data-look="3" aria-pressed="false" aria-label="Floor 4: Head Office">4</button>
+    <button type="button" id="tour" aria-pressed="false">Tour</button>
+    <button type="button" id="motion" aria-label="Animation roko"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 4.5v15l12-7.5z"/></svg></button>
+    <button type="button" id="full" aria-label="Poori screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2.6H6.6V10H4zM14 4h6v6h-2.6V6.6H14zM4 14h2.6v3.4H10V20H4zM17.4 14H20v6h-6v-2.6h3.4z"/></svg></button>
+  </div>
   <p id="loading">Office khul raha hai…</p>
   <section class="card" id="card" role="dialog" aria-labelledby="cardName" hidden></section>
 </header>

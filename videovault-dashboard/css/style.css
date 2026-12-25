@@ -43,7 +43,19 @@ h1 span { display: block; font-size: .72em; font-weight: 600; }
 .bub.break::after, .bub.sleep::after { border-top-color: rgb(255 255 255 / .84); }
 .bub.live { background: var(--red); color: #fff; } .bub.live::after { border-top-color: var(--red); }
 
-.card { position: absolute; z-index: 5; left: 12px; right: 12px; bottom: 12px; background: var(--panel); color: var(--ink); border-radius: 18px; padding: 16px; box-shadow: 0 10px 30px rgb(0 20 30 / .35); max-height: 72%; overflow-y: auto; }
+.bub.say { background: #fff; color: #17282e; font-size: 14px; font-weight: 700; padding: 5px 10px 6px; max-width: 170px; box-shadow: 0 2px 0 rgb(20 40 50 / .22); z-index: 2; }
+.bub.say::after { border-top-color: #fff; }
+
+.tools { position: absolute; z-index: 4; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 18px; background: rgb(6 32 44 / .78); width: max-content; max-width: calc(100% - 12px); }
+.tools button { flex: 1 1 auto; min-width: 36px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 14px; background: none; font-weight: 700; font-size: 15px; display: grid; place-items: center; }
+.tools button:hover { background: rgb(255 255 255 / .14); } .tools button[aria-pressed=true] { background: var(--sun); color: #3b2a00; }
+.tools svg { width: 20px; height: 20px; fill: currentColor; display: block; } .tools .pl, .paused .pa { display: none; } .tools .paused .pl { display: block; } .tools .paused { background: var(--red); }
+#hint { position: absolute; z-index: 3; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 15px; font-weight: 600; text-shadow: 0 1px 8px rgb(6 40 60 / .8); pointer-events: none; }
+.lead { transition: opacity .3s; }
+.hero.full { position: fixed; inset: 0; z-index: 50; height: 100dvh; } .full #scene { touch-action: none; } .lock, .lock body { overflow: hidden; }
+#scene.held { cursor: grabbing; }
+
+.card { position: absolute; z-index: 5; left: 12px; right: 12px; bottom: 12px; background: var(--panel); color: var(--ink); border-radius: 18px; padding: 16px; box-shadow: 0 10px 30px rgb(0 20 30 / .35); max-height: 46%; overflow-y: auto; }
 .card header { display: flex; gap: 12px; align-items: center; padding-right: 44px; }
 .card .close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; font-size: 26px; line-height: 1; }
 .card .now { margin-top: 10px; font-size: 18px; font-weight: 700; }
@@ -106,15 +118,18 @@ td small { display: block; font-size: 13px; line-height: 1.2; } .ok { color: var
 .team .st { font-weight: 600; color: var(--ink); }
 footer.band { padding-bottom: 32px; font-size: 14px; }
 
+@media (max-width: 959px) { .hero.near .lead { opacity: 0; visibility: hidden; } .hero.near #hint { display: none; } }
 @media (min-width: 700px) {
+  .tools button { min-width: 48px; padding: 0 14px; font-size: 16px; }
   .cols, .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bub { max-width: 178px; } .bub i { display: inline; } .bub u { display: none; }
-  .card { left: auto; right: 20px; bottom: 20px; width: 360px; }
+  .card { left: auto; right: 20px; bottom: 20px; width: 360px; max-height: 72%; }
 }
 .bub u { text-decoration: none; }
 @media (min-width: 960px) {
   .hero { height: clamp(640px, 96svh, 1000px); }
   .lead { right: auto; width: 31%; min-width: 310px; padding: 40px 0 0 max(24px, calc((100vw - 1240px) / 2 + 16px)); grid-template-columns: 1fr; gap: 14px; }
+  .hero::before { content: ""; position: absolute; z-index: 2; inset: 0 60% 0 0; background: linear-gradient(90deg, rgb(4 40 56 / .82), rgb(4 40 56 / .6) 55%, transparent); opacity: 0; transition: opacity .4s; pointer-events: none; } .hero.near::before { opacity: 1; }
   h1 { font-size: 46px; } .handles { justify-content: start; font-size: 16px; }
   .clock b { font-size: 60px; } .clock span { font-size: 17px; }
   .next { justify-self: start; text-align: left; padding: 12px 20px 8px; border-radius: 18px; } .next span { font-size: 16px; } .next b { font-size: 40px; }

@@ -5,7 +5,8 @@ import { el, day, renderChannels, chart, renderStrip, renderSlots, renderRuns } 
 
 const $ = id => document.getElementById(id);
 const clock = new OfficeClock(location.search, location.hash);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // starts paused; the play button turns motion on
+let still = calm;
 let data = null, office = null, open = null, opener = null, status = new Map(), jobs = [], jobsDay = -1, lastMin = -1, snap = true;
 
 /* ---------- data ---------- */
@@ -37,20 +38,29 @@ const bubbles = new Map(TEAM.map(t => {
 }));
 const short = t => t.name.split(' ')[0] === 'Research' || t.name.includes('Agent') ? t.name.replace(' Agent', '') : t.name.replace(/ \(.*| Writer/, '');
 function paintBubble(t, s) {
-  const o = bubbles.get(t.id), key = s.state + s.label + s.progress;
+  const o = bubbles.get(t.id), key = s.state + s.label + s.progress + (o.say || '');
   if (o.key === key) return;
   o.key = key; o.b.className = 'bub ' + s.state; o.b.dataset.agent = t.id;
-  if (s.state === 'work') o.b.replaceChildren(el('i', {}, s.label), el('u', {}, s.hi), el('div', { class: 'bar', style: `--p:${s.progress}%` }, s.progress + '%'));
+  if (o.say) { o.b.classList.add('say'); o.b.textContent = o.say; }
+  else if (s.state === 'work') o.b.replaceChildren(el('i', {}, s.label), el('u', {}, s.hi), el('div', { class: 'bar', style: `--p:${s.progress}%` }, s.progress + '%'));
   else if (s.state === 'live') o.b.replaceChildren(el('i', {}, s.label + '!'), el('u', {}, s.hi));
   else o.b.textContent = s.state === 'sleep' ? `${short(t)} zzz` : short(t);
   o.b.setAttribute('aria-label', `${t.name}: ${s.label}${s.progress === null ? '' : `, ${s.progress}%`}`);
   o.w = o.b.offsetWidth; o.h = o.b.offsetHeight;
 }
+/** Someone speaks: their bubble shows the line for a moment. */
+function say(id, text) {
+  const o = bubbles.get(id), t = TEAM.find(x => x.id === id);
+  clearTimeout(o.timer); o.say = text; paintBubble(t, status.get(id));
+  o.timer = setTimeout(() => { o.say = ''; paintBubble(t, status.get(id)); if (office) office.dirty = true; }, 3000);
+  if (office) office.dirty = true;
+}
 function placeBubbles(points) {
   const W = $('hero').clientWidth, done = [];
   points.sort((a, b) => b.y - a.y || a.x - b.x);
   for (const p of points) {
-    const o = bubbles.get(p.id), x = Math.max(5, Math.min(W - o.w - 5, p.x - o.w / 2));
+    const o = bubbles.get(p.id); o.b.style.visibility = p.off ? 'hidden' : ''; if (p.off) continue;
+    const x = Math.max(5, Math.min(W - o.w - 5, p.x - o.w / 2));
     let y = p.y - o.h - 4;
     for (let again = 1; again;) {   // slide up until it touches nobody
       again = 0;
@@ -64,8 +74,11 @@ function placeBubbles(points) {
 
 /* ---------- status card + team list ---------- */
 const face = t => el('span', { class: 'face', style: `background:${t.look.top}`, 'aria-hidden': 'true' }, t.name[0]);
-function show(id, from) { open = id; opener = from || null; paintCard(); $('card').querySelector('.close').focus({ preventScroll: true }); }
-function hide() { open = null; $('card').hidden = true; opener?.focus({ preventScroll: true }); }
+function show(id, from) {
+  tour(false); open = id; opener = from || null; paintCard(); $('card').querySelector('.close').focus({ preventScroll: true });
+  if (office) { layout(); look(id); office.greet(id); }
+}
+function hide() { open = null; $('card').hidden = true; opener?.focus({ preventScroll: true }); if (office) { layout(); look('all'); } }
 function paintCard() {
   const t = TEAM.find(x => x.id === open), s = status.get(open);
   if (!t || !s) return;
@@ -80,7 +93,7 @@ function paintCard() {
   $('card').hidden = false;
   if (had) $('card').querySelector('.close').focus({ preventScroll: true });
 }
-addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (open) hide(); else if ($('hero').classList.contains('full')) full(false); });
 const rows = new Map(TEAM.map(t => {
   const st = el('small', { class: 'st' }), b = el('button', { type: 'button', onclick: () => { $('hero').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); show(t.id, b); } },
     face(t), el('span', {}, el('b', {}, t.name), el('small', {}, `${t.role} · ${t.roleHi}`), st));
@@ -121,22 +134,49 @@ $('scrub').addEventListener('input', e => { clock.setMinutes(+e.target.value); s
 $('live').addEventListener('click', () => { clock.live(); snap = true; lastMin = -1; $('scrub').blur(); tick(); });
 addEventListener('hashchange', () => { if (/^#demo-/.test(location.hash)) { Object.assign(clock, new OfficeClock('', location.hash)); snap = true; lastMin = -1; tick(); } });
 
+/* ---------- camera buttons ---------- */
+const floorBtns = [...document.querySelectorAll('#tools [data-look]')];
+function look(what) {
+  office.look(what);
+  $('hero').classList.toggle('near', what !== 'all');
+  const f = typeof what === 'string' && what !== 'all' ? null : String(what);
+  for (const b of floorBtns) b.setAttribute('aria-pressed', b.dataset.look === f);
+}
+function goTo(what) { if (open) { open = null; $('card').hidden = true; layout(); } look(what); }
+for (const b of floorBtns) b.addEventListener('click', () => { if (!office) return; tour(false); goTo(b.dataset.look === 'all' ? 'all' : +b.dataset.look); });
+let tourTimer = 0, stop = 0;
+function tour(on) {
+  if (!on && !tourTimer) return;
+  clearInterval(tourTimer); tourTimer = 0; $('tour').setAttribute('aria-pressed', on);
+  if (!on || !office) return;
+  const busy = TEAM.filter(t => ['work', 'live'].includes(status.get(t.id)?.state)).map(t => t.id), stops = [0, 1, 2, 3, ...(busy.length ? busy : ['kuku', 'claude']), 'all'];
+  const next = () => { const s = stops[stop++ % stops.length]; goTo(s); if (typeof s === 'string' && s !== 'all') office.greet(s); };
+  stop = 0; next(); tourTimer = setInterval(next, 6000);
+}
+$('tour').addEventListener('click', () => { if (!tourTimer && still) motion(true); const on = !tourTimer; tour(on); if (!on && office) goTo('all'); });
+function motion(on) { still = !on; office?.setStill(still); $('motion').setAttribute('aria-label', on ? 'Animation roko' : 'Animation chalao'); $('motion').classList.toggle('paused', !on); }
+$('motion').addEventListener('click', () => { if (!still) tour(false); motion(still); });
+function full(on) { $('hero').classList.toggle('full', on); document.documentElement.classList.toggle('lock', on); $('full').setAttribute('aria-pressed', on); $('full').setAttribute('aria-label', on ? 'Page par wapas' : 'Poori screen'); if (office) office.rig.free = on; if (on) scrollTo(0, 0); }
+$('full').addEventListener('click', () => full(!$('hero').classList.contains('full')));
+motion(!still);
+
 /* ---------- 3D ---------- */
 function layout() {
-  const w = $('hero').clientWidth, h = $('hero').clientHeight, wide = w >= 960;
-  office.resize(w, h, wide ? { left: w * 0.33, right: w - 24, top: 34, bottom: h - 46 } : { left: 8, right: w - 8, top: $('lead').offsetHeight + 34, bottom: h - 40 });
+  const w = $('hero').clientWidth, h = $('hero').clientHeight, wide = w >= 960, card = open ? $('card') : null, L = Math.max(380, w * 0.31);
+  office.resize(w, h, wide ? { left: L, right: w - 24, top: 34, bottom: h - 90 } : { left: 8, right: w - 8, top: $('lead').offsetHeight + 34, bottom: h - 96 },
+    wide ? { left: L, right: w - (card ? 400 : 24), top: 70, bottom: h - 90 } : { left: 8, right: w - 8, top: 70, bottom: h - (card && w < 700 ? card.offsetHeight + 24 : 90) });
 }
 async function start3d() {
   try {
     const { Office } = await import('./office.js');
-    office = new Office($('scene'), { still, onPick: id => show(id) });
+    office = new Office($('scene'), { still, onPick: id => show(id), onSay: say, onFloor: f => { tour(false); goTo(f); }, onUser: () => { tour(false); $('hint').hidden = true; } });
   } catch (e) {
     console.error(e);
     $('loading').textContent = 'Is phone par 3D office nahi chal raha. Team ka kaam neeche list mein hai.'; $('bubbles').hidden = true;
     return;
   }
   $('loading').remove();
-  layout(); new ResizeObserver(layout).observe($('hero'));
+  office.setStill(still); layout(); look('all'); new ResizeObserver(layout).observe($('hero'));
   document.fonts?.ready.then(() => { for (const o of bubbles.values()) { o.w = o.b.offsetWidth; o.h = o.b.offsetHeight; } layout(); });
   if (data) office.setViews((data.daily || []).slice(-14).map(x => x.instagram || 0));
   lastMin = -1; snap = true; tick();

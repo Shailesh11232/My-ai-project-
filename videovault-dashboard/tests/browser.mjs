@@ -12,6 +12,8 @@ const open = async (q = '', width = 390, height = 844, more = {}) => {
   await p.goto(site.url + q); await p.waitForFunction(() => window.__office && document.querySelectorAll('.bub[data-agent]').length === 9, null, { timeout: 45000 });
   return p;
 };
+/** Fast-forward the scene without drawing it. */
+const skip = (p, sec) => p.evaluate(n => { const o = window.__office, draw = o.r.render; o.r.render = () => {}; for (let i = 0; i < n * 20; i++) o.frame(0.05); o.r.render = draw; o.dirty = true; }, sec);
 const working = p => p.$$eval('.bub.work, .bub.live', b => b.map(x => x.dataset.agent).sort());
 
 const tests = {
@@ -37,19 +39,52 @@ const tests = {
     }));
   },
   async 'tap a character, slider, back to live'() {
-    const p = await open('?demo=11:45');
-    const at = await p.evaluate(() => { const o = window.__office, c = o.chars.find(x => x.id === 'render'), v = c.head.getWorldPosition(o.v.clone()); v.y += 0.35; v.project(o.cam); const b = o.canvas.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; });
+    const p = await open('?demo=11:45'); await skip(p, 6);
+    const at = await p.evaluate(() => { const o = window.__office, c = o.chars.find(x => x.id === 'render').root.position, b = o.canvas.getBoundingClientRect(), q = o.toScreen(c.x, c.y + 1.4, c.z); return [b.left + q.x, b.top + q.y]; });
     await p.mouse.click(...at); assert.equal(await p.textContent('#cardName'), 'Render Agent');
     await p.keyboard.press('Escape'); assert.ok(await p.isHidden('#card'));
-    await p.click('.bub[data-agent=claude]', { force: true }); assert.equal(await p.textContent('#cardName'), 'Claude'); await p.click('.close');
+    await p.$eval('.bub[data-agent=claude]', b => b.click()); assert.equal(await p.textContent('#cardName'), 'Claude'); await p.click('.close');
     await p.$eval('#scrub', e => { e.value = 1186; e.dispatchEvent(new Event('input')); }); assert.deepEqual(await working(p), ['publisher']);
     await p.click('#live'); assert.ok(await p.isHidden('#live')); assert.ok(!(await p.textContent('#date')).includes('demo'));
   },
-  async 'reduced motion still shows everything'() {
-    const p = await open('?demo=11:45', 390, 844, { reducedMotion: 'reduce' }); await p.waitForTimeout(800);
-    assert.deepEqual(await working(p), ['claude', 'render']); assert.deepEqual(p.errors, []);
+  async 'drag turns the office, buttons fly to a floor, tour, publish button, pause'() {
+    const p = await open('?demo=11:45'); await skip(p, 6);
+    const cam = () => p.evaluate(() => { const c = window.__office.rig.cur; return { yaw: c.yaw, y: c.y, u: window.__office.rig.u.yaw }; });
+    await p.mouse.move(60, 620); await p.mouse.down(); await p.mouse.move(160, 620, { steps: 4 }); await p.mouse.up();
+    assert.ok((await cam()).u < -0.3, 'drag turns the view'); assert.ok(await p.isHidden('#hint'));
+    await p.click('[data-look="3"]'); await skip(p, 5); assert.ok(Math.abs((await cam()).y - (1.5 + 3 * 3.7 + 1.45)) < 0.3, 'camera is at the top floor');
+    await p.click('#tour'); assert.equal(await p.getAttribute('#tour', 'aria-pressed'), 'true'); await skip(p, 4); assert.ok((await cam()).y < 5); await p.click('#tour');
+    await p.click('[data-look="0"]'); await skip(p, 5);
+    await p.evaluate(() => { const o = window.__office, q = o.button.position, s = o.toScreen(q.x, q.y, q.z), b = o.canvas.getBoundingClientRect(); o.tap(b.left + s.x, b.top + s.y); });
+    assert.ok(await p.evaluate(() => window.__office.confetti.life > 0)); assert.match(await p.textContent('.bub[data-agent=publisher]'), /Party/);
+    await p.click('#motion'); const pose = () => p.evaluate(() => window.__office.time), a = await pose(); await p.waitForTimeout(500); assert.equal(await pose(), a);
+    await p.click('#full'); assert.equal(await p.$eval('#hero', h => Math.round(h.getBoundingClientRect().height)), 844); await p.click('#full'); assert.deepEqual(p.errors, []);
+  },
+  async 'twenty minutes of office life: nobody gets stuck, everyone stays indoors'() {
+    const p = await open('?demo=13:35');
+    const r = await p.evaluate(() => {
+      const o = window.__office, draw = o.r.render, bad = new Set(), rides = new Set(), stuck = new Map(); let chats = 0, longest = 0; o.r.render = () => {};
+      for (let i = 0; i < 24000; i++) {
+        o.frame(0.05);
+        for (const c of o.chars) {
+          const q = c.root.position; if (![q.x, q.y, q.z, c.f].every(Number.isFinite) || Math.abs(c.pos.x) > 7.2 || Math.abs(c.pos.z) > 3.4 || c.f < 0 || c.f > 3) bad.add(c.id);
+          if (!c.riding && !Number.isInteger(c.f)) bad.add(c.id + ' between floors');
+          if (c.riding) rides.add(c.id); if (c.act.kind === 'chat' && !c.steps.length) chats++;
+          const n = c.steps.length && c.state !== 'work' ? (stuck.get(c) || 0) + 1 : 0; stuck.set(c, n); longest = Math.max(longest, n / 20);
+        }
+      }
+      o.r.render = draw; return { bad: [...bad], rides: rides.size, chats, longest };
+    });
+    assert.deepEqual(r.bad, []); assert.ok(r.rides >= 4, `${r.rides} people used the lift`); assert.ok(r.chats > 500); assert.ok(r.longest < 90, `a walk took ${r.longest}s`);
+  },
+  async 'reduced motion: everything shows, play button starts it'() {
+    const p = await open('?demo=11:45', 390, 844, { reducedMotion: 'reduce' }); await p.waitForTimeout(500);
+    assert.deepEqual(await working(p), ['claude', 'render']);
+    const time = () => p.evaluate(() => window.__office.time); assert.equal(await time(), 0);
+    await p.click('#motion'); await p.waitForTimeout(700); assert.ok(await time() > 0); assert.deepEqual(p.errors, []);
   },
 };
 let bad = 0;
-await Promise.all(Object.entries(tests).map(async ([n, f]) => { try { await f(); console.log('ok   ' + n); } catch (e) { bad++; console.log('FAIL ' + n + '\n' + e.stack); } }));
+const only = process.argv[2];   // node tests/browser.mjs drag   runs just the matching tests
+await Promise.all(Object.entries(tests).filter(([n]) => !only || n.includes(only)).map(async ([n, f]) => { try { await f(); console.log('ok   ' + n); } catch (e) { bad++; console.log('FAIL ' + n + '\n' + e.stack); } }));
 await browser.close(); site.close(); process.exit(bad ? 1 : 0);
