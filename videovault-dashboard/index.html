@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>VideoVault office</title>
+<meta name="claude:search" content="A live 3D cartoon office for a Hindi story channel. Nine small characters sit in a tower over the sea and type, walk or sip chai as the India-time schedule changes. Below it are channel numbers, a daily views chart, the publish schedule and the video pipeline. Also known as an agent office, studio dashboard or creator HQ.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Video Vault ka live office: agents, publish schedule aur channel ke numbers.">
+<meta name="theme-color" content="#0d7288">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e23b32'/%3E%3Cpath d='M12 9v14l12-7z' fill='%23fff6e6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="scene" role="img" aria-label="VideoVault ka 3D office: 9 agents apni desk par. Unka kaam neeche Team list mein bhi likha hai."></canvas>
+  <div id="bubbles"></div>
+  <div class="lead" id="lead">
+    <h1>The Video Vault <span>का ऑफिस</span></h1>
+    <p class="handles"><a id="igLink" href="https://www.instagram.com/thevideovaultai/">Instagram</a> <a id="ytLink" href="https://www.youtube.com/@TheVideoVaultAi">YouTube</a></p>
+    <div class="clock"><b id="clock">--:--</b><span id="date">India time</span></div>
+    <div class="next"><span id="nextWhat">Next publish</span><b id="countdown">--:--:--</b></div>
+  </div>
+  <p id="loading">Office khul raha hai…</p>
+  <section class="card" id="card" role="dialog" aria-labelledby="cardName" hidden></section>
+</header>
+
+<main>
+  <section class="band" aria-labelledby="hSchedule">
+    <div class="head"><h2 id="hSchedule">Aaj ka schedule</h2><button id="live" type="button" hidden>Wapas live time par</button></div>
+    <div class="strip" id="strip"></div>
+    <label class="scrub" for="scrub"><span>Time ghumakar dekho, office kab kya karta hai</span>
+      <input type="range" id="scrub" min="0" max="1439" step="1"></label>
+    <p class="note">Bubble ka % schedule se nikalta hai. Asli run ka time neeche Pipeline mein hai.</p>
+  </section>
+
+  <section class="band cols" aria-label="Channel numbers">
+    <article class="panel" id="ig"></article>
+    <article class="panel" id="yt"></article>
+  </section>
+
+  <section class="band" aria-labelledby="hViews">
+    <h2 id="hViews">Roz ke views, last 30 din</h2>
+    <div class="cols wide">
+      <article class="panel"><h3>Instagram</h3><div class="chart" id="chartIg"></div></article>
+      <article class="panel"><h3>YouTube</h3><div class="chart" id="chartYt"></div></article>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="hPipe">
+    <h2 id="hPipe">Pipeline: roz 2 kahaniyan</h2>
+    <div class="cols" id="slots"></div>
+    <article class="panel" id="runs"></article>
+  </section>
+
+  <section class="band" aria-labelledby="hTeam">
+    <h2 id="hTeam">Team, abhi kya kar rahi hai</h2>
+    <ul class="team" id="team"></ul>
+  </section>
+</main>
+<footer class="band"><p id="updated">Data load ho raha hai…</p></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

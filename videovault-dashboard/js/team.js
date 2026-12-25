@@ -1,0 +1,32 @@
+// Who works here, where they sit and what they look like.
+// floor 0 = ground, 3 = top. desk x/z are metres from the middle of that floor; ry = which way they face.
+export const TEAM = [
+  { id: 'shailesh', name: 'Shailesh', role: 'Owner', roleHi: 'मालिक', floor: 3, desk: { x: -2.5, z: -0.7, ry: 0.45 },
+    does: 'Channel ka vision, final approval aur budget.',
+    look: { skin: '#c98d5e', hair: '#1d1512', top: '#24406e', legs: '#1b2c4d', style: 'short', tie: '#ffd60a', collar: '#ffffff' } },
+  { id: 'kuku', name: 'Kuku (Muse)', role: 'Manager', roleHi: 'मैनेजर', floor: 3, desk: { x: 2.3, z: -0.7, ry: -0.1 },
+    does: 'Kaunsi story banegi, kab post hogi, yeh decide karna aur daily report dena.',
+    look: { skin: '#dba274', hair: '#4a2140', top: '#d9447f', legs: '#3b2a4a', style: 'bun', headset: '#ffffff' } },
+  { id: 'research', name: 'Research Agent', role: 'Story ideas', roleHi: 'रिसर्च', floor: 2, desk: { x: -3.5, z: -0.6, ry: 0.5 },
+    does: 'Viral patterns aur naye story ideas dhoondhna.',
+    look: { skin: '#b97a4e', hair: '#2b1a12', top: '#3f9b63', legs: '#4b4034', style: 'curly', glasses: '#1b1b1b' } },
+  { id: 'script', name: 'Script Writer', role: 'Hindi stories', roleHi: 'लेखक', floor: 2, desk: { x: 0, z: -0.6, ry: 0.1 },
+    does: 'Episodic aur magical-rule kahaniyan, B-O-R-E + TRAP retention ke saath.',
+    look: { skin: '#d79c6d', hair: '#33211a', top: '#f0b429', legs: '#7a4a2b', style: 'beret', hat: '#b8322f' } },
+  { id: 'claude', name: 'Claude', role: 'Developer', roleHi: 'डेवलपर', floor: 2, desk: { x: 3.4, z: -0.6, ry: -0.15 },
+    does: 'Code, pull requests aur pipeline fixes.',
+    look: { robot: true, skin: '#f3e6d8', top: '#d97757', legs: '#5a4a42', style: 'none' } },
+  { id: 'voice', name: 'Voice Agent', role: 'Hindi voiceover', roleHi: 'आवाज़', floor: 1, desk: { x: -2.7, z: -0.6, ry: 0.45 },
+    does: 'Har kahani ka Hindi voiceover.',
+    look: { skin: '#c08256', hair: '#171013', top: '#1f9e9a', legs: '#26343f', style: 'long', headset: '#ff5a4e' } },
+  { id: 'render', name: 'Render Agent', role: 'Blocky video', roleHi: 'रेंडर', floor: 1, desk: { x: 2.2, z: -0.6, ry: -0.1 },
+    does: 'Blocky 3D scenes ko final video banana.',
+    look: { blocky: true, skin: '#e0a878', hair: '#5b3a21', top: '#3d7be0', legs: '#2b3f8f', style: 'block' } },
+  { id: 'publisher', name: 'Publisher', role: 'YouTube + Instagram', roleHi: 'पब्लिशर', floor: 0, desk: { x: -2.6, z: -0.6, ry: 0.45 },
+    does: 'Roz 12:45 PM aur 7:45 PM par video live karna.',
+    look: { skin: '#a9693f', hair: '#1a1210', top: '#e23b32', legs: '#33333b', style: 'cap', hat: '#e23b32' } },
+  { id: 'analytics', name: 'Analytics Agent', role: 'Views + report', roleHi: 'एनालिटिक्स', floor: 0, desk: { x: 2.3, z: -0.6, ry: -0.1 },
+    does: 'Views, watch time, followers aur Monday ki weekly report.',
+    look: { skin: '#e0ad82', hair: '#6a6f78', top: '#7a5bd0', legs: '#2f2a45', style: 'short', glasses: '#ffffff', collar: '#ffffff' } },
+];
+export const FLOORS = ['Publish + Analytics · पब्लिश', 'Voice + Render Studio · स्टूडियो', 'Research + Script + Code · कहानी', 'Head Office · मुख्य केबिन'];
