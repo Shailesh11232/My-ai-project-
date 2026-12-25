@@ -81,7 +81,8 @@ RULES = f"""WATCH-TIME RULES (most important: our analytics show viewers decide 
        the first question louder. No 15-second stretch may feel settled or predictable.
    P - PUSH TO NEXT: the instant the payoff lands, push to the NEXT video specifically: end card / final line
        and caption tease the exact next part or tomorrow's story (its rule, hero or trouble by name), never a
-       generic "follow for more". Episodes name part N+1's danger; normal stories name tomorrow's rule/trouble."""
+       generic "follow for more". Episodes name part N+1's danger; normal stories name tomorrow's rule/trouble.
+14. VOICE DELIVERY (owner picked Voice E sample, 25 Dec 2026: bright male, fast hook): write lines to be SPOKEN with energy, not read. Line 1 max 6-8 words starting सुनो! / रुको! / देखो! with !. Every line short; … before reveals for pause, ! and ? for pitch change; dialogue in quotes. No long flat narration sentence anywhere."""
 
 
 def lessons() -> str:
@@ -200,7 +201,7 @@ def polish(video: Path, hook: str | None = None, *, accent: str = "#ffd60a", hoo
         args += ["-ss", f"{start:.3f}"] if start > 0.05 else []
         args += ["-i", str(video)]
         base = "[0:v]scale=in_range=auto:out_range=tv,format=yuv420p"
-        vf, af, inputs = f"{base}[v0]", "[0:a]anull[a0]", 1
+        vf, af, inputs = f"{base}[v0]", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[a0]", 1
         if hook:
             n = _hook_frames(hook, work / "hook", hook_seconds, 30, accent, hook_top)
             if n:
@@ -211,7 +212,7 @@ def polish(video: Path, hook: str | None = None, *, accent: str = "#ffd60a", hoo
             _impact(work / "boom.wav")
             if (work / "boom.wav").exists():
                 args += ["-i", str(work / "boom.wav")]
-                af = f"[0:a]aresample=48000[va];[{inputs}:a]volume=0.55[bm];[va][bm]amix=inputs=2:duration=first:normalize=0[a0]"
+                af = f"[0:a]aresample=48000[va];[{inputs}:a]volume=0.55[bm];[va][bm]amix=inputs=2:duration=first:normalize=0[mx];[mx]loudnorm=I=-14:TP=-1.5:LRA=11[a0]"
                 inputs += 1
         out = work / "polished.mp4"
         args += ["-filter_complex", f"{vf};{af}", "-map", "[v0]", "-map", "[a0]",
