@@ -166,6 +166,7 @@ Do NOT repeat these stories:
 Rules for the lines:
 - In the narration call people by real names or relations (रोहन, पिंकी, मोंटी, मम्मी, दादाजी), NEVER by the cast ids
   (kid, leo, mom, b1, tf1, बी1…): the ids are only for the cast field.
+- FIRST LINE = VOICE HOOK (owner picked Voice E, 25 Dec): max 6-8 words, starts with सुनो! / रुको! / देखो!, ends with !, spoken fast and bright in the first 2 seconds, no slow intro. Short sentences after that; use … for a suspense pause before a reveal and ! / ? to force pitch change. Example tone: "सुनो! झूठ बोला तो परछाई गायब!"
 - {"8-10 lines and at most 105 spoken words in TOTAL (35-50 seconds, a short Hindi episode). Each line is one narrator sentence of 8-12 words, simple everyday Hindi. Line 1 is the humiliation/consequence hook in the first 3 seconds; middle gives one small public payoff; final line is the cliffhanger plus comment question and follow tease for the next part." if (fmt and fmt.get("episodic")) else f"7-8 lines and at most {retention.max_words(cfg)} spoken words in TOTAL (30-45 seconds). Each line is one narrator sentence of 6-12 words, {'simple everyday words anyone understands' if for_all else 'simple words kids understand'}."}
 - Language: {"Hindi in Devanagari script (simple spoken Hindi; the Hindi episodic series)" if (fmt and fmt.get("episodic")) else ("Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"])}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
@@ -202,7 +203,7 @@ export const STORY = {{
   name: {json.dumps(name)},
   out: {json.dumps(name + ".mp4")},
   endCard: {json.dumps(story.end_card.strip(), ensure_ascii=False)},
-  voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: {json.dumps(cfg["video"].get("voice_rate", "+35%"))}, pitch: "+15Hz" }},
+  voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: {json.dumps(cfg["video"].get("voice_rate", "+25%"))}, pitch: {json.dumps(cfg["video"].get("voice_pitch", "+8Hz"))} }},
   music: {{ bar: {float(cfg["video"].get("music_bar", 2.5))} }},
   sound: (shots) => {{
     const at = (id) => (shots.find((s) => s.id === id) || shots[0]).lineStart + 0.6;
@@ -239,7 +240,7 @@ def _chrome() -> str:
 def render(name: str) -> Path:
     """Render stories/<name> to blocky/<out>.mp4 with the 3D engine (several minutes)."""
     env = {**os.environ, "STORY": name, "GPU": os.environ.get("GPU", "0"), "WORKERS": os.environ.get("WORKERS", "4"),
-           "VOICE_RATE": str(load_config()["video"].get("voice_rate", "+35%"))}   # one speed for every video
+           "VOICE_RATE": str(load_config()["video"].get("voice_rate", "+25%"))}   # one speed for every video
     chrome = _chrome()
     if chrome:
         env["CHROME"] = chrome
