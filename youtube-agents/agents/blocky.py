@@ -18,7 +18,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from . import formats, retention, seo
+from . import formats, repetition, retention, seo
 from .common import (PUBLISHED_FILE, QUEUE, ROOT, ask_structured, channel_brief, channel_feed, log, now_iso,
                      load_config, read_json, store_video, write_json)
 
@@ -144,6 +144,10 @@ def write_story(cfg: dict) -> str:
     for_all = cfg.get("story_audience") == "all"
     fmt = formats.next_format() if for_all else None
     brief = (STORY_TIME_BRIEF + "\n\n" + formats.prompt_block(fmt)) if for_all else KIDS_BRIEF
+    # Repetition check (26 Dec 2026): last 10 stories' hooks/twists/endings go into the prompt,
+    # and the draft is re-checked against them in code below before anything is rendered.
+    history = repetition.recent_history(QUEUE, DONE_FILE, PUBLISHED_FILE, STORIES)
+    episodic = bool(fmt and fmt.get("episodic"))
     prompt = f"""{channel_brief(cfg)}
 
 {brief}
@@ -156,6 +160,8 @@ Today's trend research (if one of the "kids' story themes" fits, build the story
 
 Do NOT repeat these stories:
 {chr(10).join('- ' + t for t in _past_titles()) or '- none'}
+
+{repetition.prompt_block(history, episodic=episodic)}
 
 {retention.rules()}
 
@@ -187,6 +193,37 @@ Example of the line style (a different story, for tone only):
     story: BlockyStory = retention.ask_within_budget(budget_cfg, prompt, BlockyStory, lambda st: [ln.text for ln in st.lines])
     if len(story.lines) < 5:
         raise RuntimeError("Gemini wrote a story that is too short.")
+    # Code-level repetition check: a draft whose hook/twist/ending repeats one of the previous
+    # 10 stories gets ONE rewrite with a different premise/conflict/ending. The rewrite is used
+    # only if it is less similar; any failure keeps the original draft (never lose the slot).
+    draft_fp = repetition.fingerprint_from_lines(story.title, [ln.text for ln in story.lines],
+                                                 end_card=story.end_card, description=story.description)
+    score, matched, field = repetition.check(draft_fp, history, episodic=episodic)
+    if matched is not None and score >= repetition.threshold(episodic):
+        log(f"  Repetition check: draft repeats '{matched['title']}' ({field}, {score:.0%} overlap). "
+            "Asking for a different premise/conflict/ending...")
+        retry_prompt = f"""{prompt}
+
+YOUR LAST DRAFT WAS REJECTED BY THE REPETITION CHECK: its {field} repeats our earlier story
+"{matched['title']}" ({score:.0%} word overlap). This was the rejected draft:
+- title: {story.title}
+{chr(10).join('- ' + ln.text for ln in story.lines)}
+
+Write a COMPLETELY different story: a new premise/hook, a different central conflict or twist
+mechanism, and a different ending/payoff from every previous story listed above. Renaming the
+characters, object or place does not count. Still follow every other rule above."""
+        try:
+            rewrite: BlockyStory = retention.ask_within_budget(
+                budget_cfg, retry_prompt, BlockyStory, lambda st: [ln.text for ln in st.lines])
+            rewrite_fp = repetition.fingerprint_from_lines(
+                rewrite.title, [ln.text for ln in rewrite.lines],
+                end_card=rewrite.end_card, description=rewrite.description)
+            new_score, _, _ = repetition.check(rewrite_fp, history, episodic=episodic)
+            log(f"  Repetition rewrite overlap: {new_score:.0%} (was {score:.0%}).")
+            if len(rewrite.lines) >= 5 and new_score < score:
+                story = rewrite
+        except Exception as e:  # keep the first draft rather than lose the day's video
+            log(f"  (repetition rewrite failed: {str(e)[:160]}; using the first draft)")
     for ln in story.lines:   # safety net: a cast id spoken aloud ("बी1") breaks the story for viewers
         ln.text = spoken_names(ln.text)
 
@@ -218,8 +255,12 @@ export const STORY = {{
     (STORIES / f"{name}.shots.js").write_text(
         "window.SPEC = " + json.dumps(spec, ensure_ascii=False) + ";\n" + (ENGINE / "library.shots.js").read_text(encoding="utf-8"),
         encoding="utf-8")
+    fp = repetition.fingerprint_from_lines(story.title, [ln["text"] for ln in lines],
+                                           end_card=story.end_card.strip(), description=story.description)
     write_json(RUNS / name / "upload.json", {"title": story.title, "description": story.description, "tags": story.tags,
                                              "hook_text": story.hook_text.strip(), "end_card": story.end_card.strip(),
+                                             "hook_line": fp["hook"], "twist_line": fp["twist"],
+                                             "ending_line": fp["ending"],
                                              "category": fmt["name"] if fmt else "kids story", "format": fmt["key"] if fmt else "kids",
                                              "loop": fmt.get("loop") if fmt else None,
                                              "madeForKids": bool(cfg["upload"].get("made_for_kids")), "made_by": "gemini"})
@@ -300,7 +341,9 @@ def create(cfg: dict, post_notes) -> dict:
     meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": title[:100],
             "description": meta_in.get("description", ""), "tags": tags,
             "duration_seconds": round(dur, 1), "has_thumbnail": False, "style": "blocky", "story": name,
-            "made_by": meta_in.get("made_by", "hand-made"), "end_card": meta_in.get("end_card", "")}
+            "made_by": meta_in.get("made_by", "hand-made"), "end_card": meta_in.get("end_card", ""),
+            "hook_line": meta_in.get("hook_line", ""), "twist_line": meta_in.get("twist_line", ""),
+            "ending_line": meta_in.get("ending_line", "")}
     if for_all:  # story time for everyone: general audience, its own search keywords
         meta.update(audience="general", made_for_kids=False, style="story",
                     category=meta_in.get("category", "story time"), format=meta_in.get("format"),
@@ -313,7 +356,9 @@ def create(cfg: dict, post_notes) -> dict:
     notes.write_text(post_notes(cfg, meta), encoding="utf-8")
     store_video(qid, [video], meta["title"], notes)
     done = _done()
-    done[name] = {"queue_id": qid, "title": title, "at": now_iso()}
+    done[name] = {"queue_id": qid, "title": title, "at": now_iso(),
+                  "hook_line": meta_in.get("hook_line", ""), "twist_line": meta_in.get("twist_line", ""),
+                  "ending_line": meta_in.get("ending_line", "")}
     write_json(DONE_FILE, done)
     shutil.rmtree(ENGINE / "work" / name, ignore_errors=True)
     log(f"Blocky video ready: {title} ({dur:.0f}s)")
