@@ -991,6 +991,21 @@
     "uploaded_at": "2026-12-26T11:47:00+00:00",
     "privacy": "scheduled",
     "duration_seconds": 40.0,
-    "publish_at": "2026-12-26T14:15:00+00:00"
+    "publish_at": "2026-12-26T14:15:00+00:00",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    },
+    "youtube_status": "public"
+  },
+  {
+    "id": "b12267378",
+    "youtube_id": "ib77pmiY2Wc",
+    "url": "https://youtu.be/ib77pmiY2Wc",
+    "title": "चोरी छुपाते ही जूते ज़मीन से चिपक गए 😱 | Hindi Story #shorts",
+    "uploaded_at": "2026-12-26T16:24:31+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 36.7,
+    "publish_at": "2026-12-27T07:15:00+00:00"
   }
 ]

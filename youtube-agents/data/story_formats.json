@@ -1,7 +1,6 @@
 {
-  "next": 10,
+  "next": 11,
   "history": [
-    "clever",
     "karma",
     "mystery",
     "spooky",
@@ -30,11 +29,11 @@
     "spooky",
     "hindi_episodic",
     "winner_magic_rule",
-    "hindi_episodic"
+    "hindi_episodic",
+    "winner_magic_rule"
   ],
-  "loop_next": 2,
+  "loop_next": 3,
   "loop_history": [
-    "cascade",
     "cold_open",
     "false_ending",
     "promise",
@@ -63,14 +62,15 @@
     "cold_open",
     "open_end",
     "false_ending",
-    "open_end"
+    "open_end",
+    "promise"
   ],
-  "voice_next": 0,
-  "opening_next": 3,
-  "payoff_next": 1,
+  "voice_next": 1,
+  "opening_next": 5,
+  "payoff_next": 4,
   "episode_test_used": [
     "2026-12-21"
   ],
   "hindi_series_part": 5,
-  "episodic_next": false
+  "episodic_next": true
 }
