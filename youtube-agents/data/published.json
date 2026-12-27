@@ -57,7 +57,7 @@
     "privacy": "private",
     "duration_seconds": 68.5,
     "stats": {
-      "viewCount": 3,
+      "viewCount": 5,
       "likeCount": 1,
       "commentCount": 0,
       "views": 3,
@@ -369,9 +369,13 @@
     "publish_at": "2026-12-15T06:00:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 0,
+      "averageViewPercentage": 0,
+      "subscribersGained": 0
     }
   },
   {
@@ -401,9 +405,13 @@
     "publish_at": "2026-12-15T15:00:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 1,
+      "viewCount": 2,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 2,
+      "averageViewDuration": 2,
+      "averageViewPercentage": 5.88,
+      "subscribersGained": 0
     }
   },
   {
@@ -433,9 +441,13 @@
     "publish_at": "2026-12-16T06:00:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 0,
+      "averageViewPercentage": 0,
+      "subscribersGained": 0
     }
   },
   {
@@ -481,9 +493,13 @@
     "publish_at": "2026-12-16T17:30:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 0,
+      "averageViewPercentage": 0,
+      "subscribersGained": 0
     }
   },
   {
@@ -593,9 +609,13 @@
     "publish_at": "2026-12-18T15:00:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 2,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 2,
+      "averageViewDuration": 25,
+      "averageViewPercentage": 75.91,
+      "subscribersGained": 0
     }
   },
   {
@@ -643,7 +663,11 @@
     "stats": {
       "viewCount": 3,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 3,
+      "averageViewDuration": 51,
+      "averageViewPercentage": 130.84,
+      "subscribersGained": 0
     }
   },
   {
@@ -659,7 +683,11 @@
     "stats": {
       "viewCount": 2,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 2,
+      "averageViewDuration": 45,
+      "averageViewPercentage": 147.61,
+      "subscribersGained": 0
     }
   },
   {
@@ -675,7 +703,11 @@
     "stats": {
       "viewCount": 1,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 8,
+      "averageViewPercentage": 25.96,
+      "subscribersGained": 0
     }
   },
   {
@@ -691,7 +723,11 @@
     "stats": {
       "viewCount": 1,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 18,
+      "averageViewPercentage": 56.18,
+      "subscribersGained": 0
     }
   },
   {
@@ -705,9 +741,13 @@
     "publish_at": "2026-12-20T10:30:00+00:00",
     "youtube_status": "public",
     "stats": {
-      "viewCount": 1,
+      "viewCount": 2,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 9,
+      "averageViewPercentage": 34.46,
+      "subscribersGained": 0
     }
   },
   {
@@ -723,7 +763,11 @@
     "stats": {
       "viewCount": 2,
       "likeCount": 0,
-      "commentCount": 0
+      "commentCount": 0,
+      "views": 2,
+      "averageViewDuration": 24,
+      "averageViewPercentage": 73.07,
+      "subscribersGained": 0
     }
   },
   {
@@ -770,7 +814,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -785,7 +830,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -800,7 +846,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -815,7 +862,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -830,7 +878,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -845,7 +894,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 2,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -860,7 +910,12 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 1,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0,
+      "views": 1,
+      "averageViewDuration": 19,
+      "averageViewPercentage": 61.970000000000006,
+      "subscribersGained": 0
     }
   },
   {
@@ -874,7 +929,8 @@
     "publish_at": "2026-12-22T14:00:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -889,7 +945,12 @@
     "publish_at": "2026-12-23T04:00:00+00:00",
     "stats": {
       "viewCount": 4,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0,
+      "views": 3,
+      "averageViewDuration": 87,
+      "averageViewPercentage": 272.93,
+      "subscribersGained": 0
     },
     "youtube_status": "public"
   },
@@ -904,7 +965,8 @@
     "publish_at": "2026-12-23T14:15:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -919,7 +981,8 @@
     "publish_at": "2026-12-24T07:15:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -934,7 +997,8 @@
     "publish_at": "2026-12-24T14:15:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -950,7 +1014,8 @@
     "youtube_status": "public",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     }
   },
   {
@@ -964,7 +1029,8 @@
     "publish_at": "2026-12-25T14:15:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -979,7 +1045,8 @@
     "publish_at": "2026-12-26T07:15:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -994,7 +1061,8 @@
     "publish_at": "2026-12-26T14:15:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -1009,7 +1077,8 @@
     "publish_at": "2026-12-27T07:15:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
+      "likeCount": 0,
+      "commentCount": 0
     },
     "youtube_status": "public"
   },
@@ -1024,7 +1093,9 @@
     "publish_at": "2026-12-27T14:15:00+00:00",
     "stats": {
       "viewCount": 0,
-      "likeCount": 0
-    }
+      "likeCount": 0,
+      "commentCount": 0
+    },
+    "youtube_status": "public"
   }
 ]

@@ -1,8 +1,9 @@
-Updated 2026-12-20
+Updated 2026-12-27
 
-* **Research absurd physical magic rules:** Pitch "In this town..." ideas where actions trigger instant visual transformations (e.g., shrinking height, ears turning into rabbit ears, glowing light bulbs on heads) instead of invisible or generic moral lessons.
-* **Mine universal family comedy triggers:** Focus on high-relatability situations kids face (hiding exam marks, stealing sweets meant for guests, avoiding chores, getting caught by parents).
-* **Eliminate tech and infrastructure topics:** Do not research engineering facts, train mechanics, or science explainers; stick strictly to character-driven stories.
-* **Craft high-stakes Line 1 hooks:** Ensure the opening line states both the core tension and a clear curiosity question immediately (e.g., "इस शहर में जैसे ही गुस्सा करो, कद छोटा हो जाता है!").
-* **Maintain the Dopamine Loop with escalations:** Build head-fakes and surprise re-hooks every 8–10 seconds to keep retention high all the way to the end.
-* **Keep settings and rules fresh:** Ensure every single pitch introduces a completely unique town rule, setting, or comedic twist so no story feels like a rehash.
+- **Focus on visual physical magic:** Frame town rules around funny or clear physical shifts (shrinking, growing rabbit ears, stuck shoes) rather than generic rewards.
+- **Hook with immediate kid-relevant stakes in line 1:** Use relatable triggers like hidden report cards, stolen laddus, or broken toys.
+- **Structure for `loop:false_ending`:** Build scripts where the tension appears solved at second 25, only to reveal a final comedic or moral twist that seamlessly loops back to line 1.
+- **Keep script length between 30 and 35 seconds:** Avoid padding scripts to 50–60 seconds, as shorter durations drive significantly higher watch percentages.
+- **Inject mid-script re-hooks at 15 seconds:** Use a unexpected head-fake (e.g., a sudden sound, a visible clue, or a character's reaction) to reset viewer attention before the climax.
+- **Prioritize character-driven stories over objective facts:** Kids aged 6–12 engage with characters (Golu, Lala, strict moms, grandpas) rather than technical explainers.
+- **Maintain grounded, familiar settings:** Keep environments simple and recognizable—neighborhood streets, Indian living rooms, classrooms, and sweet shops.

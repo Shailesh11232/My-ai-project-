@@ -13,12 +13,12 @@
       "rule": "Line 1 makes an explicit payoff promise the viewer can count down to (\"तीसरी बार जो हुआ, उसने सब बदल दिया\", \"आखिरी लाइन सुनकर चौंक जाओगे\"), then delivers beats one, two and a much bigger three."
     },
     {
-      "key": "open_end",
-      "rule": "Keep the main question alive until the very last word: the final line reveals it AND opens a new question that is not answered (a cliffhanger or a 'part 2?' sting), so people replay and comment."
-    },
-    {
       "key": "unreliable_narrator",
       "rule": "Narrate lines 1-4 with absolute confidence from a character who is secretly lying to cover their tracks, embedding a subtle contradiction in line 2. Expose the narrator's lie in line 5 with an undeniable clue, shifting viewer sympathy instantly. Spend lines 6-8 delivering the real truth, ending on a twist that proves the narrator was the actual mastermind all along."
+    },
+    {
+      "key": "hidden_clue",
+      "rule": "Plant a specific, seemingly harmless detail in line 2 that sounds like simple background context. Build lines 3 to 6 around a high-stakes red herring that points viewers to the wrong suspect or cause. In line 7, activate the line 2 clue to instantly expose the real twist, ending on line 8 with a sting that forces viewers to rewatch line 2."
     }
   ],
   "retired": [
@@ -31,7 +31,17 @@
         "watch_share": 0.317,
         "acts_per_1000": 0.0
       }
+    },
+    {
+      "key": "open_end",
+      "rule": "Keep the main question alive until the very last word: the final line reveals it AND opens a new question that is not answered (a cliffhanger or a 'part 2?' sting), so people replay and comment.",
+      "scores": {
+        "reels": 13,
+        "median_views": 122,
+        "watch_share": 0.175,
+        "acts_per_1000": 0.0
+      }
     }
   ],
-  "best_so_far": "cold_open"
+  "best_so_far": "false_ending"
 }
