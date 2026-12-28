@@ -9,7 +9,7 @@ Node.js 22.13 ya naya chahiye. Koi `npm install` nahi.
 ```bash
 cd ai-company
 cp .env.example .env      # OWNER_PASSCODE bharo (kam se kam 10 akshar)
-npm start                 # http://localhost:8787
+npm start                 # http://localhost:8080
 ```
 
 `GEMINI_API_KEY` bharte hi Script Writer, Sales Agent aur Kuku ka review chalne lagta hai. Bina keys ke website khulti hai aur batati hai kya judna baaki hai. Laptop band to office band: 24 ghante ke liye neeche "Internet par daalo" dekho.
