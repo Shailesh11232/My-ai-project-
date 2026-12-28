@@ -1106,6 +1106,21 @@
     "uploaded_at": "2026-12-27T16:41:45+00:00",
     "privacy": "scheduled",
     "duration_seconds": 35.7,
-    "publish_at": "2026-12-28T07:15:00+00:00"
+    "publish_at": "2026-12-28T07:15:00+00:00",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    },
+    "youtube_status": "public"
+  },
+  {
+    "id": "b12289588",
+    "youtube_id": "Bop5_siLoLs",
+    "url": "https://youtu.be/Bop5_siLoLs",
+    "title": "गूँज ने खोला टॉपर का खौफनाक सच 😱 भाग 6",
+    "uploaded_at": "2026-12-28T13:50:37+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 37.8,
+    "publish_at": "2026-12-28T14:15:00+00:00"
   }
 ]
