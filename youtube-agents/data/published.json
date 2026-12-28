@@ -1076,7 +1076,7 @@
     "duration_seconds": 36.7,
     "publish_at": "2026-12-27T07:15:00+00:00",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0,
       "commentCount": 0
     },
@@ -1092,7 +1092,7 @@
     "duration_seconds": 39.3,
     "publish_at": "2026-12-27T14:15:00+00:00",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0,
       "commentCount": 0
     },
@@ -1108,7 +1108,7 @@
     "duration_seconds": 35.7,
     "publish_at": "2026-12-28T07:15:00+00:00",
     "stats": {
-      "viewCount": 0,
+      "viewCount": 1,
       "likeCount": 0
     },
     "youtube_status": "public"
