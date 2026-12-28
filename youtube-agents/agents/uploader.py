@@ -125,7 +125,12 @@ def upload(video_id: str | None = None) -> dict:
     if not video.exists():
         raise RuntimeError(f"Video file missing: {video}")
 
-    if meta.get("audience") != "general":  # the kids'-story SEO rules don't fit trend videos
+    if meta.get("audience") == "general":
+        # General-audience stories use the story_time keywords. Re-polish at upload too, so
+        # videos queued before a packaging fix still get it (polish is idempotent).
+        meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}),
+                                                **cfg.get("story_time", {}).get("seo", {})}})
+    else:
         meta = seo.polish(meta, cfg)  # latest SEO rules, also for videos made before they existed
     up = cfg["upload"]
     publish_at = next_publish_time(cfg, read_json(PUBLISHED_FILE, [])) if privacy == "scheduled" else None
@@ -135,7 +140,10 @@ def upload(video_id: str | None = None) -> dict:
             "title": meta["title"][:100],
             "description": meta["description"][:4900],
             "tags": meta["tags"][:30],
-            "categoryId": str(up["category_id"]),
+            # General-audience stories are Entertainment (24), not Education (27):
+            # category is a discovery signal and our Sharma/episodic stories are not lessons.
+            "categoryId": str(up.get("category_id_general", 24)
+                              if meta.get("audience") == "general" else up["category_id"]),
             "defaultLanguage": lang_code(cfg),
             "defaultAudioLanguage": lang_code(cfg),
         },
@@ -174,6 +182,22 @@ def upload(video_id: str | None = None) -> dict:
     if expected and landed and landed != expected:
         log(f"WARNING: the video went to channel {landed}, not {expected}. It is {shown}; "
             "delete it in YouTube Studio and reconnect with the right channel.")
+
+    # Playlist: only when the owner has set upload.playlist_id (create the playlist in
+    # YouTube Studio once, paste its ID in config). Non-fatal: a playlist failure must
+    # never lose an upload. End screens/cards and pinning a comment have no public API.
+    playlist_id = str(up.get("playlist_id") or "").strip()
+    if playlist_id:
+        try:
+            yt.playlistItems().insert(part="snippet", body={"snippet": {
+                "playlistId": playlist_id,
+                "resourceId": {"kind": "youtube#video", "videoId": yt_id}}}).execute()
+            log("Added to playlist.")
+        except HttpError as e:
+            log(f"Could not add to playlist (check upload.playlist_id): {e.reason}")
+    if meta.get("end_card"):
+        log(f"Pinned-comment suggestion (pin it in YouTube Studio; the API cannot pin): "
+            f"{meta['end_card']}")
 
     thumb = folder / "thumbnail.jpg"
     if thumb.exists():

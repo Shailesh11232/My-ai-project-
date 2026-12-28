@@ -65,6 +65,10 @@ upload:
   # the same lunch/evening window instead of waiting for the next target or slipping to next day.
   publish_late_grace_minutes: 120
   category_id: 27               # 27 = Education, 24 = Entertainment, 28 = Science & Tech, 22 = People & Blogs
+  category_id_general: 24       # general-audience Sharma/episodic stories: Entertainment, not Education
+  playlist_id: ""               # optional: create a playlist in YouTube Studio, paste its ID here and
+                                # every upload is added to it (empty = skip). End screens and pinned
+                                # comments have no public API; pin the logged suggestion in Studio.
   made_for_kids: true          # required by YouTube (COPPA) when videos are aimed at children
   contains_synthetic_media: true  # YouTube asks you to label AI-generated voices/visuals
 
