@@ -40,6 +40,13 @@ _catching_up: dict[str, str] = {}   # job key -> the day (India date) the curren
 
 def should_run(key: str, backup: bool = False) -> bool:
     cfg = load_config()
+    if key.startswith("slot"):
+        slots = (cfg.get("daily") or {}).get("slots") or []
+        if slots and int(key[4:]) >= len(slots):
+            # Timer for a slot that no longer exists (old cron-job.org / GitHub schedule):
+            # exit at once and never mark it done, so it cannot queue ahead of a real slot.
+            log(f"Skipping {key}: only {len(slots)} daily slots are configured (0-{len(slots) - 1}).")
+            return False
     now = _now()
     today = now.strftime("%Y-%m-%d")
     day = today

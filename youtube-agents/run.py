@@ -83,6 +83,11 @@ def main() -> int:
     # auto mode uploads only once YouTube is connected; until then it works like manual mode
     auto_upload = load_config()["upload"].get("mode", "manual") == "auto" and youtube_ready()
     try:
+        if args.cmd == "daily":
+            _slots = (load_config().get("daily") or {}).get("slots") or []
+            if _slots and args.slot >= len(_slots):
+                print(f"Skipping daily slot {args.slot}: only {len(_slots)} slots are configured.")
+                return 0
         if args.cmd in ("create", "auto", "status", "sync", "daily", "stickman", "stickman-long"):
             analyst.sync_posted(load_config())  # quick, no AI: notices videos you posted yourself
         if args.cmd == "research":
