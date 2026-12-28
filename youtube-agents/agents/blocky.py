@@ -513,8 +513,9 @@ def create(cfg: dict, post_notes) -> dict:
         description = (description.rstrip() + "\n\nChapters:\n"
                        + "\n".join(chapter_timestamps(meta_in["chapters"], dur))).strip()
     thumbnail = folder / "thumbnail.jpg"
-    if long:   # a long YouTube video needs a real thumbnail; a frame from the hook chapter
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(max(2.0, min(12.0, dur / 4))),
+    if long:   # a long YouTube video needs a real thumbnail; the hook moment (~3 s in,
+        # first line already spoken, characters on screen), not a random mid-chapter frame
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3",
                         "-i", str(video), "-frames:v", "1", "-q:v", "3", str(thumbnail)],
                        capture_output=True, text=True)
     meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": title[:100],
