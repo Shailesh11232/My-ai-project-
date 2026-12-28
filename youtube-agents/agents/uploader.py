@@ -197,7 +197,11 @@ def upload(video_id: str | None = None) -> dict:
         meta["publish_at"] = record["publish_at"]
     write_json(folder / "meta.json", meta)
     instagram.post_pending(meta["id"])  # same file, so it goes to Instagram before it's deleted
-    if not instagram.release_still_needed(read_json(folder / "meta.json", meta)):
+    # Long stories stay in Releases after the YouTube upload: the same file is the Facebook full
+    # video (and the source for Instagram parts), so it must not be deleted here.
+    if meta.get("long_story"):
+        log("Keeping the long-story file in Releases for Facebook / Instagram parts.")
+    elif not instagram.release_still_needed(read_json(folder / "meta.json", meta)):
         for f in ("video.mp4", "thumbnail.jpg"):
             (folder / f).unlink(missing_ok=True)
         drop_video(meta["id"])

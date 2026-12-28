@@ -168,6 +168,19 @@ story_time:
     tags: ["hindi story", "story time hindi", "hindi kahani", "कहानी", "3d animation story", "moral story hindi",
            "karma story", "emotional story hindi", "twist story", "इस शहर में"]
 
+# Long story (MANUAL ONLY, owner approved 28 Dec 2026 test): one 8-15 min Sharma magical-rule episode,
+# landscape 1920x1080, blocky characters + realistic scene, for YouTube long + Facebook full video.
+# Instagram gets parts cut from it later, never the full file as a Reel. This is NOT in daily.slots and
+# never runs on a timer: trigger it by hand with a "long-story" line in youtube-agents/run-request.txt
+# (push to main) or `python run.py long-story`. Voice stays video.story_voice / voice_rate / voice_pitch.
+# fps 15 (not 30) halves the CPU frame count: a 9-minute video is ~8,100 frames vs ~1,350 for a Short,
+# and the Actions job timeout is 150 minutes. Judge the test on watch feel before raising fps/minutes.
+long_story:
+  target_minutes: 9        # spoken length target (8-15); chapters x lines_per_chapter sets the real length
+  chapters: 8              # re-hook / cliffhanger at every chapter end (about every 60-90 seconds)
+  lines_per_chapter: 13    # ~104 lines, ~1,100 words, about 8-9 minutes at our voice pace
+  fps: 15                  # render frame rate for the long video only; daily Shorts stay 30
+
 # Daily trend research (YouTube + Instagram), every morning before the first video.
 # Report: data/reports/trends-<date>.md
 trends:
