@@ -129,13 +129,19 @@ daily:
   # slot 1 YouTube schedules to 19:45, but slot 1 Reel posts when ready (~16:26, off-peak).
   # Judge after 14 days against 7-13 Dec baseline (4,568 views, 9 Profile Visits, 0 Comments,
   # 10 followers) and the 4/day period: keep 2/day if views per Reel and Profile Visits rise.
-  slots: [story, story]
+  slots: [story, story, english-fantasy]   # slot 2 = English fantasy test (english_fantasy below), 1/day extra
   # Times (India) of the research and the slots, as set in cron-job.org. They're used to skip GitHub's backup
   # timer when it starts a job more than max_late_hours late. Each job only ever runs once a day.
   # Old slot 4/5/6 timers (21:41, 17:11, 08:41) are disabled: daily.run skips slots beyond this list,
   # so a leftover cron-job.org job for them makes nothing. Delete those cron-job.org jobs when convenient.
   research_time: "08:47"
-  times: ["10:41", "17:41"]   # slot 0-1 generation triggers (India time); publish targets 12:45 / 19:45
+  times: ["10:41", "17:41", "19:11"]   # slot 0-2 generation triggers (India time); publish 12:45 / 19:45 / 21:30
+  # Slot 2 generation 19:11 matches the existing GitHub backup cron for slot 2 (41 13 UTC), so no
+  # workflow edit is needed. It queues behind the Hindi evening job (single concurrency group) and
+  # really starts after that Reel posts at 19:45; publish target 21:30 leaves ~105 min to render.
+  # For a reliable daily start, add ONE cron-job.org job: daily slot 2 at 19:11 IST (13:41 UTC).
+  # Until then GitHub's backup only runs it if it starts within max_late_hours, or trigger by hand
+  # with a "daily 2" line in run-request.txt. Old slot 3-6 timers still exit instantly.
   # Both slots go to YouTube too, so none are Instagram-only.
   instagram_only_slots: []
   # GitHub's own timer starts jobs 6-9 hours late on this repo (Dec 6: every job started 6.6-9.3 h late). Backup runs are
@@ -171,6 +177,31 @@ story_time:
     hashtags: ["#shorts", "#HindiStory", "#StoryTime", "#HindiKahani", "#3DAnimation"]
     tags: ["hindi story", "story time hindi", "hindi kahani", "कहानी", "3d animation story", "moral story hindi",
            "karma story", "emotional story hindi", "twist story", "इस शहर में"]
+
+# English fantasy part series TEST (owner approved 28 Dec 2026): 1 extra video/day in English for a
+# global audience, modelled on the genre mechanics of viral English fantasy part series (mocked
+# weakest hero, secret power, arena payoff, FOLLOW FOR PART N cliffhanger) with a fully original
+# arc ("The Emberless Heir", agents/formats.py). Hindi slots/voice/timing above are untouched:
+# this is slot 2 only, generation 19:11 IST, publish 21:30 IST (per-video publish_target, so a late
+# Hindi evening Reel is never held to 21:30 and this video never takes a Hindi publish time).
+# 7-day test = Parts 1-7, then the slot skips by itself. Turn off any time: enabled: false.
+# Judge after 7 parts vs Hindi median (~127 views, 0 comments): views/part, avg watch, comments,
+# follows/subs, non-India share. Keep only if it clearly beats Hindi per-video numbers.
+english_fantasy:
+  enabled: true
+  test_parts: 7            # Parts 1-7, then auto-skip (raise to continue the series)
+  publish_time: "21:30"    # India time; generation trigger is daily.times[2] = 19:11
+  voice: en-US-AndrewNeural  # bright, confident English male (edge-tts)
+  voice_rate: "+25%"       # same energy as Hindi Voice E
+  voice_pitch: "+8Hz"
+  seo:
+    keyword: "English Fantasy Story"
+    keyword_variants: ["fantasy story", "animated story", "roblox story", "part"]
+    subscribe_line: "New part every day — Subscribe @TheVideoVaultAi 🔔"
+    description_intro: "The Emberless Heir — an original English fantasy part series. Everyone laughed at his power… until it woke up."
+    hashtags: ["#shorts", "#FantasyStory", "#AnimatedStory", "#StoryTime", "#FantasySeries"]
+    tags: ["english fantasy story", "animated fantasy story", "fantasy part series", "underdog hero story",
+           "magic academy story", "blocky animation story", "story time english", "cliffhanger story"]
 
 # Long story (MANUAL ONLY, owner approved 28 Dec 2026 test): one 8-15 min Sharma magical-rule episode,
 # landscape 1920x1080, blocky characters + realistic scene, for YouTube long + Facebook full video.

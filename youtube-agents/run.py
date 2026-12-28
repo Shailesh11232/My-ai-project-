@@ -5,6 +5,7 @@
   python run.py daily --slot 0    # make the slot's video (see daily.slots) and post it to YouTube + Instagram
   python run.py daily --style stickman       # or: python run.py stickman / stickman-long (5-10 min horizontal)
   python run.py long-story                   # MANUAL: one 8-15 min Sharma long episode (YouTube/Facebook, no daily slot)
+  python run.py daily --slot 2               # English fantasy test part (1/day extra, publish 21:30 IST)
   python run.py create            # make the next video from an idea
   python run.py upload            # upload the next ready video to YouTube
   python run.py analyze           # report on how uploaded videos are doing
@@ -64,7 +65,7 @@ def main() -> int:
     sub.add_parser("status", help="show what is queued")
     d = sub.add_parser("daily", help="make one video for a daily slot and post it everywhere")
     d.add_argument("--slot", type=int, default=0)
-    d.add_argument("--style", choices=["illustrated", "stickman", "stickman-long", "story", "long-story", "blocky", "motion"], help="override the slot's style")
+    d.add_argument("--style", choices=["illustrated", "stickman", "stickman-long", "story", "long-story", "english-fantasy", "blocky", "motion"], help="override the slot's style")
     d.add_argument("--once", action="store_true", help="skip if this slot already ran today")
     d.add_argument("--backup", action="store_true", help="started by GitHub's (late) timer")
     ig = sub.add_parser("instagram", help="post finished videos to Instagram as Reels")

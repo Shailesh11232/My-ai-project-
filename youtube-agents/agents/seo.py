@@ -68,7 +68,8 @@ def polish(meta: dict, cfg: dict) -> dict:
     intro = seo.get("description_intro", "")
     # Drop lines a previous polish() added, so re-polishing never duplicates.
     keep = [ln for ln in body.split("\n")
-            if ln.strip() not in (subscribe, intro) and "Subscribe करो" not in ln]
+            if ln.strip() not in (subscribe, intro) and "Subscribe करो" not in ln
+            and not ln.strip().startswith("New part every day — Subscribe")]
     body = re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip()
     parts = [body] if body else []
     if subscribe:

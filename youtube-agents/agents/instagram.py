@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import time
 import zlib
-from datetime import datetime, time as dtime, timezone
+from datetime import datetime, time as dtime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -255,7 +255,8 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
     if own:
         text = own
     else:
-        lang = "en" if str((cfg.get("channel") or {}).get("language", "")).lower().startswith("en") else "hi"
+        lang = "en" if (str(meta.get("language", "")).lower().startswith("en")
+                        or str((cfg.get("channel") or {}).get("language", "")).lower().startswith("en")) else "hi"
         cta = CTA[lang]
         title = ANY_HASHTAG.sub("", meta.get("title", ""))
         head = title.split("|")[0].strip(" |-–—")
@@ -280,8 +281,15 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
                 break
 
         key = str(meta.get("id") or hook)
+        if meta.get("format") == "english_fantasy":
+            part = int(meta.get("series_part") or 1)
+            follow = f"➕ Follow @{st['account']} for Part {part + 1} tomorrow"
+            share = "📩 Send this to someone who loves fantasy stories"
+        else:
+            follow = _pick(cta["follow"], key + ":follow").format(account=st["account"])
+            share = _pick(cta["share"], key)
         lines = [hook, "", teaser, "" if teaser else None, cta["ask"] + question if question else None,
-                 _pick(cta["share"], key), _pick(cta["follow"], key + ":follow").format(account=st["account"])]
+                 share, follow]
         text = "\n".join(ln for ln in lines if ln is not None)
 
         # hashtags: the video's own (trend videos), configured extras, 2 topic tags, then the core ones
@@ -289,7 +297,9 @@ def caption(meta: dict, cfg: dict | None = None) -> str:
         own_tags = [h if h.startswith("#") else f"#{h}" for h in meta.get("ig_hashtags", [])[:2]]
         extra = [h if h.startswith("#") else f"#{h}" for h in st["extra_hashtags"]]
         tags, seen = [], set()
-        for h in [*own_tags, *extra, *topical, *st["core_hashtags"]]:
+        core = (["#FantasyStory", "#AnimatedStory", "#reels"] if meta.get("format") == "english_fantasy"
+                else st["core_hashtags"])
+        for h in [*own_tags, *extra, *topical, *core]:
             if h and h.lower() not in seen:
                 seen.add(h.lower())
                 tags.append(h)
@@ -361,26 +371,41 @@ def wait_for_gap(cfg: dict | None = None) -> None:
         time.sleep(wait)
 
 
-def wait_for_publish_target(cfg: dict | None = None) -> None:
+def publish_wait_seconds(targets: list, now: datetime, cap_minutes: int) -> float:
+    """Seconds to wait for the next publish target today (0 = post now).
+
+    Pure helper for tests. A target already passed, or further away than the cap,
+    means post at once (catch-up), never hold for hours.
+    """
+    for target in sorted(str(t) for t in targets):
+        hour, minute = map(int, target.split(":"))
+        at = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        wait = (at - now).total_seconds()
+        if wait <= 0:
+            continue
+        return wait if wait <= cap_minutes * 60 else 0.0
+    return 0.0
+
+
+def wait_for_publish_target(cfg: dict | None = None, meta: dict | None = None) -> None:
     """Instagram publishes immediately here (no scheduled publish), so a Reel ready early waits
     in the job for the next peak target (instagram.publish_targets, e.g. lunch 12:45 / evening
     19:45 India time). Waits at most publish_wait_max_minutes: a Reel ready just after a target,
     or hours before the next one (catch-up run), posts at once instead of being held."""
     st = settings(cfg)
-    if not st["publish_targets"] or not st["publish_wait_max_minutes"]:
+    # Per-video target (English fantasy 21:30) wins over the Hindi config targets, so a
+    # late Hindi evening Reel is never held to 21:30 and the English Reel never posts
+    # at a Hindi time. Hindi videos carry no publish_target and behave exactly as before.
+    targets = [meta["publish_target"]] if meta and meta.get("publish_target") else st["publish_targets"]
+    if not targets or not st["publish_wait_max_minutes"]:
         return
     now = datetime.now(_tz(cfg))
-    for target in sorted(st["publish_targets"]):
-        hour, minute = map(int, str(target).split(":"))
-        at = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-        wait = (at - now).total_seconds()
-        if wait <= 0:
-            continue
-        if wait <= st["publish_wait_max_minutes"] * 60:
-            log(f"Instagram: Reel is ready early; waiting {wait / 60:.0f} min to publish at "
-                f"{at:%H:%M} India time (peak window)…")
-            time.sleep(wait)
-        return
+    wait = publish_wait_seconds(targets, now, st["publish_wait_max_minutes"])
+    if wait > 0:
+        at = now + timedelta(seconds=wait)
+        log(f"Instagram: Reel is ready early; waiting {wait / 60:.0f} min to publish at "
+            f"{at:%H:%M} India time (peak window)…")
+        time.sleep(wait)
 
 
 # ---------------------------------------------------------------- posting
@@ -566,7 +591,7 @@ def post_pending(video_id: str | None = None, limit: int = 3, force: bool = Fals
             continue
         try:
             if not force:
-                wait_for_publish_target(cfg)
+                wait_for_publish_target(cfg, meta)
                 wait_for_gap(cfg)
             res = post(meta, video, cfg)
         except Exception as e:

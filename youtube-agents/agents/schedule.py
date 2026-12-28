@@ -48,6 +48,21 @@ def should_run(key: str, backup: bool = False) -> bool:
             log(f"Skipping {key}: only {len(slots)} daily slots are configured (0-{len(slots) - 1}).")
             return False
     now = _now()
+    if key.startswith("slot") and not backup:
+        # English fantasy slot (slot 2): a leftover old timer must not fire it at midnight.
+        # Primary timers only run it inside its evening window; manual runs (no --once)
+        # and GitHub backup runs (late logic below) are unaffected. Hindi slots unchanged.
+        slots = (cfg.get("daily") or {}).get("slots") or []
+        n = int(key[4:])
+        if n < len(slots) and slots[n] == "english-fantasy":
+            at = job_time(cfg, key) or "19:11"
+            h, m = map(int, at.split(":"))
+            due = now.replace(hour=h, minute=m, second=0, microsecond=0)
+            if not (due - _EARLY <= now <= due + timedelta(hours=3)):
+                log(f"Skipping {key}: English fantasy slot only runs {at} IST "
+                    f"(window {(due - _EARLY):%H:%M}-{(due + timedelta(hours=3)):%H:%M}); "
+                    f"timer fired at {now:%H:%M}.")
+                return False
     today = now.strftime("%Y-%m-%d")
     day = today
     at = job_time(cfg, key)

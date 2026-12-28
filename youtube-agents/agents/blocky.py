@@ -96,6 +96,22 @@ Clean and family-friendly: no gore, no romance beyond family love, no politics o
 no real game characters or game names."""
 
 
+ENGLISH_FANTASY_BRIEF = """Write ONE original English fantasy part-series Short (35-50 seconds), first-person hero
+narration, for a global audience. Blocky 3D characters in realistic scenes. Mocked weakest hero, secret
+power, one public payoff, cliffhanger ending. Clean and family-friendly: fantasy danger is fine, no gore,
+no romance, no politics or religion, no real people/brands/game characters or game names. Never copy any
+existing series, hero, power or plot; genre mechanics only. Scene places map as: stage = arena / Ember
+Court, park = ash pits / volcano edge, street = fantasy city, home = Ren's house, school = academy,
+road = escape/chase. Use night + glow/sparkle/poof effects for cursed fire moments."""
+
+ENGLISH_RULES = """WATCH-TIME RULES (English fantasy test):
+1. LINE 1 = 6-8 word hook in the first 2 seconds, starts with 'They laughed…' / 'Wait…' / 'Look…', ends with !.
+2. B-O-R-E: Build curiosity, Open a loop, Reveal slowly (secret power payoff after ~70%), End strong.
+3. Re-hook every 15-20 seconds with a new question, twist or danger. No calm stretch.
+4. Final spoken line: story-specific comment question + 'Follow for Part N+1!' tease naming the danger.
+5. Short spoken sentences, … before reveals, ! and ? for pitch change. Fast, bright delivery."""
+
+
 CHARACTERS = """Characters (blocky 3D toy people, use only these ids):
 - kid: boy, blue shirt (the usual hero)      - leo: boy with a cap, orange shirt
 - mom: woman, purple shirt, long hair        - grandpa: grey hair, brown shirt
@@ -307,8 +323,10 @@ def write_story(cfg: dict) -> str:
     example = "\n".join(f'  {{ shot: "{m.group(1)}", text: "{m.group(2)}" }}'
                         for m in re.finditer(r'shot: "(\w+)",\s*text: "([^"]+)"', (STORIES / "kachhua_race.mjs").read_text(encoding="utf-8")))
     for_all = cfg.get("story_audience") == "all"
-    fmt = formats.next_format() if for_all else None
-    brief = (STORY_TIME_BRIEF + "\n\n" + formats.prompt_block(fmt)) if for_all else KIDS_BRIEF
+    english = bool(cfg.get("english_fantasy_mode"))
+    fmt = cfg.get("preset_format") or (formats.next_format() if for_all else None)
+    brief = ((ENGLISH_FANTASY_BRIEF if english else STORY_TIME_BRIEF)
+             + "\n\n" + formats.prompt_block(fmt)) if for_all else KIDS_BRIEF
     # Repetition check (26 Dec 2026): last 10 stories' hooks/twists/endings go into the prompt,
     # and the draft is re-checked against them in code below before anything is rendered.
     history = repetition.recent_history(QUEUE, DONE_FILE, PUBLISHED_FILE, STORIES)
@@ -328,30 +346,29 @@ Do NOT repeat these stories:
 
 {repetition.prompt_block(history, episodic=episodic)}
 
-{retention.rules()}
+{ENGLISH_RULES if english else retention.rules()}
 
 {CHARACTERS}
 
 {MOVES}
 
 Rules for the lines:
-- In the narration call people by real names or relations (रोहन, पिंकी, मोंटी, मम्मी, दादाजी), NEVER by the cast ids
-  (kid, leo, mom, b1, tf1, बी1…): the ids are only for the cast field.
-- FIRST LINE = VOICE HOOK (owner picked Voice E, 25 Dec): max 6-8 words, starts with सुनो! / रुको! / देखो!, ends with !, spoken fast and bright in the first 2 seconds, no slow intro. Short sentences after that; use … for a suspense pause before a reveal and ! / ? to force pitch change. Example tone: "सुनो! झूठ बोला तो परछाई गायब!"
-- {"8-10 lines and at most 105 spoken words in TOTAL (35-50 seconds, a short Hindi episode). Each line is one narrator sentence of 8-12 words, simple everyday Hindi. Line 1 is the humiliation/consequence hook in the first 3 seconds; middle gives one small public payoff; final line is the cliffhanger plus comment question and follow tease for the next part." if (fmt and fmt.get("episodic")) else f"7-8 lines and at most {retention.max_words(cfg)} spoken words in TOTAL (30-45 seconds). Each line is one narrator sentence of 6-12 words, {'simple everyday words anyone understands' if for_all else 'simple words kids understand'}."}
-- Language: {"Hindi in Devanagari script (simple spoken Hindi; the Hindi episodic series)" if (fmt and fmt.get("episodic")) else ("Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"])}.
+{"- In the narration call people by their story names (Ren and the other named characters), NEVER by the cast ids (kid, leo, mom, b1, tf1…): the ids are only for the cast field." if english else "- In the narration call people by real names or relations (रोहन, पिंकी, मोंटी, मम्मी, दादाजी), NEVER by the cast ids (kid, leo, mom, b1, tf1, बी1…): the ids are only for the cast field."}
+{"- FIRST LINE = VOICE HOOK: max 6-8 words, starts with 'They laughed…' / 'Wait…' / 'Look…', ends with !, spoken fast and bright in the first 2 seconds, no slow intro. Example tone: 'They laughed at my tiny fox!'" if english else "- FIRST LINE = VOICE HOOK (owner picked Voice E, 25 Dec): max 6-8 words, starts with सुनो! / रुको! / देखो!, ends with !, spoken fast and bright in the first 2 seconds, no slow intro. Short sentences after that; use … for a suspense pause before a reveal and ! / ? to force pitch change. Example tone: \"सुनो! झूठ बोला तो परछाई गायब!\""}
+- {"8-10 lines and at most 105 spoken words in TOTAL (35-50 seconds, a short English episode). Each line is one narrator sentence of 8-12 words, simple spoken English. Line 1 is the humiliation/danger hook in the first 3 seconds; middle gives one small public payoff; final line is the cliffhanger plus comment question and follow tease for the next part." if english else ("8-10 lines and at most 105 spoken words in TOTAL (35-50 seconds, a short Hindi episode). Each line is one narrator sentence of 8-12 words, simple everyday Hindi. Line 1 is the humiliation/consequence hook in the first 3 seconds; middle gives one small public payoff; final line is the cliffhanger plus comment question and follow tease for the next part." if (fmt and fmt.get("episodic")) else f"7-8 lines and at most {retention.max_words(cfg)} spoken words in TOTAL (30-45 seconds). Each line is one narrator sentence of 6-12 words, {'simple everyday words anyone understands' if for_all else 'simple words kids understand'}.")}
+- Language: {"simple spoken English only (the English fantasy test series)" if english else ("Hindi in Devanagari script (simple spoken Hindi; the Hindi episodic series)" if (fmt and fmt.get("episodic")) else ("Hindi in Devanagari script (simple spoken Hindi, like the example)" if hindi else cfg["channel"]["language"]))}.
 - slug: 2-4 English words for a file name (e.g. "honest_kite").
-- title: {f"a Hindi hook under 60 characters with 1 emoji, naming the humiliation or danger, ending with भाग {fmt.get('series_part', 1)} (like 'F-रैंक पर सब हँसे, फिर हवेली बोली 😱 भाग 1')" if (fmt and fmt.get("episodic")) else 'a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱")'}. No hashtags; the keyword is added automatically.
+- title: {f"an English hook under 60 characters with 1 emoji, naming the humiliation or danger, ending with Part {fmt.get('series_part', 1)} (like 'They Laughed at My Fox 😱 Part 1')" if english else (f"a Hindi hook under 60 characters with 1 emoji, naming the humiliation or danger, ending with भाग {fmt.get('series_part', 1)} (like 'F-रैंक पर सब हँसे, फिर हवेली बोली 😱 भाग 1')" if (fmt and fmt.get("episodic")) else 'a Hindi hook under 55 characters with 1 emoji (like "इस शहर में झूठ बोलो और पत्थर बन जाओ! 😱")')}. No hashtags; the keyword is added automatically.
 - description: 1-2 short teaser lines in the same language that do NOT reveal the twist, then ONE question for viewers that ends with "?". No hashtags.
-- tags: 5 specific tags about THIS story's topic (Hindi and Hinglish spellings), e.g. "सच बोलना", "sach bolna", "honesty story".
+- tags: {"5 specific English tags about THIS part, e.g. \"ash fox\", \"fantasy part 1\", \"underdog hero\"." if english else '5 specific tags about THIS story\'s topic (Hindi and Hinglish spellings), e.g. "सच बोलना", "sach bolna", "honesty story".'}
 - end_card: a short question shown at the end (same language) that makes people comment, naming THIS story's
   character or magical rule so it could not fit any other video, and answerable in one word or a short phrase,
   e.g. "रोहन की जगह सच बोलते या छुपाते?" or "आपके घर में ये नियम होता तो?". Never a generic "किसे भेजोगे ये?".
-  {"For this episode the end card MUST pair the comment question with the next-part follow tease, e.g. 'आरव अंदर जाए या भागे? भाग " + str((fmt.get("series_part", 1) + 1)) + " के लिए Follow करो!'." if (fmt and fmt.get("episodic")) else "Where it fits, add tomorrow's-rule follow tease after the question, e.g. \"कल का नियम और भी अजीब है… Follow करो!\"."}
+  {("For this episode the end card MUST pair the comment question with the next-part follow tease, e.g. 'Should Ren run or fight? Follow for Part " + str((fmt.get("series_part", 1) + 1)) + "!'.") if english else ("For this episode the end card MUST pair the comment question with the next-part follow tease, e.g. 'आरव अंदर जाए या भागे? भाग " + str((fmt.get("series_part", 1) + 1)) + " के लिए Follow करो!'." if (fmt and fmt.get("episodic")) else "Where it fits, add tomorrow's-rule follow tease after the question, e.g. \"कल का नियम और भी अजीब है… Follow करो!\".")}
 - hook_text: see the watch-time rules (3-6 words, one *starred* word, at most one emoji).
 
 Example of the line style (a different story, for tone only):
-{example}"""
+{"They laughed at my tiny fox! / It had no flame at all. / Then it ate the cursed fire… / And showed me my sister's last memory." if english else example}"""
     budget_cfg = cfg
     if fmt and fmt.get("episodic"):
         budget_cfg = {**cfg, "video": {**cfg.get("video", {}), "story_max_seconds": 50}}
@@ -389,8 +406,9 @@ characters, object or place does not count. Still follow every other rule above.
                 story = rewrite
         except Exception as e:  # keep the first draft rather than lose the day's video
             log(f"  (repetition rewrite failed: {str(e)[:160]}; using the first draft)")
-    for ln in story.lines:   # safety net: a cast id spoken aloud ("बी1") breaks the story for viewers
-        ln.text = spoken_names(ln.text)
+    if not english:
+        for ln in story.lines:   # safety net: a cast id spoken aloud ("बी1") breaks the story for viewers
+            ln.text = spoken_names(ln.text)
 
     name = f"{_slug(story.slug)}_{date.today().strftime('%m%d')}"
     while (STORIES / f"{name}.mjs").exists():
@@ -427,6 +445,8 @@ export const STORY = {{
                                              "hook_line": fp["hook"], "twist_line": fp["twist"],
                                              "ending_line": fp["ending"],
                                              "category": fmt["name"] if fmt else "kids story", "format": fmt["key"] if fmt else "kids",
+                                             "language": "en" if english else "hi",
+                                             "series_part": fmt.get("series_part") if fmt else None,
                                              "loop": fmt.get("loop") if fmt else None,
                                              "madeForKids": bool(cfg["upload"].get("made_for_kids")), "made_by": "gemini"})
     log(f"Story written: {name} - {story.title} ({len(lines)} shots)")
@@ -484,7 +504,8 @@ def create(cfg: dict, post_notes) -> dict:
     # hand-made stories (/make-short) go first in every blocky/story slot: on Dec 13 the daily slots were all
     # "story" style, so a kids-only check meant the queued mehmaan_mithai was never used.
     # Long-story mode never consumes the handmade queue: it always writes its own long episode.
-    name = None if long else next_handmade()
+    english = bool(cfg.get("english_fantasy_mode"))
+    name = None if (long or english) else next_handmade()   # English test always writes its own part
     if name:
         log(f"Using hand-made story '{name}' from handmade_queue.txt")
     else:
@@ -532,7 +553,11 @@ def create(cfg: dict, post_notes) -> dict:
         if long:
             # YouTube long + Facebook full video. Never an Instagram Reel (parts are cut later by hand/Kuku).
             meta.update(platform="youtube", long_story=True, chapters=meta_in.get("chapters", []))
-        meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **cfg.get("story_time", {}).get("seo", {})}})
+        seo_section = (cfg.get("english_fantasy") or {}).get("seo") if english else None
+        meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}),
+                                                **(seo_section or cfg.get("story_time", {}).get("seo", {}))}})
+        if english:
+            meta.update(language="en", series_part=meta_in.get("series_part"))
     else:
         meta = seo.polish(meta, cfg)
     write_json(folder / "meta.json", meta)

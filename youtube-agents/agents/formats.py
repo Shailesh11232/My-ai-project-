@@ -324,6 +324,102 @@ def _hindi_episode(state: dict) -> dict:
     return fmt
 
 
+# English fantasy part series TEST (owner approved 28 Dec 2026, 1 extra video/day, slot 2).
+# Genre mechanics only from viral English fantasy part series (mocked weakest hero, secret power,
+# arena payoff, FOLLOW FOR PART N cliffhanger); story, hero, power and beats below are original.
+# Separate state keys (english_fantasy_part) so the Hindi rotation/episodic toggle is never touched.
+ENGLISH_FANTASY = {
+    "title": "The Emberless Heir",
+    "bible": "Ren, 16, lives in a kingdom where every teenager bonds a flame beast at the Choosing: "
+             "dragons, phoenixes, lava lions. Ren bonds a tiny ash fox with no flame at all, and the "
+             "whole arena laughs and calls him Emberless. Secret: the fox does not make fire, it eats "
+             "cursed fire and shows Ren the last memory burned into it. His older sister vanished at "
+             "her Choosing three years ago. Say the rank/power card line out loud, e.g. 'Rank F: "
+             "Ash Fox, no flame'. Original names/story only, no game names or real characters.",
+    "beats": [
+        "Choosing day: every teen bonds a blazing beast, Ren gets a tiny ash fox and the arena roars "
+        "with laughter; that night the fox eats the cursed blue flame on his sister's old door and "
+        "shows him her last memory: she was not taken, she walked into the fire smiling. Cut there.",
+        "Ren follows the memory to the ash pits outside the city; the fox eats a cursed flame trap "
+        "and grows a second tail, then a city guard sees it and whispers the forbidden name: "
+        "'Ash Eater.' Cut there.",
+        "The guard drags Ren to the Ember Court; the judges order the fox destroyed at sunrise, but "
+        "the fox eats the court's truth flame and shows everyone a memory the head judge burned "
+        "years ago. Cut there.",
+        "Arena trial: Ren must survive one minute against the champion's lava lion or lose the fox; "
+        "the fox eats the lion's cursed collar flame, the lion kneels to Ren, and the crowd goes "
+        "silent. Cut there.",
+        "The champion demands a rematch with no beasts, only blades; mid-fight Ren's own hands catch "
+        "black fire for the first time, and the champion steps back and says: 'You are her brother.' "
+        "Cut there.",
+        "The champion reveals Ren's sister is alive inside the Cursed Volcano, feeding it her flame "
+        "to keep the city safe; the volcano erupts early and a river of blue fire heads for the "
+        "arena. Cut there.",
+        "Ren and the ash fox stand alone before the blue fire river while every dragon flees; the "
+        "fox opens its mouth, swallows the whole river, grows nine tails, and a girl's voice from "
+        "inside the flames says: 'Ren, do not let me out.' Season cut there.",
+    ],
+}
+
+
+def _english_episode(state: dict) -> dict:
+    """Next English fantasy part (slot 2 only; Hindi state keys untouched)."""
+    part = int(state.get("english_fantasy_part", 1))
+    arc = ENGLISH_FANTASY
+    beat_i = (part - 1) % len(arc["beats"])
+    prev = arc["beats"][beat_i - 1] if beat_i else "This is Part 1; introduce the hero and his mocked power in this part."
+    fmt = dict(BY_KEY["magic_rule"])
+    fmt["key"] = "english_fantasy"
+    fmt["name"] = f"English fantasy series: {arc['title']} Part {part}"
+    fmt["hooks"] = ["Everyone *laughed* at him… 😱", "His power had *no flame* 🔥"]
+    fmt["brief"] = (
+        f"ENGLISH FANTASY CLIFFHANGER — {arc['title']}, Part {part} (owner-approved 7-part test, "
+        "28 Dec 2026: 1 extra English video/day for a global audience; Hindi slots unchanged). "
+        "OVERRIDE the story-time brief above for this video: no Sharma family, no Hindi, magic/power "
+        "is the point, this is a continuing series. SERIES BIBLE (same hero, same power, every part): "
+        + arc["bible"] +
+        f" PREVIOUS PART ended here (continue from it, do not repeat it): {prev} "
+        f"THIS PART must tell exactly this beat, in your own words: {arc['beats'][beat_i]} "
+        "RULES: simple spoken English, first-person hero narration. LINE 1 = 6-8 word hook, starts "
+        "with 'They laughed…' / 'Wait…' / 'Look…' and ends with !, humiliation or danger already "
+        "happening in the first 3 seconds — no intro, no scene-setting. One small public payoff or "
+        "reveal in the middle so viewers feel progress, then end EXACTLY on the cliffhanger in the "
+        "beat: no resolution, no moral. Final spoken line = one short comment question about this "
+        f"part's choice/danger + follow tease, e.g. 'Should Ren run or fight? Follow for Part {part + 1}!' "
+        "(vary the wording, name this hero). Continuity exception to the variety rule below: same "
+        "hero/power/setting as previous parts is required; only the beat is new."
+    )
+    fmt["episodic"] = True
+    fmt["english"] = True
+    fmt["series_part"] = part
+    fmt["loop"] = "open_end"
+    fmt["voice"] = "the hero narrates in first person, fast and bright, admitting the shame early"
+    fmt["opening"] = "open on the humiliation already happening, explain the cause after"
+    fmt["payoff"] = "the payoff leaves one burning unanswered question for the comments"
+    state["english_fantasy_part"] = part + 1
+    return fmt
+
+
+def next_english_fantasy(cfg: dict) -> dict | None:
+    """Next English test part, or None when the test is off / its parts are done.
+
+    Config: english_fantasy.enabled / test_parts (default 7). After the last test
+    part the slot skips by itself until the owner raises test_parts or disables it.
+    """
+    ef = cfg.get("english_fantasy") or {}
+    if not ef.get("enabled", True):
+        return None
+    state = read_json(STATE_FILE, {"next": 0, "history": []})
+    part = int(state.get("english_fantasy_part", 1))
+    if part > int(ef.get("test_parts", 7)):
+        return None
+    fmt = _english_episode(state)
+    state["history"] = (state.get("history", []) + [fmt["key"]])[-30:]
+    state["loop_history"] = (state.get("loop_history", []) + [fmt["loop"]])[-30:]
+    write_json(STATE_FILE, state)
+    return fmt
+
+
 def _seasonal_today(state: dict) -> tuple[str, str] | None:
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
     angle = UTTARAYAN_2027.get(today)
