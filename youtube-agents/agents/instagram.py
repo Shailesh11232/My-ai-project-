@@ -516,6 +516,8 @@ def post(meta: dict, video: Path, cfg: dict | None = None) -> dict:
 
 
 def _eligible(meta: dict, since: str) -> bool:
+    if meta.get("platform") == "youtube" or meta.get("long_story"):
+        return False   # horizontal long videos are YouTube/Facebook only, never Reels
     if meta.get("instagram_id") or meta.get("instagram_skipped"):
         return False
     if meta.get("status") not in ("ready", "uploaded"):

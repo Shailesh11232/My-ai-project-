@@ -4,6 +4,7 @@
   python run.py research          # daily trend research (YouTube + Instagram), adds ideas and a report
   python run.py daily --slot 0    # make the slot's video (see daily.slots) and post it to YouTube + Instagram
   python run.py daily --style stickman       # or: python run.py stickman / stickman-long (5-10 min horizontal)
+  python run.py long-story                   # MANUAL: one 8-15 min Sharma long episode (YouTube/Facebook, no daily slot)
   python run.py create            # make the next video from an idea
   python run.py upload            # upload the next ready video to YouTube
   python run.py analyze           # report on how uploaded videos are doing
@@ -63,7 +64,7 @@ def main() -> int:
     sub.add_parser("status", help="show what is queued")
     d = sub.add_parser("daily", help="make one video for a daily slot and post it everywhere")
     d.add_argument("--slot", type=int, default=0)
-    d.add_argument("--style", choices=["illustrated", "stickman", "stickman-long", "story", "blocky", "motion"], help="override the slot's style")
+    d.add_argument("--style", choices=["illustrated", "stickman", "stickman-long", "story", "long-story", "blocky", "motion"], help="override the slot's style")
     d.add_argument("--once", action="store_true", help="skip if this slot already ran today")
     d.add_argument("--backup", action="store_true", help="started by GitHub's (late) timer")
     ig = sub.add_parser("instagram", help="post finished videos to Instagram as Reels")
@@ -73,6 +74,7 @@ def main() -> int:
     ix.add_argument("--count", type=int)
     sub.add_parser("stickman", help="make one stickman Short now and post it (does not use up a daily slot)")
     sub.add_parser("stickman-long", help="make one 5-10 minute horizontal stickman video and post it to YouTube")
+    sub.add_parser("long-story", help="MANUAL: make one 8-15 minute Sharma long story (landscape, YouTube/Facebook; daily slots untouched)")
     sub.add_parser("post-inbox", help="post the hand-made videos in youtube-agents/inbox/")
     st = sub.add_parser("study", help="Gemini watches the top Hindi story Shorts and writes data/playbook.md")
     st.add_argument("--ids", nargs="*", help="YouTube video ids to watch instead of searching")
@@ -88,7 +90,7 @@ def main() -> int:
             if _slots and args.slot >= len(_slots):
                 print(f"Skipping daily slot {args.slot}: only {len(_slots)} slots are configured.")
                 return 0
-        if args.cmd in ("create", "auto", "status", "sync", "daily", "stickman", "stickman-long"):
+        if args.cmd in ("create", "auto", "status", "sync", "daily", "stickman", "stickman-long", "long-story"):
             analyst.sync_posted(load_config())  # quick, no AI: notices videos you posted yourself
         if args.cmd == "research":
             if args.once and not schedule.should_run("research", args.backup):
@@ -102,7 +104,7 @@ def main() -> int:
                 return 0
             daily.run(args.slot, args.style)
             schedule.mark_done(key)
-        elif args.cmd in ("stickman", "stickman-long"):
+        elif args.cmd in ("stickman", "stickman-long", "long-story"):
             daily.run(None, args.cmd)   # no slot: the daily slots' once-a-day guard is untouched
         elif args.cmd == "study":
             print(study.run(args.ids))

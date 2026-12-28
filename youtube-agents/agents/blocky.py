@@ -59,6 +59,25 @@ class BlockyStory(BaseModel):
     lines: list[StoryLine]
 
 
+class LongChapter(BaseModel):
+    title: str        # short Hindi chapter title for the YouTube description, no spoiler
+    summary: str      # one sentence: what happens, and the re-hook it ends on
+
+
+class LongOutline(BaseModel):
+    slug: str
+    title: str
+    description: str
+    tags: list[str]
+    end_card: str
+    hook_text: str = ""
+    chapters: list[LongChapter]
+
+
+class LongPart(BaseModel):
+    lines: list[StoryLine]
+
+
 KIDS_BRIEF = """Write ONE original short animated story for kids (a YouTube Short, 30-45 seconds), told by a narrator.
 Style of our best videos: "In this town..." magic-rule stories (e.g. "In this town, every broken promise turns you gray")
 and heart-touching school/family stories (e.g. the slowest kid who stops to help the fallen champion).
@@ -129,8 +148,154 @@ def research_trends() -> str:
     return latest_trends() or "none today"
 
 
+LONG_BRIEF = """Write ONE complete long Hindi story (8-15 minutes) for YouTube/Facebook, told by a narrator over
+blocky 3D characters in realistic scenes. Sharma family magical-rule episode: "इस शहर में..." one strange rule
+hits the Sharma family (गोलू, मम्मी, दादाजी and neighbours) and keeps escalating chapter by chapter. The main
+story must fully resolve (rule understood, family saved/changed, warm payoff), then a final cliffhanger sting
+opens the next long episode. Indian everyday settings, clean and family-friendly, no gore, no politics or
+religion, no real people/brands/game characters. Never preachy; the moral is shown by what happens."""
+
+
+def _long_settings(cfg: dict) -> dict:
+    st = cfg.get("long_story") or {}
+    return {"target_minutes": min(15, max(8, float(st.get("target_minutes", 9)))),
+            "chapters": min(10, max(6, int(st.get("chapters", 8)))),
+            "lines_per_chapter": min(16, max(10, int(st.get("lines_per_chapter", 13)))),
+            "fps": min(30, max(12, int(st.get("fps", 15))))}
+
+
+def chapter_timestamps(chapters: list[dict], duration_seconds: float) -> list[str]:
+    """Description chapter lines from each chapter's word fraction (voice pace is near-constant)."""
+    out = []
+    for i, ch in enumerate(chapters):
+        secs = 0 if i == 0 else int(float(ch.get("word_fraction", 0)) * duration_seconds)
+        out.append(f"{secs // 60}:{secs % 60:02d} {ch.get('title', '').strip()}")
+    return out
+
+
+def write_long_story(cfg: dict) -> str:
+    """Manual long-story mode (owner approved 28 Dec 2026): outline first, then one chapter at a time so the
+    AI's JSON stays small (same shape as stickman-long). Landscape 1920x1080, YouTube/Facebook full video;
+    Instagram gets parts later, never this file as a Reel. Daily slots never call this."""
+    from .common import ask_structured
+    st = _long_settings(cfg)
+    history = repetition.recent_history(QUEUE, DONE_FILE, PUBLISHED_FILE, STORIES)
+    log(f"Long story: writing the outline for about {st['target_minutes']:.0f} minutes, {st['chapters']} chapters...")
+    outline: LongOutline = ask_structured(cfg, f"""{channel_brief(cfg)}
+
+{LONG_BRIEF}
+
+Do NOT repeat these stories:
+{chr(10).join('- ' + t for t in _past_titles()) or '- none'}
+
+{repetition.prompt_block(history, episodic=False)}
+
+Plan exactly {st['chapters']} chapters. Chapter 1 opens in the middle of the magical trouble (no slow intro).
+Every chapter ends on a NEW question, twist or danger (re-hook every 60-90 seconds of video). The full rule
+is explained only after 70% of the story. The last chapter pays off the main story, then ends on a cliffhanger
+sting for the next long episode.
+Give: slug (2-4 English words), title (Hindi hook under 70 characters with 1 emoji, naming the rule/conflict,
+no hashtags), description (2-3 teaser lines that do NOT reveal the twist, then one viewer question ending
+with "?"), tags (5 specific Hindi/Hinglish tags), end_card (story-specific comment question + follow tease
+for the next long episode), hook_text (3-6 words, one *starred* word), and the chapters.""",
+        LongOutline, max_tokens=6000)
+    if len(outline.chapters) < 6:
+        raise RuntimeError("The AI wrote a long-story outline with too few chapters.")
+    outline.chapters = outline.chapters[:st["chapters"]]
+
+    all_lines: list[StoryLine] = []
+    chapter_marks: list[dict] = []
+    for n, chapter in enumerate(outline.chapters, 1):
+        log(f"  Writing chapter {n}/{len(outline.chapters)}: {chapter.title}")
+        recap = " / ".join(ln.text for ln in all_lines[-3:]) or "(this is the start)"
+        first = n == 1
+        last = n == len(outline.chapters)
+        part: LongPart = ask_structured(cfg, f"""{channel_brief(cfg)}
+
+{LONG_BRIEF}
+
+Title: {outline.title}
+Whole plan: {' | '.join(f'{i + 1}. {c.title}: {c.summary}' for i, c in enumerate(outline.chapters))}
+Last narration so far: {recap}
+
+Write ONLY chapter {n} of {len(outline.chapters)}: {chapter.summary}
+Write exactly {st['lines_per_chapter']} lines. Each line is one narrator sentence of 9-13 words, simple spoken
+Hindi in Devanagari, dialogue in quotes, ... before reveals, ! and ? for pitch change. No line may only
+describe or recap: every line raises, twists or re-hooks.
+{'FIRST LINE = VOICE HOOK: max 6-8 words, starts with सुनो! / रुको! / देखो!, ends with !, the magical trouble already happening.' if first else 'First line re-hooks at once: answer nothing from the last chapter without opening a bigger question.'}
+{'Middle of this chapter: one SPOKEN comment prompt inside the story (ask viewers what Sharma family should do, answerable in one word).' if n == len(outline.chapters) // 2 else ''}
+{'Last 3 lines: full payoff of the main story, then a SPOKEN comment question + follow prompt naming the next long episode danger, then the cliffhanger sting as the final line.' if last else 'Last line is a cliffhanger: a new danger, visitor or discovery that makes stopping impossible.'}
+In the narration call people by real names or relations (गोलू, मम्मी, दादाजी, पिंकी, मोंटी), NEVER by cast ids.
+
+{CHARACTERS}
+
+{MOVES}
+Long override: the 'at most 3 close shots' rule above is for Shorts; here at most 1 in 4 shots may be close, and vary place/camera across the chapter.""", LongPart, max_tokens=12000)
+        if len(part.lines) < 8:
+            raise RuntimeError(f"The AI wrote chapter {n} too short ({len(part.lines)} lines).")
+        chapter_marks.append({"title": chapter.title, "line_index": len(all_lines)})
+        all_lines += part.lines
+
+    words = sum(len(ln.text.split()) for ln in all_lines)
+    log(f"Long story script: {len(all_lines)} lines, {words} words (about {words * 0.47 / 60:.1f} minutes spoken)")
+    if len(all_lines) < 70 or words < 800:
+        raise RuntimeError("The AI wrote a long story that is too short to render.")
+    for ln in all_lines:
+        ln.text = spoken_names(ln.text)
+    total_words = max(words, 1)
+    line_words = [len(ln.text.split()) for ln in all_lines]
+    for mark in chapter_marks:
+        mark["word_fraction"] = round(sum(line_words[:mark["line_index"]]) / total_words, 4)
+
+    name = f"long_{_slug(outline.slug)}_{date.today().strftime('%m%d')}"
+    while (STORIES / f"{name}.mjs").exists():
+        name += "x"
+    voice = cfg["video"].get("story_voice") or "hi-IN-MadhurNeural"
+    lines = [{"shot": f"s{i + 1:02d}", "text": ln.text.strip()} for i, ln in enumerate(all_lines)]
+    sparkles = [ln["shot"] for ln, sl in zip(lines, all_lines) if sl.effect in ("sparkle", "glow")]
+    poofs = [ln["shot"] for ln, sl in zip(lines, all_lines) if sl.effect == "poof" or any(c.action == "fall" for c in sl.cast)]
+    hopeful = lines[max(0, int(len(lines) * 0.7) - 1)]["shot"]
+    mjs = f"""// Long story written automatically by Gemini (agents/blocky.py write_long_story). Shots: {name}.shots.js.
+export const STORY = {{
+  name: {json.dumps(name)},
+  out: {json.dumps(name + ".mp4")},
+  format: "landscape",
+  fps: {st["fps"]},
+  timing: {{ lead: 0.05, gap: 0.18, tail: 2.5 }},
+  endCard: {json.dumps(outline.end_card.strip(), ensure_ascii=False)},
+  voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: {json.dumps(cfg["video"].get("voice_rate", "+25%"))}, pitch: {json.dumps(cfg["video"].get("voice_pitch", "+8Hz"))} }},
+  music: {{ bar: {float(cfg["video"].get("music_bar", 2.0))} }},
+  sound: (shots) => {{
+    const at = (id) => (shots.find((s) => s.id === id) || shots[0]).lineStart + 0.6;
+    return {{ sparkles: {json.dumps(sparkles)}.map(at), poofs: {json.dumps(poofs)}.map(at), hopefulAt: at({json.dumps(hopeful)}) - 0.9 }};
+  }},
+  lines: {json.dumps(lines, ensure_ascii=False, indent=2)},
+}};
+"""
+    (STORIES / f"{name}.mjs").write_text(mjs, encoding="utf-8")
+    spec = {"shots": {ln["shot"]: {**sl.model_dump(exclude={"text"}), "seed": i * 7 + len(name)}
+                      for i, (ln, sl) in enumerate(zip(lines, all_lines))}}
+    (STORIES / f"{name}.shots.js").write_text(
+        "window.SPEC = " + json.dumps(spec, ensure_ascii=False) + ";\n" + (ENGINE / "library.shots.js").read_text(encoding="utf-8"),
+        encoding="utf-8")
+    fp = repetition.fingerprint_from_lines(outline.title, [ln["text"] for ln in lines],
+                                           end_card=outline.end_card.strip(), description=outline.description)
+    write_json(RUNS / name / "upload.json", {"title": outline.title, "description": outline.description,
+                                             "tags": outline.tags, "hook_text": outline.hook_text.strip(),
+                                             "end_card": outline.end_card.strip(), "hook_line": fp["hook"],
+                                             "twist_line": fp["twist"], "ending_line": fp["ending"],
+                                             "category": "long story", "format": "long_story", "loop": None,
+                                             "long_story": True, "platform": "youtube",
+                                             "chapters": chapter_marks,
+                                             "madeForKids": False, "made_by": "gemini"})
+    log(f"Long story written: {name} - {outline.title} ({len(lines)} shots)")
+    return name
+
+
 def write_story(cfg: dict) -> str:
     """Gemini writes a new story; saves stories/<name>.mjs, stories/<name>.shots.js and runs/<name>/upload.json."""
+    if cfg.get("long_story_mode"):
+        return write_long_story(cfg)
     lang = cfg["channel"]["language"].lower()
     hindi = lang in ("hinglish", "hi", "hi-latn")
     own = []
@@ -315,9 +480,11 @@ def next_handmade() -> str | None:
 def create(cfg: dict, post_notes) -> dict:
     """Make one blocky story video and put it in the queue (like video_maker.create)."""
     for_all = cfg.get("story_audience") == "all"
+    long = bool(cfg.get("long_story_mode"))
     # hand-made stories (/make-short) go first in every blocky/story slot: on Dec 13 the daily slots were all
-    # "story" style, so a kids-only check meant the queued mehmaan_mithai was never used
-    name = next_handmade()
+    # "story" style, so a kids-only check meant the queued mehmaan_mithai was never used.
+    # Long-story mode never consumes the handmade queue: it always writes its own long episode.
+    name = None if long else next_handmade()
     if name:
         log(f"Using hand-made story '{name}' from handmade_queue.txt")
     else:
@@ -331,16 +498,29 @@ def create(cfg: dict, post_notes) -> dict:
     video = folder / "video.mp4"
     shutil.move(str(video_src), video)
     hook = (meta_in.get("hook_text") or "").strip() or retention.hook_from_title(meta_in.get("title") or "")
-    retention.polish(video, hook or None, accent=cfg["video"].get("accent", "#ffd60a"))
+    if not long:
+        retention.polish(video, hook or None, accent=cfg["video"].get("accent", "#ffd60a"))
+    # long: skip polish - its hook overlay is vertical-sized and re-encoding 8-15 min on CPU wastes the
+    # job timeout; the engine already loudnorms and starts the voice at once.
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
                                capture_output=True, text=True).stdout.strip() or 0)
     title = meta_in.get("title") or name.replace("_", " ").title()
     tags = meta_in.get("tags") or [h.lstrip("#") for h in meta_in.get("hashtags", []) if h.lower() != "#shorts"]
     if meta_in.get("hashtags") and "#" not in meta_in.get("description", ""):  # hand-made stories keep hashtags separate
         meta_in["description"] = (meta_in.get("description", "") + "\n\n" + " ".join(meta_in["hashtags"])).strip()
+    description = meta_in.get("description", "")
+    if long and meta_in.get("chapters"):
+        description = (description.rstrip() + "\n\nChapters:\n"
+                       + "\n".join(chapter_timestamps(meta_in["chapters"], dur))).strip()
+    thumbnail = folder / "thumbnail.jpg"
+    if long:   # a long YouTube video needs a real thumbnail; a frame from the hook chapter
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(max(2.0, min(12.0, dur / 4))),
+                        "-i", str(video), "-frames:v", "1", "-q:v", "3", str(thumbnail)],
+                       capture_output=True, text=True)
     meta = {"id": qid, "status": "ready", "created_at": now_iso(), "title": title[:100],
-            "description": meta_in.get("description", ""), "tags": tags,
-            "duration_seconds": round(dur, 1), "has_thumbnail": False, "style": "blocky", "story": name,
+            "description": description, "tags": tags,
+            "duration_seconds": round(dur, 1), "has_thumbnail": bool(long and thumbnail.exists()),
+            "style": "blocky", "story": name,
             "made_by": meta_in.get("made_by", "hand-made"), "end_card": meta_in.get("end_card", ""),
             "hook_line": meta_in.get("hook_line", ""), "twist_line": meta_in.get("twist_line", ""),
             "ending_line": meta_in.get("ending_line", "")}
@@ -348,13 +528,16 @@ def create(cfg: dict, post_notes) -> dict:
         meta.update(audience="general", made_for_kids=False, style="story",
                     category=meta_in.get("category", "story time"), format=meta_in.get("format"),
                     loop=meta_in.get("loop"))
+        if long:
+            # YouTube long + Facebook full video. Never an Instagram Reel (parts are cut later by hand/Kuku).
+            meta.update(platform="youtube", long_story=True, chapters=meta_in.get("chapters", []))
         meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}), **cfg.get("story_time", {}).get("seo", {})}})
     else:
         meta = seo.polish(meta, cfg)
     write_json(folder / "meta.json", meta)
     notes = folder / "post.md"
     notes.write_text(post_notes(cfg, meta), encoding="utf-8")
-    store_video(qid, [video], meta["title"], notes)
+    store_video(qid, [video] + ([thumbnail] if meta["has_thumbnail"] else []), meta["title"], notes)
     done = _done()
     done[name] = {"queue_id": qid, "title": title, "at": now_iso(),
                   "hook_line": meta_in.get("hook_line", ""), "twist_line": meta_in.get("twist_line", ""),

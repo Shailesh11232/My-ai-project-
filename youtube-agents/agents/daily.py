@@ -4,6 +4,7 @@ config/channel.yaml -> daily.slots lists the style of each daily slot, e.g. [mot
   illustrated = AI-drawn picture story (2D cartoon, 3D film, anime, watercolour...), for EVERYONE
   stickman = Hindi stickman story drawn in code (free, no image API); stickman-long = 5-10 min horizontal version
   story  = Hindi 3D blocky "story time" for EVERYONE (twists, karma, family, funny life), general audience
+  long-story = MANUAL ONLY 8-15 min Sharma magical-rule episode, landscape, YouTube/Facebook (never a daily slot)
   blocky = Hindi 3D kids' story ("In this town..."), made for kids
   motion = trending-topic video from the daily trend research (facts, money, motivation...), for a general audience
 """
@@ -50,6 +51,19 @@ def make(style: str) -> dict:
         meta = video_maker.create(None, cfg=c)
     elif style == "story":
         meta = video_maker.create(None, cfg=story_config(cfg))
+    elif style == "long-story":
+        # Manual test mode only (run.py long-story / run-request.txt). No fallback to a Short:
+        # a failed long render must be seen, not silently replaced. Daily slots are untouched.
+        c = story_config(cfg)
+        c["format"] = "long"
+        c["long_story_mode"] = True
+        seo_cfg = dict((c.get("story_time") or {}).get("seo") or {})
+        seo_cfg["hashtags"] = [h for h in seo_cfg.get("hashtags", []) if h.lower() != "#shorts"]
+        seo_cfg["description_intro"] = "शर्मा परिवार की लंबी कहानी ✨ पूरी कहानी एक ही वीडियो में, हर उम्र के लिए Hindi Story।"
+        c["story_time"] = {**(c.get("story_time") or {}), "seo": seo_cfg}
+        meta = video_maker.create(None, cfg=c)
+        meta.update(platform="youtube", long_story=True)
+        write_json(QUEUE / meta["id"] / "meta.json", meta)
     elif style == "illustrated":
         from . import illustrated
         c = story_config(cfg)
@@ -90,7 +104,7 @@ def make(style: str) -> dict:
                     ig_hashtags=idea.get("hashtags", []))
         write_json(QUEUE / meta["id"] / "meta.json", meta)
     else:
-        raise RuntimeError(f"Unknown daily style '{style}'. Use illustrated, stickman, stickman-long, story, blocky or motion.")
+        raise RuntimeError(f"Unknown daily style '{style}'. Use illustrated, stickman, stickman-long, story, long-story, blocky or motion.")
     return meta
 
 
@@ -126,8 +140,9 @@ def run(slot: int | None = None, style: str | None = None) -> dict:
         log(f"Skipping daily slot {slot}: only {len(slots)} slots are configured (0-{len(slots) - 1}).")
         return {}
     style = style or slot_style(cfg, slot or 0)
-    post_held_reel()
-    check_scheduled()
+    if style != "long-story":   # manual long test: don't post held Reels or touch slot bookkeeping
+        post_held_reel()
+        check_scheduled()
     log(f"Daily slot {slot if slot is not None else '-'}: making a {style} video")
     meta = make(style)
     ig_only = slot is not None and slot in ((cfg.get("daily") or {}).get("instagram_only_slots") or [])
@@ -148,6 +163,9 @@ def run(slot: int | None = None, style: str | None = None) -> dict:
             log(f"YouTube upload failed ({str(e)[:300]}). Posting to Instagram now.")
             instagram.post_pending(meta["id"])
             raise
+    elif style == "long-story":
+        log("Long story is ready in the queue/Releases for YouTube + Facebook. It is not posted to "
+            "Instagram as a Reel; cut parts from it for Instagram instead.")
     else:
         log(uploader.MANUAL_MSG if cfg["upload"].get("mode") != "auto" else uploader.NOT_CONNECTED_MSG)
         instagram.post_pending(meta["id"])
