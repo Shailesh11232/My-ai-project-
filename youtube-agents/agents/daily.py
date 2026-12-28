@@ -5,6 +5,7 @@ config/channel.yaml -> daily.slots lists the style of each daily slot, e.g. [mot
   stickman = Hindi stickman story drawn in code (free, no image API); stickman-long = 5-10 min horizontal version
   story  = Hindi 3D blocky "story time" for EVERYONE (twists, karma, family, funny life), general audience
   long-story = MANUAL ONLY 8-15 min Sharma magical-rule episode, landscape, YouTube/Facebook (never a daily slot)
+  english-fantasy = English fantasy part series TEST, slot 2 only (1/day extra, publish 21:30 IST)
   blocky = Hindi 3D kids' story ("In this town..."), made for kids
   motion = trending-topic video from the daily trend research (facts, money, motivation...), for a general audience
 """
@@ -44,6 +45,28 @@ def story_config(cfg: dict) -> dict:
     return c
 
 
+def english_config(cfg: dict, fmt: dict | None = None) -> dict:
+    """English fantasy test slot: same blocky engine/realistic scene, English everything else.
+
+    Only this slot's copy of the config changes; Hindi slots keep language, voice and SEO.
+    """
+    import copy
+    c = copy.deepcopy(story_config(cfg))
+    ef = cfg.get("english_fantasy") or {}
+    c["english_fantasy_mode"] = True
+    if fmt is not None:
+        c["preset_format"] = fmt   # already counted in state; blocky must not advance again
+    c["channel"].update(language="en",
+                        niche="English 3D blocky fantasy part series: mocked weakest hero, secret power, cliffhanger every part",
+                        audience="global English-speaking teens and young adults who watch fantasy part series",
+                        tone="fast, bright, dramatic first-person hero narration")
+    c["video"]["story_voice"] = ef.get("voice", "en-US-AndrewNeural")
+    c["video"]["voice_rate"] = ef.get("voice_rate", "+25%")
+    c["video"]["voice_pitch"] = ef.get("voice_pitch", "+8Hz")
+    c["video"]["story_max_seconds"] = 50
+    return c
+
+
 def make(style: str) -> dict:
     cfg = load_config()
     if style == "blocky":
@@ -63,6 +86,18 @@ def make(style: str) -> dict:
         c["story_time"] = {**(c.get("story_time") or {}), "seo": seo_cfg}
         meta = video_maker.create(None, cfg=c)
         meta.update(platform="youtube", long_story=True)
+        write_json(QUEUE / meta["id"] / "meta.json", meta)
+    elif style == "english-fantasy":
+        from . import formats
+        fmt = formats.next_english_fantasy(cfg)
+        if fmt is None:
+            log("English fantasy test is off or its test parts are done "
+                "(english_fantasy.enabled / test_parts in channel.yaml); skipping slot 2.")
+            return {}
+        meta = video_maker.create(None, cfg=english_config(cfg, fmt))
+        ef = cfg.get("english_fantasy") or {}
+        meta.update(language="en", series_part=fmt.get("series_part"), publish_target=str(ef.get("publish_time", "21:30")),
+                    ig_hashtags=["#FantasyStory", "#AnimatedStory"])
         write_json(QUEUE / meta["id"] / "meta.json", meta)
     elif style == "illustrated":
         from . import illustrated
@@ -104,7 +139,7 @@ def make(style: str) -> dict:
                     ig_hashtags=idea.get("hashtags", []))
         write_json(QUEUE / meta["id"] / "meta.json", meta)
     else:
-        raise RuntimeError(f"Unknown daily style '{style}'. Use illustrated, stickman, stickman-long, story, long-story, blocky or motion.")
+        raise RuntimeError(f"Unknown daily style '{style}'. Use illustrated, stickman, stickman-long, story, long-story, english-fantasy, blocky or motion.")
     return meta
 
 
@@ -145,6 +180,8 @@ def run(slot: int | None = None, style: str | None = None) -> dict:
         check_scheduled()
     log(f"Daily slot {slot if slot is not None else '-'}: making a {style} video")
     meta = make(style)
+    if not meta:   # English test finished/off: nothing to post, Hindi slots unaffected
+        return {}
     ig_only = slot is not None and slot in ((cfg.get("daily") or {}).get("instagram_only_slots") or [])
     if ig_only:  # keeps YouTube under its daily upload quota (see daily.instagram_only_slots)
         log("This slot posts to Instagram only (YouTube's daily upload quota is kept for the other slots).")

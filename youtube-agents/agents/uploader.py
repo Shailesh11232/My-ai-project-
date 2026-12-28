@@ -26,7 +26,8 @@ def _utc(text: str) -> datetime:
     return datetime.fromisoformat(str(text).replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
-def next_publish_time(cfg: dict, published: list[dict], now: datetime | None = None) -> datetime:
+def next_publish_time(cfg: dict, published: list[dict], now: datetime | None = None,
+                      meta: dict | None = None) -> datetime:
     """When a video uploaded now goes public (upload.privacy: scheduled), in UTC.
 
     It is the next of upload.publish_times (India time, the lunch/evening peak targets) that is at
@@ -36,6 +37,19 @@ def next_publish_time(cfg: dict, published: list[dict], now: datetime | None = N
     allowed in the same peak window instead of slipping to the next target or next day — unless
     another video already goes public near then (a burst stays spread over the targets)."""
     up = cfg.get("upload") or {}
+    # Per-video target (English fantasy 21:30): schedule to that time today, or as soon
+    # as allowed tonight if generation finished after it. Hindi times are never taken.
+    if meta and meta.get("publish_target"):
+        now_tz = (now or datetime.now(timezone.utc)).astimezone(TZ)
+        earliest = now_tz + timedelta(minutes=float(up.get("publish_min_lead_minutes", 20)))
+        hour, minute = _clock(meta["publish_target"])
+        at = now_tz.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        taken = {_utc(p["publish_at"]) for p in published if p.get("publish_at")}
+        if at >= earliest and at.astimezone(timezone.utc) not in taken:
+            return at.astimezone(timezone.utc)
+        if at < earliest:
+            return earliest.astimezone(timezone.utc).replace(second=0, microsecond=0)
+        return (at + timedelta(days=1)).astimezone(timezone.utc)
     times = sorted(up.get("publish_times") or DEFAULT_PUBLISH_TIMES, key=_clock)
     now_tz = (now or datetime.now(timezone.utc)).astimezone(TZ)
     earliest = now_tz + timedelta(minutes=float(up.get("publish_min_lead_minutes", 20)))
@@ -125,7 +139,10 @@ def upload(video_id: str | None = None) -> dict:
     if not video.exists():
         raise RuntimeError(f"Video file missing: {video}")
 
-    if meta.get("audience") == "general":
+    if meta.get("format") == "english_fantasy":
+        meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}),
+                                                **(cfg.get("english_fantasy") or {}).get("seo", {})}})
+    elif meta.get("audience") == "general":
         # General-audience stories use the story_time keywords. Re-polish at upload too, so
         # videos queued before a packaging fix still get it (polish is idempotent).
         meta = seo.polish(meta, {**cfg, "seo": {**cfg.get("seo", {}),
@@ -133,7 +150,7 @@ def upload(video_id: str | None = None) -> dict:
     else:
         meta = seo.polish(meta, cfg)  # latest SEO rules, also for videos made before they existed
     up = cfg["upload"]
-    publish_at = next_publish_time(cfg, read_json(PUBLISHED_FILE, [])) if privacy == "scheduled" else None
+    publish_at = next_publish_time(cfg, read_json(PUBLISHED_FILE, []), meta=meta) if privacy == "scheduled" else None
     shown = f"scheduled (public on {publish_at.astimezone(TZ):%a %d %b %H:%M} India time)" if publish_at else privacy
     body = {
         "snippet": {
@@ -144,8 +161,8 @@ def upload(video_id: str | None = None) -> dict:
             # category is a discovery signal and our Sharma/episodic stories are not lessons.
             "categoryId": str(up.get("category_id_general", 24)
                               if meta.get("audience") == "general" else up["category_id"]),
-            "defaultLanguage": lang_code(cfg),
-            "defaultAudioLanguage": lang_code(cfg),
+            "defaultLanguage": meta.get("language") or lang_code(cfg),
+            "defaultAudioLanguage": meta.get("language") or lang_code(cfg),
         },
         "status": status_body(cfg, meta, publish_at),
     }
