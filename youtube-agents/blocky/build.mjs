@@ -170,6 +170,7 @@ await Promise.all(Array.from({ length: WORKERS }, async () => {
 }));
 console.log(`frames done in ${((Date.now() - t0) / 60000).toFixed(1)} min, encoding...`);
 run("ffmpeg", ["-v", "error", "-y", "-framerate", `${FPS}`, "-i", join(framesDir, "%05d.jpg"), "-i", mix,
+  "-vf", "eq=saturation=1.07:contrast=1.03", // cinematic colour grade (cheap, encode-time only)
   "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", outFile]);
 rmSync(framesDir, { recursive: true, force: true });
 console.log("Done:", outFile, TOTAL + "s", `total ${((Date.now() - t0) / 60000).toFixed(1)} min`);
