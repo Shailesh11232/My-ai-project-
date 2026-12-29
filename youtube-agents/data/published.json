@@ -1136,6 +1136,21 @@
     "uploaded_at": "2026-12-29T06:54:29+00:00",
     "privacy": "scheduled",
     "duration_seconds": 42.2,
-    "publish_at": "2026-12-29T07:15:00+00:00"
+    "publish_at": "2026-12-29T07:15:00+00:00",
+    "stats": {
+      "viewCount": 0,
+      "likeCount": 0
+    },
+    "youtube_status": "public"
+  },
+  {
+    "id": "b12299935",
+    "youtube_id": "zVOM9to79zw",
+    "url": "https://youtu.be/zVOM9to79zw",
+    "title": "तहख़ाने में मिली भाई की साँसें 😱 भाग 7",
+    "uploaded_at": "2026-12-29T14:39:43+00:00",
+    "privacy": "scheduled",
+    "duration_seconds": 38.4,
+    "publish_at": "2026-12-29T14:54:00+00:00"
   }
 ]
