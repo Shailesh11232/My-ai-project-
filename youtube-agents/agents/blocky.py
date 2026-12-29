@@ -112,9 +112,10 @@ ENGLISH_RULES = """WATCH-TIME RULES (English fantasy test):
 5. Short spoken sentences, … before reveals, ! and ? for pitch change. Fast, bright delivery."""
 
 
-CHARACTERS = """Characters (blocky 3D toy people, use only these ids):
-- kid: boy, blue shirt (the usual hero)      - leo: boy with a cap, orange shirt
-- mom: woman, purple shirt, long hair        - grandpa: grey hair, brown shirt
+CHARACTERS = """Characters (blocky 3D toy people with fixed visual identity, use only these ids):
+- kid: Golu/Aarav hero, RED CAP + yellow tee (blue hoodie + F-rank badge in the Hindi episodic series)
+- leo: boy with a cap, orange shirt
+- mom: Mummy, GREEN SAREE with gold border, bun hair   - grandpa: Dadaji, WHITE KURTA + walking stick
 - mayor: man in a dark suit and top hat      - tf1: girl, red shirt, long hair
 - tf2, tf3: other town kids/friends          - b1, b2, b3: three kids who can be the bullies or rivals"""
 
@@ -125,7 +126,7 @@ MOVES = """Each line is one shot. For every shot choose:
 - effect: none | sparkle | poof | flash (camera flashes) | glow (first cast member starts glowing) | gray (first cast member turns gray)
 - cast: 1-4 characters, each with an action (idle, walk, run, talk, cheer, wave, point, sad, cry, shock, laugh, fall,
   jump, hug, think, dance) and a mood (happy, sad, shock, laugh, cry, determined, neutral).
-Vary places and cameras between shots: use at least 3 different places and at most 3 "close" shots.
+Vary places and cameras: at least 3 places; use "close" for shock/reveal lines, "low" for villain/door/danger lines, at most 3 "close" shots. Camera punches in and shakes automatically on effect/shock shots.
 The FIRST shot is the hook moment: a "close", "low" or "medium" shot of the hero in the middle of the magic or the
 shock (with an effect if it fits). Never open on a slow wide view of the town. Keep the same main character.
 Use effects (glow, sparkle, gray, poof, flash) only on a shot where something magical or surprising really happens;
@@ -276,6 +277,7 @@ export const STORY = {{
   name: {json.dumps(name)},
   out: {json.dumps(name + ".mp4")},
   format: "landscape",
+  visual: {{"series": "sharma", "coverText": {json.dumps(outline.hook_text.strip(), ensure_ascii=False)}, "nextLabel": "कल का नया नियम!"}},
   fps: {st["fps"]},
   timing: {{ lead: 0.05, gap: 0.18, tail: 2.5 }},
   endCard: {json.dumps(outline.end_card.strip(), ensure_ascii=False)},
@@ -418,10 +420,17 @@ characters, object or place does not count. Still follow every other rule above.
     sparkles = [ln["shot"] for ln, sl in zip(lines, story.lines) if sl.effect in ("sparkle", "glow")]
     poofs = [ln["shot"] for ln, sl in zip(lines, story.lines) if sl.effect == "poof" or any(c.action == "fall" for c in sl.cast)]
     hopeful = lines[max(0, int(len(lines) * 0.7) - 1)]["shot"]
+    # Visible series identity (29 Dec): colour world + cover words + end-card promise per series.
+    series = "english_fantasy" if english else ("hindi_episodic" if episodic else "sharma")
+    part = fmt.get("series_part", 1) if fmt else 1
+    next_label = (f"Part {part + 1} tomorrow!" if english else
+                  f"भाग {part + 1} कल 7:45!" if episodic else "कल का नया नियम!")
+    visual = {"series": series, "coverText": story.hook_text.strip(), "nextLabel": next_label}
     mjs = f"""// Story written automatically by Gemini (agents/blocky.py). Shots: {name}.shots.js (move library).
 export const STORY = {{
   name: {json.dumps(name)},
   out: {json.dumps(name + ".mp4")},
+  visual: {json.dumps(visual, ensure_ascii=False)},
   endCard: {json.dumps(story.end_card.strip(), ensure_ascii=False)},
   voice: {{ engine: "edge", name: {json.dumps(voice)}, rate: {json.dumps(cfg["video"].get("voice_rate", "+25%"))}, pitch: {json.dumps(cfg["video"].get("voice_pitch", "+8Hz"))} }},
   music: {{ bar: {float(cfg["video"].get("music_bar", 2.5))} }},

@@ -55,7 +55,7 @@ window.makeShots = (T) => {
     }
   }
 
-  function shot(spec) {
+  function shot(spec, isFirst) {
     return (lt, d, S) => {
       const A = anchor(spec.place || "street", spec.seed || 0);
       const cast = (spec.cast || []).filter((m) => C[m.who]).slice(0, 5);
@@ -84,6 +84,12 @@ window.makeShots = (T) => {
         if (spec.effect === "gray" && i === 0) { c.setGray(ease(clamp((lt - 0.6) / 1.0))); }
       });
       const lead = C[cast[0].who];
+      // impact shake: shock/fall/poof/flash moments shake the camera (fx.shake applied in scene.html)
+      if (cast.some((m) => m.action === "shock" || m.action === "fall") || spec.effect === "poof" || spec.effect === "flash")
+        fx.shake = Math.max(fx.shake || 0, 1.6 * Math.exp(-lt * 3.2));
+      // impact shake: shock/fall/poof/flash moments shake the camera (fx.shake applied in scene.html)
+      if (cast.some((m) => m.action === "shock" || m.action === "fall") || spec.effect === "poof" || spec.effect === "flash")
+        fx.shake = Math.max(fx.shake || 0, 1.6 * Math.exp(-lt * 3.2));
       if (spec.effect === "sparkle" || spec.effect === "glow") sparkle(up(lead, 3.6), lt - 0.6, 22);
       if (spec.effect === "poof") poof(up(lead, 2.2), lt - 0.5, 1.2);
       if (spec.effect === "flash") fx.flash = [0.4, 1.4, 2.4].reduce((mx, t0) => Math.max(mx, lt > t0 ? 0.7 * Math.exp(-(lt - t0) * 14) : 0), 0);
@@ -93,10 +99,12 @@ window.makeShots = (T) => {
       const head = y + (n > 2 ? 3.5 : 3.8);
       const fov = spec.camera === "close" ? 38 : Math.min(62, 38 + Math.max(0, n - 2) * 8 + (spec.camera === "wide" ? 10 : 0));
       if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
-      switch (spec.camera) {
-        case "close": { const lx0 = n > 2 ? A.x + (0 - (n - 1) / 2) * gap : cx0, lx1 = lx0 + (cx1 - cx0); // close-up on the lead
-          cam(lt, d, [lx0 + 0.8, y + 4.6, z + 9.5], [lx1 + 0.3, y + 4.5, z + 8.2], [lx0, y + 3.9, z], [lx1, y + 4, z]); break; }
-        case "low": cam(lt, d, [cx0 + 1.5, y + 1.6, z + 12], [cx1 + 0.5, y + 1.8, z + 11], [cx0, y + 4.3, z], [cx1, y + 4.5, z]); break;
+      const camKind = isFirst ? "close" : spec.camera; // first frame = shocked-face cover close-up
+      if (isFirst && lt < 1.0) lead.face("shock", false);
+      switch (camKind) {
+        case "close": { const lx0 = n > 2 ? A.x + (0 - (n - 1) / 2) * gap : cx0, lx1 = lx0 + (cx1 - cx0); // face close-up on the lead
+          cam(lt, d, [lx0 + 0.6, y + 4.7, z + 7.4], [lx1 + 0.2, y + 4.55, z + 6.4], [lx0, y + 4.1, z], [lx1, y + 4.15, z]); break; }
+        case "low": cam(lt, d, [cx0 + 1.2, y + 1.1, z + 10.5], [cx1 + 0.4, y + 1.3, z + 9.5], [cx0, y + 4.6, z], [cx1, y + 4.8, z]); break; // low hero/villain angle
         case "high": cam(lt, d, [cx0 + 2, y + 13, z + 12], [cx1 + 1, y + 12, z + 11], [cx0, y + 1.5, z], [cx1, y + 1.5, z]); break;
         case "orbit": { const a0 = -0.5, a1 = 0.5, ang = lerp(a0, a1, ease(lt / d)), r = 12;
           cam(lt, d, [cx0 + r * Math.sin(a0), y + 5.2, z + r * Math.cos(a0)], [cx1 + r * Math.sin(ang), y + 5.2, z + r * Math.cos(ang)], [cx0, head - 0.4, z], [cx1, head - 0.4, z]); break; }
@@ -104,10 +112,20 @@ window.makeShots = (T) => {
         case "follow": cam(lt, d, [cx0 - 5, y + 5, z + 13], [cx1 - 5, y + 5, z + 13], [cx0 + 1, head - 0.6, z], [cx1 + 1, head - 0.6, z]); break;
         default: cam(lt, d, [cx0 + 1, y + 5.4, z + 13.5], [cx1 + 0.5, y + 5.2, z + 12.5], [cx0, head - 0.4, z], [cx1, head - 0.3, z]); // medium
       }
+      // zoom punch on twist/effect shots: fast push-in over the first 0.35 s, then hold
+      if (spec.effect && spec.effect !== "none" && lt < 1.2) {
+        const k = 0.16 * ease(clamp(lt / 0.35));
+        camera.position.lerp(V(cx, y + 4.1, z), k);
+      }
+      // zoom punch on twist/effect shots: fast push-in over the first 0.35 s, then hold
+      if (spec.effect && spec.effect !== "none" && lt < 1.2) {
+        const k = 0.16 * ease(clamp(lt / 0.35));
+        camera.position.lerp(V(cx, y + 4.1, z), k);
+      }
     };
   }
 
   const out = { _before() { if (camera.fov !== 38) { camera.fov = 38; camera.updateProjectionMatrix(); } } };
-  for (const [id, spec] of Object.entries(SPEC.shots)) out[id] = shot(spec);
+  Object.entries(SPEC.shots).forEach(([id, spec], i) => { out[id] = shot(spec, i === 0); });
   return out;
 };
