@@ -21,7 +21,7 @@ writeFileSync(join(work, "shots.js"), readFileSync(join(here, "stories", (STORY.
 const LAND = STORY.format === "landscape", WIN = LAND ? "1920,1080" : "1080,1920";
 // Timing: the voice starts almost at once, short pauses between lines and a short end card keep viewers watching
 // (analytics: people swipe away in the first seconds). A story can override with STORY.timing = { lead, gap, tail }.
-const TIMING = { lead: 0.05, gap: 0.12, tail: 1.3, ...(STORY.timing || {}) };
+const TIMING = { lead: 0.05, gap: 0.12, tail: 2.1, ...(STORY.timing || {}) }; // 2 s end card (freeze + FOLLOW)
 const FPS = STORY.fps || 30, PITCH = 1.25, SAPI_SCALE = 16000 / 44100, LEAD = TIMING.lead, GAP = TIMING.gap, TAIL = TIMING.tail;
 const run = (cmd, args) => {
   try { return execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString(); }
@@ -90,7 +90,14 @@ for (const s of shots) {
 }
 const SND = STORY.sound(shots), { poofs = [], sparkles = [], hopefulAt = TOTAL } = SND;
 const sparkleAt = sparkles[0] ?? null;
-writeFileSync(join(work, "cues.js"), `window.CUES=${JSON.stringify({ total: TOTAL, shots, chunks, poofs, sparkleAt, endCard: STORY.endCard, landscape: LAND, cast: STORY.cast || null })};`);
+writeFileSync(join(work, "cues.js"), `window.CUES=${JSON.stringify({ total: TOTAL, shots, chunks, poofs, sparkleAt, endCard: STORY.endCard, landscape: LAND, cast: STORY.cast || null, visual: STORY.visual || null })};`);
+// SFX cues from the words themselves (synthesized in audio.mjs, no copyrighted audio):
+// whistle/drum/door/heartbeat/whoosh on matching lines + drum hit on hook + whoosh into the twist.
+const SFX_WORDS = [[/सीटी|whistle/i, "whistle"], [/ढोल|नगाड़ा|drum/i, "drum"], [/दरवाज़ा|दरवाजा|door|gate/i, "door"],
+  [/धड़कन|दिल|heartbeat|heart/i, "heartbeat"], [/हवा|तूफ़ान|तूफान|wind|storm/i, "whoosh"]];
+const sfx = [{ t: 0.08, kind: "drum" }];
+lines.forEach((ln) => { for (const [re, kind] of SFX_WORDS) if (re.test(ln.text)) { sfx.push({ t: ln.start + 0.25, kind }); break; } });
+if (lines.length > 4) sfx.push({ t: lines[Math.floor(lines.length * 0.7)].start - 0.15, kind: "whoosh" });
 console.log(`timeline: ${TOTAL}s, ${shots.length} shots, ${chunks.length} caption chunks`);
 
 // ---- 3. browser(s) ----
@@ -146,12 +153,12 @@ if (args[0] === "--stills" || args[0] === "--shots" || args[0] === "--bench" || 
 
 // ---- 4. audio mix ----
 const music = join(work, "music.wav");
-makeSoundtrack(music, TOTAL, { ...SND, hopefulAt, poofs, sparkles, bar: STORY.music?.bar ?? 2.5, sections: STORY.music?.sections || SND.sections });
+makeSoundtrack(music, TOTAL, { ...SND, hopefulAt, poofs, sparkles, sfx, bar: STORY.music?.bar ?? 2.5, sections: STORY.music?.sections || SND.sections });
 const vin = lines.flatMap((ln) => ["-i", ln.wav]);
 const vf = lines.map((ln, k) => `[${k + 1}]adelay=${Math.round(ln.start * 1000)}|${Math.round(ln.start * 1000)}[v${k}]`).join(";");
 const mix = join(work, "mix.wav");
 run("ffmpeg", ["-v", "error", "-y", "-i", music, ...vin, "-filter_complex",
-  `${vf};${lines.map((_, k) => `[v${k}]`).join("")}amix=inputs=${lines.length}:normalize=0,apad[vo];[0]volume=0.32[m];[m][vo]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11`,
+  `${vf};${lines.map((_, k) => `[v${k}]`).join("")}amix=inputs=${lines.length}:normalize=0,apad,asplit=2[vo][vsc];[0]volume=0.30[m0];[m0][vsc]sidechaincompress=threshold=0.02:ratio=8:attack=5:release=250[m];[m][vo]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11`, // music ducks under voice
   "-ar", "48000", mix]);
 
 // ---- 5. render: WORKERS browsers write numbered JPEGs, then ffmpeg encodes ----

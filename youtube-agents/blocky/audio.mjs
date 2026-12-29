@@ -8,7 +8,7 @@ const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 // without sections the score is sad until hopefulAt, then hopeful. Doomsday SFX: sirens / rumbles = [{ t, d }],
 // booms / whooshes = [t], ticks = [{ from, to, every }] (clock ticking).
 export function makeSoundtrack(path, total, { hopefulAt, poofs = [], sparkles = [], bar: barLen = 3.2, sections = null,
-  sirens = [], rumbles = [], booms = [], whooshes = [], ticks = [] }) {
+  sirens = [], rumbles = [], booms = [], whooshes = [], ticks = [], sfx = [] }) {
   const N = Math.ceil(total * SR), L = new Float32Array(N), R = new Float32Array(N);
   let seed = 99; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * 2 - 1;
   const add = (i, l, r) => { if (i >= 0 && i < N) { L[i] += l; R[i] += r; } };
@@ -112,6 +112,50 @@ export function makeSoundtrack(path, total, { hopefulAt, poofs = [], sparkles = 
   for (const { from, to, every = 1 } of ticks) for (let t0 = from; t0 < to; t0 += every) {   // clock tick-tock
     const st = Math.floor(t0 * SR), f = Math.round((t0 - from) / every) % 2 ? 2400 : 3100;
     for (let j = 0; j < 0.05 * SR; j++) { const t = j / SR, v = 0.22 * Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 120); sx(st + j, v, v); }
+  }
+
+  // story SFX (all synthesized here, no samples): whistle / drum / door / heartbeat / whoosh
+  for (const { t: t0, kind } of sfx) {
+    const st = Math.floor(t0 * SR);
+    if (kind === "whistle") { let ph = 0; for (let j = 0; j < 0.55 * SR; j++) { const t = j / SR;
+      const f = 2100 + 500 * Math.sin(2 * Math.PI * 9 * t) + 300 * Math.min(1, t * 6); ph += f / SR;
+      const v = 0.14 * Math.sin(2 * Math.PI * ph) * Math.min(1, t * 30) * Math.exp(-t * 2.2); sx(st + j, v, v); } }
+    else if (kind === "drum") { for (let j = 0; j < 0.8 * SR; j++) { const t = j / SR;
+      const v = 0.55 * Math.sin(2 * Math.PI * (120 - 55 * Math.min(1, t * 5)) * t) * Math.exp(-t * 7)
+        + 0.18 * noise() * Math.exp(-t * 22); sx(st + j, v, v); } }
+    else if (kind === "door") { let a = 0; for (let j = 0; j < 1.0 * SR; j++) { const t = j / SR;
+      a += 0.02 * (noise() - a);
+      const creak = t < 0.55 ? 0.07 * Math.sin(2 * Math.PI * (320 + 260 * t) * t) * Math.sin(Math.PI * t / 0.55) : 0;
+      const slam = t >= 0.55 ? 0.6 * Math.sin(2 * Math.PI * 65 * (t - 0.55)) * Math.exp(-(t - 0.55) * 11) + 2.2 * a * Math.exp(-(t - 0.55) * 14) : 0;
+      sx(st + j, creak + slam, creak + slam); } }
+    else if (kind === "heartbeat") { for (const off of [0, 0.32, 0.95, 1.27]) { const s0 = st + Math.floor(off * SR);
+      for (let j = 0; j < 0.22 * SR; j++) { const t = j / SR;
+        const v = 0.5 * Math.sin(2 * Math.PI * 58 * t) * Math.exp(-t * 16); sx(s0 + j, v, v); } } }
+    else if (kind === "whoosh") { let a = 0; const d = 1.1;
+      for (let j = 0; j < d * SR; j++) { const t = j / SR, k = t / d; a += (0.02 + 0.45 * k * k) * (noise() - a);
+        const v = 0.42 * a * Math.sin(Math.PI * k) ** 2; sx(st + j, v * (1 - k * 0.5), v * (0.5 + k * 0.5)); } }
+  }
+
+  // story SFX (all synthesized here, no samples): whistle / drum / door / heartbeat / whoosh
+  for (const { t: t0, kind } of sfx) {
+    const st = Math.floor(t0 * SR);
+    if (kind === "whistle") { let ph = 0; for (let j = 0; j < 0.55 * SR; j++) { const t = j / SR;
+      const f = 2100 + 500 * Math.sin(2 * Math.PI * 9 * t) + 300 * Math.min(1, t * 6); ph += f / SR;
+      const v = 0.14 * Math.sin(2 * Math.PI * ph) * Math.min(1, t * 30) * Math.exp(-t * 2.2); sx(st + j, v, v); } }
+    else if (kind === "drum") { for (let j = 0; j < 0.8 * SR; j++) { const t = j / SR;
+      const v = 0.55 * Math.sin(2 * Math.PI * (120 - 55 * Math.min(1, t * 5)) * t) * Math.exp(-t * 7)
+        + 0.18 * noise() * Math.exp(-t * 22); sx(st + j, v, v); } }
+    else if (kind === "door") { let a = 0; for (let j = 0; j < 1.0 * SR; j++) { const t = j / SR;
+      a += 0.02 * (noise() - a);
+      const creak = t < 0.55 ? 0.07 * Math.sin(2 * Math.PI * (320 + 260 * t) * t) * Math.sin(Math.PI * t / 0.55) : 0;
+      const slam = t >= 0.55 ? 0.6 * Math.sin(2 * Math.PI * 65 * (t - 0.55)) * Math.exp(-(t - 0.55) * 11) + 2.2 * a * Math.exp(-(t - 0.55) * 14) : 0;
+      sx(st + j, creak + slam, creak + slam); } }
+    else if (kind === "heartbeat") { for (const off of [0, 0.32, 0.95, 1.27]) { const s0 = st + Math.floor(off * SR);
+      for (let j = 0; j < 0.22 * SR; j++) { const t = j / SR;
+        const v = 0.5 * Math.sin(2 * Math.PI * 58 * t) * Math.exp(-t * 16); sx(s0 + j, v, v); } } }
+    else if (kind === "whoosh") { let a = 0; const d = 1.1;
+      for (let j = 0; j < d * SR; j++) { const t = j / SR, k = t / d; a += (0.02 + 0.45 * k * k) * (noise() - a);
+        const v = 0.42 * a * Math.sin(Math.PI * k) ** 2; sx(st + j, v * (1 - k * 0.5), v * (0.5 + k * 0.5)); } }
   }
   const buf = Buffer.alloc(44 + N * 4);
   buf.write("RIFF", 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write("WAVEfmt ", 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22);

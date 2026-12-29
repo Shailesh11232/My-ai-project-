@@ -359,7 +359,7 @@ function faceTexture(expr, talk, mask = null) {
       if (expr === "laugh") { g.lineWidth = 11; g.strokeStyle = mask ? "#ffffff" : Kc; g.beginPath(); g.moveTo(ex - 16, 116); g.lineTo(ex, 100); g.lineTo(ex + 16, 116); g.stroke(); g.strokeStyle = Kc; continue; }
       const big = expr === "shock", mk = mask ? 0.72 : 1;
       if (mask) { g.fillStyle = "#ffffff"; g.beginPath(); g.ellipse(ex, 110, big ? 25 : 22, big ? 25 : 21, 0, 0, 7); g.fill(); }
-      g.fillStyle = Kc; g.beginPath(); g.ellipse(ex, 110, (big ? 19 : 15) * mk, (big ? 26 : 24) * mk, 0, 0, 7); g.fill();
+      g.fillStyle = Kc; g.beginPath(); g.ellipse(ex, 110, (big ? 23 : 18) * mk, (big ? 30 : 27) * mk, 0, 0, 7); g.fill();
       g.fillStyle = "#fff"; g.beginPath(); g.arc(ex + 5, 100, big ? 7 : 6, 0, 7); g.fill();
     }
     g.fillStyle = Kc; g.lineWidth = 9;
@@ -416,8 +416,8 @@ function character({ skin, shirt, pants, hair, hairStyle = "short", scale = 1, h
   };
   chars.push(c); return c;
 }
-const kid = character({ skin: 0xf2c79a, shirt: 0x2f7bf5, pants: 0x2d3a55, hair: 0x4a2c1a });
-const mom = character({ skin: 0xe8b88c, shirt: 0x8a5cd1, pants: 0x3b3f5c, hair: 0x2a1a10, hairStyle: "long", scale: 1.15 });
+const kid = character({ skin: 0xf2c79a, shirt: 0xffc61a, pants: 0x1d4ed8, hair: 0xd62828, hairStyle: "cap" }); // Golu: red cap + yellow tee, recognisable in every frame
+const mom = character({ skin: 0xe8b88c, shirt: 0x159947, pants: 0x0b6e3a, hair: 0x2a1a10, hairStyle: "bun", scale: 1.15 }); // Mummy: green saree identity
 const leo = character({ skin: 0xc68a5a, shirt: 0xf28c28, pants: 0x30475e, hair: 0x1d1d1d, hairStyle: "cap" });
 const mayor = character({ skin: 0xf0c9a0, shirt: 0x26324a, pants: 0x26324a, hair: 0x777777, hat: "top", scale: 1.2 });
 const tf1 = character({ skin: 0xf0c49a, shirt: 0xe63946, pants: 0x264653, hair: 0x7a3e12, hairStyle: "long", scale: 1.1 });
@@ -426,8 +426,144 @@ const tf3 = character({ skin: 0xf1c27d, shirt: 0x2a9d8f, pants: 0x6d4c41, hair: 
 const b1 = character({ skin: 0xf3cfa5, shirt: 0xd62828, pants: 0x1d3557, hair: 0x5c3317, hairStyle: "cap", scale: 0.95 });
 const b2 = character({ skin: 0xa86b45, shirt: 0x06d6a0, pants: 0x3a3a3a, hair: 0x111111, hairStyle: "bun", scale: 0.92 });
 const b3 = character({ skin: 0xf6d2ad, shirt: 0xffb703, pants: 0x264653, hair: 0xb5651d, scale: 0.97 });
-const grandpa = character({ skin: 0xe9bf98, shirt: 0x8b5e3c, pants: 0x4a4a52, hair: 0xeeeeee, hairStyle: "grandpa", scale: 1.1, shoes: 0x3b2a1e });
+const grandpa = character({ skin: 0xe9bf98, shirt: 0xf7f2e4, pants: 0xe8e0cc, hair: 0xeeeeee, hairStyle: "grandpa", scale: 1.1, shoes: 0x3b2a1e }); // Dadaji: white kurta
 
+
+// ---- visible identity accessories (cheap boxes, no extra lights) ----
+{ // Mummy saree drape (diagonal band) + gold border
+  const drape = at(box(0.55, 2.5, 0.12, mat(0x0b6e3a), 0.04), 0.25, 3.0, 0.56); drape.rotation.z = 0.6; mom.body.add(drape);
+  const border = at(box(0.14, 2.5, 0.13, mat(0xf1c84b, { metalness: 0.5, roughness: 0.35 }), 0.03), 0.02, 3.0, 0.57); border.rotation.z = 0.6; mom.body.add(border);
+  // Dadaji walking stick in right hand
+  const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.4, 10), mat(0x7a4a22));
+  stick.position.set(0, -2.2, 0.25); stick.rotation.x = 0.12; stick.castShadow = true; grandpa.armR.add(stick);
+  // Aarav rank badge on kid chest (shown only in Hindi episodic series, toggled in renderFrame)
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.72),
+    new THREE.MeshStandardMaterial({ map: textTex("F", 128, 128, "#0b2239", "#7fe3ff", "900 92px Arial Black"), roughness: 0.4 }));
+  badge.position.set(0.55, 3.45, 0.56); badge.name = "rankBadge"; kid.body.add(badge);
+  // blue hoodie hood behind kid head for episodic look (same toggle)
+  const hood = at(box(1.5, 0.9, 0.5, mat(0x1d4ed8), 0.2), 0, 4.35, -0.62); hood.name = "hoodie"; kid.body.add(hood);
+}
+// ---- series colour identity + set dressing (visibility toggled per frame by CUES.visual.series) ----
+const SERIES = {
+  sharma: { grade: "rgba(255,176,66,.14)", accent: "#ffb020", bar: "#ff7a1a" },
+  hindi_episodic: { grade: "rgba(20,90,140,.16)", accent: "#35d0ff", bar: "#0e7490" },
+  english_fantasy: { grade: "rgba(120,60,220,.16)", accent: "#c084fc", bar: "#7c3aed" },
+};
+const seriesOf = () => (CUES.visual && SERIES[CUES.visual.series]) ? CUES.visual.series : "sharma";
+const setGroups = { sharma: new THREE.Group(), hindi_episodic: new THREE.Group(), english_fantasy: new THREE.Group() };
+{
+  const S = setGroups.sharma; // market/halwai stall + festival bunting + diyas on the street
+  const stall = new THREE.Group();
+  stall.add(at(box(6, 0.4, 3, mat(0x9c6b3e), 0.06), 0, 2.2, 0));
+  for (const sx of [-2.7, 2.7]) stall.add(at(box(0.3, 4.6, 0.3, mat(0x7a5232), 0.04), sx, 2.3, 1.2));
+  const awn = at(box(7, 0.25, 4.2, mat(0xe63946), 0.06), 0, 4.9, 0.2); awn.rotation.x = 0.28; stall.add(awn);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.1),
+    new THREE.MeshStandardMaterial({ map: textTex("मिठाई • चाय", 512, 100, "#fff3d6", "#b91c1c", "900 62px sans-serif"), roughness: 0.8 }));
+  board.position.set(0, 3.9, 1.65); stall.add(board);
+  for (let i = 0; i < 6; i++) stall.add(at(box(0.8, 0.8, 0.8, mat([0xffb703, 0xfb8500, 0xffd23f][i % 3]), 0.15), -2.2 + i * 0.9, 2.85, 0.4));
+  stall.position.set(-2, 0, -10.5); S.add(stall);
+  const bunt = [0xff5c8a, 0xffd23f, 0x35d0ff, 0x7CFC00, 0xff7a1a];
+  for (let i = 0; i < 26; i++) { const x = -34 + i * 2.6, y = 9.6 - Math.sin(i / 25 * Math.PI) * 1.1;
+    const tri = at(box(0.9, 1.1, 0.08, mat(bunt[i % 5], { emissive: bunt[i % 5], emissiveIntensity: 0.25 }), 0.02), x, y, -9.2);
+    tri.rotation.z = 0.2 * Math.sin(i * 1.7); S.add(tri); }
+  for (let i = 0; i < 10; i++) S.add(at(box(0.42, 0.3, 0.42,
+    mat(0xffb347, { emissive: 0xff8a1a, emissiveIntensity: 1.6 }), 0.1), -30 + i * 6.5, 0.55, -8.6)); // diyas
+  const A = setGroups.hindi_episodic; // haveli/basement props near school gate: crates, barrels, teal lamps
+  for (let i = 0; i < 7; i++) A.add(at(box(1.5, 1.5, 1.5, mat(0x5b4632, { roughness: 0.95 }), 0.06),
+    118 + (i % 3) * 1.7, 0.75 + Math.floor(i / 3) * 1.5, -8.8));
+  for (let i = 0; i < 4; i++) { const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.9, 14), mat(0x24404f, { metalness: 0.4, roughness: 0.5 }));
+    bar.position.set(140 + i * 1.8, 0.95, -8.8); bar.castShadow = true; A.add(bar); }
+  for (const x of [116, 126, 136, 146]) A.add(at(box(0.5, 0.7, 0.5,
+    mat(0x35d0ff, { emissive: 0x0ea5c6, emissiveIntensity: 1.8 }), 0.08), x, 5.6, -9.4)); // echo lamps
+  const arch = at(box(16, 1.2, 1.2, mat(0x173a4d), 0.1), 130, 8.6, -10.2); A.add(arch); // haveli arch beam
+  for (const sx of [-7.4, 7.4]) A.add(at(box(1.2, 8.6, 1.2, mat(0x1d4a61), 0.1), 130 + sx, 4.3, -10.2));
+  const E = setGroups.english_fantasy; // purple/gold castle towers + glowing ash fox at the arena/stage
+  for (const [x, h] of [[-78, 17], [-58, 21]]) {
+    const tw = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4, h, 10), mat(0x3b2160, { roughness: 0.85 }));
+    tw.position.set(x, h / 2, -26); tw.castShadow = true; E.add(tw);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(4.4, 6, 10), mat(0x7c3aed, { emissive: 0x5b21b6, emissiveIntensity: 0.5 }));
+    cone.position.set(x, h + 3, -26); E.add(cone);
+    E.add(at(box(1.1, 1.8, 0.3, mat(0xffd23f, { emissive: 0xffb300, emissiveIntensity: 2 }), 0.05), x, h * 0.62, -22.4));
+  }
+  const fox = new THREE.Group(), fm = mat(0xff8a2a, { emissive: 0xff6a00, emissiveIntensity: 0.9 });
+  fox.add(at(box(1.7, 0.85, 0.8, fm, 0.25), 0, 0.85, 0));           // body
+  fox.add(at(box(0.8, 0.75, 0.75, fm, 0.2), 1.15, 1.25, 0));          // head
+  for (const sz of [-0.24, 0.24]) fox.add(at(box(0.22, 0.55, 0.1, fm, 0.04), 1.05, 1.85, sz)); // ears
+  const tail = at(box(1.3, 0.5, 0.5, mat(0xffc46b, { emissive: 0xff8a1a, emissiveIntensity: 1.4 }), 0.2), -1.35, 1.15, 0);
+  tail.rotation.z = 0.5; fox.add(tail);
+  for (const [lx, lz] of [[-0.6, -0.25], [-0.6, 0.25], [0.6, -0.25], [0.6, 0.25]])
+    fox.add(at(box(0.28, 0.85, 0.28, fm, 0.08), lx, 0.42, lz));
+  fox.position.set(-63, 1.6, -12.5); fox.rotation.y = -0.5; E.add(fox);
+  for (const g of Object.values(setGroups)) { g.visible = false; scene.add(g); }
+}
+
+// ---- visible identity accessories (cheap boxes, no extra lights) ----
+{ // Mummy saree drape (diagonal band) + gold border
+  const drape = at(box(0.55, 2.5, 0.12, mat(0x0b6e3a), 0.04), 0.25, 3.0, 0.56); drape.rotation.z = 0.6; mom.body.add(drape);
+  const border = at(box(0.14, 2.5, 0.13, mat(0xf1c84b, { metalness: 0.5, roughness: 0.35 }), 0.03), 0.02, 3.0, 0.57); border.rotation.z = 0.6; mom.body.add(border);
+  // Dadaji walking stick in right hand
+  const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.4, 10), mat(0x7a4a22));
+  stick.position.set(0, -2.2, 0.25); stick.rotation.x = 0.12; stick.castShadow = true; grandpa.armR.add(stick);
+  // Aarav rank badge on kid chest (shown only in Hindi episodic series, toggled in renderFrame)
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.72),
+    new THREE.MeshStandardMaterial({ map: textTex("F", 128, 128, "#0b2239", "#7fe3ff", "900 92px Arial Black"), roughness: 0.4 }));
+  badge.position.set(0.55, 3.45, 0.56); badge.name = "rankBadge"; kid.body.add(badge);
+  // blue hoodie hood behind kid head for episodic look (same toggle)
+  const hood = at(box(1.5, 0.9, 0.5, mat(0x1d4ed8), 0.2), 0, 4.35, -0.62); hood.name = "hoodie"; kid.body.add(hood);
+}
+// ---- series colour identity + set dressing (visibility toggled per frame by CUES.visual.series) ----
+const SERIES = {
+  sharma: { grade: "rgba(255,176,66,.14)", accent: "#ffb020", bar: "#ff7a1a" },
+  hindi_episodic: { grade: "rgba(20,90,140,.16)", accent: "#35d0ff", bar: "#0e7490" },
+  english_fantasy: { grade: "rgba(120,60,220,.16)", accent: "#c084fc", bar: "#7c3aed" },
+};
+const seriesOf = () => (CUES.visual && SERIES[CUES.visual.series]) ? CUES.visual.series : "sharma";
+const setGroups = { sharma: new THREE.Group(), hindi_episodic: new THREE.Group(), english_fantasy: new THREE.Group() };
+{
+  const S = setGroups.sharma; // market/halwai stall + festival bunting + diyas on the street
+  const stall = new THREE.Group();
+  stall.add(at(box(6, 0.4, 3, mat(0x9c6b3e), 0.06), 0, 2.2, 0));
+  for (const sx of [-2.7, 2.7]) stall.add(at(box(0.3, 4.6, 0.3, mat(0x7a5232), 0.04), sx, 2.3, 1.2));
+  const awn = at(box(7, 0.25, 4.2, mat(0xe63946), 0.06), 0, 4.9, 0.2); awn.rotation.x = 0.28; stall.add(awn);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.1),
+    new THREE.MeshStandardMaterial({ map: textTex("मिठाई • चाय", 512, 100, "#fff3d6", "#b91c1c", "900 62px sans-serif"), roughness: 0.8 }));
+  board.position.set(0, 3.9, 1.65); stall.add(board);
+  for (let i = 0; i < 6; i++) stall.add(at(box(0.8, 0.8, 0.8, mat([0xffb703, 0xfb8500, 0xffd23f][i % 3]), 0.15), -2.2 + i * 0.9, 2.85, 0.4));
+  stall.position.set(-2, 0, -10.5); S.add(stall);
+  const bunt = [0xff5c8a, 0xffd23f, 0x35d0ff, 0x7CFC00, 0xff7a1a];
+  for (let i = 0; i < 26; i++) { const x = -34 + i * 2.6, y = 9.6 - Math.sin(i / 25 * Math.PI) * 1.1;
+    const tri = at(box(0.9, 1.1, 0.08, mat(bunt[i % 5], { emissive: bunt[i % 5], emissiveIntensity: 0.25 }), 0.02), x, y, -9.2);
+    tri.rotation.z = 0.2 * Math.sin(i * 1.7); S.add(tri); }
+  for (let i = 0; i < 10; i++) S.add(at(box(0.42, 0.3, 0.42,
+    mat(0xffb347, { emissive: 0xff8a1a, emissiveIntensity: 1.6 }), 0.1), -30 + i * 6.5, 0.55, -8.6)); // diyas
+  const A = setGroups.hindi_episodic; // haveli/basement props near school gate: crates, barrels, teal lamps
+  for (let i = 0; i < 7; i++) A.add(at(box(1.5, 1.5, 1.5, mat(0x5b4632, { roughness: 0.95 }), 0.06),
+    118 + (i % 3) * 1.7, 0.75 + Math.floor(i / 3) * 1.5, -8.8));
+  for (let i = 0; i < 4; i++) { const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.9, 14), mat(0x24404f, { metalness: 0.4, roughness: 0.5 }));
+    bar.position.set(140 + i * 1.8, 0.95, -8.8); bar.castShadow = true; A.add(bar); }
+  for (const x of [116, 126, 136, 146]) A.add(at(box(0.5, 0.7, 0.5,
+    mat(0x35d0ff, { emissive: 0x0ea5c6, emissiveIntensity: 1.8 }), 0.08), x, 5.6, -9.4)); // echo lamps
+  const arch = at(box(16, 1.2, 1.2, mat(0x173a4d), 0.1), 130, 8.6, -10.2); A.add(arch); // haveli arch beam
+  for (const sx of [-7.4, 7.4]) A.add(at(box(1.2, 8.6, 1.2, mat(0x1d4a61), 0.1), 130 + sx, 4.3, -10.2));
+  const E = setGroups.english_fantasy; // purple/gold castle towers + glowing ash fox at the arena/stage
+  for (const [x, h] of [[-78, 17], [-58, 21]]) {
+    const tw = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4, h, 10), mat(0x3b2160, { roughness: 0.85 }));
+    tw.position.set(x, h / 2, -26); tw.castShadow = true; E.add(tw);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(4.4, 6, 10), mat(0x7c3aed, { emissive: 0x5b21b6, emissiveIntensity: 0.5 }));
+    cone.position.set(x, h + 3, -26); E.add(cone);
+    E.add(at(box(1.1, 1.8, 0.3, mat(0xffd23f, { emissive: 0xffb300, emissiveIntensity: 2 }), 0.05), x, h * 0.62, -22.4));
+  }
+  const fox = new THREE.Group(), fm = mat(0xff8a2a, { emissive: 0xff6a00, emissiveIntensity: 0.9 });
+  fox.add(at(box(1.7, 0.85, 0.8, fm, 0.25), 0, 0.85, 0));           // body
+  fox.add(at(box(0.8, 0.75, 0.75, fm, 0.2), 1.15, 1.25, 0));          // head
+  for (const sz of [-0.24, 0.24]) fox.add(at(box(0.22, 0.55, 0.1, fm, 0.04), 1.05, 1.85, sz)); // ears
+  const tail = at(box(1.3, 0.5, 0.5, mat(0xffc46b, { emissive: 0xff8a1a, emissiveIntensity: 1.4 }), 0.2), -1.35, 1.15, 0);
+  tail.rotation.z = 0.5; fox.add(tail);
+  for (const [lx, lz] of [[-0.6, -0.25], [-0.6, 0.25], [0.6, -0.25], [0.6, 0.25]])
+    fox.add(at(box(0.28, 0.85, 0.28, fm, 0.08), lx, 0.42, lz));
+  fox.position.set(-63, 1.6, -12.5); fox.rotation.y = -0.5; E.add(fox);
+  for (const g of Object.values(setGroups)) { g.visible = false; scene.add(g); }
+}
 function reset(c) {
   for (const p of [c.armL, c.armR, c.legL, c.legR, c.headG, c.body]) p.rotation.set(0, 0, 0);
   c.body.position.set(0, 0, 0); c.root.visible = false; c.setGray(0); c.setGlow(0); c.face("happy");
@@ -623,7 +759,7 @@ let SHOTS = null;
 // =============== 2D composite ===============
 const out = document.getElementById("out"), o2 = out.getContext("2d");
 const FONT = `"Arial Black", Impact, "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif`;
-const CAP = LAND ? { y: 940, size: 80, maxW: 1560, end1: 240, end2: 360, endSize: 104 } : { y: 1440, size: 104, maxW: 960, end1: 820, end2: 950, endSize: 110 };
+const CAP = LAND ? { y: 930, size: 88, maxW: 1560, end1: 240, end2: 360, endSize: 104 } : { y: 1510, size: 122, maxW: 980, end1: 700, end2: 840, endSize: 116 }; // bigger bold captions, bottom-safe above Reel UI
 function drawWords(words, t, y0, sizeMax) {
   o2.textBaseline = "middle"; o2.lineJoin = "round";
   const GAP = 36; let size = sizeMax; const txt = words.map((w) => w.w.replace(/[,.!?।]+$/, "").toUpperCase());
@@ -636,8 +772,9 @@ function drawWords(words, t, y0, sizeMax) {
       const pop = clamp(age / 0.07), sc = 0.75 + 0.25 * pop + 0.1 * Math.sin(clamp(age / 0.2) * Math.PI);
       const cur = i === words.length - 1 || t < words[i + 1].t;
       o2.save(); o2.translate(x + widths[i] / 2, y0); o2.scale(sc, sc); o2.translate(-widths[i] / 2, 0);
-      o2.lineWidth = size * 0.2; o2.strokeStyle = "#000"; o2.strokeText(s, 0, 6); o2.strokeText(s, 0, 0);
-      o2.fillStyle = /^GRAY/.test(s) ? "#b8bcc4" : cur ? "#ffe23b" : "#ffffff"; o2.fillText(s, 0, 0); o2.restore();
+      if (cur) { o2.fillStyle = "rgba(255,210,31,.92)"; o2.beginPath(); o2.roundRect(-16, -size * 0.62, widths[i] + 32, size * 1.24, size * 0.28); o2.fill(); }
+      o2.lineWidth = size * 0.22; o2.strokeStyle = "#000"; o2.strokeText(s, 0, 6); o2.strokeText(s, 0, 0);
+      o2.fillStyle = /^GRAY/.test(s) ? "#b8bcc4" : cur ? "#111111" : "#ffffff"; // spoken word = black on yellow highlight pill o2.fillText(s, 0, 0); o2.restore();
     }
     x += widths[i] + GAP;
   });
@@ -680,10 +817,76 @@ function drawTitle() {
   if (sub) { o2.font = `800 ${LAND ? 52 : 58}px ${FONT}`; o2.fillStyle = "#ffffff"; o2.fillText(sub, W / 2, y + (LAND ? 78 : 92)); }
   o2.textAlign = "left"; o2.globalAlpha = 1;
 }
+
+function drawCover(t) { // first frame = thumbnail: 3-4 huge hook words + series bar (face close-up is forced in library shots)
+  if (LAND || t > 0.95) return;
+  const vis = CUES.visual || {}, words = String(vis.coverText || "").replace(/[*_#]/g, "").split(/\s+/).filter(Boolean).slice(0, 4);
+  if (!words.length) return;
+  const a = clamp(1 - Math.max(0, t - 0.7) / 0.25), pal = SERIES[seriesOf()];
+  o2.globalAlpha = a;
+  const gr = o2.createLinearGradient(0, 0, 0, H * 0.52); gr.addColorStop(0, "rgba(0,0,0,.62)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  o2.fillStyle = gr; o2.fillRect(0, 0, W, H * 0.52);
+  o2.fillStyle = pal.bar; o2.fillRect(0, 118, W, 20);
+  o2.textAlign = "center"; o2.textBaseline = "middle"; o2.lineJoin = "round";
+  let y = 250;
+  for (const w of words) { let size = 168; o2.font = `900 ${size}px ${FONT}`;
+    while (o2.measureText(w.toUpperCase()).width > W * 0.92 && size > 60) { size -= 6; o2.font = `900 ${size}px ${FONT}`; }
+    o2.lineWidth = size * 0.18; o2.strokeStyle = "#000"; o2.strokeText(w.toUpperCase(), W / 2, y);
+    o2.fillStyle = pal.accent; o2.fillText(w.toUpperCase(), W / 2, y); y += size * 0.98; }
+  o2.textAlign = "left"; o2.globalAlpha = 1;
+}
+function drawEndCard(t, endT) { // freeze-dim + question + next-part promise + FOLLOW button graphic
+  const vis = CUES.visual || {}, pal = SERIES[seriesOf()];
+  o2.fillStyle = "rgba(0,0,0,.45)"; o2.fillRect(0, 0, W, H);
+  const ws = String(CUES.endCard || "").split(" ");
+  const half = Math.ceil(ws.length / 2);
+  drawWords(ws.slice(0, half).map((w) => ({ w, t: endT })), t, CAP.end1, CAP.endSize);
+  drawWords(ws.slice(half).map((w) => ({ w, t: endT })), t, CAP.end2, CAP.endSize);
+  o2.textAlign = "center"; o2.textBaseline = "middle";
+  if (vis.nextLabel) { o2.font = `900 ${LAND ? 54 : 64}px ${FONT}`; o2.lineWidth = 12; o2.strokeStyle = "#000";
+    const y = LAND ? 560 : 1080; o2.strokeText(vis.nextLabel, W / 2, y); o2.fillStyle = pal.accent; o2.fillText(vis.nextLabel, W / 2, y); }
+  const bw = LAND ? 430 : 520, bh = LAND ? 96 : 118, bx = W / 2 - bw / 2, by = LAND ? 660 : 1210;
+  pill(bx, by, bw, bh, bh / 2, pal.bar, "#ffffff", 6);
+  o2.font = `900 ${LAND ? 54 : 66}px ${FONT}`; o2.fillStyle = "#ffffff"; o2.fillText("FOLLOW  +", W / 2, by + bh / 2 + 2);
+  o2.textAlign = "left";
+}
+
+function drawCover(t) { // first frame = thumbnail: 3-4 huge hook words + series bar (face close-up is forced in library shots)
+  if (LAND || t > 0.95) return;
+  const vis = CUES.visual || {}, words = String(vis.coverText || "").replace(/[*_#]/g, "").split(/\s+/).filter(Boolean).slice(0, 4);
+  if (!words.length) return;
+  const a = clamp(1 - Math.max(0, t - 0.7) / 0.25), pal = SERIES[seriesOf()];
+  o2.globalAlpha = a;
+  const gr = o2.createLinearGradient(0, 0, 0, H * 0.52); gr.addColorStop(0, "rgba(0,0,0,.62)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  o2.fillStyle = gr; o2.fillRect(0, 0, W, H * 0.52);
+  o2.fillStyle = pal.bar; o2.fillRect(0, 118, W, 20);
+  o2.textAlign = "center"; o2.textBaseline = "middle"; o2.lineJoin = "round";
+  let y = 250;
+  for (const w of words) { let size = 168; o2.font = `900 ${size}px ${FONT}`;
+    while (o2.measureText(w.toUpperCase()).width > W * 0.92 && size > 60) { size -= 6; o2.font = `900 ${size}px ${FONT}`; }
+    o2.lineWidth = size * 0.18; o2.strokeStyle = "#000"; o2.strokeText(w.toUpperCase(), W / 2, y);
+    o2.fillStyle = pal.accent; o2.fillText(w.toUpperCase(), W / 2, y); y += size * 0.98; }
+  o2.textAlign = "left"; o2.globalAlpha = 1;
+}
+function drawEndCard(t, endT) { // freeze-dim + question + next-part promise + FOLLOW button graphic
+  const vis = CUES.visual || {}, pal = SERIES[seriesOf()];
+  o2.fillStyle = "rgba(0,0,0,.45)"; o2.fillRect(0, 0, W, H);
+  const ws = String(CUES.endCard || "").split(" ");
+  const half = Math.ceil(ws.length / 2);
+  drawWords(ws.slice(0, half).map((w) => ({ w, t: endT })), t, CAP.end1, CAP.endSize);
+  drawWords(ws.slice(half).map((w) => ({ w, t: endT })), t, CAP.end2, CAP.endSize);
+  o2.textAlign = "center"; o2.textBaseline = "middle";
+  if (vis.nextLabel) { o2.font = `900 ${LAND ? 54 : 64}px ${FONT}`; o2.lineWidth = 12; o2.strokeStyle = "#000";
+    const y = LAND ? 560 : 1080; o2.strokeText(vis.nextLabel, W / 2, y); o2.fillStyle = pal.accent; o2.fillText(vis.nextLabel, W / 2, y); }
+  const bw = LAND ? 430 : 520, bh = LAND ? 96 : 118, bx = W / 2 - bw / 2, by = LAND ? 660 : 1210;
+  pill(bx, by, bw, bh, bh / 2, pal.bar, "#ffffff", 6);
+  o2.font = `900 ${LAND ? 54 : 66}px ${FONT}`; o2.fillStyle = "#ffffff"; o2.fillText("FOLLOW  +", W / 2, by + bh / 2 + 2);
+  o2.textAlign = "left";
+}
 function overlay(t) {
   const vg = o2.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.3 * (LAND ? 1.6 : 1), W / 2, H * 0.5, Math.max(W, H) * 0.78);
   vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.35)"); o2.fillStyle = vg; o2.fillRect(0, 0, W, H);
-  o2.globalCompositeOperation = "overlay"; o2.fillStyle = "rgba(255,176,102,.10)"; o2.fillRect(0, 0, W, H); o2.globalCompositeOperation = "source-over"; // warm colour grade
+  o2.globalCompositeOperation = "overlay"; o2.fillStyle = SERIES[seriesOf()].grade; o2.fillRect(0, 0, W, H); o2.globalCompositeOperation = "source-over"; // warm colour grade
   if (fx.tint) { const [r, g, b, a] = fx.tint; o2.fillStyle = `rgba(${r},${g},${b},${a})`; o2.fillRect(0, 0, W, H); }
   drawTags();
   if (fx.hud) drawHud(t);
@@ -698,8 +901,9 @@ function overlay(t) {
       o2.fillStyle = "#111"; o2.textAlign = "center"; o2.fillText(ch.who, W / 2, y + 2); o2.textAlign = "left";
     }
   }
-  const last = CUES.shots[CUES.shots.length - 1], endT = last.lineEnd + 0.6;
-  if (t > endT) { o2.globalAlpha = clamp((t - endT) / 0.4); const ws = CUES.endCard.split(" "); drawWords(ws.slice(0, 2).map((w) => ({ w, t: endT })), t, CAP.end1, CAP.endSize); drawWords(ws.slice(2).map((w) => ({ w, t: endT })), t, CAP.end2, CAP.endSize); o2.globalAlpha = 1; }
+  drawCover(t);
+  const last = CUES.shots[CUES.shots.length - 1], endT = last.lineEnd + 0.35;
+  if (t > endT) { o2.globalAlpha = clamp((t - endT) / 0.35); drawEndCard(t, endT); o2.globalAlpha = 1; }
   if (fx.flash > 0) { o2.fillStyle = `rgba(255,255,255,${fx.flash})`; o2.fillRect(0, 0, W, H); }
   const f = Math.max(clamp(1 - t / 0.4), clamp((t - (CUES.total - 0.6)) / 0.6));
   if (f > 0) { o2.fillStyle = `rgba(0,0,0,${f})`; o2.fillRect(0, 0, W, H); }
@@ -709,7 +913,11 @@ window.renderFrame = (t) => {
   pi = 0; parts.forEach((m) => (m.visible = false));
   for (const c of chars) reset(c);
   for (const p of Object.values(props)) p.visible = false;
-  nightLamp.intensity = 0; fx.flash = 0; fx.shake = 0; fx.tint = null; fx.hud = null; fx.title = null; fx.tags.length = 0;
+  nightLamp.intensity = 0;
+  { const sr = seriesOf(); for (const [k, g] of Object.entries(setGroups)) g.visible = k === sr;
+    const epi = sr === "hindi_episodic";
+    kid.body.traverse((o) => { if (o.name === "rankBadge" || o.name === "hoodie") o.visible = epi; }); }
+  fx.flash = 0; fx.shake = 0; fx.tint = null; fx.hud = null; fx.title = null; fx.tags.length = 0;
   meteor.visible = false; props.hatch.userData.lid.rotation.set(0, 0, 0); props.goldHatch.userData.lid.rotation.set(0, 0, 0);
   kitReset(); props.trunk.userData.lid.rotation.set(0, 0, 0); props.trunk.userData.light.intensity = 0;
   plate.position.set(K.x - 2.4, 2.88, K.z);
