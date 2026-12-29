@@ -1,7 +1,6 @@
 {
   "next": 0,
   "history": [
-    "magic_rule",
     "sacrifice",
     "mystery",
     "underdog",
@@ -30,11 +29,11 @@
     "winner_magic_rule",
     "hindi_episodic",
     "winner_magic_rule",
-    "hindi_episodic"
+    "hindi_episodic",
+    "english_fantasy"
   ],
   "loop_next": 0,
   "loop_history": [
-    "cold_open",
     "false_ending",
     "promise",
     "open_end",
@@ -63,6 +62,7 @@
     "unreliable_narrator",
     "open_end",
     "hidden_clue",
+    "open_end",
     "open_end"
   ],
   "voice_next": 3,
@@ -72,5 +72,6 @@
     "2026-12-21"
   ],
   "hindi_series_part": 8,
-  "episodic_next": false
+  "episodic_next": false,
+  "english_fantasy_part": 2
 }
