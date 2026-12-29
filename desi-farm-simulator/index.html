@@ -2359,20 +2359,47 @@ function makeActors(scene) {
   const maxWork=190,workFx=new T.InstancedMesh(orbGeo,new T.MeshBasicMaterial({transparent:true,opacity:.78,depthWrite:false}),maxWork);
   root.add(workFx);workFx.count=0;workFx.frustumCulled=false;
   const workParts=Array.from({length:maxWork},()=>({life:0}));let workCursor=0,workAcc=0,stripTimer=0,lastStripX=1e9,lastStripZ=1e9;
-  const maxStrips=340,strips=new T.InstancedMesh(new T.BoxGeometry(1,.04,1),new T.MeshStandardMaterial({roughness:1}),maxStrips);
+  const maxStrips=2600,strips=new T.InstancedMesh(new T.BoxGeometry(1,.04,1),new T.MeshStandardMaterial({roughness:1}),maxStrips);
   root.add(strips);strips.count=0;strips.frustumCulled=false;strips.receiveShadow=true;let stripCursor=0,stripTotal=0;
   const stripTint={plough:0x4e3520,seed:0x6d4c2c,water:0x3f3a2e,harvest:0xc7a65e};
   const partTint={plough:[0x8a6844,0x5d4128,0xc2a179],seed:[0xf3d98b,0xb98d55,0xd9c49a],water:[0x7fc7e8,0xbfe3f2,0x4d9fc4],harvest:[0xe8c879,0xc7a65e,0xf0d79a]};
   const workCol=new T.Color();
-  function addStrip(kind,x,z,yaw,ground,width){
-    temp.position.set(x,ground(x,z)+.095,z);temp.rotation.set(0,yaw,0);temp.scale.set(width,1,.68);temp.updateMatrix();
-    strips.setMatrixAt(stripCursor,temp.matrix);strips.setColorAt(stripCursor,workCol.set(stripTint[kind]||stripTint.plough));
-    stripCursor=(stripCursor+1)%maxStrips;stripTotal=Math.min(maxStrips,stripTotal+1);strips.count=stripTotal;
+  // Field-work FX are clipped to the plot rectangle: strips are subdivided
+  // into small cells and only cells fully inside the boundary are drawn, so
+  // furrows/seed/wet marks never spill onto road or grass outside the field.
+  function insidePlot(plot,x,z,inset=0){return !!plot&&Math.abs(x-plot.cx)<=plot.w/2-inset&&Math.abs(z-plot.cz)<=plot.d/2-inset;}
+  function plotAt(x,z,inset=0){return fields.find(plot=>insidePlot(plot,x,z,inset))||null;}
+  let implementLift=.42;
+  function addStrip(kind,x,z,yaw,ground,width,plot){
+    if(!plot)return;
+    const depth=.68,cols=Math.max(1,Math.ceil(width/.34)),rows=2,cw=width/cols,cd=depth/rows,cosY=Math.cos(yaw),sinY=Math.sin(yaw);
+    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+      const ox=-width/2+cw*(i+.5),oz=-depth/2+cd*(j+.5);
+      const cx=x+ox*cosY+oz*sinY,cz=z-ox*sinY+oz*cosY;
+      let fits=true;
+      for(const sx of[-1,1])for(const sz of[-1,1]){
+        const kx=cx+sx*cw/2*cosY+sz*cd/2*sinY,kz=cz-sx*cw/2*sinY+sz*cd/2*cosY;
+        if(!insidePlot(plot,kx,kz,.05)){fits=false;break;}
+      }
+      if(!fits)continue;
+      temp.position.set(cx,ground(cx,cz)+.095,cz);temp.rotation.set(0,yaw,0);temp.scale.set(cw*1.08,1,cd*1.18);temp.updateMatrix();
+      strips.setMatrixAt(stripCursor,temp.matrix);strips.setColorAt(stripCursor,workCol.set(stripTint[kind]||stripTint.plough));
+      stripCursor=(stripCursor+1)%maxStrips;stripTotal=Math.min(maxStrips,stripTotal+1);
+    }
+    strips.count=stripTotal;
     strips.instanceMatrix.needsUpdate=true;if(strips.instanceColor)strips.instanceColor.needsUpdate=true;
   }
-  function spawnWork(kind,x,y,z,yaw){
-    const m=workParts[workCursor++%maxWork],side=(random()*2-1)*1.18,cy2=Math.cos(yaw),sy2=Math.sin(yaw);
-    m.x=x+side*cy2;m.z=z-side*sy2;m.y=y+(kind==='water'?.55:kind==='seed'?.35:.16);m.life=m.max=.45+random()*.55;
+  function spawnWork(kind,x,y,z,yaw,plot){
+    if(!plot)return;
+    const cy2=Math.cos(yaw),sy2=Math.sin(yaw);
+    let px=null,pz=null;
+    for(let tries=0;tries<6;tries++){
+      const side=(random()*2-1)*1.18,cx=x+side*cy2,cz=z-side*sy2;
+      if(insidePlot(plot,cx,cz,.08)){px=cx;pz=cz;break;}
+    }
+    if(px===null)return;
+    const m=workParts[workCursor++%maxWork];
+    m.x=px;m.z=pz;m.plot=plot;m.y=y+(kind==='water'?.55:kind==='seed'?.35:.16);m.life=m.max=.45+random()*.55;
     const back=kind==='water'?.4:1.15;
     m.vx=-sy2*back+(random()-.5)*.8;m.vz=-cy2*back+(random()-.5)*.8;
     m.vy=kind==='water'?1.15+random()*.7:kind==='seed'?-.25:kind==='harvest'?1.5+random():1.0+random()*1.1;
@@ -2403,32 +2430,45 @@ function makeActors(scene) {
     hens.forEach((a,i)=>{const ph=t*(.54+i*.061)+i*1.57,x=a.x+.49*Math.sin(ph),z=a.z+.35*Math.cos(ph);at(a.g,x,ground(x,z)+.021*Math.abs(Math.sin(ph*9)),z);a.g.rotation.y=Math.atan2(.49*Math.cos(ph),-.35*Math.sin(ph));a.h.rotation.x=.36+.50*Math.sin(ph*4.7);});
     fields.forEach((p,i)=>updateField(p,s.fields&&s.fields[i],wet,ground));
     const workKind=job==='plough'?'plough':job.startsWith('sow_')?'seed':job==='water'?'water':job==='harvest'?'harvest':(!walking&&speed>.55&&att!=='trolley'?att:'');
-    const headLocalZ=workKind==='harvest'?2.55:-3.15;
+    const headLocalZ=workKind==='harvest'?2.55:workKind==='water'?-3.72:workKind==='seed'?-3.28:-3.15;
     const headX=walking?px+Math.sin(s.yaw||0)*.75:tx+sy*headLocalZ*upgradeScale;
     const headZ=walking?pz+Math.cos(s.yaw||0)*.75:tz+cy*headLocalZ*upgradeScale;
     const headYaw=walking?(s.yaw||0):yaw;
-    const nearField=fields.reduce((best,p,i)=>{const d=Math.hypot(headX-p.cx,headZ-p.cz);return d<best.d?{i,d,p}:best;},{i:-1,d:1e9,p:null});
-    const onPlot=nearField.p&&Math.abs(headX-nearField.p.cx)<=nearField.p.w/2+.6&&Math.abs(headZ-nearField.p.cz)<=nearField.p.d/2+.6;
-    const working=!!workKind&&(!!job||onPlot);
-    ploughG.position.y=working&&workKind==='plough'?Math.abs(Math.sin(t*23))*.05:0;
+    // Strictly inside the plot (small inset): no margin outside the boundary,
+    // so driving on the road beside a field produces no furrows or dust.
+    const workPlot=plotAt(headX,headZ,.10);
+    const onPlot=!!workPlot;
+    const working=!!workKind&&onPlot;
+    // Transport lift: plough/seed drill/water tank ride raised outside a plot
+    // and lower only once the implement head itself is inside the boundary.
+    const attLocalZ=att==='water'?-3.72:att==='seed'?-3.28:att==='plough'?-3.15:0;
+    const attHeadX=tx+sy*attLocalZ*upgradeScale,attHeadZ=tz+cy*attLocalZ*upgradeScale;
+    const attOnPlot=attLocalZ!==0&&!!plotAt(attHeadX,attHeadZ,.10);
+    const liftTarget=(att==='plough'||att==='seed'||att==='water')&&!attOnPlot?.42:0;
+    implementLift+=(liftTarget-implementLift)*Math.min(1,dt*7);
+    if(Math.abs(liftTarget-implementLift)<.005)implementLift=liftTarget;
+    ploughG.position.y=implementLift+(working&&workKind==='plough'?Math.abs(Math.sin(t*23))*.05:0);
+    ploughG.rotation.x=implementLift*.14;
     ploughG.rotation.z=working&&workKind==='plough'?Math.sin(t*19)*.02:0;
-    seedG.position.y=working&&workKind==='seed'?Math.abs(Math.sin(t*17))*.03:0;
-    waterG.position.y=working&&workKind==='water'?Math.sin(t*13)*.018:0;
+    seedG.position.y=implementLift+(working&&workKind==='seed'?Math.abs(Math.sin(t*17))*.03:0);
+    seedG.rotation.x=implementLift*.12;
+    waterG.position.y=implementLift+(working&&workKind==='water'?Math.sin(t*13)*.018:0);
+    waterG.rotation.x=implementLift*.12;
     if(working&&workKind==='harvest')reel.rotation.x-=dt*8;
     if(working){
       workAcc+=dt*(workKind==='water'?72:48);
-      while(workAcc>=1){workAcc--;spawnWork(workKind,headX,ground(headX,headZ),headZ,headYaw);}
+      while(workAcc>=1){workAcc--;spawnWork(workKind,headX,ground(headX,headZ),headZ,headYaw,workPlot);}
       stripTimer-=dt;
       const stripDist=Math.hypot(headX-lastStripX,headZ-lastStripZ);
-      if(onPlot&&(stripDist>.48||(job&&stripTimer<=0))){
-        addStrip(workKind,headX,headZ,headYaw,ground,walking?1.7:2.55);
+      if(stripDist>.48||(job&&stripTimer<=0)){
+        addStrip(workKind,headX,headZ,headYaw,ground,walking?1.7:2.55,workPlot);
         lastStripX=headX;lastStripZ=headZ;stripTimer=.22;
       }
-      if(job&&nearField.p){nearField.p.mat.color.lerp(workCol.set(stripTint[workKind]),.16+.5*progress);nearField.p.mat.roughness=workKind==='water'?.55:.98;}
+      if(job&&workPlot){workPlot.mat.color.lerp(workCol.set(stripTint[workKind]),.16+.5*progress);workPlot.mat.roughness=workKind==='water'?.55:.98;}
     }else{workAcc=0;lastStripX=1e9;lastStripZ=1e9;}
-    let wn=0;for(const m of workParts){if(m.life<=0)continue;m.life-=dt;if(m.life<=0)continue;m.vy+=m.g*dt;m.x+=m.vx*dt;m.y=Math.max(.05,m.y+m.vy*dt);m.z+=m.vz*dt;temp.position.set(m.x,m.y,m.z);temp.rotation.set(m.life*3,m.life*5,0);temp.scale.setScalar(m.r*Math.min(1,m.life*4));temp.updateMatrix();workFx.setColorAt(wn,workCol.set(m.col||0xffffff));workFx.setMatrixAt(wn++,temp.matrix);}
+    let wn=0;for(const m of workParts){if(m.life<=0)continue;m.life-=dt;if(m.life<=0)continue;m.vy+=m.g*dt;m.x+=m.vx*dt;m.y=Math.max(.05,m.y+m.vy*dt);m.z+=m.vz*dt;if(m.plot&&!insidePlot(m.plot,m.x,m.z,.02)){m.life=0;continue;}temp.position.set(m.x,m.y,m.z);temp.rotation.set(m.life*3,m.life*5,0);temp.scale.setScalar(m.r*Math.min(1,m.life*4));temp.updateMatrix();workFx.setColorAt(wn,workCol.set(m.col||0xffffff));workFx.setMatrixAt(wn++,temp.matrix);}
     workFx.count=wn;workFx.visible=wn>0;if(wn){workFx.instanceMatrix.needsUpdate=true;if(workFx.instanceColor)workFx.instanceColor.needsUpdate=true;}
-    emission+=walking?0:dt*clamp(speed*4,0,26)*(1-wet);while(emission>=1){emission--;const side=random()<.5?-1:1,m=motes[cursor++%maxDust],localX=side*.87*upgradeScale,localZ=-.88*upgradeScale;m.x=tx+localX*cy+localZ*sy;m.z=tz-localX*sy+localZ*cy;m.y=ground(m.x,m.z)+.12;m.life=m.max=.48+.43*random();m.vx=side*cy*.43-sy*signed*.11;m.vz=-side*sy*.43-cy*signed*.11;m.r=.12+.10*random();}let n=0;for(const m of motes){if(m.life<=0)continue;m.life-=dt;if(m.life<=0)continue;m.x+=dt*m.vx;m.z+=dt*m.vz;m.y+=dt*.42;const age=1-m.life/m.max;temp.position.set(m.x,m.y,m.z);temp.rotation.set(0,age*1.2,age);temp.scale.setScalar(m.r*(.7+1.6*age)*Math.min(1,m.life*5));temp.updateMatrix();dust.setMatrixAt(n++,temp.matrix);}dust.count=n;dust.visible=n>0;if(n)dust.instanceMatrix.needsUpdate=true;
+    emission+=walking||((att==='plough'||att==='seed'||att==='water')&&!attOnPlot)?0:dt*clamp(speed*4,0,26)*(1-wet);while(emission>=1){emission--;const side=random()<.5?-1:1,m=motes[cursor++%maxDust],localX=side*.87*upgradeScale,localZ=-.88*upgradeScale;m.x=tx+localX*cy+localZ*sy;m.z=tz-localX*sy+localZ*cy;m.y=ground(m.x,m.z)+.12;m.life=m.max=.48+.43*random();m.vx=side*cy*.43-sy*signed*.11;m.vz=-side*sy*.43-cy*signed*.11;m.r=.12+.10*random();}let n=0;for(const m of motes){if(m.life<=0)continue;m.life-=dt;if(m.life<=0)continue;m.x+=dt*m.vx;m.z+=dt*m.vz;m.y+=dt*.42;const age=1-m.life/m.max;temp.position.set(m.x,m.y,m.z);temp.rotation.set(0,age*1.2,age);temp.scale.setScalar(m.r*(.7+1.6*age)*Math.min(1,m.life*5));temp.updateMatrix();dust.setMatrixAt(n++,temp.matrix);}dust.count=n;dust.visible=n>0;if(n)dust.instanceMatrix.needsUpdate=true;
   }
   return {update};
 }
