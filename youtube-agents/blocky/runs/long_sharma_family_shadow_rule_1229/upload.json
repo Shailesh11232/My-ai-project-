@@ -1,0 +1,65 @@
+{
+  "title": "इल्ज़ाम लगाते ही परछाई ने खोला सच 😱",
+  "description": "शर्मा जी के घर में अचानक एक खौफनाक नियम लागू हो गया। कोई भी अपना गुस्सा दूसरों पर डालता, तो दीवारों पर उसकी परछाई सारा सच नाचकर दिखा देती! क्या शर्मा परिवार इस मायावी आफ़त से बच पाएगा?",
+  "tags": [
+    "Hindi Stories",
+    "Moral Stories Hindi",
+    "3D Animation Hindi",
+    "Golu Ki Kahani",
+    "Kahani In Hindi"
+  ],
+  "hook_text": "रुको! *परछाई* ने पोल खोल दी!",
+  "end_card": "क्या आपके घर में भी गलती करके दूसरों पर इल्ज़ाम लगाया जाता है? कमेंट में बताओ और कल रात 12 बजे के नए नियम के लिए Subscribe/Follow करो!",
+  "hook_line": "देखो, दीवार की परछाई अचानक खुद चलने लगी!",
+  "twist_line": "दादाजी छड़ी टेकते हुए बोले, 'गलती मेरी भी थी... चश्मा मैंने छुपाया!'",
+  "ending_line": "तभी अचानक पूरे शहर की बत्तियाँ बुझ गईं... और सन्नाटा छा गया!",
+  "category": "long story",
+  "format": "long_story",
+  "loop": null,
+  "long_story": true,
+  "platform": "youtube",
+  "chapters": [
+    {
+      "title": "दीवार पर नाचती डरावनी परछाई",
+      "line_index": 0,
+      "word_fraction": 0.0
+    },
+    {
+      "title": "दादाजी का चश्मा और फ्रिज का रहस्य",
+      "line_index": 13,
+      "word_fraction": 0.1231
+    },
+    {
+      "title": "पड़ोसी लाला जी का बड़ा ड्रामा",
+      "line_index": 26,
+      "word_fraction": 0.25
+    },
+    {
+      "title": "नियम का खतरनाक मोड़",
+      "line_index": 39,
+      "word_fraction": 0.3769
+    },
+    {
+      "title": "पुरानी घड़ी का चमकता कोड",
+      "line_index": 52,
+      "word_fraction": 0.5008
+    },
+    {
+      "title": "सच्चाई का कड़वा खुलासा",
+      "line_index": 65,
+      "word_fraction": 0.6308
+    },
+    {
+      "title": "शर्मा परिवार का सच्चा अहसास",
+      "line_index": 78,
+      "word_fraction": 0.7539
+    },
+    {
+      "title": "रात 12 बजे का नया लिफ़ाफ़ा",
+      "line_index": 91,
+      "word_fraction": 0.8762
+    }
+  ],
+  "madeForKids": false,
+  "made_by": "gemini"
+}
