@@ -132,6 +132,67 @@
  #toast{top:44%;max-width:min(420px,86vw)}
 }
 @media(max-height:540px){#toast{top:176px}}
+
+/* rotation-fix-2026-12-29: portrait AND landscape phones.
+   Cause: mobile rules were keyed on max-width:760px, so a landscape phone
+   (740-932px wide, 360-430px tall) fell back to desktop HUD; and only a
+   window resize listener existed, which iOS fires before rotation settles. */
+html,body,#game{height:100vh;height:100dvh;width:100%}
+@media (orientation:landscape) and (max-height:540px){
+ :root{--g:8px}
+ #welcome{padding:calc(8px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));justify-content:flex-start;overflow-y:auto}
+ .cover-head,.cover-foot,.cover-keys,#rotateHint{display:none!important}
+ .cover-story{width:min(640px,94vw);max-width:640px;margin:auto 0;padding-top:2px}
+ .local{font-size:14px;margin:2px 0}
+ .cover-story h1{font-size:clamp(32px,9vh,44px);line-height:1.02}
+ .cover-story .cover-title-sub{display:inline;font-size:clamp(20px,6vh,30px);margin-left:8px}
+ .intro{font-size:13px;line-height:1.4;margin:5px 0;max-width:560px}
+ .village-label{font-size:13px}
+ .village-input{width:min(420px,100%);min-height:44px;padding:8px 12px}
+ .village-help{margin:2px 0 7px}
+ .cover-actions{gap:8px;flex-wrap:wrap}
+ .cover-actions button,.cover-actions .cover-alt{flex:1 1 128px;min-height:48px;padding:9px 12px;font-size:15px}
+ #saveHint{margin:6px 0 0;font-size:12px}
+ .top{left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));gap:10px;padding:3px 8px;border-radius:11px}
+ .brand b{font-size:16px}.brand svg{width:22px;height:22px}
+ #villageBadge{max-width:96px;font-size:10px}
+ .clock b,.wallet b,.weather b{font-size:14px;white-space:nowrap}
+ .top small{font-size:8px}
+ .tools{gap:6px}
+ .tools button{min-width:48px;min-height:44px;padding:5px 10px;font-size:12px;border-radius:9px}
+ #mission,#miniMapButton{top:calc(58px + env(safe-area-inset-top))}
+ #mission{left:calc(8px + env(safe-area-inset-left));max-width:min(238px,32vw);max-height:calc(100dvh - 222px);overflow-y:auto;padding:8px 10px;cursor:pointer}
+ #mission strong{font-size:15px;line-height:1.2;margin-top:2px}
+ #mission p{font-size:12px;line-height:1.35;margin:4px 0}
+ #mission.m-collapsed p{display:none}
+ #mission:not(.m-collapsed) p{display:block}
+ #mission.m-collapsed::after{content:'Tap mission for details';display:block;margin-top:4px;font-size:11px;color:#f3cb85}
+ #missionTool{font-size:11.5px;margin-top:4px}
+ #mission .route{font-size:11.5px;margin-top:4px}
+ #villageJobs{min-height:44px;width:100%;margin-top:6px;font-size:13px;border-radius:9px}
+ .mapcase{right:calc(8px + env(safe-area-inset-right));width:96px;padding:4px}
+ .mapcase span{font-size:9px;padding:3px 2px 1px}
+ #pocketsToggle{display:block;position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(156px + env(safe-area-inset-top));min-width:72px;min-height:44px;padding:7px 12px;border-radius:11px;background:#163a32ed;color:#fff8e7;border:1px solid #d5c59952;font-size:13px;box-shadow:0 3px 14px #172f302b}
+ #pockets{display:none;right:calc(112px + env(safe-area-inset-right));left:auto;bottom:auto;top:calc(156px + env(safe-area-inset-top));width:min(232px,34vw);max-width:min(232px,34vw);grid-template-columns:1fr 1fr;gap:4px 10px;padding:8px 10px;font-size:11.5px;line-height:1.3}
+ #pockets.m-open{display:grid}
+ #joy{display:block;width:92px;height:92px;left:calc(12px + env(safe-area-inset-left));bottom:calc(58px + env(safe-area-inset-bottom))}
+ #driveTools{right:calc(8px + env(safe-area-inset-right));bottom:calc(58px + env(safe-area-inset-bottom));gap:7px;max-width:62vw}
+ #driveTools button{min-width:64px;min-height:48px;padding:8px 10px;font-size:13px;border-radius:11px}
+ .bottom{left:calc(116px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));gap:7px;max-width:none}
+ .bottom button{flex:1 1 0;min-width:0;min-height:48px;padding:7px 8px;font-size:13px;line-height:1.15;border-radius:11px;overflow-wrap:anywhere}
+ .bottom kbd{display:none}
+ #interact{flex:1.6 1 0;min-width:0;font-size:14px}
+ #toast{top:calc(58px + env(safe-area-inset-top));max-width:min(360px,32vw);font-size:13px;padding:9px 12px}
+ #driveHint{bottom:calc(118px + env(safe-area-inset-bottom));max-width:min(480px,52vw);font-size:12.5px;padding:7px 12px}
+ #workBox{width:min(300px,44vw);bottom:calc(118px + env(safe-area-inset-bottom));padding:9px 14px}
+ #overlay{padding:calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
+ #sheet{width:min(720px,100%);max-height:calc(100dvh - 12px);border-radius:14px}
+ #sheet>header{padding:7px 14px}
+ #sheet h2{font-size:21px}
+ #close{min-width:44px;min-height:44px}
+ #tabs button{min-height:44px;font-size:12.5px;padding:8px}
+ #panelBody{padding:11px 14px}
+}
 </style></head><body>
 <main id="game"><canvas id="village" aria-label="Interactive three-dimensional village of Nana Rajanpur"></canvas>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="ear" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 41L36 8M17 32Q6 30 9 17Q20 21 17 32ZM23 24Q14 21 17 9Q27 14 23 24ZM29 17Q25 8 34 3Q38 11 29 17ZM16 34Q24 24 34 27Q31 37 16 34ZM23 26Q29 17 40 18Q35 29 23 26Z"/></g></symbol></defs></svg>
@@ -2536,11 +2597,13 @@ c.font='bold 17px system-ui';let [tx,tz]=dataFor(o.target),[bx,by]=proj(tx,tz);c
  const stick=$('joy'),stickKnob=stick.firstElementChild;function joyAt(e){const b=stick.getBoundingClientRect(),r=b.width*.39,x=(e.clientX-b.left-b.width/2)/r,y=(e.clientY-b.top-b.height/2)/r,l=max(1,hypot(x,y));joyX=x/l;joyY=-y/l;if(hypot(joyX,joyY)<.14){joyX=joyY=0;}stickKnob.style.transition='none';stickKnob.style.transform=`translate(calc(-50% + ${joyX*r}px),calc(-50% - ${joyY*r}px))`;}
  stick.onpointerdown=e=>{if(phase!=='play'||stickID!==null)return;e.preventDefault();stick.setPointerCapture(e.pointerId);stickID=e.pointerId;joyAt(e);};stick.onpointermove=e=>{if(e.pointerId===stickID)joyAt(e);};const joyRelease=e=>{if(e.pointerId!==stickID)return;stickID=null;joyX=joyY=0;stickKnob.style.transition='transform .14s ease-out';stickKnob.style.transform='translate(-50%,-50%)';if(s.mode==='tractor'&&!held.size)speed*=.15;};stick.onlostpointercapture=stick.onpointercancel=stick.onpointerup=joyRelease;window.addEventListener('pointerup',joyRelease);window.addEventListener('pointercancel',joyRelease);
  const stride=$('stride');stride.onpointerdown=e=>{if(phase!=='play')return;e.preventDefault();stride.setPointerCapture(e.pointerId);runHeld=true;};stride.onpointerup=stride.onpointercancel=stride.onlostpointercapture=()=>{runHeld=false;};const cv=$('village');cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{if(phase!=='play'||dragID!==null)return;cv.setPointerCapture(e.pointerId);dragID=e.pointerId;dragX=e.clientX;dragY=e.clientY;};cv.onpointermove=e=>{if(e.pointerId!==dragID)return;az-=.008*(e.clientX-dragX);pitch=clamp(pitch+(e.clientY-dragY)*.005,.29,1.07);dragX=e.clientX;dragY=e.clientY;orbitDelay=4;};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(dragID===e.pointerId)dragID=null;};
- window.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||phase==='mini'||phase==='title')return;const k=e.code;if(phase==='panel'){if(k==='Escape'){e.preventDefault();closeSheet();}return;}if(phase!=='play')return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Tab'].includes(k)&&k!=='Tab')e.preventDefault();held.add(k);if(e.repeat)return;if(k==='Escape')pausePanel();else if(k==='KeyE'&&!job)interact(currentTarget);else if(k==='KeyF')boardNow();else if(k==='KeyH'&&s.mode==='tractor')sounds.effect('horn');else if(k==='KeyM')journal('map');else if(k==='KeyJ')journal('farm');else if(k==='KeyQ'){az=s.yaw+PI;pitch=.58;orbitDelay=0;}else if(k==='KeyV')toggleSound();else if(k==='KeyT')cycleAttach();});window.addEventListener('keyup',e=>held.delete(e.code));window.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden){store();clearKeys();sounds.quiet();if(phase==='play')pausePanel();}last=0;});window.addEventListener('pagehide',store);window.addEventListener('resize',resize);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();store();message('Graphics paused by your device. Reload the page to continue your saved farm.',60);});}
- function resize(){if(!renderer)return;const w=$('game').clientWidth,h=$('game').clientHeight;camera.aspect=w/max(1,h);camera.fov=w<h*.86?66:56;camera.updateProjectionMatrix();renderer.setPixelRatio(min(window.devicePixelRatio||1,coarse?1.35:1.65)*pixelScale);renderer.setSize(w,h,false);}
+ window.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||phase==='mini'||phase==='title')return;const k=e.code;if(phase==='panel'){if(k==='Escape'){e.preventDefault();closeSheet();}return;}if(phase!=='play')return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Tab'].includes(k)&&k!=='Tab')e.preventDefault();held.add(k);if(e.repeat)return;if(k==='Escape')pausePanel();else if(k==='KeyE'&&!job)interact(currentTarget);else if(k==='KeyF')boardNow();else if(k==='KeyH'&&s.mode==='tractor')sounds.effect('horn');else if(k==='KeyM')journal('map');else if(k==='KeyJ')journal('farm');else if(k==='KeyQ'){az=s.yaw+PI;pitch=.58;orbitDelay=0;}else if(k==='KeyV')toggleSound();else if(k==='KeyT')cycleAttach();});window.addEventListener('keyup',e=>held.delete(e.code));window.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden){store();clearKeys();sounds.quiet();if(phase==='play')pausePanel();}last=0;});window.addEventListener('pagehide',store);window.addEventListener('resize',scheduleResize);window.addEventListener('orientationchange',scheduleResize);if(window.visualViewport)window.visualViewport.addEventListener('resize',scheduleResize);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();store();message('Graphics paused by your device. Reload the page to continue your saved farm.',60);});}
+ let lastVW=0,lastVH=0,resizeTimers=[];
+ function resize(){if(!renderer)return;const w=$('game').clientWidth,h=$('game').clientHeight;if(!w||!h)return;lastVW=w;lastVH=h;camera.aspect=w/max(1,h);camera.fov=w<h*.86?66:56;camera.updateProjectionMatrix();renderer.setPixelRatio(min(window.devicePixelRatio||1,coarse?1.35:1.65)*pixelScale);renderer.setSize(w,h,false);}
+ function scheduleResize(){resize();requestAnimationFrame(resize);for(const t of resizeTimers)clearTimeout(t);resizeTimers=[60,180,400,800].map(ms=>setTimeout(resize,ms));}
  function qualityStep(raw){if(raw<=0||raw>1)return;sample+=raw;frames++;if(sample<1.8)return;const fps=frames/sample;sample=frames=0;if(quality==='auto'){slow=fps<32?slow+1:0;if(slow>=2){stickyLow=true;pixelScale=max(.60,pixelScale-.12);resize();slow=0;}}}
  let preview=null,renderFailure=false;
- function frame(now){if(renderFailure)return;requestAnimationFrame(frame);if(document.hidden){last=0;return;}const raw=last?(now-last)/1000:1/60,dt=min(.09,max(0,raw));last=now;if(noticeIn>0){noticeIn-=dt;if(noticeIn<=0)$('toast').hidden=true;}if(blockedIn>0)blockedIn-=dt;if(driveHintIn>0)driveHintIn-=dt;try{
+ function frame(now){if(renderFailure)return;requestAnimationFrame(frame);if(renderer&&($('game').clientWidth!==lastVW||$('game').clientHeight!==lastVH))resize();if(document.hidden){last=0;return;}const raw=last?(now-last)/1000:1/60,dt=min(.09,max(0,raw));last=now;if(noticeIn>0){noticeIn-=dt;if(noticeIn<=0)$('toast').hidden=true;}if(blockedIn>0)blockedIn-=dt;if(driveHintIn>0)driveHintIn-=dt;try{
  if(phase==='mini'){games.frame(dt);if((saveIn+=dt)>5){saveIn=0;store();}return;}if(phase==='panel'&&started)return;elapsed+=dt;qualityStep(raw);high=quality==='high'||(quality==='auto'&&!stickyLow);const active=phase==='play';let drawing=s;
  if(active){fx.work='';fx.progress=0;fx.signedSpeed=fx.speed=0;if(job)workFrame(dt);else move(dt);if(phase==='mini')return;const dayBefore=s.day,cashBefore=s.cash;Farm.tick(s,dt*0.4);if(s.day!==dayBefore){const spent=cashBefore-s.cash;message('Day '+s.day+'. Overnight: '+(spent>0?'daily expenses/EMI −₹'+spent:spent<0?'income +₹'+(-spent):'no money change')+'. Cash ₹'+s.cash+'.',7);sleepWarnDay=0;}else if(s.minute>=1320&&sleepWarnDay!==s.day){sleepWarnDay=s.day;message('It is late (after 22:00). Sleep at home to start Day '+(s.day+1)+' fresh.',7);}follow(dt);if((saveIn+=dt)>5){saveIn=0;store();}if((hudIn-=dt)<=0){updateHUD();hudIn=.14;}}
  else{drawing=preview;const pan=sin(elapsed*.043)*.14;camera.position.set(51+pan*22,31+2*cos(elapsed*.045),68-pan*14);camera.lookAt(-12,2,-18);fx.work='';fx.progress=fx.speed=fx.signedSpeed=fx.steer=0;}
@@ -2560,11 +2623,14 @@ c.font='bold 17px system-ui';let [tx,tz]=dataFor(o.target),[bx,by]=proj(tx,tz);c
  var pockets=document.getElementById('pockets');
  var hud=document.getElementById('hud');
  if(mission){
-   if(window.matchMedia('(max-width:760px)').matches)mission.classList.add('m-collapsed');
+   var smallScreen=function(){return window.matchMedia('(max-width:760px), (max-height:540px)').matches;};
+   if(smallScreen())mission.classList.add('m-collapsed');
    mission.addEventListener('click',function(e){
      if(e.target.closest('button'))return;
-     if(window.matchMedia('(max-width:760px)').matches)mission.classList.toggle('m-collapsed');
+     if(smallScreen())mission.classList.toggle('m-collapsed');
    });
+   window.addEventListener('orientationchange',function(){if(smallScreen())mission.classList.add('m-collapsed');});
+   window.addEventListener('resize',function(){if(smallScreen())mission.classList.add('m-collapsed');});
  }
  if(pockets&&hud){
    var btn=document.createElement('button');
