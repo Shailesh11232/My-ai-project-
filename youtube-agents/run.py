@@ -22,7 +22,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from agents import analyst, daily, inbox, instagram, research, schedule, study, uploader, video_maker
+from agents import analyst, approval, daily, inbox, instagram, research, schedule, study, uploader, video_maker
 from agents.common import IDEAS_FILE, PUBLISHED_FILE, load_config, log, read_json, youtube_ready
 
 
@@ -38,6 +38,11 @@ def status() -> None:
     print(f"Uploaded:        {len(published)}")
     for p in published[-5:]:
         print(f"   {p['uploaded_at'][:10]}  {p['title']}  {p['url']}")
+    if approval.enabled():
+        held = [e for e in approval.load_queue() if e.get("status") == "pending"]
+        print(f"Approval:        {len(held)} video(s) held for Shailesh's approval")
+        for e in held:
+            print(f"   [{e['id']}] {e.get('title', '')}  {e.get('preview_url', '')}")
     if instagram.active():
         waiting = instagram.pending()
         print(f"Instagram:       connected, {len(waiting)} video(s) waiting to be posted")
@@ -77,11 +82,21 @@ def main() -> int:
     sub.add_parser("stickman-long", help="make one 5-10 minute horizontal stickman video and post it to YouTube")
     sub.add_parser("long-story", help="MANUAL: make one 8-15 minute Sharma long story (landscape, YouTube/Facebook; daily slots untouched)")
     sub.add_parser("post-inbox", help="post the hand-made videos in youtube-agents/inbox/")
+    ap = sub.add_parser("approval", help="list held videos, or record Shailesh's approve/reject decision")
+    ap.add_argument("action", nargs="?", default="list", choices=["list", "approve", "reject"])
+    ap.add_argument("video_id", nargs="?")
+    ap.add_argument("--reason", default="")
     st = sub.add_parser("study", help="Gemini watches the top Hindi story Shorts and writes data/playbook.md")
     st.add_argument("--ids", nargs="*", help="YouTube video ids to watch instead of searching")
     ir = sub.add_parser("instagram-research", help="find ideas for Instagram-only Reels")
     ir.add_argument("--count", type=int)
-    args = p.parse_args()
+    # run-request.txt lines cannot pass arguments (workflow batch runs `python run.py <task>`),
+    # so approval decisions can also arrive as one-word tasks: approve-<id> / reject-<id>.
+    argv = sys.argv[1:]
+    if argv and (argv[0].startswith("approve-") or argv[0].startswith("reject-")):
+        action, _, vid = argv[0].partition("-")
+        argv = ["approval", action, vid]
+    args = p.parse_args(argv)
 
     # auto mode uploads only once YouTube is connected; until then it works like manual mode
     auto_upload = load_config()["upload"].get("mode", "manual") == "auto" and youtube_ready()
@@ -109,6 +124,19 @@ def main() -> int:
             daily.run(None, args.cmd)   # no slot: the daily slots' once-a-day guard is untouched
         elif args.cmd == "study":
             print(study.run(args.ids))
+        elif args.cmd == "approval":
+            if args.action == "list":
+                for e in approval.load_queue():
+                    print(f"[{e.get('status')}] [{e.get('id')}] {e.get('title', '')}  {e.get('preview_url', '')}")
+            elif not args.video_id:
+                log(f"Usage: python run.py approval {args.action} <video-id>")
+                return 1
+            else:
+                approval.set_status(args.video_id,
+                                    "approved" if args.action == "approve" else "rejected",
+                                    reason=args.reason)
+                log("Decision recorded. Posting still needs the upload/instagram task; "
+                    "a rejected video will never post.")
         elif args.cmd == "post-inbox":
             done = inbox.run()
             log(f"Posted {len(done)} hand-made video(s).")
@@ -124,8 +152,9 @@ def main() -> int:
                 if not args.idea and video_maker.pick_style(load_config()) != "blocky" and not any(i["status"] == "new" and i.get("platform") != "instagram" for i in read_json(IDEAS_FILE, [])):
                     log("No ideas left, so the research agent is finding new ones first.")
                     research.run()
-                video_maker.create(args.idea if n == 0 else None)
-                instagram.post_pending()  # new video goes straight to Instagram
+                meta = video_maker.create(args.idea if n == 0 else None)
+                approval.hold(meta, style="create", caption=instagram.caption(meta))
+                instagram.post_pending()  # approval hold: posts only if already approved
             instagram.make_extra()  # plus the daily Instagram-only Reel(s), if instagram.extra_videos is on
         elif args.cmd == "upload":
             if not auto_upload:
@@ -138,7 +167,10 @@ def main() -> int:
             if not any(i["status"] == "new" and i.get("platform") != "instagram" for i in read_json(IDEAS_FILE, [])):
                 research.run()
             meta = video_maker.create()
-            if auto_upload:
+            approval.hold(meta, style="auto", caption=instagram.caption(meta))
+            if approval.enabled():
+                log("Approval hold: video generated and held for Shailesh's approval. Nothing posted.")
+            elif auto_upload:
                 uploader.upload(meta["id"])  # also posts it to Instagram
             else:
                 instagram.post_pending()

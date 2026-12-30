@@ -40,6 +40,16 @@ _catching_up: dict[str, str] = {}   # job key -> the day (India date) the curren
 
 def should_run(key: str, backup: bool = False) -> bool:
     cfg = load_config()
+    if (cfg.get("daily") or {}).get("auto_trigger_enabled", True) is False:
+        # Automatic pipeline off (owner, 30 Dec 2026): timer runs (--once, from
+        # cron-job.org or GitHub's backup cron) are no-ops, so a failing timer can
+        # never generate or post anything. Manual triggers do not come through
+        # here: run-request.txt "daily N" runs without --once, and its result is
+        # held in the approval queue. Removing the workflow cron lines needs an
+        # owner .github/workflows edit; until then those runs exit here instantly.
+        log(f"Skipping {key}: automatic pipeline is off (daily.auto_trigger_enabled: false). "
+            "Kuku manual-triggers only, into the approval hold.")
+        return False
     if key.startswith("slot"):
         slots = (cfg.get("daily") or {}).get("slots") or []
         if slots and int(key[4:]) >= len(slots):

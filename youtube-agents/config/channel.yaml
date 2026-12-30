@@ -109,6 +109,17 @@ instagram:
     account: "thevideovaultai"
     brand: "TheVideoVault: magical stories and mind-blowing facts in Hindi"
 
+# Owner approval hold (29-30 Dec 2026): every generated reel/video is HELD for Shailesh's
+# approval and is NOT auto-posted to YouTube/Instagram/Facebook. Generation records a pending
+# entry (title, caption, slot, series, preview link) in data/approval_queue.json; Kuku sends
+# Shailesh the preview. Post only after approval is recorded there (status: approved, or a
+# run-request line "approve-<video-id>"), then trigger the existing "upload" / "instagram"
+# task. Rejected (status: rejected / "reject-<video-id>") never posts: Kuku researches the
+# reason and makes a new reel. Set enabled: false only if Shailesh lifts the approval rule.
+approval:
+  enabled: true
+  queue_file: "data/approval_queue.json"  # pending/approved/rejected/posted entries (agents/approval.py)
+
 # Quality over quantity from 2026-12-22 (owner's choice): 2 story videos a day, each posted to YouTube
 # AND Instagram (cron-job.org starts them; GitHub's timer is the backup). Before this: 4/day test from
 # 2026-12-19, and 7 slots a day before that. Illustrated removed: low ceiling (~131 avg views).
@@ -117,6 +128,14 @@ instagram:
 #   motion = trending-topic video from today's research (facts, money, motivation...), general audience
 #   blocky = Hindi 3D kids-only story, made for kids
 daily:
+  # Automatic pipeline OFF (owner, 30 Dec 2026): the timers kept failing, so no automatic
+  # generation/posting. Timer runs (--once: cron-job.org + GitHub backup cron) exit at once
+  # as no-ops (agents/schedule.py). Kuku manual-triggers only when needed, via a
+  # "daily 0/1/2" line in run-request.txt (no --once), and the result goes to the approval
+  # queue pending, never auto-posts. Generation code and slots below stay for manual use.
+  # Removing the cron lines themselves needs a .github/workflows edit (owner only); this
+  # config switch makes those workflow runs harmless no-ops until then.
+  auto_trigger_enabled: false
   # 2 story only. Motion/facts paused (weakest, ~60-79 views) and illustrated removed 2026-12-22
   # (Dec 13 review: ~131 avg, never over 183, while story/blocky reached 160-2,533; under-100 audit
   # 22 Dec confirmed burst posting cannibalised views). Quality not quantity.

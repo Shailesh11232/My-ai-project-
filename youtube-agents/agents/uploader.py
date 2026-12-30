@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from . import instagram, seo
+from . import approval, instagram, seo
 from .common import (PUBLISHED_FILE, QUEUE, drop_video, fetch_video, lang_code, load_config, youtube_can, youtube_ready, log, now_iso, read_json,
                      write_json, youtube)
 from .schedule import TZ
@@ -99,11 +99,17 @@ def status_body(cfg: dict, meta: dict, publish_at: datetime | None) -> dict:
 
 
 def ready_videos() -> list[dict]:
+    # Approval hold: only approved videos are ready to upload. Pending/rejected/
+    # posted/unknown videos are skipped, so an older held reel never blocks an
+    # approved one and a held reel can never auto-post.
+    cfg = load_config()
+    queue = approval.load_queue() if approval.enabled(cfg) else None
     items = []
     for meta_file in QUEUE.glob("*/meta.json"):
         meta = read_json(meta_file, {})
         if meta.get("status") == "ready" and meta.get("platform") != "instagram":  # Instagram-only videos skip YouTube
-            items.append(meta)
+            if approval.can_post(meta, cfg, queue):
+                items.append(meta)
     return sorted(items, key=lambda m: m["created_at"])
 
 
@@ -121,6 +127,11 @@ def upload(video_id: str | None = None) -> dict:
     from googleapiclient.http import MediaFileUpload
 
     cfg = load_config()
+    if approval.enabled(cfg) and video_id and not approval.can_post({"id": video_id}, cfg):
+        status = approval.status_for(video_id) or "no approval entry"
+        log(f"Approval hold: video {video_id} is {status}, so it is NOT uploaded to "
+            "YouTube/Instagram. Post only after Shailesh approves it.")
+        return {"id": video_id, "status": status}
     if cfg["upload"].get("mode", "manual") != "auto":
         raise RuntimeError(MANUAL_MSG)
     privacy = cfg["upload"].get("privacy", "private")
@@ -131,6 +142,10 @@ def upload(video_id: str | None = None) -> dict:
     queue = ready_videos()
     meta = next((m for m in queue if m["id"] == video_id), None) if video_id else (queue[0] if queue else None)
     if not meta:
+        if approval.enabled(cfg):
+            log("Approval hold: no approved video is waiting to upload. "
+                "Pending/rejected reels stay held until Shailesh approves one.")
+            return {}
         raise RuntimeError("No ready videos in the queue. Run: python run.py create")
 
     folder = QUEUE / meta["id"]
@@ -238,6 +253,14 @@ def upload(video_id: str | None = None) -> dict:
         meta["publish_at"] = record["publish_at"]
     write_json(folder / "meta.json", meta)
     instagram.post_pending(meta["id"])  # same file, so it goes to Instagram before it's deleted
+    # Approval entry: mark posted once every intended platform has it. If Instagram
+    # still owes a post (held by window/gap or failed), stay "approved" so the Reel
+    # can retry via the instagram task; meta status "uploaded" stops a YouTube re-upload.
+    _after = read_json(folder / "meta.json", meta)
+    if _after.get("instagram_id") or meta.get("platform") == "youtube" or meta.get("long_story") \
+            or not instagram.active(cfg):
+        approval.mark_posted(meta["id"], youtube_url=url,
+                             instagram_url=_after.get("instagram_url", ""))
     # Long stories stay in Releases after the YouTube upload: the same file is the Facebook full
     # video (and the source for Instagram parts), so it must not be deleted here.
     if meta.get("long_story"):
