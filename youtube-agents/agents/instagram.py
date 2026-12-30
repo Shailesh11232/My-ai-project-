@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from . import approval
 from .common import IDEAS_FILE, QUEUE, drop_video, fetch_video, load_config, log, now_iso, read_json, write_json
 
 CAPTION_LIMIT = 2200   # Instagram's caption limit
@@ -551,9 +552,14 @@ def _eligible(meta: dict, since: str) -> bool:
 
 
 def pending(cfg: dict | None = None) -> list[dict]:
+    # Approval hold: only approved videos are pending for Instagram. Pending/
+    # rejected/posted/unknown videos never post, even with force=True.
+    cfg = cfg or load_config()
     since = settings(cfg)["since"]
+    queue = approval.load_queue() if approval.enabled(cfg) else None
     metas = [read_json(f, {}) for f in QUEUE.glob("*/meta.json")]
-    return sorted((m for m in metas if _eligible(m, since)), key=lambda m: m["created_at"])
+    return sorted((m for m in metas if _eligible(m, since) and approval.can_post(m, cfg, queue)),
+                  key=lambda m: m["created_at"])
 
 
 def post_pending(video_id: str | None = None, limit: int = 3, force: bool = False) -> list[dict]:
@@ -570,7 +576,12 @@ def post_pending(video_id: str | None = None, limit: int = 3, force: bool = Fals
     if video_id:
         todo = [m for m in todo if m["id"] == video_id]
         if not todo:
-            log(f"Video {video_id} isn't waiting for Instagram (already posted, skipped, or not found).")
+            if approval.enabled(cfg) and not approval.can_post({"id": video_id}, cfg):
+                status = approval.status_for(video_id) or "no approval entry"
+                log(f"Approval hold: video {video_id} is {status}, so it is NOT posted "
+                    "to Instagram. Post only after Shailesh approves it.")
+            else:
+                log(f"Video {video_id} isn't waiting for Instagram (already posted, skipped, or not found).")
     if todo and not force and not in_window(cfg):
         log(f"Instagram: it is outside the posting window ({window_text(cfg)}), so {len(todo)} Reel(s) are held "
             "and the next run posts them when it opens (use the `instagram` task to post right now).")
@@ -605,6 +616,11 @@ def post_pending(video_id: str | None = None, limit: int = 3, force: bool = Fals
         meta.update(instagram_id=res["id"], instagram_url=res["url"], instagram_posted_at=now_iso())
         write_json(folder / "meta.json", meta)
         done.append(meta)
+        # Mark the approval entry posted once: Instagram-only videos are finished;
+        # YouTube+Instagram videos are finished when YouTube already has them. A
+        # ready (not yet uploaded) video stays approved for its YouTube upload.
+        if meta.get("platform") == "instagram" or meta.get("status") == "uploaded":
+            approval.mark_posted(meta["id"], instagram_url=res["url"])
         if meta.get("platform") == "instagram":  # Instagram-only video: finished
             meta["status"] = "posted"
             write_json(folder / "meta.json", meta)
@@ -741,5 +757,6 @@ def make_extra(count: int | None = None) -> list[dict]:
             continue
         meta.update(platform="instagram", category=idea.get("category"), ig_hashtags=idea.get("hashtags", []))
         write_json(QUEUE / meta["id"] / "meta.json", meta)
-        made += post_pending(meta["id"])
+        approval.hold(meta, style="instagram-extra", caption=caption(meta, cfg), cfg=cfg)
+        made += post_pending(meta["id"])  # approval hold: posts only if already approved
     return made

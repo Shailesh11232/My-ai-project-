@@ -11,7 +11,7 @@ config/channel.yaml -> daily.slots lists the style of each daily slot, e.g. [mot
 """
 from __future__ import annotations
 
-from . import analyst, instagram, research, uploader, video_maker
+from . import analyst, approval, instagram, research, uploader, video_maker
 from .common import IDEAS_FILE, PUBLISHED_FILE, QUEUE, load_config, log, read_json, write_json, youtube_ready
 
 
@@ -182,6 +182,18 @@ def run(slot: int | None = None, style: str | None = None) -> dict:
     meta = make(style)
     if not meta:   # English test finished/off: nothing to post, Hindi slots unaffected
         return {}
+    if approval.enabled(cfg):
+        # Owner approval hold: generate only. Record the preview for Shailesh and post
+        # nothing (YouTube/Instagram/Facebook) until approval is recorded. The slot is
+        # still marked done by run.py so timers do not generate a duplicate today;
+        # slots_done means "generation ran", not "posted".
+        try:
+            caption = instagram.caption(meta, cfg)
+        except Exception:
+            caption = meta.get("instagram_caption", "")
+        approval.hold(meta, slot=slot, style=style, caption=caption, cfg=cfg)
+        log("Approval hold: video generated and held for Shailesh's approval. Nothing posted.")
+        return meta
     ig_only = slot is not None and slot in ((cfg.get("daily") or {}).get("instagram_only_slots") or [])
     if ig_only:  # keeps YouTube under its daily upload quota (see daily.instagram_only_slots)
         log("This slot posts to Instagram only (YouTube's daily upload quota is kept for the other slots).")

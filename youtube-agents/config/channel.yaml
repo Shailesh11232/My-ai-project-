@@ -109,6 +109,17 @@ instagram:
     account: "thevideovaultai"
     brand: "TheVideoVault: magical stories and mind-blowing facts in Hindi"
 
+# Owner approval hold (29-30 Dec 2026): every generated reel/video is HELD for Shailesh's
+# approval and is NOT auto-posted to YouTube/Instagram/Facebook. Generation records a pending
+# entry (title, caption, slot, series, preview link) in data/approval_queue.json; Kuku sends
+# Shailesh the preview. Post only after approval is recorded there (status: approved, or a
+# run-request line "approve-<video-id>"), then trigger the existing "upload" / "instagram"
+# task. Rejected (status: rejected / "reject-<video-id>") never posts: Kuku researches the
+# reason and makes a new reel. Set enabled: false only if Shailesh lifts the approval rule.
+approval:
+  enabled: true
+  queue_file: "data/approval_queue.json"  # pending/approved/rejected/posted entries (agents/approval.py)
+
 # Quality over quantity from 2026-12-22 (owner's choice): 2 story videos a day, each posted to YouTube
 # AND Instagram (cron-job.org starts them; GitHub's timer is the backup). Before this: 4/day test from
 # 2026-12-19, and 7 slots a day before that. Illustrated removed: low ceiling (~131 avg views).

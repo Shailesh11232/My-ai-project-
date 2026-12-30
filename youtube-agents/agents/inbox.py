@@ -17,7 +17,7 @@ import shutil
 import subprocess
 from datetime import date
 
-from . import instagram, retention, seo, uploader
+from . import approval, instagram, retention, seo, uploader
 from .common import QUEUE, ROOT, load_config, log, now_iso, read_json, store_video, write_json, youtube_ready
 
 INBOX = ROOT / "inbox"
@@ -63,7 +63,12 @@ def run() -> list[dict]:
         notes = q / "post.md"
         notes.write_text(post_notes(cfg, meta), encoding="utf-8")
         store_video(qid, [video], meta["title"], notes)
+        approval.hold(meta, style="handmade", caption=instagram.caption(meta, cfg), cfg=cfg)
         shutil.rmtree(folder, ignore_errors=True)  # removed from the inbox (the save step commits this)
+        if approval.enabled(cfg):
+            log(f"Approval hold: inbox video '{title}' [{qid}] is held for Shailesh's "
+                "approval. Nothing posted.")
+            continue
         if cfg["upload"].get("mode", "manual") == "auto" and youtube_ready():
             uploader.upload(qid)  # also posts it to Instagram
         else:
