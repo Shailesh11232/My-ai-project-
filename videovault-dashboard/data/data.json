@@ -1,7 +1,7 @@
 {
   "_help": "Is file ko edit karo. 'company', 'schedule' aur 'reportDay' sirf aap badalte ho. 'instagram', 'youtube', 'daily' aur 'runs' ko GitHub Action bhi update karta hai. Jo number pata nahi, use null rakho.",
-  "updatedAt": "2026-12-25T14:55:00+05:30",
-  "source": "Metricool + public YouTube page",
+  "updatedAt": "2026-12-30T23:39:08.104Z",
+  "source": "Instagram API + YouTube API",
   "company": {
     "name": "The Video Vault",
     "instagram": "thevideovaultai",
@@ -30,130 +30,100 @@
     }
   },
   "instagram": {
-    "followers": 13,
-    "views30d": 26659,
-    "reels30d": 89,
+    "followers": 17,
+    "views30d": 28913,
+    "reels30d": 87,
     "topReel": {
-      "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹",
+      "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹 #Shorts",
       "url": "https://www.instagram.com/reel/Dgcu5xGgpKJ/",
-      "views": 2536,
-      "likes": 77,
-      "postedAt": "2026-12-02T14:08:28+05:30"
+      "views": 2544,
+      "likes": 78,
+      "postedAt": "2026-12-02T14:08:28+0000"
     },
     "latestReels": [
       {
-        "title": "रात 12 बजे बंद कमरे की आवाज़ 😱",
-        "url": "https://www.instagram.com/reel/DhVtMhTzSbh/",
-        "views": 1,
+        "title": "In This Town We Fight To Get Food 😱 Leo spawned with zero coins... Part 1",
+        "url": "https://www.instagram.com/reel/DhlZYa-uYgC/",
+        "views": 31,
         "likes": 0,
-        "postedAt": "2026-12-24T17:10:13+05:30"
+        "postedAt": "2026-12-30T19:24:45+0000"
       },
       {
-        "title": "🎄 I MADE MY OWN ROBLOX GAME! 🎄",
-        "url": "https://www.instagram.com/reel/DhVZILRuHTP/",
+        "title": "🐭 Size chhota hai... VAADA BADA HAI! | Part 1",
+        "url": "https://www.instagram.com/reel/DhlH36iPMRT/",
+        "views": 1161,
+        "likes": 44,
+        "postedAt": "2026-12-30T16:51:45+0000"
+      },
+      {
+        "title": "तहख़ाने में मिली भाई की साँसें 😱 भाग 7",
+        "url": "https://www.instagram.com/reel/DhiUHm5SLQs/",
+        "views": 126,
+        "likes": 1,
+        "postedAt": "2026-12-29T14:41:24+0000"
+      },
+      {
+        "title": "समोसा चुराते ही बजी सीटी 😱",
+        "url": "https://www.instagram.com/reel/DhhhRyszsJL/",
+        "views": 147,
+        "likes": 2,
+        "postedAt": "2026-12-29T07:16:55+0000"
+      },
+      {
+        "title": "गूँज ने खोला टॉपर का खौफनाक सच 😱 भाग 6",
+        "url": "https://www.instagram.com/reel/Dhfsbq2sv3b/",
         "views": 118,
-        "likes": 0,
-        "postedAt": "2026-12-24T14:14:41+05:30"
-      },
-      {
-        "title": "F-रैंक हवेली का गुप्त दरवाज़ा 😱 भाग 2",
-        "url": "https://www.instagram.com/reel/DhVOlqkh5Iv/",
-        "views": 21,
-        "likes": 2,
-        "postedAt": "2026-12-24T12:42:46+05:30"
-      },
-      {
-        "title": "गोलू ने तोड़ी दादाजी की साइकिल? 😱",
-        "url": "https://www.instagram.com/reel/DhTJDZKpVwl/",
-        "views": 180,
-        "likes": 2,
-        "postedAt": "2026-12-23T17:16:06+05:30"
-      },
-      {
-        "title": "I made a Roblox game where falling on your head earns MORE coins 🤕😂",
-        "url": "https://www.instagram.com/reel/DhS6fAuzhIA/",
-        "views": 22,
-        "likes": 0,
-        "postedAt": "2026-12-23T15:08:28+05:30"
-      },
-      {
-        "title": "F-रैंक पर सब हँसे, फिर हवेली बोली 😱 भाग 1",
-        "url": "https://www.instagram.com/reel/DhSo0lsoiWb/",
-        "views": 151,
         "likes": 4,
-        "postedAt": "2026-12-23T12:34:13+05:30"
+        "postedAt": "2026-12-28T14:15:57+0000"
+      },
+      {
+        "title": "दूध चुराते ही मूँछें हरी हो गईं 😱",
+        "url": "https://www.instagram.com/reel/DhdatXIoiQx/",
+        "views": 123,
+        "likes": 3,
+        "postedAt": "2026-12-27T17:02:55+0000"
       }
     ]
   },
   "youtube": {
     "subscribers": 9,
     "subscriberGoal": 1000,
-    "videos": 90,
-    "views30d": 78,
+    "videos": 100,
+    "views30d": 59,
     "latestVideos": [
       {
-        "title": "रात 12 बजे बंद कमरे की आवाज़ 😱",
-        "url": "https://youtu.be/rRoAomUiV8E",
-        "views": 0,
-        "publishedAt": "2026-12-25T07:15:00Z"
+        "title": "In This Town We Fight To Get Food 😱 Part 1",
+        "url": "https://youtu.be/7Z4a_TNClVQ",
+        "views": 6,
+        "publishedAt": "2026-12-30T19:26:56Z"
       },
       {
-        "title": "F-रैंक हवेली का गुप्त दरवाज़ा 😱 भाग 2",
-        "url": "https://youtu.be/xe7sCfh6N-4",
-        "views": 0,
-        "publishedAt": "2026-12-24T14:15:00Z"
+        "title": "Size Chhota Hai, Vaada Bada Hai! 🐭 Part 1",
+        "url": "https://youtu.be/zHBW0vOJ6Qc",
+        "views": 6,
+        "publishedAt": "2026-12-30T18:39:09Z"
       },
       {
-        "title": "गोलू ने तोड़ी दादाजी की साइकिल? 😱",
-        "url": "https://youtu.be/joUE8SXqtxI",
+        "title": "तहख़ाने में मिली भाई की साँसें 😱 भाग 7",
+        "url": "https://youtu.be/zVOM9to79zw",
         "views": 0,
-        "publishedAt": "2026-12-24T07:15:00Z"
+        "publishedAt": "2026-12-29T14:54:04Z"
       },
       {
-        "title": "F-रैंक पर सब हँसे, फिर हवेली बोली 😱 भाग 1",
-        "url": "https://youtu.be/212yAnla0QQ",
+        "title": "समोसा चुराते ही बजी सीटी 😱",
+        "url": "https://youtu.be/mxz_NgmNbrg",
         "views": 0,
-        "publishedAt": "2026-12-23T14:15:00Z"
+        "publishedAt": "2026-12-29T07:15:08Z"
       },
       {
-        "title": "सोने की कंगन का असली चोर कौन? 🤔",
-        "url": "https://youtu.be/zfYefns1pbE",
-        "views": 3,
-        "publishedAt": "2026-12-23T04:00:00Z"
+        "title": "गूँज ने खोला टॉपर का खौफनाक सच 😱 भाग 6",
+        "url": "https://youtu.be/Bop5_siLoLs",
+        "views": 0,
+        "publishedAt": "2026-12-28T14:15:06Z"
       }
     ]
   },
   "daily": [
-    {
-      "date": "2026-11-25",
-      "instagram": 0,
-      "youtube": 0
-    },
-    {
-      "date": "2026-11-26",
-      "instagram": 0,
-      "youtube": 0
-    },
-    {
-      "date": "2026-11-27",
-      "instagram": 0,
-      "youtube": 30
-    },
-    {
-      "date": "2026-11-28",
-      "instagram": 0,
-      "youtube": 11
-    },
-    {
-      "date": "2026-11-29",
-      "instagram": 0,
-      "youtube": 1
-    },
-    {
-      "date": "2026-11-30",
-      "instagram": 0,
-      "youtube": 1
-    },
     {
       "date": "2026-12-01",
       "instagram": 0,
@@ -262,44 +232,50 @@
     {
       "date": "2026-12-22",
       "instagram": 460,
-      "youtube": null
+      "youtube": 4
     },
     {
       "date": "2026-12-23",
       "instagram": 408,
-      "youtube": null
+      "youtube": 1
     },
     {
       "date": "2026-12-24",
       "instagram": 158,
+      "youtube": 6
+    },
+    {
+      "date": "2026-12-25",
+      "instagram": 172,
+      "youtube": 0
+    },
+    {
+      "date": "2026-12-26",
+      "instagram": 305,
+      "youtube": 3
+    },
+    {
+      "date": "2026-12-27",
+      "instagram": 155,
+      "youtube": 3
+    },
+    {
+      "date": "2026-12-28",
+      "instagram": 188,
+      "youtube": 7
+    },
+    {
+      "date": "2026-12-29",
+      "instagram": 229,
+      "youtube": null
+    },
+    {
+      "date": "2026-12-30",
+      "instagram": 1205,
       "youtube": null
     }
   ],
   "runs": [
-    {
-      "date": "2026-12-19",
-      "research": "15:26",
-      "slot0": "16:51",
-      "slot1": "20:56"
-    },
-    {
-      "date": "2026-12-20",
-      "research": "14:53",
-      "slot0": "16:31",
-      "slot1": "21:31"
-    },
-    {
-      "date": "2026-12-21",
-      "research": "16:07",
-      "slot0": "19:18",
-      "slot1": "01:18"
-    },
-    {
-      "date": "2026-12-22",
-      "research": "15:53",
-      "slot0": "18:34",
-      "slot1": "23:01"
-    },
     {
       "date": "2026-12-23",
       "research": "15:55",
@@ -314,9 +290,33 @@
     },
     {
       "date": "2026-12-25",
-      "research": null,
+      "research": "15:57",
       "slot0": "12:46",
-      "slot1": null
+      "slot1": "22:49"
+    },
+    {
+      "date": "2026-12-26",
+      "research": "15:24",
+      "slot0": null,
+      "slot1": "22:15"
+    },
+    {
+      "date": "2026-12-27",
+      "research": "15:44",
+      "slot0": null,
+      "slot1": "22:33"
+    },
+    {
+      "date": "2026-12-28",
+      "research": null,
+      "slot0": null,
+      "slot1": "19:46"
+    },
+    {
+      "date": "2026-12-29",
+      "research": null,
+      "slot0": "12:47",
+      "slot1": "20:11"
     }
   ]
 }
