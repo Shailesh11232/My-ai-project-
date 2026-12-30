@@ -1,0 +1,322 @@
+{
+  "_help": "Is file ko edit karo. 'company', 'schedule' aur 'reportDay' sirf aap badalte ho. 'instagram', 'youtube', 'daily' aur 'runs' ko GitHub Action bhi update karta hai. Jo number pata nahi, use null rakho.",
+  "updatedAt": "2026-12-25T14:55:00+05:30",
+  "source": "Metricool + public YouTube page",
+  "company": {
+    "name": "The Video Vault",
+    "instagram": "thevideovaultai",
+    "youtube": "TheVideoVaultAi"
+  },
+  "schedule": {
+    "since": "2026-12-25",
+    "research": "08:47",
+    "slots": [
+      {
+        "generate": "10:41",
+        "publish": "12:45",
+        "title": "Hindi episodic story",
+        "titleHi": "एपिसोड वाली कहानी"
+      },
+      {
+        "generate": "17:41",
+        "publish": "19:45",
+        "title": "Magical-rule story",
+        "titleHi": "जादुई नियम वाली कहानी"
+      }
+    ],
+    "report": {
+      "day": "Mon",
+      "time": "10:00"
+    }
+  },
+  "instagram": {
+    "followers": 13,
+    "views30d": 26659,
+    "reels30d": 89,
+    "topReel": {
+      "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹",
+      "url": "https://www.instagram.com/reel/Dgcu5xGgpKJ/",
+      "views": 2536,
+      "likes": 77,
+      "postedAt": "2026-12-02T14:08:28+05:30"
+    },
+    "latestReels": [
+      {
+        "title": "रात 12 बजे बंद कमरे की आवाज़ 😱",
+        "url": "https://www.instagram.com/reel/DhVtMhTzSbh/",
+        "views": 1,
+        "likes": 0,
+        "postedAt": "2026-12-24T17:10:13+05:30"
+      },
+      {
+        "title": "🎄 I MADE MY OWN ROBLOX GAME! 🎄",
+        "url": "https://www.instagram.com/reel/DhVZILRuHTP/",
+        "views": 118,
+        "likes": 0,
+        "postedAt": "2026-12-24T14:14:41+05:30"
+      },
+      {
+        "title": "F-रैंक हवेली का गुप्त दरवाज़ा 😱 भाग 2",
+        "url": "https://www.instagram.com/reel/DhVOlqkh5Iv/",
+        "views": 21,
+        "likes": 2,
+        "postedAt": "2026-12-24T12:42:46+05:30"
+      },
+      {
+        "title": "गोलू ने तोड़ी दादाजी की साइकिल? 😱",
+        "url": "https://www.instagram.com/reel/DhTJDZKpVwl/",
+        "views": 180,
+        "likes": 2,
+        "postedAt": "2026-12-23T17:16:06+05:30"
+      },
+      {
+        "title": "I made a Roblox game where falling on your head earns MORE coins 🤕😂",
+        "url": "https://www.instagram.com/reel/DhS6fAuzhIA/",
+        "views": 22,
+        "likes": 0,
+        "postedAt": "2026-12-23T15:08:28+05:30"
+      },
+      {
+        "title": "F-रैंक पर सब हँसे, फिर हवेली बोली 😱 भाग 1",
+        "url": "https://www.instagram.com/reel/DhSo0lsoiWb/",
+        "views": 151,
+        "likes": 4,
+        "postedAt": "2026-12-23T12:34:13+05:30"
+      }
+    ]
+  },
+  "youtube": {
+    "subscribers": 9,
+    "subscriberGoal": 1000,
+    "videos": 90,
+    "views30d": 78,
+    "latestVideos": [
+      {
+        "title": "रात 12 बजे बंद कमरे की आवाज़ 😱",
+        "url": "https://youtu.be/rRoAomUiV8E",
+        "views": 0,
+        "publishedAt": "2026-12-25T07:15:00Z"
+      },
+      {
+        "title": "F-रैंक हवेली का गुप्त दरवाज़ा 😱 भाग 2",
+        "url": "https://youtu.be/xe7sCfh6N-4",
+        "views": 0,
+        "publishedAt": "2026-12-24T14:15:00Z"
+      },
+      {
+        "title": "गोलू ने तोड़ी दादाजी की साइकिल? 😱",
+        "url": "https://youtu.be/joUE8SXqtxI",
+        "views": 0,
+        "publishedAt": "2026-12-24T07:15:00Z"
+      },
+      {
+        "title": "F-रैंक पर सब हँसे, फिर हवेली बोली 😱 भाग 1",
+        "url": "https://youtu.be/212yAnla0QQ",
+        "views": 0,
+        "publishedAt": "2026-12-23T14:15:00Z"
+      },
+      {
+        "title": "सोने की कंगन का असली चोर कौन? 🤔",
+        "url": "https://youtu.be/zfYefns1pbE",
+        "views": 3,
+        "publishedAt": "2026-12-23T04:00:00Z"
+      }
+    ]
+  },
+  "daily": [
+    {
+      "date": "2026-11-25",
+      "instagram": 0,
+      "youtube": 0
+    },
+    {
+      "date": "2026-11-26",
+      "instagram": 0,
+      "youtube": 0
+    },
+    {
+      "date": "2026-11-27",
+      "instagram": 0,
+      "youtube": 30
+    },
+    {
+      "date": "2026-11-28",
+      "instagram": 0,
+      "youtube": 11
+    },
+    {
+      "date": "2026-11-29",
+      "instagram": 0,
+      "youtube": 1
+    },
+    {
+      "date": "2026-11-30",
+      "instagram": 0,
+      "youtube": 1
+    },
+    {
+      "date": "2026-12-01",
+      "instagram": 0,
+      "youtube": 2
+    },
+    {
+      "date": "2026-12-02",
+      "instagram": 4531,
+      "youtube": 2
+    },
+    {
+      "date": "2026-12-03",
+      "instagram": 1697,
+      "youtube": 1
+    },
+    {
+      "date": "2026-12-04",
+      "instagram": 740,
+      "youtube": 6
+    },
+    {
+      "date": "2026-12-05",
+      "instagram": 2873,
+      "youtube": 1
+    },
+    {
+      "date": "2026-12-06",
+      "instagram": 540,
+      "youtube": 4
+    },
+    {
+      "date": "2026-12-07",
+      "instagram": 1761,
+      "youtube": 1
+    },
+    {
+      "date": "2026-12-08",
+      "instagram": 421,
+      "youtube": 0
+    },
+    {
+      "date": "2026-12-09",
+      "instagram": 17,
+      "youtube": 4
+    },
+    {
+      "date": "2026-12-10",
+      "instagram": 0,
+      "youtube": 0
+    },
+    {
+      "date": "2026-12-11",
+      "instagram": 3,
+      "youtube": 0
+    },
+    {
+      "date": "2026-12-12",
+      "instagram": 0,
+      "youtube": 1
+    },
+    {
+      "date": "2026-12-13",
+      "instagram": 2366,
+      "youtube": 0
+    },
+    {
+      "date": "2026-12-14",
+      "instagram": 1503,
+      "youtube": 0
+    },
+    {
+      "date": "2026-12-15",
+      "instagram": 1162,
+      "youtube": 0
+    },
+    {
+      "date": "2026-12-16",
+      "instagram": 469,
+      "youtube": 0
+    },
+    {
+      "date": "2026-12-17",
+      "instagram": 3871,
+      "youtube": 1
+    },
+    {
+      "date": "2026-12-18",
+      "instagram": 1213,
+      "youtube": 1
+    },
+    {
+      "date": "2026-12-19",
+      "instagram": 1019,
+      "youtube": 3
+    },
+    {
+      "date": "2026-12-20",
+      "instagram": 742,
+      "youtube": 7
+    },
+    {
+      "date": "2026-12-21",
+      "instagram": 705,
+      "youtube": 1
+    },
+    {
+      "date": "2026-12-22",
+      "instagram": 460,
+      "youtube": null
+    },
+    {
+      "date": "2026-12-23",
+      "instagram": 408,
+      "youtube": null
+    },
+    {
+      "date": "2026-12-24",
+      "instagram": 158,
+      "youtube": null
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-19",
+      "research": "15:26",
+      "slot0": "16:51",
+      "slot1": "20:56"
+    },
+    {
+      "date": "2026-12-20",
+      "research": "14:53",
+      "slot0": "16:31",
+      "slot1": "21:31"
+    },
+    {
+      "date": "2026-12-21",
+      "research": "16:07",
+      "slot0": "19:18",
+      "slot1": "01:18"
+    },
+    {
+      "date": "2026-12-22",
+      "research": "15:53",
+      "slot0": "18:34",
+      "slot1": "23:01"
+    },
+    {
+      "date": "2026-12-23",
+      "research": "15:55",
+      "slot0": "18:04",
+      "slot1": "22:46"
+    },
+    {
+      "date": "2026-12-24",
+      "research": "15:49",
+      "slot0": "18:12",
+      "slot1": "22:40"
+    },
+    {
+      "date": "2026-12-25",
+      "research": null,
+      "slot0": "12:46",
+      "slot1": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "ai-company",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "web", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "ai-company", "database_id": "YAHAN-APNA-DATABASE-ID" }],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": { "CHANNEL_DATA_URL": "https://raw.githubusercontent.com/Shailesh11232/My-ai-project-/main/videovault-dashboard/data/data.json" }
+}
