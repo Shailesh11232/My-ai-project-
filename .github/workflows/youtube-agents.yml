@@ -1,17 +1,19 @@
 name: YouTube agents
 
 on:
-  schedule:
-    - cron: "17 3 * * *"    # Research agent: every day 08:47 India time (YouTube + Instagram trends)
-    - cron: "41 4 * * *"    # Daily slot 0: 10:11 India time (style from daily.slots in channel.yaml)
-    - cron: "11 9 * * *"    # Daily slot 1: 14:41 India time
-    - cron: "41 13 * * *"   # Daily slot 2: 19:11 India time
-    - cron: "11 7 * * *"    # Daily slot 3: 12:41 India time
-    - cron: "11 16 * * *"   # Daily slot 4: 21:41 India time
-    - cron: "41 11 * * *"   # Daily slot 5: 17:11 India time (Instagram only)
-    - cron: "11 3 * * *"    # Daily slot 6: 08:41 India time (Instagram only)
-    - cron: "23 7 * * 0"    # Analyst agent: Sundays 07:23 UTC
-    - cron: "37 5 * * 0,3"  # Study agent: Sun + Wed, Gemini watches the top Hindi story Shorts -> data/playbook.md
+  # MANUAL ONLY: automatic runs are off. To turn them back on, uncomment the lines below and remove the
+  # "if:" line of the run job (it skips the cron-job.org timers, which send scheduled=yes).
+  # schedule:
+  #   - cron: "17 3 * * *"    # Research agent: every day 08:47 India time (YouTube + Instagram trends)
+  #   - cron: "41 4 * * *"    # Daily slot 0: 10:11 India time (style from daily.slots in channel.yaml)
+  #   - cron: "11 9 * * *"    # Daily slot 1: 14:41 India time
+  #   - cron: "41 13 * * *"   # Daily slot 2: 19:11 India time
+  #   - cron: "11 7 * * *"    # Daily slot 3: 12:41 India time
+  #   - cron: "11 16 * * *"   # Daily slot 4: 21:41 India time
+  #   - cron: "41 11 * * *"   # Daily slot 5: 17:11 India time (Instagram only)
+  #   - cron: "11 3 * * *"    # Daily slot 6: 08:41 India time (Instagram only)
+  #   - cron: "23 7 * * 0"    # Analyst agent: Sundays 07:23 UTC
+  #   - cron: "37 5 * * 0,3"  # Study agent: Sun + Wed, Gemini watches the top Hindi story Shorts -> data/playbook.md
   push:   # run requests: change youtube-agents/run-request.txt on main to start the tasks listed in it
     branches: [main]
     paths: ["youtube-agents/run-request.txt"]
@@ -59,6 +61,7 @@ concurrency:
 
 jobs:
   run:
+    if: ${{ github.event_name != 'schedule' && inputs.scheduled != 'yes' }}   # manual only: skip timers
     # Set the repository variable RUNNER to "self-hosted" to run on your own computer or a free cloud VM
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 150   # 3D blocky stories take a while to render on CPU
