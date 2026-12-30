@@ -84,6 +84,16 @@ class ScheduleTests(unittest.TestCase):
     def test_non_backup_runs_ignore_lateness(self):
         self.assertTrue(self.should_run("slot0", 6, 23, 0, backup=False))
 
+    def test_auto_pipeline_off_blocks_every_timer(self):
+        # Owner, 30 Dec 2026: timers kept failing, Kuku manual-triggers only.
+        # should_run is only called for timer runs (--once); manual run-request
+        # "daily N" bypasses it and lands in the approval hold instead.
+        off = {"daily": {**CFG["daily"], "auto_trigger_enabled": False}}
+        with mock.patch.object(schedule, "load_config", return_value=off):
+            for key in ("research", "slot0", "slot1", "slot2"):
+                self.assertFalse(self.should_run(key, 30, 10, 41, backup=False), key)
+                self.assertFalse(self.should_run(key, 30, 10, 41, backup=True), key)
+
     def test_history_is_trimmed_to_two_weeks(self):
         for day in range(1, 20):
             self.mark("research", day, 9, 0)

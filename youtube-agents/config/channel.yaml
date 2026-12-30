@@ -128,6 +128,14 @@ approval:
 #   motion = trending-topic video from today's research (facts, money, motivation...), general audience
 #   blocky = Hindi 3D kids-only story, made for kids
 daily:
+  # Automatic pipeline OFF (owner, 30 Dec 2026): the timers kept failing, so no automatic
+  # generation/posting. Timer runs (--once: cron-job.org + GitHub backup cron) exit at once
+  # as no-ops (agents/schedule.py). Kuku manual-triggers only when needed, via a
+  # "daily 0/1/2" line in run-request.txt (no --once), and the result goes to the approval
+  # queue pending, never auto-posts. Generation code and slots below stay for manual use.
+  # Removing the cron lines themselves needs a .github/workflows edit (owner only); this
+  # config switch makes those workflow runs harmless no-ops until then.
+  auto_trigger_enabled: false
   # 2 story only. Motion/facts paused (weakest, ~60-79 views) and illustrated removed 2026-12-22
   # (Dec 13 review: ~131 avg, never over 183, while story/blocky reached 160-2,533; under-100 audit
   # 22 Dec confirmed burst posting cannibalised views). Quality not quantity.
