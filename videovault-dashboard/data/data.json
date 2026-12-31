@@ -1,6 +1,6 @@
 {
   "_help": "Is file ko edit karo. 'company', 'schedule' aur 'reportDay' sirf aap badalte ho. 'instagram', 'youtube', 'daily' aur 'runs' ko GitHub Action bhi update karta hai. Jo number pata nahi, use null rakho.",
-  "updatedAt": "2026-12-30T23:39:08.104Z",
+  "updatedAt": "2026-12-31T01:10:48.558Z",
   "source": "Instagram API + YouTube API",
   "company": {
     "name": "The Video Vault",
@@ -31,7 +31,7 @@
   },
   "instagram": {
     "followers": 17,
-    "views30d": 28913,
+    "views30d": 28925,
     "reels30d": 87,
     "topReel": {
       "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹 #Shorts",
@@ -44,14 +44,14 @@
       {
         "title": "In This Town We Fight To Get Food 😱 Leo spawned with zero coins... Part 1",
         "url": "https://www.instagram.com/reel/DhlZYa-uYgC/",
-        "views": 31,
+        "views": 35,
         "likes": 0,
         "postedAt": "2026-12-30T19:24:45+0000"
       },
       {
         "title": "🐭 Size chhota hai... VAADA BADA HAI! | Part 1",
         "url": "https://www.instagram.com/reel/DhlH36iPMRT/",
-        "views": 1161,
+        "views": 1171,
         "likes": 44,
         "postedAt": "2026-12-30T16:51:45+0000"
       },
@@ -88,7 +88,7 @@
   "youtube": {
     "subscribers": 9,
     "subscriberGoal": 1000,
-    "videos": 100,
+    "videos": 101,
     "views30d": 59,
     "latestVideos": [
       {
@@ -271,7 +271,7 @@
     },
     {
       "date": "2026-12-30",
-      "instagram": 1205,
+      "instagram": 1217,
       "youtube": null
     }
   ],
