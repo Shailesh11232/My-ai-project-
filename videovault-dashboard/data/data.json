@@ -1,6 +1,6 @@
 {
   "_help": "Is file ko edit karo. 'company', 'schedule' aur 'reportDay' sirf aap badalte ho. 'instagram', 'youtube', 'daily' aur 'runs' ko GitHub Action bhi update karta hai. Jo number pata nahi, use null rakho.",
-  "updatedAt": "2026-12-31T12:33:29.034Z",
+  "updatedAt": "2026-12-31T22:00:18.538Z",
   "source": "Instagram API + YouTube API",
   "company": {
     "name": "The Video Vault",
@@ -30,9 +30,9 @@
     }
   },
   "instagram": {
-    "followers": 18,
-    "views30d": 28980,
-    "reels30d": 88,
+    "followers": 17,
+    "views30d": 29795,
+    "reels30d": 90,
     "topReel": {
       "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹 #Shorts",
       "url": "https://www.instagram.com/reel/Dgcu5xGgpKJ/",
@@ -42,55 +42,67 @@
     },
     "latestReels": [
       {
+        "title": "DO NOT OPEN IT! 😱 In This Town Part 2",
+        "url": "https://www.instagram.com/reel/DhnSA_5pS_H/",
+        "views": 98,
+        "likes": 2,
+        "postedAt": "2026-12-31T12:59:02+0000"
+      },
+      {
+        "title": "Godown Ka Taala, Chunnu Ka Jaala! 🐭 Part 3",
+        "url": "https://www.instagram.com/reel/DhnRpf8pCnI/",
+        "views": 193,
+        "likes": 4,
+        "postedAt": "2026-12-31T12:55:38+0000"
+      },
+      {
         "title": "🐭 Naukri khatm... VAADA SHURU! | Part 2",
         "url": "https://www.instagram.com/reel/Dhm5xpTOflt/",
-        "views": 326,
-        "likes": 4,
+        "views": 397,
+        "likes": 6,
         "postedAt": "2026-12-31T09:27:08+0000"
       },
       {
         "title": "In This Town We Fight To Get Food 😱 Leo spawned with zero coins... Part 1",
         "url": "https://www.instagram.com/reel/DhlZYa-uYgC/",
-        "views": 77,
-        "likes": 1,
+        "views": 113,
+        "likes": 2,
         "postedAt": "2026-12-30T19:24:45+0000"
       },
       {
         "title": "🐭 Size chhota hai... VAADA BADA HAI! | Part 1",
         "url": "https://www.instagram.com/reel/DhlH36iPMRT/",
-        "views": 1209,
-        "likes": 46,
+        "views": 1212,
+        "likes": 47,
         "postedAt": "2026-12-30T16:51:45+0000"
       },
       {
         "title": "तहख़ाने में मिली भाई की साँसें 😱 भाग 7",
         "url": "https://www.instagram.com/reel/DhiUHm5SLQs/",
-        "views": 127,
+        "views": 129,
         "likes": 2,
         "postedAt": "2026-12-29T14:41:24+0000"
-      },
-      {
-        "title": "समोसा चुराते ही बजी सीटी 😱",
-        "url": "https://www.instagram.com/reel/DhhhRyszsJL/",
-        "views": 148,
-        "likes": 3,
-        "postedAt": "2026-12-29T07:16:55+0000"
-      },
-      {
-        "title": "गूँज ने खोला टॉपर का खौफनाक सच 😱 भाग 6",
-        "url": "https://www.instagram.com/reel/Dhfsbq2sv3b/",
-        "views": 119,
-        "likes": 5,
-        "postedAt": "2026-12-28T14:15:57+0000"
       }
     ]
   },
   "youtube": {
     "subscribers": 9,
     "subscriberGoal": 1000,
-    "videos": 102,
-    "views30d": 59,
+    "videos": 104,
+    "views30d": 58,
     "latestVideos": [
+      {
+        "title": "DO NOT OPEN IT! 😱 In This Town Part 2",
+        "url": "https://youtu.be/bWy1nEl2Qjk",
+        "views": 5,
+        "publishedAt": "2026-12-31T13:13:18Z"
+      },
+      {
+        "title": "Godown Ka Taala, Chunnu Ka Jaala! 🐭 Part 3",
+        "url": "https://youtu.be/w7Ypmf9nG5E",
+        "views": 1,
+        "publishedAt": "2026-12-31T12:58:30Z"
+      },
       {
         "title": "Naukri Khatm, Vaada Shuru! 🐭 Part 2",
         "url": "https://youtu.be/73NHxYtRDRs",
@@ -108,27 +120,10 @@
         "url": "https://youtu.be/zHBW0vOJ6Qc",
         "views": 6,
         "publishedAt": "2026-12-30T18:39:09Z"
-      },
-      {
-        "title": "तहख़ाने में मिली भाई की साँसें 😱 भाग 7",
-        "url": "https://youtu.be/zVOM9to79zw",
-        "views": 0,
-        "publishedAt": "2026-12-29T14:54:04Z"
-      },
-      {
-        "title": "समोसा चुराते ही बजी सीटी 😱",
-        "url": "https://youtu.be/mxz_NgmNbrg",
-        "views": 0,
-        "publishedAt": "2026-12-29T07:15:08Z"
       }
     ]
   },
   "daily": [
-    {
-      "date": "2026-12-01",
-      "instagram": 0,
-      "youtube": 2
-    },
     {
       "date": "2026-12-02",
       "instagram": 4531,
@@ -267,11 +262,16 @@
     {
       "date": "2026-12-29",
       "instagram": 229,
-      "youtube": null
+      "youtube": 1
     },
     {
       "date": "2026-12-30",
       "instagram": 1272,
+      "youtube": null
+    },
+    {
+      "date": "2026-12-31",
+      "instagram": 815,
       "youtube": null
     }
   ],
