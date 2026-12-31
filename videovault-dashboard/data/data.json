@@ -1,6 +1,6 @@
 {
   "_help": "Is file ko edit karo. 'company', 'schedule' aur 'reportDay' sirf aap badalte ho. 'instagram', 'youtube', 'daily' aur 'runs' ko GitHub Action bhi update karta hai. Jo number pata nahi, use null rakho.",
-  "updatedAt": "2026-12-31T01:10:48.558Z",
+  "updatedAt": "2026-12-31T12:33:29.034Z",
   "source": "Instagram API + YouTube API",
   "company": {
     "name": "The Video Vault",
@@ -30,67 +30,73 @@
     }
   },
   "instagram": {
-    "followers": 17,
-    "views30d": 28925,
-    "reels30d": 87,
+    "followers": 18,
+    "views30d": 28980,
+    "reels30d": 88,
     "topReel": {
       "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹 #Shorts",
       "url": "https://www.instagram.com/reel/Dgcu5xGgpKJ/",
-      "views": 2544,
+      "views": 2545,
       "likes": 78,
       "postedAt": "2026-12-02T14:08:28+0000"
     },
     "latestReels": [
       {
+        "title": "🐭 Naukri khatm... VAADA SHURU! | Part 2",
+        "url": "https://www.instagram.com/reel/Dhm5xpTOflt/",
+        "views": 326,
+        "likes": 4,
+        "postedAt": "2026-12-31T09:27:08+0000"
+      },
+      {
         "title": "In This Town We Fight To Get Food 😱 Leo spawned with zero coins... Part 1",
         "url": "https://www.instagram.com/reel/DhlZYa-uYgC/",
-        "views": 35,
-        "likes": 0,
+        "views": 77,
+        "likes": 1,
         "postedAt": "2026-12-30T19:24:45+0000"
       },
       {
         "title": "🐭 Size chhota hai... VAADA BADA HAI! | Part 1",
         "url": "https://www.instagram.com/reel/DhlH36iPMRT/",
-        "views": 1171,
-        "likes": 44,
+        "views": 1209,
+        "likes": 46,
         "postedAt": "2026-12-30T16:51:45+0000"
       },
       {
         "title": "तहख़ाने में मिली भाई की साँसें 😱 भाग 7",
         "url": "https://www.instagram.com/reel/DhiUHm5SLQs/",
-        "views": 126,
-        "likes": 1,
+        "views": 127,
+        "likes": 2,
         "postedAt": "2026-12-29T14:41:24+0000"
       },
       {
         "title": "समोसा चुराते ही बजी सीटी 😱",
         "url": "https://www.instagram.com/reel/DhhhRyszsJL/",
-        "views": 147,
-        "likes": 2,
+        "views": 148,
+        "likes": 3,
         "postedAt": "2026-12-29T07:16:55+0000"
       },
       {
         "title": "गूँज ने खोला टॉपर का खौफनाक सच 😱 भाग 6",
         "url": "https://www.instagram.com/reel/Dhfsbq2sv3b/",
-        "views": 118,
-        "likes": 4,
+        "views": 119,
+        "likes": 5,
         "postedAt": "2026-12-28T14:15:57+0000"
-      },
-      {
-        "title": "दूध चुराते ही मूँछें हरी हो गईं 😱",
-        "url": "https://www.instagram.com/reel/DhdatXIoiQx/",
-        "views": 123,
-        "likes": 3,
-        "postedAt": "2026-12-27T17:02:55+0000"
       }
     ]
   },
   "youtube": {
     "subscribers": 9,
     "subscriberGoal": 1000,
-    "videos": 101,
+    "videos": 102,
     "views30d": 59,
     "latestVideos": [
+      {
+        "title": "Naukri Khatm, Vaada Shuru! 🐭 Part 2",
+        "url": "https://youtu.be/73NHxYtRDRs",
+        "views": 0,
+        "publishedAt": "2026-12-31T09:31:40Z"
+      },
       {
         "title": "In This Town We Fight To Get Food 😱 Part 1",
         "url": "https://youtu.be/7Z4a_TNClVQ",
@@ -114,12 +120,6 @@
         "url": "https://youtu.be/mxz_NgmNbrg",
         "views": 0,
         "publishedAt": "2026-12-29T07:15:08Z"
-      },
-      {
-        "title": "गूँज ने खोला टॉपर का खौफनाक सच 😱 भाग 6",
-        "url": "https://youtu.be/Bop5_siLoLs",
-        "views": 0,
-        "publishedAt": "2026-12-28T14:15:06Z"
       }
     ]
   },
@@ -271,7 +271,7 @@
     },
     {
       "date": "2026-12-30",
-      "instagram": 1217,
+      "instagram": 1272,
       "youtube": null
     }
   ],
