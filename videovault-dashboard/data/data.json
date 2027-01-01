@@ -1,6 +1,6 @@
 {
   "_help": "Is file ko edit karo. 'company', 'schedule' aur 'reportDay' sirf aap badalte ho. 'instagram', 'youtube', 'daily' aur 'runs' ko GitHub Action bhi update karta hai. Jo number pata nahi, use null rakho.",
-  "updatedAt": "2027-01-01T07:22:26.823Z",
+  "updatedAt": "2027-01-01T16:50:20.397Z",
   "source": "Instagram API + YouTube API",
   "company": {
     "name": "The Video Vault",
@@ -31,8 +31,8 @@
   },
   "instagram": {
     "followers": 17,
-    "views30d": 29931,
-    "reels30d": 90,
+    "views30d": 29941,
+    "reels30d": 87,
     "topReel": {
       "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹 #Shorts",
       "url": "https://www.instagram.com/reel/Dgcu5xGgpKJ/",
@@ -44,21 +44,21 @@
       {
         "title": "DO NOT OPEN IT! 😱 In This Town Part 2",
         "url": "https://www.instagram.com/reel/DhnSA_5pS_H/",
-        "views": 139,
-        "likes": 2,
+        "views": 143,
+        "likes": 3,
         "postedAt": "2026-12-31T12:59:02+0000"
       },
       {
         "title": "Godown Ka Taala, Chunnu Ka Jaala! 🐭 Part 3",
         "url": "https://www.instagram.com/reel/DhnRpf8pCnI/",
-        "views": 196,
-        "likes": 4,
+        "views": 201,
+        "likes": 5,
         "postedAt": "2026-12-31T12:55:38+0000"
       },
       {
         "title": "🐭 Naukri khatm... VAADA SHURU! | Part 2",
         "url": "https://www.instagram.com/reel/Dhm5xpTOflt/",
-        "views": 492,
+        "views": 524,
         "likes": 8,
         "postedAt": "2026-12-31T09:27:08+0000"
       },
@@ -72,7 +72,7 @@
       {
         "title": "🐭 Size chhota hai... VAADA BADA HAI! | Part 1",
         "url": "https://www.instagram.com/reel/DhlH36iPMRT/",
-        "views": 1212,
+        "views": 1216,
         "likes": 47,
         "postedAt": "2026-12-30T16:51:45+0000"
       },
@@ -271,7 +271,7 @@
     },
     {
       "date": "2026-12-31",
-      "instagram": 951,
+      "instagram": 961,
       "youtube": null
     }
   ],
