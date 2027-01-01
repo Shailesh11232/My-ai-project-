@@ -1,6 +1,6 @@
 {
   "_help": "Is file ko edit karo. 'company', 'schedule' aur 'reportDay' sirf aap badalte ho. 'instagram', 'youtube', 'daily' aur 'runs' ko GitHub Action bhi update karta hai. Jo number pata nahi, use null rakho.",
-  "updatedAt": "2026-12-31T22:00:18.538Z",
+  "updatedAt": "2027-01-01T07:22:26.823Z",
   "source": "Instagram API + YouTube API",
   "company": {
     "name": "The Video Vault",
@@ -31,7 +31,7 @@
   },
   "instagram": {
     "followers": 17,
-    "views30d": 29795,
+    "views30d": 29931,
     "reels30d": 90,
     "topReel": {
       "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹 #Shorts",
@@ -44,22 +44,22 @@
       {
         "title": "DO NOT OPEN IT! 😱 In This Town Part 2",
         "url": "https://www.instagram.com/reel/DhnSA_5pS_H/",
-        "views": 98,
+        "views": 139,
         "likes": 2,
         "postedAt": "2026-12-31T12:59:02+0000"
       },
       {
         "title": "Godown Ka Taala, Chunnu Ka Jaala! 🐭 Part 3",
         "url": "https://www.instagram.com/reel/DhnRpf8pCnI/",
-        "views": 193,
+        "views": 196,
         "likes": 4,
         "postedAt": "2026-12-31T12:55:38+0000"
       },
       {
         "title": "🐭 Naukri khatm... VAADA SHURU! | Part 2",
         "url": "https://www.instagram.com/reel/Dhm5xpTOflt/",
-        "views": 397,
-        "likes": 6,
+        "views": 492,
+        "likes": 8,
         "postedAt": "2026-12-31T09:27:08+0000"
       },
       {
@@ -271,7 +271,7 @@
     },
     {
       "date": "2026-12-31",
-      "instagram": 815,
+      "instagram": 951,
       "youtube": null
     }
   ],
