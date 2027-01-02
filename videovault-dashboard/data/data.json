@@ -1,6 +1,6 @@
 {
   "_help": "Is file ko edit karo. 'company', 'schedule' aur 'reportDay' sirf aap badalte ho. 'instagram', 'youtube', 'daily' aur 'runs' ko GitHub Action bhi update karta hai. Jo number pata nahi, use null rakho.",
-  "updatedAt": "2027-01-01T16:50:20.397Z",
+  "updatedAt": "2027-01-02T01:22:55.997Z",
   "source": "Instagram API + YouTube API",
   "company": {
     "name": "The Video Vault",
@@ -31,7 +31,7 @@
   },
   "instagram": {
     "followers": 17,
-    "views30d": 29941,
+    "views30d": 25462,
     "reels30d": 87,
     "topReel": {
       "title": "इस शहर में प्यारी बातें आपको लंबा बनाती हैं 🥹 #Shorts",
@@ -72,7 +72,7 @@
       {
         "title": "🐭 Size chhota hai... VAADA BADA HAI! | Part 1",
         "url": "https://www.instagram.com/reel/DhlH36iPMRT/",
-        "views": 1216,
+        "views": 1221,
         "likes": 47,
         "postedAt": "2026-12-30T16:51:45+0000"
       },
@@ -89,7 +89,7 @@
     "subscribers": 9,
     "subscriberGoal": 1000,
     "videos": 104,
-    "views30d": 58,
+    "views30d": 71,
     "latestVideos": [
       {
         "title": "DO NOT OPEN IT! 😱 In This Town Part 2",
@@ -124,11 +124,6 @@
     ]
   },
   "daily": [
-    {
-      "date": "2026-12-02",
-      "instagram": 4531,
-      "youtube": 2
-    },
     {
       "date": "2026-12-03",
       "instagram": 1697,
@@ -267,11 +262,16 @@
     {
       "date": "2026-12-30",
       "instagram": 1272,
-      "youtube": null
+      "youtube": 15
     },
     {
       "date": "2026-12-31",
       "instagram": 961,
+      "youtube": null
+    },
+    {
+      "date": "2027-01-01",
+      "instagram": 52,
       "youtube": null
     }
   ],
